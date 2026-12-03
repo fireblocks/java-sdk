@@ -42,7 +42,8 @@ import java.util.StringJoiner;
     OrderDetails.JSON_PROPERTY_CUSTOMER_INTERNAL_REFERENCE_ID,
     OrderDetails.JSON_PROPERTY_NOTE,
     OrderDetails.JSON_PROPERTY_EXPIRES_AT,
-    OrderDetails.JSON_PROPERTY_FAILURE
+    OrderDetails.JSON_PROPERTY_FAILURE,
+    OrderDetails.JSON_PROPERTY_PROVIDER_ORDER_ID
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -101,6 +102,9 @@ public class OrderDetails {
 
     public static final String JSON_PROPERTY_FAILURE = "failure";
     @jakarta.annotation.Nullable private Failure failure;
+
+    public static final String JSON_PROPERTY_PROVIDER_ORDER_ID = "providerOrderId";
+    @jakarta.annotation.Nullable private String providerOrderId;
 
     public OrderDetails() {}
 
@@ -552,6 +556,29 @@ public class OrderDetails {
         this.failure = failure;
     }
 
+    public OrderDetails providerOrderId(@jakarta.annotation.Nullable String providerOrderId) {
+        this.providerOrderId = providerOrderId;
+        return this;
+    }
+
+    /**
+     * The order&#39;s own identifier at the provider, when the provider supplies one
+     *
+     * @return providerOrderId
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(JSON_PROPERTY_PROVIDER_ORDER_ID)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getProviderOrderId() {
+        return providerOrderId;
+    }
+
+    @JsonProperty(JSON_PROPERTY_PROVIDER_ORDER_ID)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setProviderOrderId(@jakarta.annotation.Nullable String providerOrderId) {
+        this.providerOrderId = providerOrderId;
+    }
+
     /** Return true if this OrderDetails object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -581,7 +608,8 @@ public class OrderDetails {
                         this.customerInternalReferenceId, orderDetails.customerInternalReferenceId)
                 && Objects.equals(this.note, orderDetails.note)
                 && Objects.equals(this.expiresAt, orderDetails.expiresAt)
-                && Objects.equals(this.failure, orderDetails.failure);
+                && Objects.equals(this.failure, orderDetails.failure)
+                && Objects.equals(this.providerOrderId, orderDetails.providerOrderId);
     }
 
     @Override
@@ -603,7 +631,8 @@ public class OrderDetails {
                 customerInternalReferenceId,
                 note,
                 expiresAt,
-                failure);
+                failure,
+                providerOrderId);
     }
 
     @Override
@@ -635,6 +664,7 @@ public class OrderDetails {
         sb.append("    note: ").append(toIndentedString(note)).append("\n");
         sb.append("    expiresAt: ").append(toIndentedString(expiresAt)).append("\n");
         sb.append("    failure: ").append(toIndentedString(failure)).append("\n");
+        sb.append("    providerOrderId: ").append(toIndentedString(providerOrderId)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -862,6 +892,16 @@ public class OrderDetails {
         // add `failure` to the URL query string
         if (getFailure() != null) {
             joiner.add(getFailure().toUrlQueryString(prefix + "failure" + suffix));
+        }
+
+        // add `providerOrderId` to the URL query string
+        if (getProviderOrderId() != null) {
+            joiner.add(
+                    String.format(
+                            "%sproviderOrderId%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getProviderOrderId()))));
         }
 
         return joiner.toString();

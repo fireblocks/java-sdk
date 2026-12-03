@@ -14,7 +14,7 @@ package com.fireblocks.sdk.api;
 
 
 import com.fireblocks.sdk.ApiResponse;
-import com.fireblocks.sdk.model.CreateAddressesReportRequest;
+import com.fireblocks.sdk.model.CreateReportRequest;
 import com.fireblocks.sdk.model.CreateReportResponse;
 import com.fireblocks.sdk.model.ReportJobResponse;
 import com.fireblocks.sdk.model.ReportListResponse;
@@ -41,10 +41,10 @@ public class ReportsApiTest {
      */
     @Test
     public void createReportTest() {
-        CreateAddressesReportRequest body = null;
+        CreateReportRequest createReportRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateReportResponse>> response =
-                api.createReport(body, idempotencyKey);
+                api.createReport(createReportRequest, idempotencyKey);
     }
 
     /**

@@ -142,7 +142,7 @@ public class CreateAddressesReportRequest {
     }
 
     /**
-     * Gzip the output file. Defaults to true.
+     * Gzip the output file. Defaults to false.
      *
      * @return compress
      */

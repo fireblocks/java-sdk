@@ -193,13 +193,12 @@ public class UpdateWebhookOauthRequest {
     /**
      * &#x60;client_secret_basic&#x60;, &#x60;client_secret_post&#x60;,
      * &#x60;client_secret_jwt&#x60; or &#x60;private_key_jwt&#x60;. Omit to leave it unchanged — it
-     * does not revert to the default. Switching to &#x60;private_key_jwt&#x60; brings back the key
-     * pairs these credentials held before, if they are still kept, and otherwise generates a
-     * signing key and its successor. Either way the first assertion names a &#x60;kid&#x60; your
-     * authorization server may not hold yet, so it fetches the JWKS again. Switching away from
-     * &#x60;private_key_jwt&#x60; empties &#x60;signingAlg&#x60;, and keeps the key pairs published
-     * for 30 days before deleting them, so switching back within that time restores them; it needs
-     * a &#x60;clientSecret&#x60;, either sent here or still stored.
+     * does not revert to the default. Switching to &#x60;private_key_jwt&#x60; gives these
+     * credentials a signing key and its successor. The first assertion names a &#x60;kid&#x60; your
+     * authorization server may not hold yet; it needs to fetch the JWKS from &#x60;jwksUri&#x60;
+     * again to verify it. Switching away from &#x60;private_key_jwt&#x60; empties
+     * &#x60;signingAlg&#x60; and needs a &#x60;clientSecret&#x60;, either sent here or still
+     * stored.
      *
      * @return authMethod
      */
@@ -226,15 +225,12 @@ public class UpdateWebhookOauthRequest {
      * A new algorithm for the key pairs of &#x60;private_key_jwt&#x60; credentials. Omit to leave
      * it unchanged. A value is only valid when the resulting &#x60;authMethod&#x60; is
      * &#x60;private_key_jwt&#x60; (&#x60;400&#x60; otherwise); a switch to
-     * &#x60;private_key_jwt&#x60; that omits it uses &#x60;RS256&#x60;, or the algorithm of the key
-     * pairs it brings back. &#x60;null&#x60; means no algorithm, and is accepted only when the
-     * resulting method is &#x60;client_secret_basic&#x60;, &#x60;client_secret_post&#x60; or
-     * &#x60;client_secret_jwt&#x60;; with &#x60;private_key_jwt&#x60; it is a &#x60;400&#x60;. A
-     * change generates a new signing key and successor in the new algorithm, and signing switches
-     * to them at once. The previous keys stay published for 5 minutes and are kept for 30 days:
-     * changing back within that time restores them, with their original expiry, instead of
-     * generating new ones, and &#x60;revoke_key&#x60; can delete them by &#x60;kid&#x60; until
-     * then.
+     * &#x60;private_key_jwt&#x60; that omits it uses &#x60;RS256&#x60;. &#x60;null&#x60; means no
+     * algorithm, and is accepted only when the resulting method is &#x60;client_secret_basic&#x60;,
+     * &#x60;client_secret_post&#x60; or &#x60;client_secret_jwt&#x60;; with
+     * &#x60;private_key_jwt&#x60; it is a &#x60;400&#x60;. A change generates a new signing key and
+     * successor in the new algorithm, and signing switches to them at once. The previous keys stay
+     * published for 5 minutes.
      *
      * @return signingAlg
      */

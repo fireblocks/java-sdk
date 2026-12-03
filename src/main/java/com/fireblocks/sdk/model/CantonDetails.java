@@ -24,19 +24,21 @@ import java.util.StringJoiner;
  * authoritative signal that a transaction IS one — do not branch on &#x60;operation&#x60;, which is
  * &#x60;CANTON_CALL&#x60; for customer-initiated calls but &#x60;TRANSFER&#x60; for an incoming
  * Canton transfer offer. **No &#x60;cantonDetails&#x60; at all means the transaction is not a
- * Canton item.** The service sets exactly one of &#x60;offerResponse&#x60;, &#x60;call&#x60; or
- * &#x60;settlement&#x60;. That is a guarantee about what is sent, NOT a constraint this schema
- * enforces: the three are declared as independent optional properties on purpose, so that a
- * response carrying a block a client does not yet know about — or a row written before a block type
- * existed — still validates. Response schemas here stay additive. Read the block you recognise; do
- * not reject a payload for the shape of the others. Every block carries &#x60;version&#x60;,
- * stamped when the transaction is created and never changed — a transaction written today keeps its
- * shape, so &#x60;version&#x60; is how you know which shape you are reading.
+ * Canton item.** The service sets exactly one of &#x60;offerResponse&#x60;, &#x60;call&#x60;,
+ * &#x60;settlement&#x60; or &#x60;genericCall&#x60;. That is a guarantee about what is sent, NOT a
+ * constraint this schema enforces: the three are declared as independent optional properties on
+ * purpose, so that a response carrying a block a client does not yet know about — or a row written
+ * before a block type existed — still validates. Response schemas here stay additive. Read the
+ * block you recognise; do not reject a payload for the shape of the others. Every block carries
+ * &#x60;version&#x60;, stamped when the transaction is created and never changed — a transaction
+ * written today keeps its shape, so &#x60;version&#x60; is how you know which shape you are
+ * reading.
  */
 @JsonPropertyOrder({
     CantonDetails.JSON_PROPERTY_OFFER_RESPONSE,
     CantonDetails.JSON_PROPERTY_CALL,
-    CantonDetails.JSON_PROPERTY_SETTLEMENT
+    CantonDetails.JSON_PROPERTY_SETTLEMENT,
+    CantonDetails.JSON_PROPERTY_GENERIC_CALL
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -50,6 +52,9 @@ public class CantonDetails {
 
     public static final String JSON_PROPERTY_SETTLEMENT = "settlement";
     @jakarta.annotation.Nullable private CantonSettlementDetails settlement;
+
+    public static final String JSON_PROPERTY_GENERIC_CALL = "genericCall";
+    @jakarta.annotation.Nullable private CantonGenericCallDetails genericCall;
 
     public CantonDetails() {}
 
@@ -125,6 +130,30 @@ public class CantonDetails {
         this.settlement = settlement;
     }
 
+    public CantonDetails genericCall(
+            @jakarta.annotation.Nullable CantonGenericCallDetails genericCall) {
+        this.genericCall = genericCall;
+        return this;
+    }
+
+    /**
+     * Get genericCall
+     *
+     * @return genericCall
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(JSON_PROPERTY_GENERIC_CALL)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public CantonGenericCallDetails getGenericCall() {
+        return genericCall;
+    }
+
+    @JsonProperty(JSON_PROPERTY_GENERIC_CALL)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setGenericCall(@jakarta.annotation.Nullable CantonGenericCallDetails genericCall) {
+        this.genericCall = genericCall;
+    }
+
     /** Return true if this CantonDetails object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -137,12 +166,13 @@ public class CantonDetails {
         CantonDetails cantonDetails = (CantonDetails) o;
         return Objects.equals(this.offerResponse, cantonDetails.offerResponse)
                 && Objects.equals(this.call, cantonDetails.call)
-                && Objects.equals(this.settlement, cantonDetails.settlement);
+                && Objects.equals(this.settlement, cantonDetails.settlement)
+                && Objects.equals(this.genericCall, cantonDetails.genericCall);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(offerResponse, call, settlement);
+        return Objects.hash(offerResponse, call, settlement, genericCall);
     }
 
     @Override
@@ -152,6 +182,7 @@ public class CantonDetails {
         sb.append("    offerResponse: ").append(toIndentedString(offerResponse)).append("\n");
         sb.append("    call: ").append(toIndentedString(call)).append("\n");
         sb.append("    settlement: ").append(toIndentedString(settlement)).append("\n");
+        sb.append("    genericCall: ").append(toIndentedString(genericCall)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -212,6 +243,11 @@ public class CantonDetails {
         // add `settlement` to the URL query string
         if (getSettlement() != null) {
             joiner.add(getSettlement().toUrlQueryString(prefix + "settlement" + suffix));
+        }
+
+        // add `genericCall` to the URL query string
+        if (getGenericCall() != null) {
+            joiner.add(getGenericCall().toUrlQueryString(prefix + "genericCall" + suffix));
         }
 
         return joiner.toString();

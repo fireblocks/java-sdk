@@ -32,7 +32,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.fireblocks.sdk</groupId>
   <artifactId>fireblocks-sdk</artifactId>
-  <version>37.0.0</version>
+  <version>0.0.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "com.fireblocks.sdk:fireblocks-sdk:37.0.0"
+compile "com.fireblocks.sdk:fireblocks-sdk:0.0.0"
 ```
 
 ### Others
@@ -55,7 +55,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/fireblocks-sdk-37.0.0.jar`
+- `target/fireblocks-sdk-0.0.0.jar`
 - `target/lib/*.jar`
 
 ## Versioning
@@ -215,6 +215,7 @@ Class | Method | HTTP request | Description
 *BlockchainsAssetsApi* | [**updateAssetUserMetadata**](docs/BlockchainsAssetsApi.md#updateAssetUserMetadata) | **PATCH** /assets/{id} | Update the user’s metadata for an asset
 *CantonApi* | [**createCantonCall**](docs/CantonApi.md#createCantonCall) | **POST** /operations/canton/calls | Make a Canton call
 *CantonApi* | [**respondToCantonOffer**](docs/CantonApi.md#respondToCantonOffer) | **POST** /operations/canton/offers/{offerId}/responses | Answer an offer
+*CantonBetaApi* | [**getCantonActiveContracts**](docs/CantonBetaApi.md#getCantonActiveContracts) | **POST** /operations/canton/active_contracts | Get active Canton contracts
 *ComplianceApi* | [**activateArsConfig**](docs/ComplianceApi.md#activateArsConfig) | **POST** /screening/ars/config/activate | Activate ARS (Address Registry Screening)
 *ComplianceApi* | [**activateByorkConfig**](docs/ComplianceApi.md#activateByorkConfig) | **POST** /screening/byork/config/activate | Activate BYORK Light
 *ComplianceApi* | [**addAddressRegistryVaultOptOuts**](docs/ComplianceApi.md#addAddressRegistryVaultOptOuts) | **POST** /address_registry/vaults | Add vault accounts to the address registry opt-out list
@@ -584,6 +585,7 @@ Class | Method | HTTP request | Description
 *TransactionsApi* | [**setConfirmationThresholdByTransactionHash**](docs/TransactionsApi.md#setConfirmationThresholdByTransactionHash) | **POST** /txHash/{txHash}/set_confirmation_threshold | Set confirmation threshold by transaction hash
 *TransactionsApi* | [**setTransactionConfirmationThreshold**](docs/TransactionsApi.md#setTransactionConfirmationThreshold) | **POST** /transactions/{txId}/set_confirmation_threshold | Set confirmation threshold by Fireblocks Transaction ID
 *TransactionsApi* | [**unfreezeTransaction**](docs/TransactionsApi.md#unfreezeTransaction) | **POST** /transactions/{txId}/unfreeze | Unfreeze a transaction
+*TransactionsApi* | [**utxoBoostTransaction**](docs/TransactionsApi.md#utxoBoostTransaction) | **POST** /transactions/{txId}/utxo/boost | Boost a stuck UTXO transaction
 *TransactionsApi* | [**validateAddress**](docs/TransactionsApi.md#validateAddress) | **GET** /transactions/validate_address/{assetId}/{address} | Validate destination address
 *TravelRuleApi* | [**createTrustProofOfAddress**](docs/TravelRuleApi.md#createTrustProofOfAddress) | **POST** /screening/travel_rule/providers/trust/proof_of_address | Create Trust Network Proof of Address
 *TravelRuleApi* | [**getTrustProofOfAddress**](docs/TravelRuleApi.md#getTrustProofOfAddress) | **GET** /screening/travel_rule/providers/trust/proof_of_address/{transactionId} | Retrieve Trust Network Proof of Address Signature
@@ -724,6 +726,25 @@ Class | Method | HTTP request | Description
  - [AchPaymentInfo](docs/AchPaymentInfo.md)
  - [ActionRecord](docs/ActionRecord.md)
  - [ActivateBlockchainResponse](docs/ActivateBlockchainResponse.md)
+ - [ActiveContractCreatedEvent](docs/ActiveContractCreatedEvent.md)
+ - [ActiveContractEntry](docs/ActiveContractEntry.md)
+ - [ActiveContractEntryBody](docs/ActiveContractEntryBody.md)
+ - [ActiveContractsCumulativeFilter](docs/ActiveContractsCumulativeFilter.md)
+ - [ActiveContractsCumulativeFilterIdentifierFilter](docs/ActiveContractsCumulativeFilterIdentifierFilter.md)
+ - [ActiveContractsEventFormat](docs/ActiveContractsEventFormat.md)
+ - [ActiveContractsInterfaceFilter](docs/ActiveContractsInterfaceFilter.md)
+ - [ActiveContractsInterfaceFilterBody](docs/ActiveContractsInterfaceFilterBody.md)
+ - [ActiveContractsInterfaceFilterValue](docs/ActiveContractsInterfaceFilterValue.md)
+ - [ActiveContractsPartyFilter](docs/ActiveContractsPartyFilter.md)
+ - [ActiveContractsRequest](docs/ActiveContractsRequest.md)
+ - [ActiveContractsRequestPayload](docs/ActiveContractsRequestPayload.md)
+ - [ActiveContractsResponse](docs/ActiveContractsResponse.md)
+ - [ActiveContractsTemplateFilter](docs/ActiveContractsTemplateFilter.md)
+ - [ActiveContractsTemplateFilterBody](docs/ActiveContractsTemplateFilterBody.md)
+ - [ActiveContractsTemplateFilterValue](docs/ActiveContractsTemplateFilterValue.md)
+ - [ActiveContractsWildcardFilter](docs/ActiveContractsWildcardFilter.md)
+ - [ActiveContractsWildcardFilterBody](docs/ActiveContractsWildcardFilterBody.md)
+ - [ActiveContractsWildcardFilterValue](docs/ActiveContractsWildcardFilterValue.md)
  - [ActiveRolesResponse](docs/ActiveRolesResponse.md)
  - [AdapterProcessingResult](docs/AdapterProcessingResult.md)
  - [AddAbiRequestDto](docs/AddAbiRequestDto.md)
@@ -882,13 +903,22 @@ Class | Method | HTTP request | Description
  - [CantonCall](docs/CantonCall.md)
  - [CantonCallAllowListAdd](docs/CantonCallAllowListAdd.md)
  - [CantonCallAllowListRemove](docs/CantonCallAllowListRemove.md)
+ - [CantonCallCreateCommand](docs/CantonCallCreateCommand.md)
+ - [CantonCallCreateCommandItem](docs/CantonCallCreateCommandItem.md)
  - [CantonCallDetails](docs/CantonCallDetails.md)
  - [CantonCallEndInvestorInvite](docs/CantonCallEndInvestorInvite.md)
  - [CantonCallEndInvestorInviteCancel](docs/CantonCallEndInvestorInviteCancel.md)
  - [CantonCallEndInvestorOffboard](docs/CantonCallEndInvestorOffboard.md)
+ - [CantonCallExerciseCommand](docs/CantonCallExerciseCommand.md)
+ - [CantonCallExerciseCommandItem](docs/CantonCallExerciseCommandItem.md)
+ - [CantonCallGeneric](docs/CantonCallGeneric.md)
+ - [CantonCallGenericPayload](docs/CantonCallGenericPayload.md)
+ - [CantonCallJsCommands](docs/CantonCallJsCommands.md)
+ - [CantonCallJsCommandsCommandsInner](docs/CantonCallJsCommandsCommandsInner.md)
  - [CantonCallParticipantOnboarding](docs/CantonCallParticipantOnboarding.md)
  - [CantonDetails](docs/CantonDetails.md)
  - [CantonDomainEnum](docs/CantonDomainEnum.md)
+ - [CantonGenericCallDetails](docs/CantonGenericCallDetails.md)
  - [CantonOfferResponseDetails](docs/CantonOfferResponseDetails.md)
  - [CantonSettlementDetails](docs/CantonSettlementDetails.md)
  - [CantonVendorEnum](docs/CantonVendorEnum.md)
@@ -1026,6 +1056,7 @@ Class | Method | HTTP request | Description
  - [CreatePayoutRequest](docs/CreatePayoutRequest.md)
  - [CreateQuote](docs/CreateQuote.md)
  - [CreateQuoteScopeInner](docs/CreateQuoteScopeInner.md)
+ - [CreateReportRequest](docs/CreateReportRequest.md)
  - [CreateReportResponse](docs/CreateReportResponse.md)
  - [CreateSigningKeyDto](docs/CreateSigningKeyDto.md)
  - [CreateSigningKeyDtoProofOfOwnership](docs/CreateSigningKeyDtoProofOfOwnership.md)
@@ -1041,6 +1072,7 @@ Class | Method | HTTP request | Description
  - [CreateValidationKeyResponseDto](docs/CreateValidationKeyResponseDto.md)
  - [CreateVaultAccountConnectionRequest](docs/CreateVaultAccountConnectionRequest.md)
  - [CreateVaultAccountRequest](docs/CreateVaultAccountRequest.md)
+ - [CreateVaultAccountsReportRequest](docs/CreateVaultAccountsReportRequest.md)
  - [CreateVaultAssetResponse](docs/CreateVaultAssetResponse.md)
  - [CreateWalletRequest](docs/CreateWalletRequest.md)
  - [CreateWebhookCustomHeadersRequest](docs/CreateWebhookCustomHeadersRequest.md)
@@ -1272,6 +1304,7 @@ Class | Method | HTTP request | Description
  - [InvalidParamaterValueError](docs/InvalidParamaterValueError.md)
  - [IssueApiUserPairingTokenResponse](docs/IssueApiUserPairingTokenResponse.md)
  - [JobCreated](docs/JobCreated.md)
+ - [JsActiveContract](docs/JsActiveContract.md)
  - [LayerZeroAdapterCreateParams](docs/LayerZeroAdapterCreateParams.md)
  - [LbtPaymentInfo](docs/LbtPaymentInfo.md)
  - [LeanAbiFunction](docs/LeanAbiFunction.md)
@@ -1954,6 +1987,10 @@ Class | Method | HTTP request | Description
  - [UserRole](docs/UserRole.md)
  - [UserStatus](docs/UserStatus.md)
  - [UserType](docs/UserType.md)
+ - [UtxoBoostErrorResponse](docs/UtxoBoostErrorResponse.md)
+ - [UtxoBoostErrorResponseOneOf](docs/UtxoBoostErrorResponseOneOf.md)
+ - [UtxoBoostTransactionRequest](docs/UtxoBoostTransactionRequest.md)
+ - [UtxoBoostTransactionResponse](docs/UtxoBoostTransactionResponse.md)
  - [UtxoIdentifier](docs/UtxoIdentifier.md)
  - [UtxoInput](docs/UtxoInput.md)
  - [UtxoInput2](docs/UtxoInput2.md)
@@ -1975,6 +2012,7 @@ Class | Method | HTTP request | Description
  - [VaultAccountTagAttachmentOperation](docs/VaultAccountTagAttachmentOperation.md)
  - [VaultAccountTagAttachmentPendingOperation](docs/VaultAccountTagAttachmentPendingOperation.md)
  - [VaultAccountTagAttachmentRejectedOperation](docs/VaultAccountTagAttachmentRejectedOperation.md)
+ - [VaultAccountsFilters](docs/VaultAccountsFilters.md)
  - [VaultAccountsPagedResponse](docs/VaultAccountsPagedResponse.md)
  - [VaultAccountsPagedResponsePaging](docs/VaultAccountsPagedResponsePaging.md)
  - [VaultAccountsTagAttachmentOperationsRequest](docs/VaultAccountsTagAttachmentOperationsRequest.md)

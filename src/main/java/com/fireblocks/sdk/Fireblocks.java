@@ -42,6 +42,7 @@ public class Fireblocks {
     private BlockchainLinkApi blockchainLink;
     private BlockchainsAssetsApi blockchainsAssets;
     private CantonApi canton;
+    private CantonBetaApi cantonBeta;
     private ComplianceApi compliance;
     private ComplianceOrchestratorApi complianceOrchestrator;
     private ComplianceScreeningConfigurationApi complianceScreeningConfiguration;
@@ -271,6 +272,13 @@ public class Fireblocks {
             canton = new CantonApi(apiClient);
         }
         return canton;
+    }
+
+    public CantonBetaApi cantonBeta() {
+        if (cantonBeta == null) {
+            cantonBeta = new CantonBetaApi(apiClient);
+        }
+        return cantonBeta;
     }
 
     public ComplianceApi compliance() {

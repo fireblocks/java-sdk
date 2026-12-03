@@ -33,6 +33,8 @@ import com.fireblocks.sdk.model.SetConfirmationsThresholdResponse;
 import com.fireblocks.sdk.model.TransactionRequest;
 import com.fireblocks.sdk.model.TransactionResponse;
 import com.fireblocks.sdk.model.UnfreezeTransactionResponse;
+import com.fireblocks.sdk.model.UtxoBoostTransactionRequest;
+import com.fireblocks.sdk.model.UtxoBoostTransactionResponse;
 import com.fireblocks.sdk.model.ValidateAddressResponse;
 import java.io.IOException;
 import java.io.InputStream;
@@ -1426,6 +1428,121 @@ public class TransactionsApi {
         localVarRequestBuilder.header("Accept", "application/json");
 
         localVarRequestBuilder.method("POST", HttpRequest.BodyPublishers.noBody());
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+    /**
+     * Boost a stuck UTXO transaction Accelerates a stuck UTXO transaction using CPFP
+     * (Child-Pays-For-Parent): a second, small transaction is created that spends the
+     * original&#39;s change output and carries a fee large enough to pull the original into a block
+     * alongside it. The original transaction is left untouched - same hash, same recipients - so
+     * recipients who have already seen it are unaffected. Supported for BTC, LTC and
+     * BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires
+     * the transaction to have left an unconfirmed change output to spend. If it did not, the boost
+     * is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This
+     * endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Editor.
+     *
+     * @param txId The ID of the transaction to boost (required)
+     * @param utxoBoostTransactionRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @return CompletableFuture&lt;ApiResponse&lt;UtxoBoostTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> utxoBoostTransaction(
+            String txId,
+            UtxoBoostTransactionRequest utxoBoostTransactionRequest,
+            String idempotencyKey) {
+        try {
+            HttpRequest.Builder localVarRequestBuilder =
+                    utxoBoostTransactionRequestBuilder(
+                            txId, utxoBoostTransactionRequest, idempotencyKey);
+            return memberVarHttpClient
+                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "utxoBoostTransaction",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "utxoBoostTransaction", localVarResponse));
+                                }
+                                try {
+                                    String responseBody = localVarResponse.body();
+                                    return CompletableFuture.completedFuture(
+                                            new ApiResponse<UtxoBoostTransactionResponse>(
+                                                    localVarResponse.statusCode(),
+                                                    localVarResponse.headers().map(),
+                                                    responseBody == null || responseBody.isBlank()
+                                                            ? null
+                                                            : memberVarObjectMapper.readValue(
+                                                                    responseBody,
+                                                                    new TypeReference<
+                                                                            UtxoBoostTransactionResponse>() {})));
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<UtxoBoostTransactionResponse>>
+                                                            failedFuture(
+                                                                    toApiFailure(
+                                                                            localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder utxoBoostTransactionRequestBuilder(
+            String txId,
+            UtxoBoostTransactionRequest utxoBoostTransactionRequest,
+            String idempotencyKey)
+            throws ApiException {
+        ValidationUtils.assertParamExistsAndNotEmpty("utxoBoostTransaction", "txId", txId);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath =
+                "/transactions/{txId}/utxo/boost"
+                        .replace("{txId}", ApiClient.urlEncode(txId.toString()));
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        if (idempotencyKey != null) {
+            localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+        }
+        localVarRequestBuilder.header("Content-Type", "application/json");
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        try {
+            byte[] localVarPostBody =
+                    memberVarObjectMapper.writeValueAsBytes(utxoBoostTransactionRequest);
+            localVarRequestBuilder.method(
+                    "POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }

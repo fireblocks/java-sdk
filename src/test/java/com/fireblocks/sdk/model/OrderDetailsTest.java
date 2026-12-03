@@ -126,4 +126,10 @@ class OrderDetailsTest {
     void failureTest() {
         // TODO: test failure
     }
+
+    /** Test the property 'providerOrderId' */
+    @Test
+    void providerOrderIdTest() {
+        // TODO: test providerOrderId
+    }
 }

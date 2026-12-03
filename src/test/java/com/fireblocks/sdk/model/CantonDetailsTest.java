@@ -42,4 +42,10 @@ class CantonDetailsTest {
     void settlementTest() {
         // TODO: test settlement
     }
+
+    /** Test the property 'genericCall' */
+    @Test
+    void genericCallTest() {
+        // TODO: test genericCall
+    }
 }

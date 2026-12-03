@@ -47,7 +47,12 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * blockchain. * &#x60;APPROVE&#x60; - Enables the approve function for a smart contract or wallet
  * to withdraw from a designated wallet. [Learn
  * more](https://support.fireblocks.io/hc/en-us/articles/4404616097426-Amount-Cap-for-Approve-transactions).
- * * &#x60;SOROBAN_CALL&#x60; - Invokes a Soroban smart contract on the Stellar blockchain.
+ * * &#x60;SOROBAN_CALL&#x60; - Invokes a Soroban smart contract on the Stellar blockchain. *
+ * &#x60;CANTON_CALL&#x60; - A customer-initiated Canton operation, such as withdrawing an
+ * allocation or responding to an onboarding offer. Note that not every Canton transaction carries
+ * this operation — an incoming Canton transfer offer is a &#x60;TRANSFER&#x60; — so use the
+ * top-level &#x60;cantonDetails&#x60; rather than &#x60;operation&#x60; to identify a Canton
+ * transaction.
  */
 public enum GetTransactionOperation {
     TRANSFER("TRANSFER"),
@@ -74,7 +79,9 @@ public enum GetTransactionOperation {
 
     APPROVE("APPROVE"),
 
-    SOROBAN_CALL("SOROBAN_CALL");
+    SOROBAN_CALL("SOROBAN_CALL"),
+
+    CANTON_CALL("CANTON_CALL");
 
     private String value;
 

@@ -18,7 +18,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
 
 /** The type of report to generate */
 public enum ReportType {
-    ADDRESSES("ADDRESSES");
+    ADDRESSES("ADDRESSES"),
+
+    VAULT_ACCOUNTS("VAULT_ACCOUNTS");
 
     private String value;
 

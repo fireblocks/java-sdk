@@ -8,6 +8,7 @@
 * [CantonCallEndInvestorInvite](CantonCallEndInvestorInvite.md)
 * [CantonCallEndInvestorInviteCancel](CantonCallEndInvestorInviteCancel.md)
 * [CantonCallEndInvestorOffboard](CantonCallEndInvestorOffboard.md)
+* [CantonCallGeneric](CantonCallGeneric.md)
 * [CantonCallParticipantOnboarding](CantonCallParticipantOnboarding.md)
 
 ## Example
@@ -19,6 +20,7 @@ import com.fireblocks.sdk.model.CantonCallAllowListRemove;
 import com.fireblocks.sdk.model.CantonCallEndInvestorInvite;
 import com.fireblocks.sdk.model.CantonCallEndInvestorInviteCancel;
 import com.fireblocks.sdk.model.CantonCallEndInvestorOffboard;
+import com.fireblocks.sdk.model.CantonCallGeneric;
 import com.fireblocks.sdk.model.CantonCallParticipantOnboarding;
 
 public class Example {
@@ -59,6 +61,13 @@ public class Example {
         exampleCantonCall.setActualInstance(exampleCantonCallEndInvestorOffboard);
         // to get back the CantonCallEndInvestorOffboard set earlier
         CantonCallEndInvestorOffboard testCantonCallEndInvestorOffboard = (CantonCallEndInvestorOffboard) exampleCantonCall.getActualInstance();
+
+        // create a new CantonCallGeneric
+        CantonCallGeneric exampleCantonCallGeneric = new CantonCallGeneric();
+        // set CantonCall to CantonCallGeneric
+        exampleCantonCall.setActualInstance(exampleCantonCallGeneric);
+        // to get back the CantonCallGeneric set earlier
+        CantonCallGeneric testCantonCallGeneric = (CantonCallGeneric) exampleCantonCall.getActualInstance();
 
         // create a new CantonCallParticipantOnboarding
         CantonCallParticipantOnboarding exampleCantonCallParticipantOnboarding = new CantonCallParticipantOnboarding();

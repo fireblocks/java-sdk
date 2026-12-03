@@ -2578,8 +2578,17 @@ paths:
       - application/json
   /operations/canton/calls:
     post:
-      description: Submits a Canton call from a vault account's Canton wallet. `type`
-        selects the call and the shape of `payload`.
+      description: |-
+        Submits a Canton call from a vault account's Canton wallet. `type` selects the call and the shape of `payload`.
+
+        **Generic calls (`GENERIC_CANTON_CALL`).** `payload.commands` is a Canton JSON Ledger API `JsCommands` object with exactly one `CreateCommand` or `ExerciseCommand`. Fireblocks does not interpret the template arguments and applies no DTCC or Tradeweb defaults.
+        - Send `Numeric` and `Int64` values as JSON strings. A JSON number is read as a floating-point number, so a decimal can be rounded without any error. A number that is not finite, or an integer above 9007199254740991, is a 400.
+        - `actAs` is optional. When present it must be exactly the Canton party of the vault account that signs. `readAs` may be absent, empty, or only that party. Anything else is a 400, and no transaction is created.
+        - Fireblocks sets `userId`, `synchronizerId`, `submissionId` and the deduplication period; sending any of them is a 400. `minLedgerTimeAbs` and `minLedgerTimeRel` are passed on.
+        - `workflowId` is not supported. A non-empty `workflowId` is a 400 with "workflowId is not supported for generic Canton calls: they are externally signed, and the Canton Ledger API has no workflow id for externally signed commands". Absent, `null` or `""` means not set. Other `JsCommands` fields that Fireblocks does not use, such as `transactionFormat`, are accepted and not sent to the ledger.
+        - Fields next to `payload` at the top level of the request body are dropped.
+        - `Idempotency-Key` is not an exactly-once guarantee. If you send no `commandId`, Fireblocks makes a new one for every call, so a retry is a second transaction. If you send the same `commandId` again, the ledger refuses the repeat for its configured maximum deduplication window. That window is set on the ledger and is usually much longer than a few seconds. Use a new `commandId` and a new key for each new call.
+        - `201` means the call was accepted for approval and signing, not that it is on the ledger.
       operationId: createCantonCall
       parameters:
       - description: "A unique identifier for the request. If the request is sent\
@@ -2615,7 +2624,21 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorSchema"
           description: "Unknown or missing type, a missing required payload field,\
-            \ or an invalid party id, blockchainId, or expiry"
+            \ or an invalid party id, blockchainId, or expiry. For `GENERIC_CANTON_CALL`:\
+            \ `payload.commands` is malformed or does not hold exactly one command;\
+            \ `actAs` is not the vault account's party; `readAs` holds another party;\
+            \ `disclosedContracts` is malformed; a field Fireblocks sets was sent;\
+            \ `workflowId` is not empty; or a number is not finite or is too large\
+            \ to be sent as a JSON number (send it as a string). No transaction is\
+            \ created."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "403":
+          description: "Canton is not enabled for this workspace. This applies to\
+            \ every Canton call and the response has no body. For `GENERIC_CANTON_CALL`,\
+            \ the upstream Canton call service also answers 403 when generic calls\
+            \ are not enabled for the workspace."
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -2625,7 +2648,9 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorSchema"
           description: "No Canton wallet for this vault account and blockchainId,\
-            \ or an unknown end investor for this tenant"
+            \ or an unknown end investor for this tenant. For `GENERIC_CANTON_CALL`:\
+            \ the vault account does not exist in this workspace. No transaction is\
+            \ created."
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -2635,7 +2660,8 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorSchema"
           description: "The target is not in a state this call can act on, or more\
-            \ than one candidate contract matched the wallet"
+            \ than one candidate contract matched the wallet. For `GENERIC_CANTON_CALL`:\
+            \ the vault account has no Canton party on this blockchain."
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -2645,7 +2671,18 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorSchema"
           description: "This call type is not yet available: DTCC_END_INVESTOR_INVITE_CANCEL,\
-            \ DTCC_ALLOW_LIST_ADD, DTCC_ALLOW_LIST_REMOVE"
+            \ DTCC_ALLOW_LIST_ADD, DTCC_ALLOW_LIST_REMOVE. For `GENERIC_CANTON_CALL`:\
+            \ `CreateAndExerciseCommand` and `ExerciseByKeyCommand`"
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "For `GENERIC_CANTON_CALL`: the Canton service is temporarily\
+            \ unavailable. No transaction was created; retry later."
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -2798,6 +2835,125 @@ paths:
       - lang: Python
         source: "response = fireblocks.canton.respond_to_canton_offer(offer_response,\
           \ offer_id, idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /operations/canton/active_contracts:
+    post:
+      description: |-
+        Reads the active contracts of a vault account's Canton wallet. The body mirrors Canton's `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts
+
+        - `filtersByParty` must hold exactly one key, and it must be the vault account's own Canton party. Get it from the vault's Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported.
+        - `cumulative` holds 1 to 20 filters.
+        - Template and interface ids are in package-name form, `#package-name:Module:Entity`.
+        - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned.
+        - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter.
+        - A filter that names a template or interface id the ledger does not know is a 400: check the ids.
+        - `createArgument` is free-form and depends on the template.
+      operationId: getCantonActiveContracts
+      parameters:
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActiveContractsRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActiveContractsResponse"
+          description: The active contracts at the current ledger end.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "The request was rejected. This happens when the body is invalid,\
+            \ the filter names a party other than the vault account's own, a filter\
+            \ names a template or interface id the ledger does not know, more than\
+            \ 1000 contracts match, or the matching contracts are larger than about\
+            \ 3 MiB in total. There is no paging yet: narrow the filter, or check\
+            \ the template and interface ids."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "403":
+          description: Canton is not enabled for this workspace and the response has
+            no body. The upstream Canton call service also answers 403 when generic
+            calls are not enabled for the workspace.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: No Canton wallet for this vault account and blockchainId.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "The active contracts could not be read right now, because\
+            \ the Canton node or the upstream Canton service is unavailable. Retry\
+            \ later."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          $ref: "#/components/responses/Error"
+      summary: Get active Canton contracts
+      tags:
+      - Canton (Beta)
+      x-rate-limit-category: read
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<ActiveContractsResponse>>\
+            \ = fireblocks.cantonBeta.getCantonActiveContracts(cantonBetaApiGetCantonActiveContractsRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<ActiveContractsResponse>> response\
+            \ = fireblocks.cantonBeta().getCantonActiveContracts(activeContractsRequest,\
+            \ idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.canton_beta.get_canton_active_contracts(active_contracts_request,\
+            \ idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<ActiveContractsResponse>>\
+          \ = fireblocks.cantonBeta.getCantonActiveContracts(cantonBetaApiGetCantonActiveContractsRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<ActiveContractsResponse>> response\
+          \ = fireblocks.cantonBeta().getCantonActiveContracts(activeContractsRequest,\
+          \ idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.canton_beta.get_canton_active_contracts(active_contracts_request,\
+          \ idempotency_key);"
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -31832,6 +31988,98 @@ paths:
           \ idempotency_key);"
       x-accepts:
       - application/json
+  /transactions/{txId}/utxo/boost:
+    post:
+      description: |-
+        Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original's change output and carries a fee large enough to pull the original into a block alongside it.
+        The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected.
+        Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET.
+        Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi.
+        **Note:** This endpoint is in Early Availability (EA).
+        Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+      operationId: utxoBoostTransaction
+      parameters:
+      - description: The ID of the transaction to boost
+        explode: false
+        in: path
+        name: txId
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UtxoBoostTransactionRequest"
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtxoBoostTransactionResponse"
+          description: Operation completed successfully
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UtxoBoostErrorResponse"
+          description: "The boost was refused (boostStatus says why, with the figures\
+            \ needed to retry), or the request was malformed (a message, with no boostStatus)."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          $ref: "#/components/responses/Error"
+      summary: Boost a stuck UTXO transaction
+      tags:
+      - Transactions
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<UtxoBoostTransactionResponse>>\
+            \ = fireblocks.transactions.utxoBoostTransaction(transactionsApiUtxoBoostTransactionRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> response\
+            \ = fireblocks.transactions().utxoBoostTransaction(txId, utxoBoostTransactionRequest,\
+            \ idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.transactions.utxo_boost_transaction(tx_id,\
+            \ utxo_boost_transaction_request, idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<UtxoBoostTransactionResponse>>\
+          \ = fireblocks.transactions.utxoBoostTransaction(transactionsApiUtxoBoostTransactionRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> response\
+          \ = fireblocks.transactions().utxoBoostTransaction(txId, utxoBoostTransactionRequest,\
+          \ idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.transactions.utxo_boost_transaction(tx_id,\
+          \ utxo_boost_transaction_request, idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /transactions/estimate_fee:
     post:
       description: |-
@@ -37810,7 +38058,7 @@ paths:
     get:
       description: |-
         Returns a page of the deposit addresses of the omnibus account of the given vault account, protocol and asset, ordered by index, highest first.
-        **Note:** This endpoint is currently in beta and might be subject to changes.
+        **Note:** This endpoint is currently in early availability and might be subject to changes.
         Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
       operationId: getOmnibusAddresses
       parameters:
@@ -37936,7 +38184,7 @@ paths:
     post:
       description: |-
         Creates a batch of deposit addresses for the omnibus account of the given vault account, protocol and asset.
-        **Note:** This endpoint is currently in beta and might be subject to changes.
+        **Note:** This endpoint is currently in early availability and might be subject to changes.
         Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
       operationId: createOmnibusAddresses
       parameters:
@@ -40765,7 +41013,7 @@ paths:
 
         Re-uploading a certificate already stored returns the existing id rather than creating a second configuration, so several webhooks and OAuth credentials can share one certificate.
 
-        A certificate that was not issued for a private key this workspace holds is rejected with a `400`.
+        The certificate is rejected with a `400` when it is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a private key this workspace holds.
 
         **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
       operationId: createWebhookMtlsConfig
@@ -41053,7 +41301,7 @@ paths:
       description: |
         Renames a configuration, replaces its certificate, or both. Only the fields present in the request are changed; anything omitted is left as it is, and a request with neither field is rejected with a `400`.
 
-        Replacing `signedCert` switches every webhook and OAuth credentials set using this configuration over to the new certificate in one write, and the private key it was issued for is re-derived from the certificate. A replacement that was not issued for a private key this workspace holds is rejected with a `400`.
+        Replacing `signedCert` switches every webhook and OAuth credentials set using this configuration over to the new certificate in one write, and the private key it was issued for is re-derived from the certificate. A replacement is rejected with a `400` when it is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a private key this workspace holds.
 
         Sending `name: null` removes the label.
 
@@ -41478,9 +41726,7 @@ paths:
 
         Without a `kid`, revokes the key Fireblocks is signing with: signing switches to the successor, which your authorization server already holds, and a new successor is generated. A cached access token is discarded, so the next delivery fetches a new one.
 
-        With the successor's `kid`, deletes the successor and generates a new one; signing is unchanged. With the `kid` of a key rotated out by `rotate_key` and still published, deletes that key, and a cached access token is discarded as well. Keys left behind by a `signingAlg` change drop out of the published set after 5 minutes but are kept for 30 days, and can be revoked by `kid` until then. Credentials using `private_key_jwt` always keep a key to sign with.
-
-        On credentials that no longer use `private_key_jwt`, whose keys stay published for 30 days after the switch, a `kid` is required: that key is deleted and nothing is generated. The last key they hold can be revoked too, leaving an empty set.
+        With the successor's `kid`, deletes the successor and generates a new one; signing is unchanged. With the `kid` of a key rotated out by `rotate_key` and still published, deletes that key, and a cached access token is discarded as well. Credentials using `private_key_jwt` always keep a key to sign with.
 
         Returns the `kid` of the key revoked, which without a `kid` in the request is the key Fireblocks was signing with. The public keys are at the `jwksUri` of the credentials: fetch them again, or register the new successor with your authorization server. Use `rotate_key` for a routine rotation, which keeps the replaced key published for 30 days.
 
@@ -41530,8 +41776,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorSchema"
           description: "The request cannot be applied: `kid` is `null`, empty or longer\
-            \ than 64 characters, or no `kid` was sent for credentials that no longer\
-            \ use `private_key_jwt`."
+            \ than 64 characters."
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -41541,8 +41786,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/ErrorSchema"
           description: "No such OAuth credentials in this workspace, or they hold\
-            \ no key with this `kid`. A key already deleted, by a revoke or at the\
-            \ end of its 30 days, is not found."
+            \ no key with this `kid`. A key already deleted is not found."
           headers:
             X-Request-ID:
               $ref: "#/components/headers/X-Request-ID"
@@ -50807,6 +51051,7 @@ components:
         * `PROGRAM_CALL` - In Solana refers to invoking on-chain programs (smart contracts) to execute transactions and interact with the blockchain.
         * `APPROVE` - Enables the approve function for a smart contract or wallet to  withdraw from a designated wallet. [Learn more](https://support.fireblocks.io/hc/en-us/articles/4404616097426-Amount-Cap-for-Approve-transactions).
         * `SOROBAN_CALL` - Invokes a Soroban smart contract on the Stellar blockchain.
+        * `CANTON_CALL` - A customer-initiated Canton operation, such as withdrawing an allocation or responding to an onboarding offer. Note that not every Canton transaction carries this operation — an incoming Canton transfer offer is a `TRANSFER` — so use the top-level `cantonDetails` rather than `operation` to identify a Canton transaction.
       enum:
       - TRANSFER
       - BURN
@@ -50821,6 +51066,7 @@ components:
       - PROGRAM_CALL
       - APPROVE
       - SOROBAN_CALL
+      - CANTON_CALL
       type: string
     TransferPeerPathType:
       enum:
@@ -51644,11 +51890,79 @@ components:
           example: 9f2b7c14-8d55-4a02-b6e1-5c3f90a7d488
           type: string
       type: object
+    CantonGenericCallData:
+      additionalProperties: true
+      description: "The call input, the `JsCommands` the customer sent in `payload.commands`,\
+        \ as submitted. Free-form."
+      example:
+        commandId: my-command-0001
+        commands:
+        - ExerciseCommand:
+            templateId: "#my-package:MyModule:MyTemplate"
+            contractId: 00-placeholder-contract-id
+            choice: MyChoice
+            choiceArgument: {}
+      type: object
+    CantonGenericCallDetails:
+      description: Written for `GENERIC_CANTON_CALL` transactions. `callData` is the
+        call input as submitted.
+      properties:
+        version:
+          description: "The shape of this block, stamped at creation."
+          example: 1
+          type: integer
+        commandType:
+          description: "The kind of the single command in the call, `CreateCommand`\
+            \ or `ExerciseCommand`."
+          example: ExerciseCommand
+          type: string
+        templateId:
+          description: The template the command targets.
+          example: "#my-package:MyModule:MyTemplate"
+          type: string
+        contractId:
+          description: The contract exercised. Set for `ExerciseCommand`.
+          example: 00-placeholder-contract-id
+          type: string
+        choice:
+          description: The choice exercised. Set for `ExerciseCommand`.
+          example: MyChoice
+          type: string
+        commandId:
+          description: The Canton command id of the submission. Present when you sent
+            a `commandId` in `payload.commands`. Optional.
+          example: my-command-0001
+          type: string
+        updateId:
+          description: "The Canton update id of the ledger transaction that carried\
+            \ the call, for matching the call to ledger events. Optional: present\
+            \ once the call has completed and Fireblocks has recorded it."
+          example: placeholder-update-id
+          type: string
+        callData:
+          additionalProperties: true
+          description: "The call input, the `JsCommands` the customer sent in `payload.commands`,\
+            \ as submitted. Free-form."
+          example:
+            commandId: my-command-0001
+            commands:
+            - ExerciseCommand:
+                templateId: "#my-package:MyModule:MyTemplate"
+                contractId: 00-placeholder-contract-id
+                choice: MyChoice
+                choiceArgument: {}
+          type: object
+      required:
+      - callData
+      - commandType
+      - templateId
+      - version
+      type: object
     CantonDetails:
       description: |-
         Canton transaction context. Present on transactions that belong to a Canton flow, and the authoritative signal that a transaction IS one — do not branch on `operation`, which is `CANTON_CALL` for customer-initiated calls but `TRANSFER` for an incoming Canton transfer offer. **No `cantonDetails` at all means the transaction is not a Canton item.**
 
-        The service sets exactly one of `offerResponse`, `call` or `settlement`. That is a guarantee about what is sent, NOT a constraint this schema enforces: the three are declared as independent optional properties on purpose, so that a response carrying a block a client does not yet know about — or a row written before a block type existed — still validates. Response schemas here stay additive. Read the block you recognise; do not reject a payload for the shape of the others.
+        The service sets exactly one of `offerResponse`, `call`, `settlement` or `genericCall`. That is a guarantee about what is sent, NOT a constraint this schema enforces: the three are declared as independent optional properties on purpose, so that a response carrying a block a client does not yet know about — or a row written before a block type existed — still validates. Response schemas here stay additive. Read the block you recognise; do not reject a payload for the shape of the others.
 
         Every block carries `version`, stamped when the transaction is created and never changed — a transaction written today keeps its shape, so `version` is how you know which shape you are reading.
       example:
@@ -51665,6 +51979,8 @@ components:
           $ref: "#/components/schemas/CantonCallDetails"
         settlement:
           $ref: "#/components/schemas/CantonSettlementDetails"
+        genericCall:
+          $ref: "#/components/schemas/CantonGenericCallDetails"
       type: object
     RewardInfo:
       description: "This field is relevant only for Algorand transactions. Both `srcRewards`\
@@ -59749,6 +60065,121 @@ components:
         replacedTxHash:
           type: string
       type: object
+    UtxoBoostTransactionRequest:
+      description: Exactly one of feeLevel or feePerByte is required.
+      example:
+        feePerByte: "25"
+        feeLevel: HIGH
+        maxFee: "50000"
+      properties:
+        feeLevel:
+          description: The fee level to target for the accelerated chain.
+          enum:
+          - LOW
+          - MEDIUM
+          - HIGH
+          example: HIGH
+          type: string
+        feePerByte:
+          description: "The target fee rate in satoshi per vbyte, for the whole unconfirmed\
+            \ chain rather than for the child alone. The child's own rate is derived\
+            \ from this and will be considerably higher."
+          example: "25"
+          type: string
+        maxFee:
+          description: "Ceiling on the total boost fee, in satoshi (a positive whole\
+            \ number). A boost pays for the target transaction and every unconfirmed\
+            \ transaction it depends on, which is not visible to the caller, so this\
+            \ bounds the cost. Recommended. A refused boost returns the fee it would\
+            \ have needed in `requiredFee`, also in satoshi, so the request can be\
+            \ repeated with that value."
+          example: "50000"
+          type: string
+      type: object
+    UtxoBoostTransactionResponse:
+      description: "The outcome of a boost. Returned with 200 when the boost was created\
+        \ and with 400 when it was refused; boostStatus says which, and a refusal\
+        \ carries the figures needed to retry."
+      example:
+        txStatus: SUBMITTED
+        transferStatus: SUCCESS
+        requiredFee: "90000"
+        errorDescription: "Boost needs 90000 sat, above the requested ceiling of 50000\
+          \ sat"
+        boostStatus: UTXO_BOOST_STATUS_SUCCESS
+        txId: 3b0d6a52-9f1c-4f55-8d3a-6c3d7a1e9b10
+        currentFeeRate: "40.5"
+        actualBoostedTxId: 7c1f9d3e-0a64-4f0e-8c0b-41b0a7f0b2aa
+      properties:
+        boostStatus:
+          description: |-
+            UTXO_BOOST_STATUS_SUCCESS when the child transaction was created; any other value is a refusal.
+            UTXO_BOOST_STATUS_FEE_EXCEEDS_MAX_FEE: the fee would be above the maxFee you sent. UTXO_BOOST_STATUS_FEE_RATE_EXCEEDS_CAP: the child's own fee rate would be above the limit the network node accepts. UTXO_BOOST_STATUS_FEE_EXCEEDS_SYSTEM_CAP: the total fee would be above the maximum Fireblocks allows for one boost, whatever maxFee says.
+            UTXO_BOOST_STATUS_FAILED: any other refusal, including the child transfer itself being refused (balance, policy, address, with the reason in transferStatus) and internal problems that give you nothing to act on.
+            UTXO_BOOST_STATUS_CHAIN_TOO_LONG can be retried, with a new Idempotency-Key, once some of the chain confirms.
+          enum:
+          - UTXO_BOOST_STATUS_SUCCESS
+          - UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT
+          - UTXO_BOOST_STATUS_INSUFFICIENT_FUNDS
+          - UTXO_BOOST_STATUS_TARGET_NOT_ABOVE_CURRENT_RATE
+          - UTXO_BOOST_STATUS_FEE_EXCEEDS_MAX_FEE
+          - UTXO_BOOST_STATUS_FEE_RATE_EXCEEDS_CAP
+          - UTXO_BOOST_STATUS_FEE_EXCEEDS_SYSTEM_CAP
+          - UTXO_BOOST_STATUS_CHAIN_NOT_IN_MEMPOOL
+          - UTXO_BOOST_STATUS_UNSUPPORTED_ASSET
+          - UTXO_BOOST_STATUS_TRANSACTION_NOT_BROADCAST
+          - UTXO_BOOST_STATUS_CHANGE_ALREADY_SPENT
+          - UTXO_BOOST_STATUS_CHAIN_TOO_LONG
+          - UTXO_BOOST_STATUS_FAILED
+          example: UTXO_BOOST_STATUS_SUCCESS
+          type: string
+        transferStatus:
+          description: "The transfer status of the child transaction, with the same\
+            \ values POST /transactions uses, e.g. SUCCESS."
+          example: SUCCESS
+          type: string
+        txId:
+          description: The ID of the new child transaction that carries the fee when
+            one was created; otherwise the transaction that was asked about.
+          example: 3b0d6a52-9f1c-4f55-8d3a-6c3d7a1e9b10
+          type: string
+        txStatus:
+          description: The status of the child transaction when one was created.
+          example: SUBMITTED
+          type: string
+        actualBoostedTxId:
+          description: "The transaction the child was actually attached to. A child\
+            \ can only attach at the end of a chain, so if the target already had\
+            \ unconfirmed descendants this is the last of them, and the boost pays\
+            \ for all of them."
+          example: 7c1f9d3e-0a64-4f0e-8c0b-41b0a7f0b2aa
+          type: string
+        errorDescription:
+          description: Why the boost was refused.
+          example: "Boost needs 90000 sat, above the requested ceiling of 50000 sat"
+          type: string
+        requiredFee:
+          description: "The fee the boost would have needed, in satoshi. Set when\
+            \ maxFee was too low, so the request can be repeated with that value.\
+            \ Also set when the maximum we allow, or the vault's funds, were the limit;\
+            \ raising maxFee does not help then."
+          example: "90000"
+          type: string
+        currentFeeRate:
+          description: "What the unconfirmed chain already pays, in satoshi per vbyte.\
+            \ Set when the requested rate did not exceed it."
+          example: "40.5"
+          type: string
+      required:
+      - boostStatus
+      - txId
+      type: object
+    UtxoBoostErrorResponse:
+      description: "A refused boost (boostStatus says why, with the figures needed\
+        \ to retry) or a malformed request (a message, with no boostStatus)."
+      oneOf:
+      - $ref: "#/components/schemas/UtxoBoostTransactionResponse"
+      - $ref: "#/components/schemas/UtxoBoostErrorResponse_oneOf"
     CancelTransactionResponse:
       example:
         success: true
@@ -65053,7 +65484,8 @@ components:
             \ delivering, from `/v1/webhooks_settings/mtls`. Several webhooks may\
             \ share one configuration, so replacing its certificate covers all of\
             \ them at once. Send `null` to stop using mTLS for this webhook. Requires\
-            \ advanced webhook controls to be enabled for the workspace (`403` otherwise)."
+            \ advanced webhook controls to be enabled for the workspace (`403` otherwise).\
+            \ An unknown id, or one belonging to another workspace, is a `404`."
           example: 6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f
           format: uuid
           nullable: true
@@ -65066,7 +65498,8 @@ components:
             \ webhook has OAuth credentials, Fireblocks sends its own `Authorization`\
             \ header (the bearer token), and a custom `Authorization` header from\
             \ the attached set is not sent. Requires advanced webhook controls to\
-            \ be enabled for the workspace (`403` otherwise)."
+            \ be enabled for the workspace (`403` otherwise). An unknown id, or one\
+            \ belonging to another workspace, is a `404`."
           example: 123e4567-e89b-12d3-a456-426614174000
           format: uuid
           nullable: true
@@ -65199,6 +65632,7 @@ components:
             \ apart. Letters, digits and spaces only."
           example: Production gateway 2026
           maxLength: 255
+          minLength: 1
           pattern: "^[a-zA-Z0-9 ]*$"
           type: string
         signedCert:
@@ -65658,7 +66092,7 @@ components:
         description: Claim value. May be any JSON type except `null`.
       description: |-
         Extra claims for the JWT assertion. Used only when `authMethod` is `client_secret_jwt` or `private_key_jwt`. The usual one to set is `aud`, which defaults to the token endpoint URL; some authorization servers expect their own identifier instead.
-        A value may be any JSON type except `null` — `null` is reserved for deleting a claim on update. `iss`, `sub`, `jti`, `iat` and `exp` are set by Fireblocks and cannot be overridden. Names are case-sensitive. The whole object must be under 16 KB.
+        A value may be any JSON type except `null` — `null` is reserved for deleting a claim on update. `iss`, `sub`, `jti`, `iat` and `exp` are set by Fireblocks and cannot be overridden. Names are case-sensitive. At most 10 entries, each name 1–128 characters, and the whole object under 16 KB.
         Values are write-only; responses return only the claim names. On update this merges claim by claim rather than replacing — see `WebhookOauthCustomJwtClaimsUpdate`.
       example:
         aud: https://auth.example.com
@@ -65670,7 +66104,7 @@ components:
         type: string
       description: |-
         Extra parameters for the token request body — `scope` most commonly, sometimes `audience` or `resource`. Applies to every authentication method.
-        Values must be strings, because the token request body is form-encoded rather than JSON. An empty string is allowed. `grant_type`, `client_id`, `client_secret`, `client_assertion` and `client_assertion_type` are set by Fireblocks and cannot be overridden. Names are case-sensitive. The whole object must be under 16 KB.
+        Values must be strings, because the token request body is form-encoded rather than JSON. An empty string is allowed. `grant_type`, `client_id`, `client_secret`, `client_assertion` and `client_assertion_type` are set by Fireblocks and cannot be overridden. Names are case-sensitive. At most 10 entries, each name 1–128 characters, and the whole object under 16 KB.
         Values are write-only; responses return only the parameter names. On update this merges key by key rather than replacing — see `WebhookOauthCustomBodyParamsUpdate`.
       example:
         scope: payments.read payments.write
@@ -65758,7 +66192,7 @@ components:
             description: Claim value. May be any JSON type except `null`.
           description: |-
             Extra claims for the JWT assertion. Used only when `authMethod` is `client_secret_jwt` or `private_key_jwt`. The usual one to set is `aud`, which defaults to the token endpoint URL; some authorization servers expect their own identifier instead.
-            A value may be any JSON type except `null` — `null` is reserved for deleting a claim on update. `iss`, `sub`, `jti`, `iat` and `exp` are set by Fireblocks and cannot be overridden. Names are case-sensitive. The whole object must be under 16 KB.
+            A value may be any JSON type except `null` — `null` is reserved for deleting a claim on update. `iss`, `sub`, `jti`, `iat` and `exp` are set by Fireblocks and cannot be overridden. Names are case-sensitive. At most 10 entries, each name 1–128 characters, and the whole object under 16 KB.
             Values are write-only; responses return only the claim names. On update this merges claim by claim rather than replacing — see `WebhookOauthCustomJwtClaimsUpdate`.
           example:
             aud: https://auth.example.com
@@ -65770,7 +66204,7 @@ components:
             type: string
           description: |-
             Extra parameters for the token request body — `scope` most commonly, sometimes `audience` or `resource`. Applies to every authentication method.
-            Values must be strings, because the token request body is form-encoded rather than JSON. An empty string is allowed. `grant_type`, `client_id`, `client_secret`, `client_assertion` and `client_assertion_type` are set by Fireblocks and cannot be overridden. Names are case-sensitive. The whole object must be under 16 KB.
+            Values must be strings, because the token request body is form-encoded rather than JSON. An empty string is allowed. `grant_type`, `client_id`, `client_secret`, `client_assertion` and `client_assertion_type` are set by Fireblocks and cannot be overridden. Names are case-sensitive. At most 10 entries, each name 1–128 characters, and the whole object under 16 KB.
             Values are write-only; responses return only the parameter names. On update this merges key by key rather than replacing — see `WebhookOauthCustomBodyParamsUpdate`.
           example:
             scope: payments.read payments.write
@@ -65786,14 +66220,14 @@ components:
             \ and `Authorization` accept only a string), the reserved header names\
             \ — the same as for a webhook delivery, including `Host`, `Content-Type`\
             \ and `Content-Length` — are set by Fireblocks and cannot be overridden,\
-            \ and `Authorization` is sent with `client_secret_post` or `client_secret_jwt`,\
-            \ which send the credentials in the body — useful when your token endpoint\
-            \ sits behind a gateway — but is not sent with `client_secret_basic`,\
-            \ where Fireblocks sends its own `Authorization` header with the credentials.\
-            \ Replaces the inline `customHeaders` field, which is now refused with\
-            \ a `400`, so use `webhookCustomHeadersId`. Omit, or send `null`, for\
-            \ a token request with no extra headers. An unknown id, or one belonging\
-            \ to another workspace, is a `404`."
+            \ and `Authorization` is sent with `client_secret_post`, `client_secret_jwt`\
+            \ or `private_key_jwt`, which send the credentials in the body — useful\
+            \ when your token endpoint sits behind a gateway — but is not sent with\
+            \ `client_secret_basic`, where Fireblocks sends its own `Authorization`\
+            \ header with the credentials. Replaces the inline `customHeaders` field,\
+            \ which is now refused with a `400`, so use `webhookCustomHeadersId`.\
+            \ Omit, or send `null`, for a token request with no extra headers. An\
+            \ unknown id, or one belonging to another workspace, is a `404`."
           example: 6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f
           format: uuid
           nullable: true
@@ -65941,16 +66375,16 @@ components:
           description: |-
             `client_secret_basic`, `client_secret_post`, `client_secret_jwt` or `private_key_jwt`. Omit to leave it unchanged — it does not revert to the default.
 
-            Switching to `private_key_jwt` brings back the key pairs these credentials held before, if they are still kept, and otherwise generates a signing key and its successor. Either way the first assertion names a `kid` your authorization server may not hold yet, so it fetches the JWKS again. Switching away from `private_key_jwt` empties `signingAlg`, and keeps the key pairs published for 30 days before deleting them, so switching back within that time restores them; it needs a `clientSecret`, either sent here or still stored.
+            Switching to `private_key_jwt` gives these credentials a signing key and its successor. The first assertion names a `kid` your authorization server may not hold yet; it needs to fetch the JWKS from `jwksUri` again to verify it. Switching away from `private_key_jwt` empties `signingAlg` and needs a `clientSecret`, either sent here or still stored.
           example: client_secret_jwt
           type: string
         signingAlg:
           allOf:
           - $ref: "#/components/schemas/WebhookOauthSigningAlg"
           description: |-
-            A new algorithm for the key pairs of `private_key_jwt` credentials. Omit to leave it unchanged. A value is only valid when the resulting `authMethod` is `private_key_jwt` (`400` otherwise); a switch to `private_key_jwt` that omits it uses `RS256`, or the algorithm of the key pairs it brings back. `null` means no algorithm, and is accepted only when the resulting method is `client_secret_basic`, `client_secret_post` or `client_secret_jwt`; with `private_key_jwt` it is a `400`.
+            A new algorithm for the key pairs of `private_key_jwt` credentials. Omit to leave it unchanged. A value is only valid when the resulting `authMethod` is `private_key_jwt` (`400` otherwise); a switch to `private_key_jwt` that omits it uses `RS256`. `null` means no algorithm, and is accepted only when the resulting method is `client_secret_basic`, `client_secret_post` or `client_secret_jwt`; with `private_key_jwt` it is a `400`.
 
-            A change generates a new signing key and successor in the new algorithm, and signing switches to them at once. The previous keys stay published for 5 minutes and are kept for 30 days: changing back within that time restores them, with their original expiry, instead of generating new ones, and `revoke_key` can delete them by `kid` until then.
+            A change generates a new signing key and successor in the new algorithm, and signing switches to them at once. The previous keys stay published for 5 minutes.
           example: ES256
           nullable: true
           type: string
@@ -66029,10 +66463,9 @@ components:
       properties:
         kid:
           description: "The `kid` of the key to revoke, as the JWKS at `jwksUri` lists\
-            \ it: the signing key, its successor, a key rotated out and still published,\
-            \ or a key left behind by a `signingAlg` change within its 30 days. Omit\
-            \ to revoke the signing key; `null` is refused rather than read as omitted.\
-            \ Required on credentials that no longer use `private_key_jwt`."
+            \ it: the signing key, its successor, or a key rotated out and still published.\
+            \ Omit to revoke the signing key; `null` is refused rather than read as\
+            \ omitted."
           example: a1b2c3d4e5f60718...
           maxLength: 64
           minLength: 1
@@ -66095,7 +66528,8 @@ components:
             \ share one configuration, so replacing its certificate covers all of\
             \ them at once. Send `null` to stop using mTLS for this webhook. Requires\
             \ advanced webhook controls to be enabled for the workspace (`403` otherwise),\
-            \ except to detach."
+            \ except to detach. An unknown id, or one belonging to another workspace,\
+            \ is a `404`."
           example: 6f1b7c62-0f2e-4f1a-9a5e-9f2b1c3d4e5f
           format: uuid
           nullable: true
@@ -66108,7 +66542,8 @@ components:
             \ webhook has OAuth credentials, Fireblocks sends its own `Authorization`\
             \ header (the bearer token), and a custom `Authorization` header from\
             \ the attached set is not sent. Requires advanced webhook controls to\
-            \ be enabled for the workspace (`403` otherwise), except to detach."
+            \ be enabled for the workspace (`403` otherwise), except to detach. An\
+            \ unknown id, or one belonging to another workspace, is a `404`."
           example: 123e4567-e89b-12d3-a456-426614174000
           format: uuid
           nullable: true
@@ -77446,6 +77881,8 @@ components:
       - TRANSACTION_REJECTED
       - TRANSACTION_BLOCKED
       - PROVIDER_INTERNAL_ERROR
+      - UNSUPPORTED_BASE_ASSET
+      - UNSUPPORTED_QUOTE_ASSET
       - UNSUPPORTED_SOURCE_ASSET
       - UNSUPPORTED_DESTINATION_ASSET
       - AMOUNT_BELOW_MINIMUM
@@ -77461,6 +77898,12 @@ components:
       - DESK_REJECTED
       - REQUOTE_WORSE_PRICE
       - FOK_KILLED
+      - BLOCKCHAIN_REJECTED
+      - BLOCKCHAIN_DROPPED
+      - SMART_CONTRACT_EXECUTION_FAILED
+      - SIGNING_FAILED
+      - INSUFFICIENT_FUNDS_FOR_FEE
+      - INTERNAL_ERROR
       type: string
     Failure:
       properties:
@@ -77511,6 +77954,7 @@ components:
         createdBy: user_123abc456def789
         customerInternalReferenceId: order_ref_2024_001
         note: Monthly investment order
+        providerOrderId: provider_order_7c1d9e2f
       properties:
         id:
           type: string
@@ -77561,6 +78005,11 @@ components:
           type: string
         failure:
           $ref: "#/components/schemas/Failure"
+        providerOrderId:
+          description: "The order's own identifier at the provider, when the provider\
+            \ supplies one"
+          example: provider_order_7c1d9e2f
+          type: string
       required:
       - createdAt
       - createdBy
@@ -96707,6 +97156,7 @@ components:
       description: The type of report to generate
       enum:
       - ADDRESSES
+      - VAULT_ACCOUNTS
       example: ADDRESSES
       type: string
     ReportOutputFormat:
@@ -96861,7 +97311,7 @@ components:
           $ref: "#/components/schemas/ReportOutputFormat"
         compress:
           default: false
-          description: Gzip the output file. Defaults to true.
+          description: Gzip the output file. Defaults to false.
           example: true
           type: boolean
         filters:
@@ -96870,8 +97320,113 @@ components:
       - outputFormat
       - reportType
       type: object
+    VaultAccountsFilters:
+      additionalProperties: false
+      description: Filter options for the `VAULT_ACCOUNTS` report type. All filters
+        are optional and combine with AND; an omitted filter leaves the report unfiltered
+        on that dimension.
+      properties:
+        vaultAccountIds:
+          description: Restrict to the listed vault account IDs. Max 1000 items. Pass
+            a single ID as a one-element array.
+          example:
+          - "1"
+          - "2"
+          items:
+            minLength: 1
+            type: string
+          maxItems: 1000
+          type: array
+        assets:
+          description: Restrict to the listed asset IDs (exact match). Max 1000 items.
+            Pass a single ID as a one-element array.
+          example:
+          - BTC
+          - ETH
+          items:
+            minLength: 1
+            type: string
+          maxItems: 1000
+          type: array
+        accountNamePrefix:
+          description: Restrict to vault accounts whose name starts with this value
+            (case-insensitive). Leading whitespace is ignored.
+          example: Treasury
+          maxLength: 255
+          minLength: 1
+          type: string
+        accountNameSuffix:
+          description: Restrict to vault accounts whose name ends with this value
+            (case-insensitive). Trailing whitespace is ignored.
+          example: Ops
+          maxLength: 255
+          minLength: 1
+          type: string
+        totalBalanceGte:
+          description: "Minimum total balance, inclusive. A non-negative decimal string\
+            \ with up to 20 integer and 18 fractional digits. Rows with no balance\
+            \ are excluded when either balance bound is set."
+          example: "0.5"
+          type: string
+        totalBalanceLte:
+          description: "Maximum total balance, inclusive. A non-negative decimal string\
+            \ with up to 20 integer and 18 fractional digits. Rows with no balance\
+            \ are excluded when either balance bound is set."
+          example: "1000"
+          type: string
+        lastUpdatedAfter:
+          description: "Include rows whose balance was last updated at or after this\
+            \ instant (inclusive). ISO-8601 `YYYY-MM-DDTHH:mm:ss[.SSS]` with `Z` or\
+            \ a `±hh:mm` offset. Up to 9 fractional digits are accepted and truncated\
+            \ to milliseconds. Rows with no balance are excluded when either date\
+            \ bound is set."
+          example: 2026-10-01T00:00:00Z
+          format: date-time
+          type: string
+        lastUpdatedBefore:
+          description: "Include rows whose balance was last updated strictly before\
+            \ this instant (exclusive). ISO-8601 `YYYY-MM-DDTHH:mm:ss[.SSS]` with\
+            \ `Z` or a `±hh:mm` offset. Up to 9 fractional digits are accepted and\
+            \ truncated to milliseconds. Rows with no balance are excluded when either\
+            \ date bound is set."
+          example: 2026-10-13T00:00:00Z
+          format: date-time
+          type: string
+      type: object
+    CreateVaultAccountsReportRequest:
+      description: "Request body for creating a new VAULT_ACCOUNTS report job. The\
+        \ report lists one row per vault account and asset, with the asset's total\
+        \ balance and when that balance was last updated."
+      properties:
+        reportType:
+          description: The type of report to generate.
+          enum:
+          - VAULT_ACCOUNTS
+          example: VAULT_ACCOUNTS
+          type: string
+        outputFormat:
+          $ref: "#/components/schemas/ReportOutputFormat"
+        compress:
+          default: false
+          description: Gzip the output file. Defaults to false.
+          example: true
+          type: boolean
+        filters:
+          $ref: "#/components/schemas/VaultAccountsFilters"
+      required:
+      - outputFormat
+      - reportType
+      type: object
     CreateReportRequest:
-      $ref: "#/components/schemas/CreateAddressesReportRequest"
+      description: Request body for creating a new asynchronous report job
+      discriminator:
+        mapping:
+          ADDRESSES: "#/components/schemas/CreateAddressesReportRequest"
+          VAULT_ACCOUNTS: "#/components/schemas/CreateVaultAccountsReportRequest"
+        propertyName: reportType
+      oneOf:
+      - $ref: "#/components/schemas/CreateAddressesReportRequest"
+      - $ref: "#/components/schemas/CreateVaultAccountsReportRequest"
     CreateReportResponse:
       description: "Returned when a report job is successfully created. Use the `id`\
         \ to poll for status via `GET /v1/reports/{reportId}`."
@@ -98111,6 +98666,180 @@ components:
       - type
       - vaultAccountId
       type: object
+    CantonCallCreateCommand:
+      description: Create a contract from a template.
+      properties:
+        templateId:
+          description: "The template to create, as `#package-name:Module:Entity` or\
+            \ `package-id:Module:Entity`."
+          example: "#my-package:MyModule:MyTemplate"
+          type: string
+        createArguments:
+          description: "The template's create arguments, forwarded to the ledger as\
+            \ sent. Any JSON value."
+          example:
+            owner: placeholder-party
+            amount: "100.5"
+      required:
+      - createArguments
+      - templateId
+      type: object
+    CantonCallCreateCommandItem:
+      additionalProperties: false
+      description: A command that creates a contract. The key is the Canton command
+        name.
+      properties:
+        CreateCommand:
+          $ref: "#/components/schemas/CantonCallCreateCommand"
+      required:
+      - CreateCommand
+      type: object
+    CantonCallExerciseCommand:
+      description: Exercise a choice on an existing contract.
+      properties:
+        templateId:
+          description: The template or interface of the contract.
+          example: "#my-package:MyModule:MyTemplate"
+          type: string
+        contractId:
+          description: The contract to exercise on.
+          example: 00-placeholder-contract-id
+          type: string
+        choice:
+          description: The choice name.
+          example: MyChoice
+          type: string
+        choiceArgument:
+          description: "The choice argument, forwarded to the ledger as sent. Any\
+            \ JSON value."
+          example:
+            amount: "100.5"
+      required:
+      - choice
+      - choiceArgument
+      - contractId
+      - templateId
+      type: object
+    CantonCallExerciseCommandItem:
+      additionalProperties: false
+      description: A command that exercises a choice. The key is the Canton command
+        name.
+      properties:
+        ExerciseCommand:
+          $ref: "#/components/schemas/CantonCallExerciseCommand"
+      required:
+      - ExerciseCommand
+      type: object
+    CantonCallJsCommands:
+      description: "The Canton JSON Ledger API `JsCommands` object (Canton 3.6), with\
+        \ `actAs` and `commandId` optional. Send `Numeric` and `Int64` values as JSON\
+        \ strings, not numbers. Fireblocks sets `userId`, `synchronizerId`, `submissionId`\
+        \ and the deduplication period itself; sending any of them is a 400. These\
+        \ fields are sent on to the ledger: `disclosedContracts`, `packageIdSelectionPreference`,\
+        \ `prefetchContractKeys`, `tapsMaxPasses`, `minLedgerTimeAbs` and `minLedgerTimeRel`.\
+        \ `workflowId` is not supported: a non-empty value is a 400, because externally\
+        \ signed commands have no workflow id in the Canton Ledger API (absent, `null`\
+        \ or `\"\"` means not set). Other `JsCommands` fields, such as `transactionFormat`,\
+        \ are accepted and not sent to the ledger."
+      properties:
+        commands:
+          description: "Exactly one command, `CreateCommand` or `ExerciseCommand`.\
+            \ The array matches Canton's `JsCommands`, but Fireblocks submits through\
+            \ Canton's interactive submission (external signing), which supports a\
+            \ single command per transaction. More than one is a 400. `CreateAndExerciseCommand`\
+            \ and `ExerciseByKeyCommand` are not available."
+          example:
+          - CreateCommand:
+              templateId: "#my-package:MyModule:MyTemplate"
+              createArguments:
+                owner: placeholder-party
+          items:
+            $ref: "#/components/schemas/CantonCallJsCommands_commands_inner"
+          maxItems: 1
+          minItems: 1
+          type: array
+        commandId:
+          description: "Your identifier for the command, a Canton `LedgerString`.\
+            \ Optional; Fireblocks generates one when it is absent."
+          example: my-command-0001
+          type: string
+        actAs:
+          description: Optional. When present it must be exactly the Canton party
+            of the vault account that signs the call. When absent the vault account's
+            party is used.
+          example:
+          - placeholder-vault-party
+          items:
+            type: string
+          type: array
+        readAs:
+          description: "Optional. Absent, empty, or only the vault account's Canton\
+            \ party."
+          example: []
+          items:
+            type: string
+          type: array
+      required:
+      - commands
+      type: object
+    CantonCallGenericPayload:
+      description: The payload of a `GENERIC_CANTON_CALL`. Fields other than `commands`
+        are accepted and ignored.
+      properties:
+        commands:
+          $ref: "#/components/schemas/CantonCallJsCommands"
+      required:
+      - commands
+      type: object
+    CantonCallGeneric:
+      description: "A generic Canton call. `payload.commands` is a Canton JSON Ledger\
+        \ API `JsCommands` object that Fireblocks signs and submits from the vault\
+        \ account's Canton party. Fireblocks does not interpret the template arguments,\
+        \ so any template and choice can be used. Top-level fields other than the\
+        \ four listed here are accepted (the schema does not forbid them) and dropped."
+      example:
+        type: GENERIC_CANTON_CALL
+        vaultAccountId: "12"
+        blockchainId: CANTON
+        payload:
+          commands:
+            commandId: my-command-0001
+            commands:
+            - ExerciseCommand:
+                templateId: "#my-package:MyModule:MyTemplate"
+                contractId: 00-placeholder-contract-id
+                choice: MyChoice
+                choiceArgument:
+                  amount: "1000000.0000000001"
+                  count: "42"
+      properties:
+        type:
+          description: Which call to make. `GENERIC_CANTON_CALL` takes a Canton `JsCommands`
+            object in `payload.commands`.
+          enum:
+          - GENERIC_CANTON_CALL
+          example: GENERIC_CANTON_CALL
+          type: string
+        vaultAccountId:
+          description: The vault account whose Canton wallet makes this call.
+          example: "12"
+          type: string
+        blockchainId:
+          description: The blockchain the vault account's Canton party is connected
+            to — `CANTON` or `CANTON_TEST`.
+          enum:
+          - CANTON
+          - CANTON_TEST
+          example: CANTON
+          type: string
+        payload:
+          $ref: "#/components/schemas/CantonCallGenericPayload"
+      required:
+      - blockchainId
+      - payload
+      - type
+      - vaultAccountId
+      type: object
     CantonCall:
       discriminator:
         mapping:
@@ -98120,6 +98849,7 @@ components:
           DTCC_END_INVESTOR_OFFBOARD: "#/components/schemas/CantonCallEndInvestorOffboard"
           DTCC_ALLOW_LIST_ADD: "#/components/schemas/CantonCallAllowListAdd"
           DTCC_ALLOW_LIST_REMOVE: "#/components/schemas/CantonCallAllowListRemove"
+          GENERIC_CANTON_CALL: "#/components/schemas/CantonCallGeneric"
         propertyName: type
       oneOf:
       - $ref: "#/components/schemas/CantonCallParticipantOnboarding"
@@ -98128,6 +98858,7 @@ components:
       - $ref: "#/components/schemas/CantonCallEndInvestorOffboard"
       - $ref: "#/components/schemas/CantonCallAllowListAdd"
       - $ref: "#/components/schemas/CantonCallAllowListRemove"
+      - $ref: "#/components/schemas/CantonCallGeneric"
     CallAccepted:
       description: The outgoing transaction that carries the call.
       example:
@@ -98145,6 +98876,362 @@ components:
       required:
       - status
       - transactionId
+      type: object
+    ActiveContractsTemplateFilterValue:
+      properties:
+        templateId:
+          description: "The template, as `#package-name:Module:Entity`."
+          example: "#my-package:MyModule:MyTemplate"
+          minLength: 1
+          type: string
+        includeCreatedEventBlob:
+          default: false
+          description: Return `createdEventBlob` on each contract.
+          example: false
+          type: boolean
+      required:
+      - templateId
+      type: object
+    ActiveContractsTemplateFilterBody:
+      properties:
+        value:
+          $ref: "#/components/schemas/ActiveContractsTemplateFilterValue"
+      required:
+      - value
+      type: object
+    ActiveContractsTemplateFilter:
+      additionalProperties: false
+      description: Match one template. The key is the Canton filter name.
+      properties:
+        TemplateFilter:
+          $ref: "#/components/schemas/ActiveContractsTemplateFilterBody"
+      required:
+      - TemplateFilter
+      type: object
+    ActiveContractsInterfaceFilterValue:
+      properties:
+        interfaceId:
+          description: "The interface, as `#package-name:Module:Entity`."
+          example: "#my-package:MyModule:MyInterface"
+          minLength: 1
+          type: string
+        includeInterfaceView:
+          default: false
+          description: Return `interfaceViews` on each contract.
+          example: false
+          type: boolean
+        includeCreatedEventBlob:
+          default: false
+          description: Return `createdEventBlob` on each contract.
+          example: false
+          type: boolean
+      required:
+      - interfaceId
+      type: object
+    ActiveContractsInterfaceFilterBody:
+      properties:
+        value:
+          $ref: "#/components/schemas/ActiveContractsInterfaceFilterValue"
+      required:
+      - value
+      type: object
+    ActiveContractsInterfaceFilter:
+      additionalProperties: false
+      description: Match one interface. The key is the Canton filter name.
+      properties:
+        InterfaceFilter:
+          $ref: "#/components/schemas/ActiveContractsInterfaceFilterBody"
+      required:
+      - InterfaceFilter
+      type: object
+    ActiveContractsWildcardFilterValue:
+      properties:
+        includeCreatedEventBlob:
+          default: false
+          description: Return `createdEventBlob` on each contract.
+          example: false
+          type: boolean
+      type: object
+    ActiveContractsWildcardFilterBody:
+      properties:
+        value:
+          $ref: "#/components/schemas/ActiveContractsWildcardFilterValue"
+      required:
+      - value
+      type: object
+    ActiveContractsWildcardFilter:
+      additionalProperties: false
+      description: Match every contract the party can see. The key is the Canton filter
+        name.
+      properties:
+        WildcardFilter:
+          $ref: "#/components/schemas/ActiveContractsWildcardFilterBody"
+      required:
+      - WildcardFilter
+      type: object
+    ActiveContractsCumulativeFilter:
+      description: One filter entry.
+      properties:
+        identifierFilter:
+          $ref: "#/components/schemas/ActiveContractsCumulativeFilter_identifierFilter"
+      required:
+      - identifierFilter
+      type: object
+    ActiveContractsPartyFilter:
+      description: The filters that apply to one party.
+      properties:
+        cumulative:
+          description: Between 1 and 20 filters. A contract is returned when it matches
+            any of them.
+          example:
+          - identifierFilter:
+              WildcardFilter:
+                value: {}
+          items:
+            $ref: "#/components/schemas/ActiveContractsCumulativeFilter"
+          maxItems: 20
+          minItems: 1
+          type: array
+      required:
+      - cumulative
+      type: object
+    ActiveContractsFiltersByParty:
+      additionalProperties:
+        $ref: "#/components/schemas/ActiveContractsPartyFilter"
+      description: "Filters keyed by Canton party id. Exactly one key, and it must\
+        \ be the vault account's own Canton party, which is the party of the vault's\
+        \ Canton deposit address."
+      example:
+        placeholder-vault-party:
+          cumulative:
+          - identifierFilter:
+              TemplateFilter:
+                value:
+                  templateId: "#my-package:MyModule:MyTemplate"
+                  includeCreatedEventBlob: false
+      maxProperties: 1
+      minProperties: 1
+      type: object
+    ActiveContractsEventFormat:
+      description: Canton's `eventFormat`. `filtersForAnyParty` and `verbose` are
+        not supported. `filtersByParty` must hold exactly one key.
+      example:
+        filtersByParty:
+          placeholder-vault-party:
+            cumulative:
+            - identifierFilter:
+                TemplateFilter:
+                  value:
+                    templateId: "#my-package:MyModule:MyTemplate"
+                    includeCreatedEventBlob: false
+      properties:
+        filtersByParty:
+          additionalProperties:
+            $ref: "#/components/schemas/ActiveContractsPartyFilter"
+          description: "Filters keyed by Canton party id. Exactly one key, and it\
+            \ must be the vault account's own Canton party, which is the party of\
+            \ the vault's Canton deposit address."
+          example:
+            placeholder-vault-party:
+              cumulative:
+              - identifierFilter:
+                  TemplateFilter:
+                    value:
+                      templateId: "#my-package:MyModule:MyTemplate"
+                      includeCreatedEventBlob: false
+          maxProperties: 1
+          minProperties: 1
+          type: object
+      required:
+      - filtersByParty
+      type: object
+    ActiveContractsRequestPayload:
+      description: The Canton read request. Only `eventFormat` is supported.
+      example:
+        eventFormat:
+          filtersByParty:
+            placeholder-vault-party:
+              cumulative:
+              - identifierFilter:
+                  TemplateFilter:
+                    value:
+                      templateId: "#my-package:MyModule:MyTemplate"
+                      includeCreatedEventBlob: false
+      properties:
+        eventFormat:
+          $ref: "#/components/schemas/ActiveContractsEventFormat"
+      required:
+      - eventFormat
+      type: object
+    ActiveContractsRequest:
+      description: "Which vault account and blockchain to read, and the Canton filter\
+        \ to apply."
+      example:
+        payload:
+          eventFormat:
+            filtersByParty:
+              placeholder-vault-party:
+                cumulative:
+                - identifierFilter:
+                    TemplateFilter:
+                      value:
+                        templateId: "#my-package:MyModule:MyTemplate"
+                        includeCreatedEventBlob: false
+        vaultAccountId: "12"
+        blockchainId: CANTON
+      properties:
+        vaultAccountId:
+          description: The vault account whose Canton wallet is read.
+          example: "12"
+          pattern: "^[0-9]+$"
+          type: string
+        blockchainId:
+          description: The blockchain the vault account's Canton party is connected
+            to.
+          enum:
+          - CANTON
+          - CANTON_TEST
+          example: CANTON
+          type: string
+        payload:
+          $ref: "#/components/schemas/ActiveContractsRequestPayload"
+      required:
+      - blockchainId
+      - payload
+      - vaultAccountId
+      type: object
+    ActiveContractCreateArgument:
+      additionalProperties: true
+      description: Free-form contract create arguments. The shape depends on the template.
+      example:
+        owner: placeholder-party
+        amount: "1000000.0000000001"
+      type: object
+    ActiveContractInterfaceView:
+      additionalProperties: true
+      description: A free-form interface view.
+      example:
+        interfaceId: "#my-package:MyModule:MyInterface"
+      type: object
+    ActiveContractCreatedEvent:
+      description: The event that created the contract.
+      properties:
+        contractId:
+          description: The Canton contract id.
+          example: 00a1b2c3-placeholder-contract-id
+          type: string
+        templateId:
+          description: "The template of the contract, in package-id form as the ledger\
+            \ reports it."
+          example: 00placeholderpackageid:MyModule:MyTemplate
+          type: string
+        packageName:
+          description: The package name of the template.
+          example: my-package
+          type: string
+        createArgument:
+          additionalProperties: true
+          description: Free-form contract create arguments. The shape depends on the
+            template.
+          example:
+            owner: placeholder-party
+            amount: "1000000.0000000001"
+          type: object
+        signatories:
+          description: The signatory parties of the contract.
+          example:
+          - placeholder-vault-party
+          items:
+            type: string
+          type: array
+        observers:
+          description: The observer parties of the contract.
+          example: []
+          items:
+            type: string
+          type: array
+        witnessParties:
+          description: The parties that see the contract.
+          example:
+          - placeholder-vault-party
+          items:
+            type: string
+          type: array
+        createdAt:
+          description: When the contract was created.
+          example: 2026-01-01T00:00:00.000000Z
+          type: string
+        createdEventBlob:
+          description: Base64 blob for disclosing the contract. Only present when
+            `includeCreatedEventBlob` is true on the matching filter.
+          example: cGxhY2Vob2xkZXI=
+          type: string
+        interfaceViews:
+          description: Interface views. Only present for an `InterfaceFilter` with
+            `includeInterfaceView`.
+          example: []
+          items:
+            $ref: "#/components/schemas/ActiveContractInterfaceView"
+          type: array
+      required:
+      - contractId
+      - createArgument
+      - createdAt
+      - observers
+      - packageName
+      - signatories
+      - templateId
+      - witnessParties
+      type: object
+    JsActiveContract:
+      properties:
+        createdEvent:
+          $ref: "#/components/schemas/ActiveContractCreatedEvent"
+        synchronizerId:
+          description: The synchronizer the contract is assigned to.
+          example: placeholder-synchronizer::1220
+          type: string
+      required:
+      - createdEvent
+      - synchronizerId
+      type: object
+    ActiveContractEntryBody:
+      description: The contract entry. The key is the Canton entry kind.
+      properties:
+        JsActiveContract:
+          $ref: "#/components/schemas/JsActiveContract"
+      required:
+      - JsActiveContract
+      type: object
+    ActiveContractEntry:
+      description: One entry of the Canton active contract set.
+      properties:
+        workflowId:
+          description: "The workflow id of the transaction that created the contract,\
+            \ when set."
+          example: placeholder-workflow
+          type: string
+        contractEntry:
+          $ref: "#/components/schemas/ActiveContractEntryBody"
+      required:
+      - contractEntry
+      type: object
+    ActiveContractsResponse:
+      description: "The active contracts at the current ledger end. Not paged, and\
+        \ no ledger offset is returned."
+      example:
+        activeContracts: []
+      properties:
+        activeContracts:
+          description: "The active contracts that match the filter, at most 1000 and\
+            \ about 3 MiB in total. Empty when nothing matched. When more match, the\
+            \ request is a 400 instead: narrow the filter."
+          example: []
+          items:
+            $ref: "#/components/schemas/ActiveContractEntry"
+          type: array
+      required:
+      - activeContracts
       type: object
     get_filter_parameter:
       properties:
@@ -98404,6 +99491,19 @@ components:
         type: string
       - description: Number (deprecated)
         type: number
+    UtxoBoostErrorResponse_oneOf:
+      properties:
+        message:
+          description: What is wrong with the request.
+          example: Only one of feeLevel or feePerByte may be supplied
+          type: string
+        statusCode:
+          description: "The HTTP status, 400."
+          example: 400
+          type: number
+      required:
+      - message
+      type: object
     ErrorResponse_error:
       example:
         type: INTERNAL
@@ -98687,6 +99787,19 @@ components:
           example: 4
           type: integer
       type: object
+    CantonCallJsCommands_commands_inner:
+      oneOf:
+      - $ref: "#/components/schemas/CantonCallCreateCommandItem"
+      - $ref: "#/components/schemas/CantonCallExerciseCommandItem"
+    ActiveContractsCumulativeFilter_identifierFilter:
+      description: "Exactly one of a template, an interface or a wildcard filter."
+      example:
+        WildcardFilter:
+          value: {}
+      oneOf:
+      - $ref: "#/components/schemas/ActiveContractsTemplateFilter"
+      - $ref: "#/components/schemas/ActiveContractsInterfaceFilter"
+      - $ref: "#/components/schemas/ActiveContractsWildcardFilter"
   securitySchemes:
     bearerTokenAuth:
       bearerFormat: JWT
