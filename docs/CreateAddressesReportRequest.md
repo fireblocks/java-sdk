@@ -10,7 +10,7 @@ Request body for creating a new ADDRESSES report job
 |------------ | ------------- | ------------- | -------------|
 |**reportType** | [**ReportTypeEnum**](#ReportTypeEnum) | The type of report to generate. |  |
 |**outputFormat** | **ReportOutputFormat** |  |  |
-|**compress** | **Boolean** | Gzip the output file. Defaults to true. |  [optional] |
+|**compress** | **Boolean** | Gzip the output file. Defaults to false. |  [optional] |
 |**filters** | [**AddressesFilters**](AddressesFilters.md) |  |  [optional] |
 
 

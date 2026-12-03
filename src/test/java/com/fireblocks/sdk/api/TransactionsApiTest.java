@@ -26,6 +26,8 @@ import com.fireblocks.sdk.model.SetConfirmationsThresholdResponse;
 import com.fireblocks.sdk.model.TransactionRequest;
 import com.fireblocks.sdk.model.TransactionResponse;
 import com.fireblocks.sdk.model.UnfreezeTransactionResponse;
+import com.fireblocks.sdk.model.UtxoBoostTransactionRequest;
+import com.fireblocks.sdk.model.UtxoBoostTransactionResponse;
 import com.fireblocks.sdk.model.ValidateAddressResponse;
 import java.util.List;
 import java.util.UUID;
@@ -267,6 +269,28 @@ public class TransactionsApiTest {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UnfreezeTransactionResponse>> response =
                 api.unfreezeTransaction(txId, xEndUserWalletId, idempotencyKey);
+    }
+
+    /**
+     * Boost a stuck UTXO transaction
+     *
+     * <p>Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small
+     * transaction is created that spends the original&#39;s change output and carries a fee large
+     * enough to pull the original into a block alongside it. The original transaction is left
+     * untouched - same hash, same recipients - so recipients who have already seen it are
+     * unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with
+     * UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed
+     * change output to spend. If it did not, the boost is refused with
+     * UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early
+     * Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+     */
+    @Test
+    public void utxoBoostTransactionTest() {
+        String txId = null;
+        UtxoBoostTransactionRequest utxoBoostTransactionRequest = null;
+        String idempotencyKey = null;
+        CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> response =
+                api.utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey);
     }
 
     /**

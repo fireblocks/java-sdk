@@ -24,6 +24,7 @@
 |**note** | **String** | Optional note for the Order |  [optional] |
 |**expiresAt** | **OffsetDateTime** |  |  [optional] |
 |**failure** | [**Failure**](Failure.md) |  |  [optional] |
+|**providerOrderId** | **String** | The order&#39;s own identifier at the provider, when the provider supplies one |  [optional] |
 
 
 

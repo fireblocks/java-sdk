@@ -32,7 +32,32 @@ public class CantonApiTest {
      * Make a Canton call
      *
      * <p>Submits a Canton call from a vault account&#39;s Canton wallet. &#x60;type&#x60; selects
-     * the call and the shape of &#x60;payload&#x60;.
+     * the call and the shape of &#x60;payload&#x60;. **Generic calls
+     * (&#x60;GENERIC_CANTON_CALL&#x60;).** &#x60;payload.commands&#x60; is a Canton JSON Ledger API
+     * &#x60;JsCommands&#x60; object with exactly one &#x60;CreateCommand&#x60; or
+     * &#x60;ExerciseCommand&#x60;. Fireblocks does not interpret the template arguments and applies
+     * no DTCC or Tradeweb defaults. - Send &#x60;Numeric&#x60; and &#x60;Int64&#x60; values as JSON
+     * strings. A JSON number is read as a floating-point number, so a decimal can be rounded
+     * without any error. A number that is not finite, or an integer above 9007199254740991, is a
+     * 400. - &#x60;actAs&#x60; is optional. When present it must be exactly the Canton party of the
+     * vault account that signs. &#x60;readAs&#x60; may be absent, empty, or only that party.
+     * Anything else is a 400, and no transaction is created. - Fireblocks sets &#x60;userId&#x60;,
+     * &#x60;synchronizerId&#x60;, &#x60;submissionId&#x60; and the deduplication period; sending
+     * any of them is a 400. &#x60;minLedgerTimeAbs&#x60; and &#x60;minLedgerTimeRel&#x60; are
+     * passed on. - &#x60;workflowId&#x60; is not supported. A non-empty &#x60;workflowId&#x60; is a
+     * 400 with \&quot;workflowId is not supported for generic Canton calls: they are externally
+     * signed, and the Canton Ledger API has no workflow id for externally signed commands\&quot;.
+     * Absent, &#x60;null&#x60; or &#x60;\&quot;\&quot;&#x60; means not set. Other
+     * &#x60;JsCommands&#x60; fields that Fireblocks does not use, such as
+     * &#x60;transactionFormat&#x60;, are accepted and not sent to the ledger. - Fields next to
+     * &#x60;payload&#x60; at the top level of the request body are dropped. -
+     * &#x60;Idempotency-Key&#x60; is not an exactly-once guarantee. If you send no
+     * &#x60;commandId&#x60;, Fireblocks makes a new one for every call, so a retry is a second
+     * transaction. If you send the same &#x60;commandId&#x60; again, the ledger refuses the repeat
+     * for its configured maximum deduplication window. That window is set on the ledger and is
+     * usually much longer than a few seconds. Use a new &#x60;commandId&#x60; and a new key for
+     * each new call. - &#x60;201&#x60; means the call was accepted for approval and signing, not
+     * that it is on the ledger.
      */
     @Test
     public void createCantonCallTest() {

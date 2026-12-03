@@ -21,7 +21,7 @@ import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
-import com.fireblocks.sdk.model.CreateAddressesReportRequest;
+import com.fireblocks.sdk.model.CreateReportRequest;
 import com.fireblocks.sdk.model.CreateReportResponse;
 import com.fireblocks.sdk.model.ReportJobResponse;
 import com.fireblocks.sdk.model.ReportListResponse;
@@ -111,7 +111,7 @@ public class ReportsApi {
      * &#x60;status&#x60; is &#x60;COMPLETED&#x60;, the poll response includes a fresh pre-signed
      * download URL in &#x60;links.downloadUrl&#x60;. Endpoint Permission: Viewer and above.
      *
-     * @param body (required)
+     * @param createReportRequest (required)
      * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
      *     times with the same idempotency key, the server will return the same response as the
      *     first request. The idempotency key is valid for 24 hours. (optional)
@@ -119,10 +119,10 @@ public class ReportsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateReportResponse>> createReport(
-            CreateAddressesReportRequest body, String idempotencyKey) {
+            CreateReportRequest createReportRequest, String idempotencyKey) {
         try {
             HttpRequest.Builder localVarRequestBuilder =
-                    createReportRequestBuilder(body, idempotencyKey);
+                    createReportRequestBuilder(createReportRequest, idempotencyKey);
             return memberVarHttpClient
                     .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
                     .thenComposeAsync(
@@ -173,8 +173,9 @@ public class ReportsApi {
     }
 
     private HttpRequest.Builder createReportRequestBuilder(
-            CreateAddressesReportRequest body, String idempotencyKey) throws ApiException {
-        ValidationUtils.assertParamExists("createReport", "body", body);
+            CreateReportRequest createReportRequest, String idempotencyKey) throws ApiException {
+        ValidationUtils.assertParamExists(
+                "createReport", "createReportRequest", createReportRequest);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -189,7 +190,7 @@ public class ReportsApi {
         localVarRequestBuilder.header("Accept", "application/json");
 
         try {
-            byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(body);
+            byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(createReportRequest);
             localVarRequestBuilder.method(
                     "POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
         } catch (IOException e) {

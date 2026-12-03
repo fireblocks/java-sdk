@@ -170,7 +170,8 @@ public class UpdateWebhookRequest {
      * &#x60;/v1/webhooks_settings/mtls&#x60;. Several webhooks may share one configuration, so
      * replacing its certificate covers all of them at once. Send &#x60;null&#x60; to stop using
      * mTLS for this webhook. Requires advanced webhook controls to be enabled for the workspace
-     * (&#x60;403&#x60; otherwise), except to detach.
+     * (&#x60;403&#x60; otherwise), except to detach. An unknown id, or one belonging to another
+     * workspace, is a &#x60;404&#x60;.
      *
      * @return webhookMtlsId
      */
@@ -199,7 +200,8 @@ public class UpdateWebhookRequest {
      * OAuth for this webhook. When the webhook has OAuth credentials, Fireblocks sends its own
      * &#x60;Authorization&#x60; header (the bearer token), and a custom &#x60;Authorization&#x60;
      * header from the attached set is not sent. Requires advanced webhook controls to be enabled
-     * for the workspace (&#x60;403&#x60; otherwise), except to detach.
+     * for the workspace (&#x60;403&#x60; otherwise), except to detach. An unknown id, or one
+     * belonging to another workspace, is a &#x60;404&#x60;.
      *
      * @return webhookOauthId
      */

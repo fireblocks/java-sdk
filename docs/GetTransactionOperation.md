@@ -31,5 +31,7 @@
 
 * `SOROBAN_CALL` (value: `"SOROBAN_CALL"`)
 
+* `CANTON_CALL` (value: `"CANTON_CALL"`)
+
 
 

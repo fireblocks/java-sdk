@@ -351,8 +351,9 @@ public class WebhooksV2Api {
      * certificate was issued for is derived from the certificate, so it is never named by the
      * caller. Re-uploading a certificate already stored returns the existing id rather than
      * creating a second configuration, so several webhooks and OAuth credentials can share one
-     * certificate. A certificate that was not issued for a private key this workspace holds is
-     * rejected with a &#x60;400&#x60;. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
+     * certificate. The certificate is rejected with a &#x60;400&#x60; when it is not valid PEM, is
+     * expired or not yet valid, uses an unsupported signature algorithm, or was not issued for a
+     * private key this workspace holds. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
      *
      * @param createWebhookMtlsConfigRequest (required)
      * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
@@ -2875,18 +2876,13 @@ public class WebhooksV2Api {
      * so the next delivery fetches a new one. With the successor&#39;s &#x60;kid&#x60;, deletes the
      * successor and generates a new one; signing is unchanged. With the &#x60;kid&#x60; of a key
      * rotated out by &#x60;rotate_key&#x60; and still published, deletes that key, and a cached
-     * access token is discarded as well. Keys left behind by a &#x60;signingAlg&#x60; change drop
-     * out of the published set after 5 minutes but are kept for 30 days, and can be revoked by
-     * &#x60;kid&#x60; until then. Credentials using &#x60;private_key_jwt&#x60; always keep a key
-     * to sign with. On credentials that no longer use &#x60;private_key_jwt&#x60;, whose keys stay
-     * published for 30 days after the switch, a &#x60;kid&#x60; is required: that key is deleted
-     * and nothing is generated. The last key they hold can be revoked too, leaving an empty set.
-     * Returns the &#x60;kid&#x60; of the key revoked, which without a &#x60;kid&#x60; in the
-     * request is the key Fireblocks was signing with. The public keys are at the
-     * &#x60;jwksUri&#x60; of the credentials: fetch them again, or register the new successor with
-     * your authorization server. Use &#x60;rotate_key&#x60; for a routine rotation, which keeps the
-     * replaced key published for 30 days. **Endpoint Permissions:** Owner, Admin, Non-Signing
-     * Admin.
+     * access token is discarded as well. Credentials using &#x60;private_key_jwt&#x60; always keep
+     * a key to sign with. Returns the &#x60;kid&#x60; of the key revoked, which without a
+     * &#x60;kid&#x60; in the request is the key Fireblocks was signing with. The public keys are at
+     * the &#x60;jwksUri&#x60; of the credentials: fetch them again, or register the new successor
+     * with your authorization server. Use &#x60;rotate_key&#x60; for a routine rotation, which
+     * keeps the replaced key published for 30 days. **Endpoint Permissions:** Owner, Admin,
+     * Non-Signing Admin.
      *
      * @param webhookOauthId The unique identifier of the OAuth credentials (required)
      * @param revokeWebhookOauthKeyRequest (optional)
@@ -3314,8 +3310,9 @@ public class WebhooksV2Api {
      * request with neither field is rejected with a &#x60;400&#x60;. Replacing
      * &#x60;signedCert&#x60; switches every webhook and OAuth credentials set using this
      * configuration over to the new certificate in one write, and the private key it was issued for
-     * is re-derived from the certificate. A replacement that was not issued for a private key this
-     * workspace holds is rejected with a &#x60;400&#x60;. Sending &#x60;name: null&#x60; removes
+     * is re-derived from the certificate. A replacement is rejected with a &#x60;400&#x60; when it
+     * is not valid PEM, is expired or not yet valid, uses an unsupported signature algorithm, or
+     * was not issued for a private key this workspace holds. Sending &#x60;name: null&#x60; removes
      * the label. **Endpoint Permissions:** Owner, Admin, Non-Signing Admin.
      *
      * @param updateWebhookMtlsConfigRequest (required)

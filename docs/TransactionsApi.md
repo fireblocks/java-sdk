@@ -16,6 +16,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**setConfirmationThresholdByTransactionHash**](TransactionsApi.md#setConfirmationThresholdByTransactionHash) | **POST** /txHash/{txHash}/set_confirmation_threshold | Set confirmation threshold by transaction hash |
 | [**setTransactionConfirmationThreshold**](TransactionsApi.md#setTransactionConfirmationThreshold) | **POST** /transactions/{txId}/set_confirmation_threshold | Set confirmation threshold by Fireblocks Transaction ID |
 | [**unfreezeTransaction**](TransactionsApi.md#unfreezeTransaction) | **POST** /transactions/{txId}/unfreeze | Unfreeze a transaction |
+| [**utxoBoostTransaction**](TransactionsApi.md#utxoBoostTransaction) | **POST** /transactions/{txId}/utxo/boost | Boost a stuck UTXO transaction |
 | [**validateAddress**](TransactionsApi.md#validateAddress) | **GET** /transactions/validate_address/{assetId}/{address} | Validate destination address |
 
 
@@ -1003,6 +1004,88 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Unfreeze response |  * X-Request-ID -  <br>  |
+
+
+## utxoBoostTransaction
+
+> CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> utxoBoostTransaction utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey)
+
+Boost a stuck UTXO transaction
+
+Accelerates a stuck UTXO transaction using CPFP (Child-Pays-For-Parent): a second, small transaction is created that spends the original&#39;s change output and carries a fee large enough to pull the original into a block alongside it. The original transaction is left untouched - same hash, same recipients - so recipients who have already seen it are unaffected. Supported for BTC, LTC and BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires the transaction to have left an unconfirmed change output to spend. If it did not, the boost is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.TransactionsApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        String txId = "txId_example"; // String | The ID of the transaction to boost
+        UtxoBoostTransactionRequest utxoBoostTransactionRequest = new UtxoBoostTransactionRequest(); // UtxoBoostTransactionRequest | 
+        String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+        try {
+            CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> response = fireblocks.transactions().utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling TransactionsApi#utxoBoostTransaction");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **txId** | **String**| The ID of the transaction to boost | |
+| **utxoBoostTransactionRequest** | [**UtxoBoostTransactionRequest**](UtxoBoostTransactionRequest.md)|  | [optional] |
+| **idempotencyKey** | **String**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**UtxoBoostTransactionResponse**](UtxoBoostTransactionResponse.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Operation completed successfully |  * X-Request-ID -  <br>  |
+| **400** | The boost was refused (boostStatus says why, with the figures needed to retry), or the request was malformed (a message, with no boostStatus). |  * X-Request-ID -  <br>  |
+| **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
 ## validateAddress

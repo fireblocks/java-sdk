@@ -174,8 +174,8 @@ public class VaultsApiTest {
      * Create omnibus deposit addresses
      *
      * <p>Creates a batch of deposit addresses for the omnibus account of the given vault account,
-     * protocol and asset. **Note:** This endpoint is currently in beta and might be subject to
-     * changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     * protocol and asset. **Note:** This endpoint is currently in early availability and might be
+     * subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
      */
     @Test
     public void createOmnibusAddressesTest() {
@@ -378,8 +378,8 @@ public class VaultsApiTest {
      *
      * <p>Returns a page of the deposit addresses of the omnibus account of the given vault account,
      * protocol and asset, ordered by index, highest first. **Note:** This endpoint is currently in
-     * beta and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer,
-     * Approver, Editor, Viewer.
+     * early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing
+     * Admin, Signer, Approver, Editor, Viewer.
      */
     @Test
     public void getOmnibusAddressesTest() {

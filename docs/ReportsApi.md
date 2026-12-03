@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createReport
 
-> CompletableFuture<ApiResponse<CreateReportResponse>> createReport createReport(body, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateReportResponse>> createReport createReport(createReportRequest, idempotencyKey)
 
 Create a report
 
@@ -41,10 +41,10 @@ public class Example {
             .secretKey("my-secret-key");
         Fireblocks fireblocks = new Fireblocks(configurationOptions);
 
-        CreateAddressesReportRequest body = new CreateAddressesReportRequest(); // CreateAddressesReportRequest | 
+        CreateReportRequest createReportRequest = new CreateReportRequest(); // CreateReportRequest | 
         String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
         try {
-            CompletableFuture<ApiResponse<CreateReportResponse>> response = fireblocks.reports().createReport(body, idempotencyKey);
+            CompletableFuture<ApiResponse<CreateReportResponse>> response = fireblocks.reports().createReport(createReportRequest, idempotencyKey);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
@@ -65,7 +65,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **body** | **CreateAddressesReportRequest**|  | |
+| **createReportRequest** | [**CreateReportRequest**](CreateReportRequest.md)|  | |
 | **idempotencyKey** | **String**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] |
 
 ### Return type

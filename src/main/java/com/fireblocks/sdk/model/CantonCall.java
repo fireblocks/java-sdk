@@ -324,6 +324,49 @@ public class CantonCall extends AbstractOpenApiSchema {
                         e);
             }
 
+            // deserialize CantonCallGeneric
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (CantonCallGeneric.class.equals(Integer.class)
+                        || CantonCallGeneric.class.equals(Long.class)
+                        || CantonCallGeneric.class.equals(Float.class)
+                        || CantonCallGeneric.class.equals(Double.class)
+                        || CantonCallGeneric.class.equals(Boolean.class)
+                        || CantonCallGeneric.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((CantonCallGeneric.class.equals(Integer.class)
+                                                || CantonCallGeneric.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((CantonCallGeneric.class.equals(Float.class)
+                                                || CantonCallGeneric.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (CantonCallGeneric.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (CantonCallGeneric.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            tree.traverse(jp.getCodec()).readValueAs(CantonCallGeneric.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'CantonCallGeneric'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'CantonCallGeneric'", e);
+            }
+
             // deserialize CantonCallParticipantOnboarding
             try {
                 boolean attemptParsing = true;
@@ -426,6 +469,11 @@ public class CantonCall extends AbstractOpenApiSchema {
         setActualInstance(o);
     }
 
+    public CantonCall(CantonCallGeneric o) {
+        super("oneOf", Boolean.FALSE);
+        setActualInstance(o);
+    }
+
     public CantonCall(CantonCallParticipantOnboarding o) {
         super("oneOf", Boolean.FALSE);
         setActualInstance(o);
@@ -437,6 +485,7 @@ public class CantonCall extends AbstractOpenApiSchema {
         schemas.put("CantonCallEndInvestorInvite", CantonCallEndInvestorInvite.class);
         schemas.put("CantonCallEndInvestorInviteCancel", CantonCallEndInvestorInviteCancel.class);
         schemas.put("CantonCallEndInvestorOffboard", CantonCallEndInvestorOffboard.class);
+        schemas.put("CantonCallGeneric", CantonCallGeneric.class);
         schemas.put("CantonCallParticipantOnboarding", CantonCallParticipantOnboarding.class);
         JSON.registerDescendants(CantonCall.class, Collections.unmodifiableMap(schemas));
         // Initialize and register the discriminator mappings.
@@ -447,11 +496,13 @@ public class CantonCall extends AbstractOpenApiSchema {
         mappings.put("DTCC_END_INVESTOR_INVITE_CANCEL", CantonCallEndInvestorInviteCancel.class);
         mappings.put("DTCC_END_INVESTOR_OFFBOARD", CantonCallEndInvestorOffboard.class);
         mappings.put("DTCC_PARTICIPANT_ONBOARDING", CantonCallParticipantOnboarding.class);
+        mappings.put("GENERIC_CANTON_CALL", CantonCallGeneric.class);
         mappings.put("CantonCallAllowListAdd", CantonCallAllowListAdd.class);
         mappings.put("CantonCallAllowListRemove", CantonCallAllowListRemove.class);
         mappings.put("CantonCallEndInvestorInvite", CantonCallEndInvestorInvite.class);
         mappings.put("CantonCallEndInvestorInviteCancel", CantonCallEndInvestorInviteCancel.class);
         mappings.put("CantonCallEndInvestorOffboard", CantonCallEndInvestorOffboard.class);
+        mappings.put("CantonCallGeneric", CantonCallGeneric.class);
         mappings.put("CantonCallParticipantOnboarding", CantonCallParticipantOnboarding.class);
         mappings.put("CantonCall", CantonCall.class);
         JSON.registerDiscriminator(CantonCall.class, "type", mappings);
@@ -466,7 +517,7 @@ public class CantonCall extends AbstractOpenApiSchema {
      * Set the instance that matches the oneOf child schema, check the instance parameter is valid
      * against the oneOf child schemas: CantonCallAllowListAdd, CantonCallAllowListRemove,
      * CantonCallEndInvestorInvite, CantonCallEndInvestorInviteCancel,
-     * CantonCallEndInvestorOffboard, CantonCallParticipantOnboarding
+     * CantonCallEndInvestorOffboard, CantonCallGeneric, CantonCallParticipantOnboarding
      *
      * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be
      * a composed schema (allOf, anyOf, oneOf).
@@ -501,6 +552,11 @@ public class CantonCall extends AbstractOpenApiSchema {
             return;
         }
 
+        if (JSON.isInstanceOf(CantonCallGeneric.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         if (JSON.isInstanceOf(
                 CantonCallParticipantOnboarding.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
@@ -510,17 +566,18 @@ public class CantonCall extends AbstractOpenApiSchema {
         throw new RuntimeException(
                 "Invalid instance type. Must be CantonCallAllowListAdd, CantonCallAllowListRemove,"
                         + " CantonCallEndInvestorInvite, CantonCallEndInvestorInviteCancel,"
-                        + " CantonCallEndInvestorOffboard, CantonCallParticipantOnboarding");
+                        + " CantonCallEndInvestorOffboard, CantonCallGeneric,"
+                        + " CantonCallParticipantOnboarding");
     }
 
     /**
      * Get the actual instance, which can be the following: CantonCallAllowListAdd,
      * CantonCallAllowListRemove, CantonCallEndInvestorInvite, CantonCallEndInvestorInviteCancel,
-     * CantonCallEndInvestorOffboard, CantonCallParticipantOnboarding
+     * CantonCallEndInvestorOffboard, CantonCallGeneric, CantonCallParticipantOnboarding
      *
      * @return The actual instance (CantonCallAllowListAdd, CantonCallAllowListRemove,
      *     CantonCallEndInvestorInvite, CantonCallEndInvestorInviteCancel,
-     *     CantonCallEndInvestorOffboard, CantonCallParticipantOnboarding)
+     *     CantonCallEndInvestorOffboard, CantonCallGeneric, CantonCallParticipantOnboarding)
      */
     @Override
     public Object getActualInstance() {
@@ -582,6 +639,17 @@ public class CantonCall extends AbstractOpenApiSchema {
     public CantonCallEndInvestorOffboard getCantonCallEndInvestorOffboard()
             throws ClassCastException {
         return (CantonCallEndInvestorOffboard) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CantonCallGeneric`. If the actual instance is not
+     * `CantonCallGeneric`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CantonCallGeneric`
+     * @throws ClassCastException if the instance is not `CantonCallGeneric`
+     */
+    public CantonCallGeneric getCantonCallGeneric() throws ClassCastException {
+        return (CantonCallGeneric) super.getActualInstance();
     }
 
     /**
@@ -673,6 +741,14 @@ public class CantonCall extends AbstractOpenApiSchema {
                 joiner.add(
                         ((CantonCallAllowListRemove) getActualInstance())
                                 .toUrlQueryString(prefix + "one_of_5" + suffix));
+            }
+            return joiner.toString();
+        }
+        if (getActualInstance() instanceof CantonCallGeneric) {
+            if (getActualInstance() != null) {
+                joiner.add(
+                        ((CantonCallGeneric) getActualInstance())
+                                .toUrlQueryString(prefix + "one_of_6" + suffix));
             }
             return joiner.toString();
         }

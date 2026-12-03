@@ -269,9 +269,10 @@ public class CreateWebhookOauthRequest {
      * their own identifier instead. A value may be any JSON type except &#x60;null&#x60; —
      * &#x60;null&#x60; is reserved for deleting a claim on update. &#x60;iss&#x60;,
      * &#x60;sub&#x60;, &#x60;jti&#x60;, &#x60;iat&#x60; and &#x60;exp&#x60; are set by Fireblocks
-     * and cannot be overridden. Names are case-sensitive. The whole object must be under 16 KB.
-     * Values are write-only; responses return only the claim names. On update this merges claim by
-     * claim rather than replacing — see &#x60;WebhookOauthCustomJwtClaimsUpdate&#x60;.
+     * and cannot be overridden. Names are case-sensitive. At most 10 entries, each name 1–128
+     * characters, and the whole object under 16 KB. Values are write-only; responses return only
+     * the claim names. On update this merges claim by claim rather than replacing — see
+     * &#x60;WebhookOauthCustomJwtClaimsUpdate&#x60;.
      *
      * @return customJwtClaims
      */
@@ -310,9 +311,10 @@ public class CreateWebhookOauthRequest {
      * must be strings, because the token request body is form-encoded rather than JSON. An empty
      * string is allowed. &#x60;grant_type&#x60;, &#x60;client_id&#x60;, &#x60;client_secret&#x60;,
      * &#x60;client_assertion&#x60; and &#x60;client_assertion_type&#x60; are set by Fireblocks and
-     * cannot be overridden. Names are case-sensitive. The whole object must be under 16 KB. Values
-     * are write-only; responses return only the parameter names. On update this merges key by key
-     * rather than replacing — see &#x60;WebhookOauthCustomBodyParamsUpdate&#x60;.
+     * cannot be overridden. Names are case-sensitive. At most 10 entries, each name 1–128
+     * characters, and the whole object under 16 KB. Values are write-only; responses return only
+     * the parameter names. On update this merges key by key rather than replacing — see
+     * &#x60;WebhookOauthCustomBodyParamsUpdate&#x60;.
      *
      * @return customBodyParams
      */
@@ -345,14 +347,14 @@ public class CreateWebhookOauthRequest {
      * element (&#x60;Cookie&#x60; and &#x60;Authorization&#x60; accept only a string), the reserved
      * header names — the same as for a webhook delivery, including &#x60;Host&#x60;,
      * &#x60;Content-Type&#x60; and &#x60;Content-Length&#x60; — are set by Fireblocks and cannot be
-     * overridden, and &#x60;Authorization&#x60; is sent with &#x60;client_secret_post&#x60; or
-     * &#x60;client_secret_jwt&#x60;, which send the credentials in the body — useful when your
-     * token endpoint sits behind a gateway — but is not sent with &#x60;client_secret_basic&#x60;,
-     * where Fireblocks sends its own &#x60;Authorization&#x60; header with the credentials.
-     * Replaces the inline &#x60;customHeaders&#x60; field, which is now refused with a
-     * &#x60;400&#x60;, so use &#x60;webhookCustomHeadersId&#x60;. Omit, or send &#x60;null&#x60;,
-     * for a token request with no extra headers. An unknown id, or one belonging to another
-     * workspace, is a &#x60;404&#x60;.
+     * overridden, and &#x60;Authorization&#x60; is sent with &#x60;client_secret_post&#x60;,
+     * &#x60;client_secret_jwt&#x60; or &#x60;private_key_jwt&#x60;, which send the credentials in
+     * the body — useful when your token endpoint sits behind a gateway — but is not sent with
+     * &#x60;client_secret_basic&#x60;, where Fireblocks sends its own &#x60;Authorization&#x60;
+     * header with the credentials. Replaces the inline &#x60;customHeaders&#x60; field, which is
+     * now refused with a &#x60;400&#x60;, so use &#x60;webhookCustomHeadersId&#x60;. Omit, or send
+     * &#x60;null&#x60;, for a token request with no extra headers. An unknown id, or one belonging
+     * to another workspace, is a &#x60;404&#x60;.
      *
      * @return webhookCustomHeadersId
      */
