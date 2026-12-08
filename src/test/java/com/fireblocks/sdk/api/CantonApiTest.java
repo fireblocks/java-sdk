@@ -14,6 +14,8 @@ package com.fireblocks.sdk.api;
 
 
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.model.ActiveContractsRequest;
+import com.fireblocks.sdk.model.ActiveContractsResponse;
 import com.fireblocks.sdk.model.CallAccepted;
 import com.fireblocks.sdk.model.CantonCall;
 import com.fireblocks.sdk.model.OfferResponse;
@@ -65,6 +67,32 @@ public class CantonApiTest {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CallAccepted>> response =
                 api.createCantonCall(cantonCall, idempotencyKey);
+    }
+
+    /**
+     * Get active Canton contracts
+     *
+     * <p>Reads the active contracts of a vault account&#39;s Canton wallet. The body mirrors
+     * Canton&#39;s &#x60;POST /v2/state/active-contracts&#x60; &#x60;eventFormat&#x60;, see
+     * https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts
+     * - &#x60;filtersByParty&#x60; must hold exactly one key, and it must be the vault
+     * account&#39;s own Canton party. Get it from the vault&#39;s Canton deposit address.
+     * &#x60;filtersForAnyParty&#x60;, &#x60;activeAtOffset&#x60; and paging are not supported. -
+     * &#x60;cumulative&#x60; holds 1 to 20 filters. - Template and interface ids are in
+     * package-name form, &#x60;#package-name:Module:Entity&#x60;. - The read is at the current
+     * ledger end. No ledger offset, &#x60;hasMore&#x60; or page token is returned. - At most 1000
+     * contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000
+     * contracts match, or the matching contracts are larger than about 3 MiB in total, the answer
+     * is 400: narrow the filter. - A filter that names a template or interface id the ledger does
+     * not know is a 400: check the ids. - &#x60;createArgument&#x60; is free-form and depends on
+     * the template.
+     */
+    @Test
+    public void getCantonActiveContractsTest() {
+        ActiveContractsRequest activeContractsRequest = null;
+        String idempotencyKey = null;
+        CompletableFuture<ApiResponse<ActiveContractsResponse>> response =
+                api.getCantonActiveContracts(activeContractsRequest, idempotencyKey);
     }
 
     /**

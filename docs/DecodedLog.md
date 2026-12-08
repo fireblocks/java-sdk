@@ -2,7 +2,7 @@
 
 # DecodedLog
 
-Decoded event log from a blockchain transaction. Note - Additional dynamic properties may be present beyond the required ones.
+Decoded event log from a blockchain transaction, or null when the event could not be decoded. Note - Additional dynamic properties may be present beyond the required ones.
 
 ## Properties
 

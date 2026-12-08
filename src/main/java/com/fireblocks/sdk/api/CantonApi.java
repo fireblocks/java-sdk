@@ -20,6 +20,8 @@ import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.ValidationUtils;
+import com.fireblocks.sdk.model.ActiveContractsRequest;
+import com.fireblocks.sdk.model.ActiveContractsResponse;
 import com.fireblocks.sdk.model.CallAccepted;
 import com.fireblocks.sdk.model.CantonCall;
 import com.fireblocks.sdk.model.OfferResponse;
@@ -205,6 +207,119 @@ public class CantonApi {
 
         try {
             byte[] localVarPostBody = memberVarObjectMapper.writeValueAsBytes(cantonCall);
+            localVarRequestBuilder.method(
+                    "POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+    /**
+     * Get active Canton contracts Reads the active contracts of a vault account&#39;s Canton
+     * wallet. The body mirrors Canton&#39;s &#x60;POST /v2/state/active-contracts&#x60;
+     * &#x60;eventFormat&#x60;, see
+     * https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts
+     * - &#x60;filtersByParty&#x60; must hold exactly one key, and it must be the vault
+     * account&#39;s own Canton party. Get it from the vault&#39;s Canton deposit address.
+     * &#x60;filtersForAnyParty&#x60;, &#x60;activeAtOffset&#x60; and paging are not supported. -
+     * &#x60;cumulative&#x60; holds 1 to 20 filters. - Template and interface ids are in
+     * package-name form, &#x60;#package-name:Module:Entity&#x60;. - The read is at the current
+     * ledger end. No ledger offset, &#x60;hasMore&#x60; or page token is returned. - At most 1000
+     * contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000
+     * contracts match, or the matching contracts are larger than about 3 MiB in total, the answer
+     * is 400: narrow the filter. - A filter that names a template or interface id the ledger does
+     * not know is a 400: check the ids. - &#x60;createArgument&#x60; is free-form and depends on
+     * the template.
+     *
+     * @param activeContractsRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @return CompletableFuture&lt;ApiResponse&lt;ActiveContractsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ActiveContractsResponse>> getCantonActiveContracts(
+            ActiveContractsRequest activeContractsRequest, String idempotencyKey) {
+        try {
+            HttpRequest.Builder localVarRequestBuilder =
+                    getCantonActiveContractsRequestBuilder(activeContractsRequest, idempotencyKey);
+            return memberVarHttpClient
+                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "getCantonActiveContracts",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "getCantonActiveContracts", localVarResponse));
+                                }
+                                try {
+                                    String responseBody = localVarResponse.body();
+                                    return CompletableFuture.completedFuture(
+                                            new ApiResponse<ActiveContractsResponse>(
+                                                    localVarResponse.statusCode(),
+                                                    localVarResponse.headers().map(),
+                                                    responseBody == null || responseBody.isBlank()
+                                                            ? null
+                                                            : memberVarObjectMapper.readValue(
+                                                                    responseBody,
+                                                                    new TypeReference<
+                                                                            ActiveContractsResponse>() {})));
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<ActiveContractsResponse>>
+                                                            failedFuture(
+                                                                    toApiFailure(
+                                                                            localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder getCantonActiveContractsRequestBuilder(
+            ActiveContractsRequest activeContractsRequest, String idempotencyKey)
+            throws ApiException {
+        ValidationUtils.assertParamExists(
+                "getCantonActiveContracts", "activeContractsRequest", activeContractsRequest);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath = "/operations/canton/active_contracts";
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        if (idempotencyKey != null) {
+            localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+        }
+        localVarRequestBuilder.header("Content-Type", "application/json");
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        try {
+            byte[] localVarPostBody =
+                    memberVarObjectMapper.writeValueAsBytes(activeContractsRequest);
             localVarRequestBuilder.method(
                     "POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
         } catch (IOException e) {

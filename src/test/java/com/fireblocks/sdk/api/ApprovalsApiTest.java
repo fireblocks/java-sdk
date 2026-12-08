@@ -101,7 +101,7 @@ public class ApprovalsApiTest {
      * participating approvers and their individual approval state. &#x60;userStatus&#x60; reflects
      * the authenticated user by default. Pass &#x60;userId&#x60; to report it for another user
      * instead. Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security
-     * Admin, Security Auditor.
+     * Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      */
     @Test
     public void getApprovalByIdTest() {
@@ -116,7 +116,8 @@ public class ApprovalsApiTest {
      * List approval keys
      *
      * <p>List the approval public keys registered for the specified API user. Endpoint Permission:
-     * Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+     * Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor,
+     * Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      */
     @Test
     public void getApprovalKeysTest() {
@@ -139,7 +140,7 @@ public class ApprovalsApiTest {
      * include each request&#39;s approval thresholds and counts. The per-approver breakdown is
      * available only when fetching a single request — see &#x60;GET /approvals/{requestId}&#x60;.
      * Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin,
-     * Security Auditor.
+     * Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      */
     @Test
     public void getApprovalsTest() {

@@ -12,6 +12,7 @@
 |**type** | [**TypeEnum**](#TypeEnum) | The type of token |  [optional] |
 |**refId** | **String** | The Fireblocks&#39; reference id |  [optional] |
 |**displayName** | **String** | The token display name. If was not provided, would be taken from the contract template |  [optional] |
+|**baseAssetId** | **String** | The base asset ID of the blockchain the token is on. Omitted for some older links whose base asset ID was never stored. |  [optional] |
 |**tokenMetadata** | [**TokenLinkDtoTokenMetadata**](TokenLinkDtoTokenMetadata.md) |  |  [optional] |
 
 

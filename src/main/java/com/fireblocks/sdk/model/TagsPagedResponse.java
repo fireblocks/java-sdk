@@ -24,7 +24,11 @@ import java.util.Objects;
 import java.util.StringJoiner;
 
 /** TagsPagedResponse */
-@JsonPropertyOrder({TagsPagedResponse.JSON_PROPERTY_DATA, TagsPagedResponse.JSON_PROPERTY_NEXT})
+@JsonPropertyOrder({
+    TagsPagedResponse.JSON_PROPERTY_DATA,
+    TagsPagedResponse.JSON_PROPERTY_NEXT,
+    TagsPagedResponse.JSON_PROPERTY_PREV
+})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
         comments = "Generator version: 7.14.0")
@@ -34,6 +38,9 @@ public class TagsPagedResponse {
 
     public static final String JSON_PROPERTY_NEXT = "next";
     @jakarta.annotation.Nullable private String next;
+
+    public static final String JSON_PROPERTY_PREV = "prev";
+    @jakarta.annotation.Nullable private String prev;
 
     public TagsPagedResponse() {}
 
@@ -99,6 +106,30 @@ public class TagsPagedResponse {
         this.next = next;
     }
 
+    public TagsPagedResponse prev(@jakarta.annotation.Nullable String prev) {
+        this.prev = prev;
+        return this;
+    }
+
+    /**
+     * Cursor to the previous page. Pass it as &#x60;pageCursor&#x60; to get that page. Null on the
+     * first page.
+     *
+     * @return prev
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getPrev() {
+        return prev;
+    }
+
+    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setPrev(@jakarta.annotation.Nullable String prev) {
+        this.prev = prev;
+    }
+
     /** Return true if this TagsPagedResponse object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -110,12 +141,13 @@ public class TagsPagedResponse {
         }
         TagsPagedResponse tagsPagedResponse = (TagsPagedResponse) o;
         return Objects.equals(this.data, tagsPagedResponse.data)
-                && Objects.equals(this.next, tagsPagedResponse.next);
+                && Objects.equals(this.next, tagsPagedResponse.next)
+                && Objects.equals(this.prev, tagsPagedResponse.prev);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(data, next);
+        return Objects.hash(data, next, prev);
     }
 
     @Override
@@ -124,6 +156,7 @@ public class TagsPagedResponse {
         sb.append("class TagsPagedResponse {\n");
         sb.append("    data: ").append(toIndentedString(data)).append("\n");
         sb.append("    next: ").append(toIndentedString(next)).append("\n");
+        sb.append("    prev: ").append(toIndentedString(prev)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -202,6 +235,16 @@ public class TagsPagedResponse {
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getNext()))));
+        }
+
+        // add `prev` to the URL query string
+        if (getPrev() != null) {
+            joiner.add(
+                    String.format(
+                            "%sprev%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getPrev()))));
         }
 
         return joiner.toString();

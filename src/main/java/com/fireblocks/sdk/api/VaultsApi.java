@@ -368,7 +368,8 @@ public class VaultsApi {
     /**
      * Attach or detach tags from vault accounts Attach or detach one or more tags from the
      * requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing
-     * Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
+     * Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor,
+     * Approver.
      *
      * @param vaultAccountsTagAttachmentOperationsRequest (required)
      * @param idempotencyKey A unique identifier for the request. If the request is sent multiple

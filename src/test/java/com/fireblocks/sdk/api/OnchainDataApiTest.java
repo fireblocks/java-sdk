@@ -37,8 +37,12 @@ public class OnchainDataApiTest {
     /**
      * Get the current state of addresses in an access registry
      *
-     * <p>Returns the current state of addresses in the specified access registry. Only addresses
-     * that are currently active (added but not removed) are included.
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/access_registries/{id}/addresses&#x60;
+     * endpoint. To find the token link ID (&#x60;{id}&#x60;) from a base asset ID and contract
+     * address, see [Finding the token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the current state of addresses in the specified access registry. Only addresses that
+     * are currently active (added but not removed) are included.
      */
     @Test
     public void getAccessRegistryCurrentStateTest() {
@@ -56,8 +60,12 @@ public class OnchainDataApiTest {
     /**
      * Summary of access registry state
      *
-     * <p>Returns a summary of the current state of the access registry for the specified
-     * baseAssetId and accessRegistryAddress.
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/access_registries/{id}/summary&#x60;
+     * endpoint. To find the token link ID (&#x60;{id}&#x60;) from a base asset ID and contract
+     * address, see [Finding the token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns a summary of the current state of the access registry for the specified baseAssetId
+     * and accessRegistryAddress.
      */
     @Test
     public void getAccessRegistrySummaryTest() {
@@ -70,8 +78,11 @@ public class OnchainDataApiTest {
     /**
      * List of active roles for a given contract address and base asset ID
      *
-     * <p>Returns a list of currently active roles for the specified baseAssetId and
-     * contractAddress.
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/tokens/{id}/rbac&#x60; endpoint. To find
+     * the token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding
+     * the token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
      */
     @Test
     public void getActiveRolesForContractTest() {
@@ -84,7 +95,12 @@ public class OnchainDataApiTest {
     /**
      * Get historical balance data for a specific account in a contract
      *
-     * <p>Returns the paginated balance history of the specified account in a contract with optional
+     * <p>DEPRECATED - Please use the
+     * &#x60;/tokenization/tokens/{id}/balances/{accountAddress}/history&#x60; endpoint. To find the
+     * token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the
+     * token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the paginated balance history of the specified account in a contract with optional
      * date range and interval filtering.
      */
     @Test
@@ -116,7 +132,11 @@ public class OnchainDataApiTest {
     /**
      * Get summary for the token contract
      *
-     * <p>Returns the total number of unique addresses holding balances and the total supply for the
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/tokens/{id}/summary&#x60; endpoint. To
+     * find the token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see
+     * [Finding the token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the total number of unique addresses holding balances and the total supply for the
      * specified contract.
      */
     @Test
@@ -130,8 +150,12 @@ public class OnchainDataApiTest {
     /**
      * Get historical total supply data for a contract
      *
-     * <p>Returns the paginated total supply history of the specified contract with optional date
-     * range and interval filtering.
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/tokens/{id}/total_supply&#x60; endpoint.
+     * To find the token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see
+     * [Finding the token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the paginated total supply history of the specified contract with optional date range
+     * and interval filtering.
      */
     @Test
     public void getContractTotalSupplyTest() {
@@ -160,8 +184,14 @@ public class OnchainDataApiTest {
     /**
      * Get latest balances for all addresses holding tokens from a contract
      *
-     * <p>Returns the latest balance for each unique address with support for numeric balance
-     * sorting. The &#x60;prev&#x60; cursor is reserved for future support.
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/tokens/{id}/balances&#x60; endpoint. If
+     * you filter by &#x60;accountAddress&#x60;, use the
+     * &#x60;/tokenization/tokens/{id}/balances/{accountAddress}&#x60; endpoint instead. To find the
+     * token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the
+     * token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the latest balance for each unique address with support for numeric balance sorting.
+     * The &#x60;prev&#x60; cursor is reserved for future support.
      */
     @Test
     public void getLatestBalancesForContractTest() {
@@ -186,8 +216,12 @@ public class OnchainDataApiTest {
     /**
      * Fetch onchain transactions for a contract
      *
-     * <p>Returns a paginated list of onchain transactions for the specified contract address and
-     * base asset ID, optionally filtered by date range.
+     * <p>DEPRECATED - Please use the &#x60;/tokenization/tokens/{id}/transactions&#x60; endpoint.
+     * To find the token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see
+     * [Finding the token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns a paginated list of onchain transactions for the specified contract address and base
+     * asset ID, optionally filtered by date range.
      */
     @Test
     public void getOnchainTransactionsTest() {

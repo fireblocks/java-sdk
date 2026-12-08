@@ -29,6 +29,7 @@ import java.util.StringJoiner;
     TokenLinkDto.JSON_PROPERTY_TYPE,
     TokenLinkDto.JSON_PROPERTY_REF_ID,
     TokenLinkDto.JSON_PROPERTY_DISPLAY_NAME,
+    TokenLinkDto.JSON_PROPERTY_BASE_ASSET_ID,
     TokenLinkDto.JSON_PROPERTY_TOKEN_METADATA
 })
 @jakarta.annotation.Generated(
@@ -119,6 +120,9 @@ public class TokenLinkDto {
 
     public static final String JSON_PROPERTY_DISPLAY_NAME = "displayName";
     @jakarta.annotation.Nullable private String displayName;
+
+    public static final String JSON_PROPERTY_BASE_ASSET_ID = "baseAssetId";
+    @jakarta.annotation.Nullable private String baseAssetId;
 
     public static final String JSON_PROPERTY_TOKEN_METADATA = "tokenMetadata";
     @jakarta.annotation.Nullable private TokenLinkDtoTokenMetadata tokenMetadata;
@@ -248,6 +252,30 @@ public class TokenLinkDto {
         this.displayName = displayName;
     }
 
+    public TokenLinkDto baseAssetId(@jakarta.annotation.Nullable String baseAssetId) {
+        this.baseAssetId = baseAssetId;
+        return this;
+    }
+
+    /**
+     * The base asset ID of the blockchain the token is on. Omitted for some older links whose base
+     * asset ID was never stored.
+     *
+     * @return baseAssetId
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getBaseAssetId() {
+        return baseAssetId;
+    }
+
+    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setBaseAssetId(@jakarta.annotation.Nullable String baseAssetId) {
+        this.baseAssetId = baseAssetId;
+    }
+
     public TokenLinkDto tokenMetadata(
             @jakarta.annotation.Nullable TokenLinkDtoTokenMetadata tokenMetadata) {
         this.tokenMetadata = tokenMetadata;
@@ -288,12 +316,13 @@ public class TokenLinkDto {
                 && Objects.equals(this.type, tokenLinkDto.type)
                 && Objects.equals(this.refId, tokenLinkDto.refId)
                 && Objects.equals(this.displayName, tokenLinkDto.displayName)
+                && Objects.equals(this.baseAssetId, tokenLinkDto.baseAssetId)
                 && Objects.equals(this.tokenMetadata, tokenLinkDto.tokenMetadata);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, status, type, refId, displayName, tokenMetadata);
+        return Objects.hash(id, status, type, refId, displayName, baseAssetId, tokenMetadata);
     }
 
     @Override
@@ -305,6 +334,7 @@ public class TokenLinkDto {
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
         sb.append("    refId: ").append(toIndentedString(refId)).append("\n");
         sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
+        sb.append("    baseAssetId: ").append(toIndentedString(baseAssetId)).append("\n");
         sb.append("    tokenMetadata: ").append(toIndentedString(tokenMetadata)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -399,6 +429,16 @@ public class TokenLinkDto {
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getDisplayName()))));
+        }
+
+        // add `baseAssetId` to the URL query string
+        if (getBaseAssetId() != null) {
+            joiner.add(
+                    String.format(
+                            "%sbaseAssetId%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getBaseAssetId()))));
         }
 
         // add `tokenMetadata` to the URL query string

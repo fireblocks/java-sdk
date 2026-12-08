@@ -43,6 +43,7 @@ import com.fireblocks.sdk.model.GetLayerZeroDvnConfigResponse;
 import com.fireblocks.sdk.model.GetLayerZeroPeersResponse;
 import com.fireblocks.sdk.model.GetLinkedCollectionsPaginatedResponse;
 import com.fireblocks.sdk.model.LinkedTokensCount;
+import com.fireblocks.sdk.model.OnchainEventsPagedResponse;
 import com.fireblocks.sdk.model.OnchainTransactionsPagedResponse;
 import com.fireblocks.sdk.model.OnchainTransfersPagedResponse;
 import com.fireblocks.sdk.model.ReissueMultichainTokenRequest;
@@ -1206,21 +1207,89 @@ public class TokenizationApi {
         return localVarRequestBuilder;
     }
     /**
-     * List all linked tokens Return all linked tokens (paginated)
+     * List all linked tokens Return all linked tokens (paginated). ## Finding the token link ID for
+     * a contract The &#x60;/tokenization&#x60; endpoints identify a token by its token link ID
+     * (&#x60;{id}&#x60;). If you only have the base asset ID and contract address used by the
+     * deprecated &#x60;/onchain_data&#x60; endpoints, find the ID as follows: 1. Call this endpoint
+     * with &#x60;baseAssetId&#x60; set to the base asset ID and &#x60;search&#x60; set to the
+     * contract address, for example &#x60;GET
+     * /v1/tokenization/tokens?baseAssetId&#x3D;ETH&amp;search&#x3D;0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66&#x60;.
+     * Keep only items whose &#x60;tokenMetadata.contractAddress&#x60; equals the address, compared
+     * by the blockchain&#39;s address rules: case-insensitively for EVM blockchains, where letter
+     * case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive
+     * addresses, such as Solana. The &#x60;search&#x60; filter itself ignores case, so on those
+     * blockchains it can also return addresses that differ only by case. The address match is
+     * applied to each page after it is fetched, so a page can be empty or partial while more
+     * results remain: keep requesting pages with &#x60;pageCursor&#x60; set to &#x60;next&#x60;
+     * until &#x60;next&#x60; is null. If exactly one item remains, use its &#x60;id&#x60;; the
+     * &#x60;baseAssetId&#x60; filter already confirms its blockchain. 2. If nothing matches, repeat
+     * step 1 without &#x60;baseAssetId&#x60;. Some older links have no stored base asset ID and are
+     * excluded by that filter. Because this search is not limited to one blockchain, the same
+     * contract address can match links on different blockchains. Before using an &#x60;id&#x60;,
+     * confirm that the link is on the original blockchain: - If the link has a
+     * &#x60;baseAssetId&#x60;, use the link only if its &#x60;baseAssetId&#x60; equals the original
+     * base asset ID. If it differs, the link is on another blockchain: discard it. - If the link
+     * has no &#x60;baseAssetId&#x60;, verify the blockchain from its type: -
+     * &#x60;TOKEN_UTILITY&#x60;: call [Return deployed contract
+     * data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)
+     * (&#x60;GET /v1/tokenization/contracts/{assetId}/{contractAddress}&#x60;) with the original
+     * base asset ID and contract address. The link is on the original blockchain only if its
+     * &#x60;refId&#x60; equals the returned &#x60;id&#x60;. This match is exact, because a deployed
+     * contract ID belongs to one blockchain. - &#x60;FUNGIBLE_TOKEN&#x60;: the link is on the
+     * original blockchain only if &#x60;tokenMetadata.blockchain&#x60; equals the original base
+     * asset ID. - &#x60;NON_FUNGIBLE_TOKEN&#x60;: the link is on the original blockchain only if
+     * &#x60;tokenMetadata.blockchainDescriptor&#x60; identifies the original blockchain. Then: - If
+     * exactly one link is confirmed on the original blockchain, use its &#x60;id&#x60;. - If this
+     * search returns no link with the contract address, or every link it returns is confirmed to be
+     * on a different blockchain, go to step 3. - Otherwise the match is ambiguous: some links could
+     * not be confirmed, or more than one was. Do not pick one, because the wrong &#x60;id&#x60;
+     * returns data for a different token. Contact Fireblocks support with the base asset ID and
+     * contract address. 3. If there is still no match, no completed link exists for the contract.
+     * Link it with [Link a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract)
+     * (&#x60;POST /v1/tokenization/tokens/link&#x60;) using &#x60;type&#x60;,
+     * &#x60;baseAssetId&#x60; and &#x60;contractAddress&#x60;; the &#x60;id&#x60; in the response
+     * is the token link ID. If that call returns &#x60;409&#x60;, a completed link already exists
+     * but was not found by the steps above, typically because its blockchain could not be
+     * confirmed. The error body does not include its ID; contact Fireblocks support with the base
+     * asset ID and contract address. This endpoint returns only &#x60;COMPLETED&#x60; links by
+     * default. A token issued through Fireblocks has a &#x60;PENDING&#x60; link until its
+     * deployment completes, and a &#x60;PENDING&#x60; link has no token metadata or contract
+     * address yet, so the searches above cannot match it even with &#x60;status&#x3D;PENDING&#x60;.
+     * Wait for the deployment to complete and the link to become &#x60;COMPLETED&#x60;, then repeat
+     * the lookup. For an access registry, use the access registry address as the contract address.
+     * Its token link ID is the &#x60;{id}&#x60; for the
+     * &#x60;/tokenization/access_registries/{id}&#x60; endpoints.
      *
      * @param pageCursor Page cursor to get the next page (optional)
      * @param pageSize Number of items per page, requesting more then max will return max items
      *     (optional)
      * @param status A comma separated list of statuses to filter. Default is
      *     \&quot;COMPLETED\&quot; (optional)
+     * @param baseAssetId Filter by blockchain base asset ID. Repeat the key to match any of several
+     *     base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;.
+     *     Links created before the base asset ID was stored may be excluded by this filter.
+     *     (optional
+     * @param search Case-insensitive substring search over display name, contract address, and, for
+     *     fungible and non-fungible tokens, name and symbol. Because matching ignores case, results
+     *     can include contract addresses that differ only by case, which are distinct addresses on
+     *     blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all
+     *     terms to match. Contract address matching is applied to each page after it is fetched, so
+     *     a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is
+     *     still set. (optional
      * @return CompletableFuture&lt;ApiResponse&lt;TokensPaginatedResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens(
-            String pageCursor, BigDecimal pageSize, Object status) {
+            String pageCursor,
+            BigDecimal pageSize,
+            Object status,
+            List<String> baseAssetId,
+            List<String> search) {
         try {
             HttpRequest.Builder localVarRequestBuilder =
-                    getLinkedTokensRequestBuilder(pageCursor, pageSize, status);
+                    getLinkedTokensRequestBuilder(
+                            pageCursor, pageSize, status, baseAssetId, search);
             return memberVarHttpClient
                     .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
                     .thenComposeAsync(
@@ -1271,7 +1340,12 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getLinkedTokensRequestBuilder(
-            String pageCursor, BigDecimal pageSize, Object status) throws ApiException {
+            String pageCursor,
+            BigDecimal pageSize,
+            Object status,
+            List<String> baseAssetId,
+            List<String> search)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1286,6 +1360,10 @@ public class TokenizationApi {
         localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
         localVarQueryParameterBaseName = "status";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("status", status));
+        localVarQueryParameterBaseName = "baseAssetId";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "baseAssetId", baseAssetId));
+        localVarQueryParameterBaseName = "search";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "search", search));
 
         if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
             StringJoiner queryJoiner = new StringJoiner("&");
@@ -2022,6 +2100,143 @@ public class TokenizationApi {
                         .replace("{id}", ApiClient.urlEncode(id.toString()));
 
         localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+    /**
+     * Get onchain events for a token Returns a paginated list of onchain events emitted by the
+     * token contract, optionally filtered by date range. When both &#x60;startDate&#x60; and
+     * &#x60;endDate&#x60; are omitted, events from the token&#39;s entire history are returned. If
+     * only one is set, the range is open-ended on the other side. Both bounds are inclusive and
+     * apply to the block timestamp. Events are sorted by &#x60;blockTimestamp&#x60; in descending
+     * order (newest first) by default; set &#x60;order&#x3D;ASC&#x60; for oldest first. Each page
+     * returns up to 100 events; set &#x60;pageSize&#x60; to return fewer.
+     *
+     * @param id The token link id (required)
+     * @param startDate Start date of the time range in ISO 8601 format (optional)
+     * @param endDate End date of the time range in ISO 8601 format (optional)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field for events (optional, default to blockTimestamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @return CompletableFuture&lt;ApiResponse&lt;OnchainEventsPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> getTokenEvents(
+            String id,
+            OffsetDateTime startDate,
+            OffsetDateTime endDate,
+            String pageCursor,
+            Integer pageSize,
+            String sortBy,
+            String order) {
+        try {
+            HttpRequest.Builder localVarRequestBuilder =
+                    getTokenEventsRequestBuilder(
+                            id, startDate, endDate, pageCursor, pageSize, sortBy, order);
+            return memberVarHttpClient
+                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "getTokenEvents",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException("getTokenEvents", localVarResponse));
+                                }
+                                try {
+                                    String responseBody = localVarResponse.body();
+                                    return CompletableFuture.completedFuture(
+                                            new ApiResponse<OnchainEventsPagedResponse>(
+                                                    localVarResponse.statusCode(),
+                                                    localVarResponse.headers().map(),
+                                                    responseBody == null || responseBody.isBlank()
+                                                            ? null
+                                                            : memberVarObjectMapper.readValue(
+                                                                    responseBody,
+                                                                    new TypeReference<
+                                                                            OnchainEventsPagedResponse>() {})));
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<OnchainEventsPagedResponse>>
+                                                            failedFuture(
+                                                                    toApiFailure(
+                                                                            localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder getTokenEventsRequestBuilder(
+            String id,
+            OffsetDateTime startDate,
+            OffsetDateTime endDate,
+            String pageCursor,
+            Integer pageSize,
+            String sortBy,
+            String order)
+            throws ApiException {
+        ValidationUtils.assertParamExistsAndNotEmpty("getTokenEvents", "id", id);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath =
+                "/tokenization/tokens/{id}/events"
+                        .replace("{id}", ApiClient.urlEncode(id.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+        String localVarQueryParameterBaseName;
+        localVarQueryParameterBaseName = "startDate";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("startDate", startDate));
+        localVarQueryParameterBaseName = "endDate";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("endDate", endDate));
+        localVarQueryParameterBaseName = "pageCursor";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("pageCursor", pageCursor));
+        localVarQueryParameterBaseName = "pageSize";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
+        localVarQueryParameterBaseName = "sortBy";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("sortBy", sortBy));
+        localVarQueryParameterBaseName = "order";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("order", order));
+
+        if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+            StringJoiner queryJoiner = new StringJoiner("&");
+            localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+            if (localVarQueryStringJoiner.length() != 0) {
+                queryJoiner.add(localVarQueryStringJoiner.toString());
+            }
+            localVarRequestBuilder.uri(
+                    URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+        } else {
+            localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+        }
 
         localVarRequestBuilder.header("Accept", "application/json");
 

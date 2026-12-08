@@ -426,7 +426,8 @@ public class ApprovalsApi {
      * &#x60;quorumStatusMode&#x3D;FULL&#x60;, which adds the participating approvers and their
      * individual approval state. &#x60;userStatus&#x60; reflects the authenticated user by default.
      * Pass &#x60;userId&#x60; to report it for another user instead. Endpoint Permission: Owner,
-     * Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+     * Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer,
+     * Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      *
      * @param requestId The approval request ID. (required)
      * @param userId Report &#x60;userStatus&#x60; for this user instead of the authenticated user.
@@ -539,7 +540,7 @@ public class ApprovalsApi {
     /**
      * List approval keys List the approval public keys registered for the specified API user.
      * Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin,
-     * Security Auditor.
+     * Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
      *
      * @param userId The ID of the API user whose approval keys to list. (required)
      * @param pageSize Number of results per page. Maximum 15. Defaults to 10. (optional, default to
@@ -654,7 +655,8 @@ public class ApprovalsApi {
      * &#x60;quorumStatusMode&#x3D;SUMMARY&#x60; to include each request&#39;s approval thresholds
      * and counts. The per-approver breakdown is available only when fetching a single request — see
      * &#x60;GET /approvals/{requestId}&#x60;. Endpoint Permission: Owner, Admin, Non-Signing Admin,
-     * Approver, Signer, Security Admin, Security Auditor.
+     * Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW
+     * Admin, Collaterals Signer.
      *
      * @param includeUserApproved When true, also include requests the authenticated user has
      *     already approved that are still pending overall. Defaults to false (only requests the
@@ -677,8 +679,9 @@ public class ApprovalsApi {
      *     value is rejected with 400; the parameter is case-sensitive. (optional, default to NONE)
      * @param pageSize Number of results per page. Maximum 30. Defaults to 20. (optional, default to
      *     20)
-     * @param pageCursor Cursor returned from the previous response (the &#x60;next&#x60; field) to
-     *     fetch the next page. (optional)
+     * @param pageCursor Cursor from a previous response. Pass the &#x60;next&#x60; value to fetch
+     *     the next page, or the &#x60;prev&#x60; value to fetch the previous page. Omit it for the
+     *     first page. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;ListApprovalsResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */

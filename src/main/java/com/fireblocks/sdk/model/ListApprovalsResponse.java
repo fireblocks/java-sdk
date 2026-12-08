@@ -26,7 +26,8 @@ import java.util.StringJoiner;
 /** ListApprovalsResponse */
 @JsonPropertyOrder({
     ListApprovalsResponse.JSON_PROPERTY_DATA,
-    ListApprovalsResponse.JSON_PROPERTY_NEXT
+    ListApprovalsResponse.JSON_PROPERTY_NEXT,
+    ListApprovalsResponse.JSON_PROPERTY_PREV
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -37,6 +38,9 @@ public class ListApprovalsResponse {
 
     public static final String JSON_PROPERTY_NEXT = "next";
     @jakarta.annotation.Nullable private String next;
+
+    public static final String JSON_PROPERTY_PREV = "prev";
+    @jakarta.annotation.Nullable private String prev;
 
     public ListApprovalsResponse() {}
 
@@ -102,6 +106,30 @@ public class ListApprovalsResponse {
         this.next = next;
     }
 
+    public ListApprovalsResponse prev(@jakarta.annotation.Nullable String prev) {
+        this.prev = prev;
+        return this;
+    }
+
+    /**
+     * Cursor for the previous page of results. Pass it back as the &#x60;pageCursor&#x60; query
+     * param to fetch the previous page. Empty or absent on the first page.
+     *
+     * @return prev
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getPrev() {
+        return prev;
+    }
+
+    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setPrev(@jakarta.annotation.Nullable String prev) {
+        this.prev = prev;
+    }
+
     /** Return true if this ListApprovalsResponse object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -113,12 +141,13 @@ public class ListApprovalsResponse {
         }
         ListApprovalsResponse listApprovalsResponse = (ListApprovalsResponse) o;
         return Objects.equals(this.data, listApprovalsResponse.data)
-                && Objects.equals(this.next, listApprovalsResponse.next);
+                && Objects.equals(this.next, listApprovalsResponse.next)
+                && Objects.equals(this.prev, listApprovalsResponse.prev);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(data, next);
+        return Objects.hash(data, next, prev);
     }
 
     @Override
@@ -127,6 +156,7 @@ public class ListApprovalsResponse {
         sb.append("class ListApprovalsResponse {\n");
         sb.append("    data: ").append(toIndentedString(data)).append("\n");
         sb.append("    next: ").append(toIndentedString(next)).append("\n");
+        sb.append("    prev: ").append(toIndentedString(prev)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -205,6 +235,16 @@ public class ListApprovalsResponse {
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getNext()))));
+        }
+
+        // add `prev` to the URL query string
+        if (getPrev() != null) {
+            joiner.add(
+                    String.format(
+                            "%sprev%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getPrev()))));
         }
 
         return joiner.toString();

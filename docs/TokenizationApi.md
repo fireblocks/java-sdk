@@ -23,6 +23,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**getTokenBalanceHistory**](TokenizationApi.md#getTokenBalanceHistory) | **GET** /tokenization/tokens/{id}/balances/{accountAddress}/history | Get balance history for a specific account |
 | [**getTokenBalances**](TokenizationApi.md#getTokenBalances) | **GET** /tokenization/tokens/{id}/balances | Get latest balances for all holders of a token |
 | [**getTokenContractSummary**](TokenizationApi.md#getTokenContractSummary) | **GET** /tokenization/tokens/{id}/summary | Get onchain summary for a token |
+| [**getTokenEvents**](TokenizationApi.md#getTokenEvents) | **GET** /tokenization/tokens/{id}/events | Get onchain events for a token |
 | [**getTokenRbac**](TokenizationApi.md#getTokenRbac) | **GET** /tokenization/tokens/{id}/rbac | Get active RBAC roles for a token |
 | [**getTokenTotalSupply**](TokenizationApi.md#getTokenTotalSupply) | **GET** /tokenization/tokens/{id}/total_supply | Get historical total supply for a token |
 | [**getTokenTransactions**](TokenizationApi.md#getTokenTransactions) | **GET** /tokenization/tokens/{id}/transactions | Get onchain transactions for a token |
@@ -923,11 +924,11 @@ No authorization required
 
 ## getLinkedTokens
 
-> CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens getLinkedTokens(pageCursor, pageSize, status)
+> CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search)
 
 List all linked tokens
 
-Return all linked tokens (paginated)
+Return all linked tokens (paginated).  ## Finding the token link ID for a contract  The &#x60;/tokenization&#x60; endpoints identify a token by its token link ID (&#x60;{id}&#x60;). If you only have the base asset ID and contract address used by the deprecated &#x60;/onchain_data&#x60; endpoints, find the ID as follows:  1. Call this endpoint with &#x60;baseAssetId&#x60; set to the base asset ID and &#x60;search&#x60; set to the contract address, for example &#x60;GET /v1/tokenization/tokens?baseAssetId&#x3D;ETH&amp;search&#x3D;0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66&#x60;. Keep only items whose &#x60;tokenMetadata.contractAddress&#x60; equals the address, compared by the blockchain&#39;s address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The &#x60;search&#x60; filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with &#x60;pageCursor&#x60; set to &#x60;next&#x60; until &#x60;next&#x60; is null. If exactly one item remains, use its &#x60;id&#x60;; the &#x60;baseAssetId&#x60; filter already confirms its blockchain. 2. If nothing matches, repeat step 1 without &#x60;baseAssetId&#x60;. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an &#x60;id&#x60;, confirm that the link is on the original blockchain:    - If the link has a &#x60;baseAssetId&#x60;, use the link only if its &#x60;baseAssetId&#x60; equals the original      base asset ID. If it differs, the link is on another blockchain: discard it.    - If the link has no &#x60;baseAssetId&#x60;, verify the blockchain from its type:       - &#x60;TOKEN_UTILITY&#x60;: call         [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)         (&#x60;GET /v1/tokenization/contracts/{assetId}/{contractAddress}&#x60;) with the original base         asset ID and contract address. The link is on the original blockchain only if its         &#x60;refId&#x60; equals the returned &#x60;id&#x60;. This match is exact, because a deployed contract ID         belongs to one blockchain.       - &#x60;FUNGIBLE_TOKEN&#x60;: the link is on the original blockchain only if         &#x60;tokenMetadata.blockchain&#x60; equals the original base asset ID.       - &#x60;NON_FUNGIBLE_TOKEN&#x60;: the link is on the original blockchain only if         &#x60;tokenMetadata.blockchainDescriptor&#x60; identifies the original blockchain.     Then:       - If exactly one link is confirmed on the original blockchain, use its &#x60;id&#x60;.       - If this search returns no link with the contract address, or every link it returns is         confirmed to be on a different blockchain, go to step 3.       - Otherwise the match is ambiguous: some links could not be confirmed, or more than one         was. Do not pick one, because the wrong &#x60;id&#x60; returns data for a different token.         Contact Fireblocks support with the base asset ID and contract address.  3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (&#x60;POST /v1/tokenization/tokens/link&#x60;) using &#x60;type&#x60;, &#x60;baseAssetId&#x60; and &#x60;contractAddress&#x60;; the &#x60;id&#x60; in the response is the token link ID. If that call returns &#x60;409&#x60;, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.  This endpoint returns only &#x60;COMPLETED&#x60; links by default. A token issued through Fireblocks has a &#x60;PENDING&#x60; link until its deployment completes, and a &#x60;PENDING&#x60; link has no token metadata or contract address yet, so the searches above cannot match it even with &#x60;status&#x3D;PENDING&#x60;. Wait for the deployment to complete and the link to become &#x60;COMPLETED&#x60;, then repeat the lookup.  For an access registry, use the access registry address as the contract address. Its token link ID is the &#x60;{id}&#x60; for the &#x60;/tokenization/access_registries/{id}&#x60; endpoints.
 
 ### Example
 
@@ -955,8 +956,10 @@ public class Example {
         String pageCursor = "MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="; // String | Page cursor to get the next page
         BigDecimal pageSize = new BigDecimal("10"); // BigDecimal | Number of items per page, requesting more then max will return max items
         Object status = COMPLETED; // Object | A comma separated list of statuses to filter. Default is \"COMPLETED\"
+        List<String> baseAssetId = Arrays.asList(); // List<String> | Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example `baseAssetId=ETH&baseAssetId=MATIC`. Links created before the base asset ID was stored may be excluded by this filter.
+        List<String> search = Arrays.asList(); // List<String> | Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than `pageSize` results while `next` is still set.
         try {
-            CompletableFuture<ApiResponse<TokensPaginatedResponse>> response = fireblocks.tokenization().getLinkedTokens(pageCursor, pageSize, status);
+            CompletableFuture<ApiResponse<TokensPaginatedResponse>> response = fireblocks.tokenization().getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
@@ -980,6 +983,8 @@ public class Example {
 | **pageCursor** | **String**| Page cursor to get the next page | [optional] |
 | **pageSize** | **BigDecimal**| Number of items per page, requesting more then max will return max items | [optional] |
 | **status** | [**Object**](.md)| A comma separated list of statuses to filter. Default is \&quot;COMPLETED\&quot; | [optional] |
+| **baseAssetId** | [**List&lt;String&gt;**](String.md)| Filter by blockchain base asset ID. Repeat the key to match any of several base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;. Links created before the base asset ID was stored may be excluded by this filter. | [optional] |
+| **search** | [**List&lt;String&gt;**](String.md)| Case-insensitive substring search over display name, contract address, and, for fungible and non-fungible tokens, name and symbol. Because matching ignores case, results can include contract addresses that differ only by case, which are distinct addresses on blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all terms to match. Contract address matching is applied to each page after it is fetched, so a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is still set. | [optional] |
 
 ### Return type
 
@@ -1575,6 +1580,96 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
+## getTokenEvents
+
+> CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> getTokenEvents getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order)
+
+Get onchain events for a token
+
+Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.  When both &#x60;startDate&#x60; and &#x60;endDate&#x60; are omitted, events from the token&#39;s entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.  Events are sorted by &#x60;blockTimestamp&#x60; in descending order (newest first) by default; set &#x60;order&#x3D;ASC&#x60; for oldest first. Each page returns up to 100 events; set &#x60;pageSize&#x60; to return fewer.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.TokenizationApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        String id = "fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb"; // String | The token link id
+        OffsetDateTime startDate = OffsetDateTime.parse("2025-01-16T15:45:00Z"); // OffsetDateTime | Start date of the time range in ISO 8601 format
+        OffsetDateTime endDate = OffsetDateTime.parse("2025-01-16T15:45:00Z"); // OffsetDateTime | End date of the time range in ISO 8601 format
+        String pageCursor = "MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="; // String | Page cursor to get the next page
+        Integer pageSize = 10; // Integer | Number of items per page (max 100), requesting more than 100 will return 100 items
+        String sortBy = "blockTimestamp"; // String | Sorting field for events
+        String order = "ASC"; // String | ASC / DESC ordering (default DESC)
+        try {
+            CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> response = fireblocks.tokenization().getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling TokenizationApi#getTokenEvents");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **id** | **String**| The token link id | |
+| **startDate** | **OffsetDateTime**| Start date of the time range in ISO 8601 format | [optional] |
+| **endDate** | **OffsetDateTime**| End date of the time range in ISO 8601 format | [optional] |
+| **pageCursor** | **String**| Page cursor to get the next page | [optional] |
+| **pageSize** | **Integer**| Number of items per page (max 100), requesting more than 100 will return 100 items | [optional] |
+| **sortBy** | **String**| Sorting field for events | [optional] [default to blockTimestamp] [enum: blockTimestamp] |
+| **order** | **String**| ASC / DESC ordering (default DESC) | [optional] [default to DESC] [enum: ASC, DESC] |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**OnchainEventsPagedResponse**](OnchainEventsPagedResponse.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Onchain events fetched successfully |  -  |
+| **404** | Token not found |  -  |
+| **0** | Error Response |  * X-Request-ID -  <br>  |
+
+
 ## getTokenRbac
 
 > CompletableFuture<ApiResponse<ActiveRolesResponse>> getTokenRbac getTokenRbac(id)
@@ -2166,7 +2261,7 @@ No authorization required
 | **200** | Token linked successfully |  -  |
 | **201** |  |  -  |
 | **404** | Could not find the underlying contract to link to |  -  |
-| **409** | Token link for {refId} already exists |  -  |
+| **409** | Token link for {refId} already exists. The response does not include the existing link&#39;s ID; to find it, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens). |  -  |
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 

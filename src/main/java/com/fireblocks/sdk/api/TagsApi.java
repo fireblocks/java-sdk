@@ -427,7 +427,10 @@ public class TagsApi {
     /**
      * Get list of tags Retrieve a paged list of all tags according to filters.
      *
-     * @param pageCursor Page cursor to get the next page. (optional)
+     * @param pageCursor Page cursor to get the next page. Pass the &#x60;next&#x60; value of a page
+     *     to get the page after it, or the &#x60;prev&#x60; value of a page to get the page before
+     *     it, in the same order. A cursor only works with the same filters that returned it.
+     *     (optional)
      * @param pageSize Maximum number of items in the page (optional, default to 100)
      * @param label Label prefix to filter by. (optional)
      * @param tagIds List of tag IDs to filter by. (optional

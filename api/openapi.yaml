@@ -327,7 +327,7 @@ paths:
 
         Set `quorumStatusMode=SUMMARY` to include each request's approval thresholds and counts. The per-approver breakdown is available only when fetching a single request — see `GET /approvals/{requestId}`.
 
-        Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+        Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
       operationId: getApprovals
       parameters:
       - description: "When true, also include requests the authenticated user has\
@@ -394,8 +394,9 @@ paths:
           minimum: 1
           type: integer
         style: form
-      - description: Cursor returned from the previous response (the `next` field)
-          to fetch the next page.
+      - description: "Cursor from a previous response. Pass the `next` value to fetch\
+          \ the next page, or the `prev` value to fetch the previous page. Omit it\
+          \ for the first page."
         explode: true
         in: query
         name: pageCursor
@@ -459,7 +460,7 @@ paths:
 
         `userStatus` reflects the authenticated user by default. Pass `userId` to report it for another user instead.
 
-        Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+        Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
       operationId: getApprovalById
       parameters:
       - description: The approval request ID.
@@ -685,7 +686,7 @@ paths:
       description: |-
         List the approval public keys registered for the specified API user.
 
-        Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor.
+        Endpoint Permission: Owner, Admin, Non-Signing Admin, Approver, Signer, Security Admin, Security Auditor, Editor, Viewer, Auditor, NCW Signer, NCW Admin, Collaterals Signer.
       operationId: getApprovalKeys
       parameters:
       - description: The ID of the API user whose approval keys to list.
@@ -2576,6 +2577,125 @@ paths:
         source: response = fireblocks.blockchains_&_assets.get_supported_assets();
       x-accepts:
       - application/json
+  /operations/canton/active_contracts:
+    post:
+      description: |-
+        Reads the active contracts of a vault account's Canton wallet. The body mirrors Canton's `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts
+
+        - `filtersByParty` must hold exactly one key, and it must be the vault account's own Canton party. Get it from the vault's Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported.
+        - `cumulative` holds 1 to 20 filters.
+        - Template and interface ids are in package-name form, `#package-name:Module:Entity`.
+        - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned.
+        - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter.
+        - A filter that names a template or interface id the ledger does not know is a 400: check the ids.
+        - `createArgument` is free-form and depends on the template.
+      operationId: getCantonActiveContracts
+      parameters:
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActiveContractsRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ActiveContractsResponse"
+          description: The active contracts at the current ledger end.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "The request was rejected. This happens when the body is invalid,\
+            \ the filter names a party other than the vault account's own, a filter\
+            \ names a template or interface id the ledger does not know, more than\
+            \ 1000 contracts match, or the matching contracts are larger than about\
+            \ 3 MiB in total. There is no paging yet: narrow the filter, or check\
+            \ the template and interface ids."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "403":
+          description: Canton is not enabled for this workspace and the response has
+            no body. The upstream Canton call service also answers 403 when generic
+            calls are not enabled for the workspace.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: No Canton wallet for this vault account and blockchainId.
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        "503":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorSchema"
+          description: "The active contracts could not be read right now, because\
+            \ the Canton node or the upstream Canton service is unavailable. Retry\
+            \ later."
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          $ref: "#/components/responses/Error"
+      summary: Get active Canton contracts
+      tags:
+      - Canton
+      x-rate-limit-category: read
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<ActiveContractsResponse>>\
+            \ = fireblocks.canton.getCantonActiveContracts(cantonApiGetCantonActiveContractsRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<ActiveContractsResponse>> response\
+            \ = fireblocks.canton().getCantonActiveContracts(activeContractsRequest,\
+            \ idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.canton.get_canton_active_contracts(active_contracts_request,\
+            \ idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<ActiveContractsResponse>>\
+          \ = fireblocks.canton.getCantonActiveContracts(cantonApiGetCantonActiveContractsRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<ActiveContractsResponse>> response\
+          \ = fireblocks.canton().getCantonActiveContracts(activeContractsRequest,\
+          \ idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.canton.get_canton_active_contracts(active_contracts_request,\
+          \ idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /operations/canton/calls:
     post:
       description: |-
@@ -2835,125 +2955,6 @@ paths:
       - lang: Python
         source: "response = fireblocks.canton.respond_to_canton_offer(offer_response,\
           \ offer_id, idempotency_key);"
-      x-content-type: application/json
-      x-accepts:
-      - application/json
-  /operations/canton/active_contracts:
-    post:
-      description: |-
-        Reads the active contracts of a vault account's Canton wallet. The body mirrors Canton's `POST /v2/state/active-contracts` `eventFormat`, see https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts
-
-        - `filtersByParty` must hold exactly one key, and it must be the vault account's own Canton party. Get it from the vault's Canton deposit address. `filtersForAnyParty`, `activeAtOffset` and paging are not supported.
-        - `cumulative` holds 1 to 20 filters.
-        - Template and interface ids are in package-name form, `#package-name:Module:Entity`.
-        - The read is at the current ledger end. No ledger offset, `hasMore` or page token is returned.
-        - At most 1000 contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000 contracts match, or the matching contracts are larger than about 3 MiB in total, the answer is 400: narrow the filter.
-        - A filter that names a template or interface id the ledger does not know is a 400: check the ids.
-        - `createArgument` is free-form and depends on the template.
-      operationId: getCantonActiveContracts
-      parameters:
-      - description: "A unique identifier for the request. If the request is sent\
-          \ multiple times with the same idempotency key, the server will return the\
-          \ same response as the first request. The idempotency key is valid for 24\
-          \ hours."
-        explode: false
-        in: header
-        name: Idempotency-Key
-        required: false
-        schema:
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/ActiveContractsRequest"
-        required: true
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ActiveContractsResponse"
-          description: The active contracts at the current ledger end.
-          headers:
-            X-Request-ID:
-              $ref: "#/components/headers/X-Request-ID"
-        "400":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorSchema"
-          description: "The request was rejected. This happens when the body is invalid,\
-            \ the filter names a party other than the vault account's own, a filter\
-            \ names a template or interface id the ledger does not know, more than\
-            \ 1000 contracts match, or the matching contracts are larger than about\
-            \ 3 MiB in total. There is no paging yet: narrow the filter, or check\
-            \ the template and interface ids."
-          headers:
-            X-Request-ID:
-              $ref: "#/components/headers/X-Request-ID"
-        "403":
-          description: Canton is not enabled for this workspace and the response has
-            no body. The upstream Canton call service also answers 403 when generic
-            calls are not enabled for the workspace.
-          headers:
-            X-Request-ID:
-              $ref: "#/components/headers/X-Request-ID"
-        "404":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorSchema"
-          description: No Canton wallet for this vault account and blockchainId.
-          headers:
-            X-Request-ID:
-              $ref: "#/components/headers/X-Request-ID"
-        "503":
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ErrorSchema"
-          description: "The active contracts could not be read right now, because\
-            \ the Canton node or the upstream Canton service is unavailable. Retry\
-            \ later."
-          headers:
-            X-Request-ID:
-              $ref: "#/components/headers/X-Request-ID"
-        default:
-          $ref: "#/components/responses/Error"
-      summary: Get active Canton contracts
-      tags:
-      - Canton (Beta)
-      x-rate-limit-category: read
-      x-lifecycle:
-        state: ea
-      x-readme:
-        code-samples:
-        - language: typescript
-          code: "const response: Promise<FireblocksResponse<ActiveContractsResponse>>\
-            \ = fireblocks.cantonBeta.getCantonActiveContracts(cantonBetaApiGetCantonActiveContractsRequest);"
-          name: Fireblocks SDK TypeScript example
-        - language: java
-          code: "CompletableFuture<ApiResponse<ActiveContractsResponse>> response\
-            \ = fireblocks.cantonBeta().getCantonActiveContracts(activeContractsRequest,\
-            \ idempotencyKey);"
-          name: Fireblocks SDK Java example
-        - language: python
-          code: "response = fireblocks.canton_beta.get_canton_active_contracts(active_contracts_request,\
-            \ idempotency_key);"
-          name: Fireblocks SDK Python example
-      x-codeSamples:
-      - lang: TypeScript
-        source: "const response: Promise<FireblocksResponse<ActiveContractsResponse>>\
-          \ = fireblocks.cantonBeta.getCantonActiveContracts(cantonBetaApiGetCantonActiveContractsRequest);"
-      - lang: Java
-        source: "CompletableFuture<ApiResponse<ActiveContractsResponse>> response\
-          \ = fireblocks.cantonBeta().getCantonActiveContracts(activeContractsRequest,\
-          \ idempotencyKey);"
-      - lang: Python
-        source: "response = fireblocks.canton_beta.get_canton_active_contracts(active_contracts_request,\
-          \ idempotency_key);"
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -19500,9 +19501,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/access_registry_address/{accessRegistryAddress}/list:
     get:
-      description: Returns the current state of addresses in the specified access
-        registry. Only addresses that are currently active (added but not removed)
-        are included.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/access_registries/{id}/addresses` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns the current state of addresses in the specified access registry. Only addresses that are currently active (added but not removed) are included.
       operationId: getAccessRegistryCurrentState
       parameters:
       - description: The blockchain base assetId
@@ -19582,7 +19584,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/access_registries/{id}/addresses"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -19613,8 +19619,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/access_registry_address/{accessRegistryAddress}/summary:
     get:
-      description: Returns a summary of the current state of the access registry for
-        the specified baseAssetId and accessRegistryAddress.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/access_registries/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns a summary of the current state of the access registry for the specified baseAssetId and accessRegistryAddress.
       operationId: getAccessRegistrySummary
       parameters:
       - description: The blockchain base assetId
@@ -19649,7 +19657,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/access_registries/{id}/summary"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -19678,8 +19690,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/account_address/{accountAddress}/balance_history:
     get:
-      description: Returns the paginated balance history of the specified account
-        in a contract with optional date range and interval filtering.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/balances/{accountAddress}/history` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns the paginated balance history of the specified account in a contract with optional date range and interval filtering.
       operationId: getContractBalanceHistory
       parameters:
       - description: The blockchain base assetId
@@ -19802,7 +19816,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/tokens/{id}/balances/{accountAddress}/history"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -19837,8 +19855,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/balances:
     get:
-      description: Returns the latest balance for each unique address with support
-        for numeric balance sorting. The `prev` cursor is reserved for future support.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/balances` endpoint. If you filter by `accountAddress`, use the `/tokenization/tokens/{id}/balances/{accountAddress}` endpoint instead. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns the latest balance for each unique address with support for numeric balance sorting. The `prev` cursor is reserved for future support.
       operationId: getLatestBalancesForContract
       parameters:
       - description: The blockchain base assetId
@@ -19927,7 +19947,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/tokens/{id}/balances"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -19959,8 +19983,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/roles:
     get:
-      description: Returns a list of currently active roles for the specified baseAssetId
-        and contractAddress.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/rbac` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns a list of currently active roles for the specified baseAssetId and contractAddress.
       operationId: getActiveRolesForContract
       parameters:
       - description: The blockchain base assetId
@@ -19995,7 +20021,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/tokens/{id}/rbac"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -20024,8 +20054,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/summary:
     get:
-      description: Returns the total number of unique addresses holding balances and
-        the total supply for the specified contract.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/summary` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns the total number of unique addresses holding balances and the total supply for the specified contract.
       operationId: getContractBalancesSummary
       parameters:
       - description: The blockchain base assetId
@@ -20060,7 +20092,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/tokens/{id}/summary"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -20089,8 +20125,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/total_supply:
     get:
-      description: Returns the paginated total supply history of the specified contract
-        with optional date range and interval filtering.
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/total_supply` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns the paginated total supply history of the specified contract with optional date range and interval filtering.
       operationId: getContractTotalSupply
       parameters:
       - description: The blockchain base assetId
@@ -20204,7 +20242,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/tokens/{id}/total_supply"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -20237,8 +20279,10 @@ paths:
       - application/json
   /onchain_data/base_asset_id/{baseAssetId}/contract_address/{contractAddress}/transactions:
     get:
-      description: "Returns a paginated list of onchain transactions for the specified\
-        \ contract address and base asset ID, optionally filtered by date range."
+      deprecated: true
+      description: |-
+        DEPRECATED - Please use the `/tokenization/tokens/{id}/transactions` endpoint. To find the token link ID (`{id}`) from a base asset ID and contract address, see [Finding the token link ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+        Returns a paginated list of onchain transactions for the specified contract address and base asset ID, optionally filtered by date range.
       operationId: getOnchainTransactions
       parameters:
       - description: The blockchain base assetId
@@ -20339,7 +20383,11 @@ paths:
       - Onchain Data
       x-rate-limit-category: read
       x-lifecycle:
-        state: ga
+        state: deprecated
+        deprecated_at: 2026-11-11T00:00:00Z
+        sunset_at: 2027-05-11T00:00:00Z
+        replacement_endpoint: "/v1/tokenization/tokens/{id}/transactions"
+        migration_guide: https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens
       x-readme:
         code-samples:
         - language: typescript
@@ -26098,7 +26146,10 @@ paths:
       description: Retrieve a paged list of all tags according to filters.
       operationId: getTags
       parameters:
-      - description: Page cursor to get the next page.
+      - description: "Page cursor to get the next page. Pass the `next` value of a\
+          \ page to get the page after it, or the `prev` value of a page to get the\
+          \ page before it, in the same order. A cursor only works with the same filters\
+          \ that returned it."
         example: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==
         explode: true
         in: query
@@ -28153,7 +28204,42 @@ paths:
       - application/json
   /tokenization/tokens:
     get:
-      description: Return all linked tokens (paginated)
+      description: |-
+        Return all linked tokens (paginated).
+
+        ## Finding the token link ID for a contract
+
+        The `/tokenization` endpoints identify a token by its token link ID (`{id}`). If you only have the base asset ID and contract address used by the deprecated `/onchain_data` endpoints, find the ID as follows:
+
+        1. Call this endpoint with `baseAssetId` set to the base asset ID and `search` set to the contract address, for example `GET /v1/tokenization/tokens?baseAssetId=ETH&search=0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66`. Keep only items whose `tokenMetadata.contractAddress` equals the address, compared by the blockchain's address rules: case-insensitively for EVM blockchains, where letter case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive addresses, such as Solana. The `search` filter itself ignores case, so on those blockchains it can also return addresses that differ only by case. The address match is applied to each page after it is fetched, so a page can be empty or partial while more results remain: keep requesting pages with `pageCursor` set to `next` until `next` is null. If exactly one item remains, use its `id`; the `baseAssetId` filter already confirms its blockchain.
+        2. If nothing matches, repeat step 1 without `baseAssetId`. Some older links have no stored base asset ID and are excluded by that filter. Because this search is not limited to one blockchain, the same contract address can match links on different blockchains. Before using an `id`, confirm that the link is on the original blockchain:
+           - If the link has a `baseAssetId`, use the link only if its `baseAssetId` equals the original
+             base asset ID. If it differs, the link is on another blockchain: discard it.
+           - If the link has no `baseAssetId`, verify the blockchain from its type:
+              - `TOKEN_UTILITY`: call
+                [Return deployed contract data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)
+                (`GET /v1/tokenization/contracts/{assetId}/{contractAddress}`) with the original base
+                asset ID and contract address. The link is on the original blockchain only if its
+                `refId` equals the returned `id`. This match is exact, because a deployed contract ID
+                belongs to one blockchain.
+              - `FUNGIBLE_TOKEN`: the link is on the original blockchain only if
+                `tokenMetadata.blockchain` equals the original base asset ID.
+              - `NON_FUNGIBLE_TOKEN`: the link is on the original blockchain only if
+                `tokenMetadata.blockchainDescriptor` identifies the original blockchain.
+
+           Then:
+              - If exactly one link is confirmed on the original blockchain, use its `id`.
+              - If this search returns no link with the contract address, or every link it returns is
+                confirmed to be on a different blockchain, go to step 3.
+              - Otherwise the match is ambiguous: some links could not be confirmed, or more than one
+                was. Do not pick one, because the wrong `id` returns data for a different token.
+                Contact Fireblocks support with the base asset ID and contract address.
+
+        3. If there is still no match, no completed link exists for the contract. Link it with [Link a contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract) (`POST /v1/tokenization/tokens/link`) using `type`, `baseAssetId` and `contractAddress`; the `id` in the response is the token link ID. If that call returns `409`, a completed link already exists but was not found by the steps above, typically because its blockchain could not be confirmed. The error body does not include its ID; contact Fireblocks support with the base asset ID and contract address.
+
+        This endpoint returns only `COMPLETED` links by default. A token issued through Fireblocks has a `PENDING` link until its deployment completes, and a `PENDING` link has no token metadata or contract address yet, so the searches above cannot match it even with `status=PENDING`. Wait for the deployment to complete and the link to become `COMPLETED`, then repeat the lookup.
+
+        For an access registry, use the access registry address as the contract address. Its token link ID is the `{id}` for the `/tokenization/access_registries/{id}` endpoints.
       operationId: getLinkedTokens
       parameters:
       - description: Page cursor to get the next page
@@ -28185,6 +28271,38 @@ paths:
         required: false
         schema: {}
         style: form
+      - description: "Filter by blockchain base asset ID. Repeat the key to match\
+          \ any of several base assets, for example `baseAssetId=ETH&baseAssetId=MATIC`.\
+          \ Links created before the base asset ID was stored may be excluded by this\
+          \ filter."
+        example: ETH
+        explode: true
+        in: query
+        name: baseAssetId
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: "Case-insensitive substring search over display name, contract\
+          \ address, and, for fungible and non-fungible tokens, name and symbol. Because\
+          \ matching ignores case, results can include contract addresses that differ\
+          \ only by case, which are distinct addresses on blockchains with case-sensitive\
+          \ addresses, such as Solana. Repeat the key to require all terms to match.\
+          \ Contract address matching is applied to each page after it is fetched,\
+          \ so a page can contain fewer than `pageSize` results while `next` is still\
+          \ set."
+        example: 0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
       responses:
         "200":
           content:
@@ -28214,11 +28332,12 @@ paths:
           name: Fireblocks SDK TypeScript example
         - language: java
           code: "CompletableFuture<ApiResponse<TokensPaginatedResponse>> response\
-            \ = fireblocks.tokenization().getLinkedTokens(pageCursor, pageSize, status);"
+            \ = fireblocks.tokenization().getLinkedTokens(pageCursor, pageSize, status,\
+            \ baseAssetId, search);"
           name: Fireblocks SDK Java example
         - language: python
           code: "response = fireblocks.tokenization.get_linked_tokens(page_cursor,\
-            \ page_size, status);"
+            \ page_size, status, base_asset_id, search);"
           name: Fireblocks SDK Python example
       x-codeSamples:
       - lang: TypeScript
@@ -28226,10 +28345,11 @@ paths:
           \ = fireblocks.tokenization.getLinkedTokens(tokenizationApiGetLinkedTokensRequest);"
       - lang: Java
         source: "CompletableFuture<ApiResponse<TokensPaginatedResponse>> response\
-          \ = fireblocks.tokenization().getLinkedTokens(pageCursor, pageSize, status);"
+          \ = fireblocks.tokenization().getLinkedTokens(pageCursor, pageSize, status,\
+          \ baseAssetId, search);"
       - lang: Python
         source: "response = fireblocks.tokenization.get_linked_tokens(page_cursor,\
-          \ page_size, status);"
+          \ page_size, status, base_asset_id, search);"
       x-accepts:
       - application/json
     post:
@@ -28753,6 +28873,138 @@ paths:
         source: "response = fireblocks.tokenization.get_token_balance_history(id,\
           \ account_address, start_date, end_date, interval, page_cursor, page_size,\
           \ sort_by, order);"
+      x-accepts:
+      - application/json
+  /tokenization/tokens/{id}/events:
+    get:
+      description: |-
+        Returns a paginated list of onchain events emitted by the token contract, optionally filtered by date range.
+
+        When both `startDate` and `endDate` are omitted, events from the token's entire history are returned. If only one is set, the range is open-ended on the other side. Both bounds are inclusive and apply to the block timestamp.
+
+        Events are sorted by `blockTimestamp` in descending order (newest first) by default; set `order=ASC` for oldest first. Each page returns up to 100 events; set `pageSize` to return fewer.
+      operationId: getTokenEvents
+      parameters:
+      - description: The token link id
+        example: fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+        style: simple
+      - description: Start date of the time range in ISO 8601 format
+        example: 2025-01-16T15:45:00Z
+        explode: true
+        in: query
+        name: startDate
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+      - description: End date of the time range in ISO 8601 format
+        example: 2025-01-16T15:45:00Z
+        explode: true
+        in: query
+        name: endDate
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+      - description: Page cursor to get the next page
+        example: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "Number of items per page (max 100), requesting more than 100\
+          \ will return 100 items"
+        example: 10
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          maximum: 100
+          minimum: 1
+          type: integer
+        style: form
+      - description: Sorting field for events
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          default: blockTimestamp
+          enum:
+          - blockTimestamp
+          type: string
+        style: form
+      - description: ASC / DESC ordering (default DESC)
+        explode: true
+        in: query
+        name: order
+        required: false
+        schema:
+          default: DESC
+          enum:
+          - ASC
+          - DESC
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OnchainEventsPagedResponse"
+          description: Onchain events fetched successfully
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotFoundException"
+          description: Token not found
+        default:
+          $ref: "#/components/responses/Error"
+      summary: Get onchain events for a token
+      tags:
+      - Tokenization
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ga
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<OnchainEventsPagedResponse>>\
+            \ = fireblocks.tokenization.getTokenEvents(tokenizationApiGetTokenEventsRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> response\
+            \ = fireblocks.tokenization().getTokenEvents(id, startDate, endDate, pageCursor,\
+            \ pageSize, sortBy, order);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.tokenization.get_token_events(id, start_date,\
+            \ end_date, page_cursor, page_size, sort_by, order);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<OnchainEventsPagedResponse>>\
+          \ = fireblocks.tokenization.getTokenEvents(tokenizationApiGetTokenEventsRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> response\
+          \ = fireblocks.tokenization().getTokenEvents(id, startDate, endDate, pageCursor,\
+          \ pageSize, sortBy, order);"
+      - lang: Python
+        source: "response = fireblocks.tokenization.get_token_events(id, start_date,\
+          \ end_date, page_cursor, page_size, sort_by, order);"
       x-accepts:
       - application/json
   /tokenization/tokens/{id}/rbac:
@@ -29380,7 +29632,9 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/TokenLinkExistsHttpError"
-          description: "Token link for {refId} already exists"
+          description: "Token link for {refId} already exists. The response does not\
+            \ include the existing link's ID; to find it, see [Finding the token link\
+            \ ID for a contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens)."
         default:
           $ref: "#/components/responses/Error"
       summary: Link a contract
@@ -30370,6 +30624,10 @@ paths:
           - Which providers support ETH/USDC: `?baseAsset=ETH&quoteAsset=USDC`. Add `providerId` to check one provider; an empty `data` array means it does not support the pair.
           - All pairs of one account: `?providerId=ACME&accountId=<ACCOUNT_ID>`. Page through large results with `pageSize` and `pageCursor`.
           - Everything you can buy with euro: `?baseAsset=EUR&tradeClass=ON_RAMP`.
+          - Symbol pairs for OTC across all accounts: `?tradeClass=OTC&aggregateBy=PROVIDER&aggregateBy=BASE_ASSET&aggregateBy=QUOTE_ASSET`.
+          - Accounts supporting a symbol pair: `?tradeClass=OTC&baseSymbol=BTC&quoteSymbol=USD`.
+
+        **Aggregation:** `aggregateBy` collapses rows into one entry per distinct pair. On an aggregated field the response value is `~` ("some") when the group spans more than one distinct value, and the real value when it spans exactly one. `~` is output-only and is never a valid filter value.
 
         **Endpoint Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
 
@@ -30415,6 +30673,24 @@ paths:
         schema:
           minLength: 1
           type: string
+        style: form
+      - description: "Filter by base asset display symbol (exact match, case-sensitive).\
+          \ `~` and `*` are not valid filter values."
+        explode: true
+        in: query
+        name: baseSymbol
+        required: false
+        schema:
+          $ref: "#/components/schemas/TradingPairSymbolFilter"
+        style: form
+      - description: "Filter by quote asset display symbol (exact match, case-sensitive).\
+          \ `~` and `*` are not valid filter values."
+        explode: true
+        in: query
+        name: quoteSymbol
+        required: false
+        schema:
+          $ref: "#/components/schemas/TradingPairSymbolFilter"
         style: form
       - description: Filter by base asset transfer rail.
         explode: true
@@ -30506,6 +30782,19 @@ paths:
         schema:
           pattern: ^\d+(\.\d+)?$
           type: string
+        style: form
+      - description: Collapse results into one entry per distinct pair along the given
+          dimensions. Repeat the parameter to combine dimensions. See `TradingPairAggregation`.
+          The returned cursor is bound to the aggregation mode; a cursor used with
+          a different `aggregateBy` is rejected.
+        explode: true
+        in: query
+        name: aggregateBy
+        required: false
+        schema:
+          items:
+            $ref: "#/components/schemas/TradingPairAggregation"
+          type: array
         style: form
       - description: Page size for pagination.
         explode: true
@@ -30601,13 +30890,15 @@ paths:
           name: Fireblocks SDK TypeScript example
         - language: java
           code: "CompletableFuture<ApiResponse<TradingPairsListPage>> response = fireblocks.trading().getTradingPairs(baseAsset,\
-            \ quoteAsset, baseChain, quoteChain, baseRail, quoteRail, side, tradeClass,\
-            \ providerId, accountId, prefunded, min, max, pageSize, pageCursor);"
+            \ quoteAsset, baseChain, quoteChain, baseSymbol, quoteSymbol, baseRail,\
+            \ quoteRail, side, tradeClass, providerId, accountId, prefunded, min,\
+            \ max, aggregateBy, pageSize, pageCursor);"
           name: Fireblocks SDK Java example
         - language: python
           code: "response = fireblocks.trading.get_trading_pairs(base_asset, quote_asset,\
-            \ base_chain, quote_chain, base_rail, quote_rail, side, trade_class, provider_id,\
-            \ account_id, prefunded, min, max, page_size, page_cursor);"
+            \ base_chain, quote_chain, base_symbol, quote_symbol, base_rail, quote_rail,\
+            \ side, trade_class, provider_id, account_id, prefunded, min, max, aggregate_by,\
+            \ page_size, page_cursor);"
           name: Fireblocks SDK Python example
       x-codeSamples:
       - lang: TypeScript
@@ -30615,12 +30906,14 @@ paths:
           \ = fireblocks.trading.getTradingPairs(tradingApiGetTradingPairsRequest);"
       - lang: Java
         source: "CompletableFuture<ApiResponse<TradingPairsListPage>> response = fireblocks.trading().getTradingPairs(baseAsset,\
-          \ quoteAsset, baseChain, quoteChain, baseRail, quoteRail, side, tradeClass,\
-          \ providerId, accountId, prefunded, min, max, pageSize, pageCursor);"
+          \ quoteAsset, baseChain, quoteChain, baseSymbol, quoteSymbol, baseRail,\
+          \ quoteRail, side, tradeClass, providerId, accountId, prefunded, min, max,\
+          \ aggregateBy, pageSize, pageCursor);"
       - lang: Python
         source: "response = fireblocks.trading.get_trading_pairs(base_asset, quote_asset,\
-          \ base_chain, quote_chain, base_rail, quote_rail, side, trade_class, provider_id,\
-          \ account_id, prefunded, min, max, page_size, page_cursor);"
+          \ base_chain, quote_chain, base_symbol, quote_symbol, base_rail, quote_rail,\
+          \ side, trade_class, provider_id, account_id, prefunded, min, max, aggregate_by,\
+          \ page_size, page_cursor);"
       x-accepts:
       - application/json
   /trading/providers:
@@ -39256,7 +39549,7 @@ paths:
     post:
       description: |-
         Attach or detach one or more tags from the requested vault accounts.
-        Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
+        Endpoint Permission: For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor, Approver.
       operationId: attachOrDetachTagsFromVaultAccounts
       parameters:
       - description: "A unique identifier for the request. If the request is sent\
@@ -62402,6 +62695,7 @@ components:
               creator: user-1f2e3d4c
               id: ccr-1f2e3d4c
           userStatus: USER_NOT_APPROVED
+        prev: cursor for the previous page
       properties:
         data:
           description: The approval requests the authenticated user is eligible to
@@ -62425,6 +62719,12 @@ components:
             query param to fetch the next page. Empty or absent when this is the last
             page.
           example: cursor for the next page
+          type: string
+        prev:
+          description: Cursor for the previous page of results. Pass it back as the
+            `pageCursor` query param to fetch the previous page. Empty or absent on
+            the first page.
+          example: cursor for the previous page
           type: string
       required:
       - data
@@ -68400,6 +68700,7 @@ components:
       type: object
     TokenLinkDto:
       example:
+        baseAssetId: ETH_TEST5
         displayName: My Simple ERC20 Token
         id: fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb
         refId: BQ5R_MY_TOKEN
@@ -68449,6 +68750,11 @@ components:
             \ from the contract template"
           example: My Simple ERC20 Token
           type: string
+        baseAssetId:
+          description: The base asset ID of the blockchain the token is on. Omitted
+            for some older links whose base asset ID was never stored.
+          example: ETH_TEST5
+          type: string
         tokenMetadata:
           $ref: "#/components/schemas/TokenLinkDto_tokenMetadata"
       required:
@@ -68459,7 +68765,8 @@ components:
       example:
         next: eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9
         data:
-        - displayName: My Simple ERC20 Token
+        - baseAssetId: ETH_TEST5
+          displayName: My Simple ERC20 Token
           id: fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb
           refId: BQ5R_MY_TOKEN
           type: NON_FUNGIBLE_TOKEN
@@ -68478,7 +68785,8 @@ components:
             testnet: true
             networkProtocol: ETH
           status: COMPLETED
-        - displayName: My Simple ERC20 Token
+        - baseAssetId: ETH_TEST5
+          displayName: My Simple ERC20 Token
           id: fbfbfbfb-fbfb-fbfb-fbfb-fbfbfbfbfbfb
           refId: BQ5R_MY_TOKEN
           type: NON_FUNGIBLE_TOKEN
@@ -69178,14 +69486,10 @@ components:
       - data
       type: object
     DecodedLog:
-      description: Decoded event log from a blockchain transaction. Note - Additional
-        dynamic properties may be present beyond the required ones.
-      example:
-        blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-        address: 0x1234567890123456789012345678901234567890
-        logIndex: "0"
-        blockNumber: "12345678"
-        transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+      description: "Decoded event log from a blockchain transaction, or null when\
+        \ the event could not be decoded. Note - Additional dynamic properties may\
+        \ be present beyond the required ones."
+      nullable: true
       properties:
         address:
           description: Contract address that emitted the log
@@ -69215,29 +69519,6 @@ components:
       - transactionHash
       type: object
     OnchainTransaction:
-      example:
-        blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-        contractAddress: 0x1234567890123456789012345678901234567890
-        transactionIndex: "0"
-        type: "2"
-        toAddress: 0x1234567890123456789012345678901234567890
-        transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
-        baseAssetId: ETH_TEST3
-        gasUsed: "21000"
-        decodedLogs:
-          blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
-          address: 0x1234567890123456789012345678901234567890
-          logIndex: "0"
-          blockNumber: "12345678"
-          transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
-        chainId: 1
-        blockNumber: 12345678
-        cumulativeGasUsed: "21000"
-        blockTimestamp: 2025-01-16T15:45:00Z
-        fromAddress: 0xabcdef1234567890abcdef1234567890abcdef12
-        id: 550e8400-e29b-41d4-a716-446655440000
-        effectiveGasPrice: "20000000000"
-        status: "1"
       properties:
         id:
           description: Unique identifier for the transaction
@@ -69382,6 +69663,172 @@ components:
           description: Total count of items
           example: 150
           type: number
+      required:
+      - data
+      type: object
+    OnchainEvent:
+      properties:
+        id:
+          description: Unique identifier for the event
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
+        transactionHash:
+          description: Hash of the transaction that emitted this event
+          example: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+          type: string
+        contractAddress:
+          description: Address of the contract that emitted the event
+          example: 0x1234567890123456789012345678901234567890
+          type: string
+        chainId:
+          description: Chain ID of the blockchain
+          example: 11155111
+          format: int64
+          type: integer
+        baseAssetId:
+          description: The blockchain base asset identifier
+          example: ETH_TEST5
+          type: string
+        blockNumber:
+          description: Block number containing this event
+          example: 12345678
+          format: int64
+          type: integer
+        logIndex:
+          description: Index of the log within the transaction
+          example: 0
+          format: int32
+          type: integer
+        data:
+          description: Raw (non-indexed) event data
+          example: 0x0000000000000000000000000000000000000000000000000de0b6b3a7640000
+          type: string
+        topics0:
+          description: First topic of the event log (typically the event signature
+            hash)
+          example: 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef
+          nullable: true
+          type: string
+        topics1:
+          description: Second topic of the event log
+          example: 0x000000000000000000000000abcdef1234567890abcdef1234567890abcdef12
+          nullable: true
+          type: string
+        topics2:
+          description: Third topic of the event log
+          example: 0x0000000000000000000000001234567890123456789012345678901234567890
+          nullable: true
+          type: string
+        topics3:
+          description: Fourth topic of the event log
+          example: 0x0000000000000000000000009876543210987654321098765432109876543210
+          nullable: true
+          type: string
+        eventName:
+          description: "Decoded name of the event (e.g. \"Transfer\", \"Approval\"\
+            ), if recognized"
+          example: Transfer
+          nullable: true
+          type: string
+        decodedLog:
+          $ref: "#/components/schemas/DecodedLog"
+        blockTimestamp:
+          description: Timestamp when the block was mined
+          example: 2025-01-16T15:45:00Z
+          format: date-time
+          type: string
+        createdAt:
+          description: Timestamp when this record was created
+          example: 2025-01-16T15:45:05Z
+          format: date-time
+          type: string
+      required:
+      - baseAssetId
+      - blockNumber
+      - blockTimestamp
+      - chainId
+      - contractAddress
+      - createdAt
+      - data
+      - decodedLog
+      - eventName
+      - id
+      - logIndex
+      - topics0
+      - topics1
+      - topics2
+      - topics3
+      - transactionHash
+      type: object
+    OnchainEventsPagedResponse:
+      example:
+        next: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==
+        total: 150
+        data:
+        - id: 550e8400-e29b-41d4-a716-446655440000
+          transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+          contractAddress: 0x1234567890123456789012345678901234567890
+          chainId: 11155111
+          baseAssetId: ETH_TEST5
+          blockNumber: 12345678
+          logIndex: 0
+          data: 0x0000000000000000000000000000000000000000000000000de0b6b3a7640000
+          topics0: 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef
+          topics1: 0x000000000000000000000000abcdef1234567890abcdef1234567890abcdef12
+          topics2: 0x0000000000000000000000001234567890123456789012345678901234567890
+          topics3: null
+          eventName: Transfer
+          decodedLog:
+            address: 0x1234567890123456789012345678901234567890
+            blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+            blockNumber: "12345678"
+            transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+            logIndex: "0"
+          blockTimestamp: 2025-01-16T15:45:00Z
+          createdAt: 2025-01-16T15:45:05Z
+        prev: dGhpcyBpcyBhIHByZXZpb3VzIGN1cnNvcg==
+      properties:
+        data:
+          description: Array of onchain events
+          example:
+          - id: 550e8400-e29b-41d4-a716-446655440000
+            transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+            contractAddress: 0x1234567890123456789012345678901234567890
+            chainId: 11155111
+            baseAssetId: ETH_TEST5
+            blockNumber: 12345678
+            logIndex: 0
+            data: 0x0000000000000000000000000000000000000000000000000de0b6b3a7640000
+            topics0: 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef
+            topics1: 0x000000000000000000000000abcdef1234567890abcdef1234567890abcdef12
+            topics2: 0x0000000000000000000000001234567890123456789012345678901234567890
+            topics3: null
+            eventName: Transfer
+            decodedLog:
+              address: 0x1234567890123456789012345678901234567890
+              blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+              blockNumber: "12345678"
+              transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+              logIndex: "0"
+            blockTimestamp: 2025-01-16T15:45:00Z
+            createdAt: 2025-01-16T15:45:05Z
+          items:
+            $ref: "#/components/schemas/OnchainEvent"
+          type: array
+        next:
+          description: Cursor for next page
+          example: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==
+          type: string
+        prev:
+          description: Cursor for previous page
+          example: dGhpcyBpcyBhIHByZXZpb3VzIGN1cnNvcg==
+          type: string
+        total:
+          description: Total count of items
+          example: 150
+          format: int32
+          type: integer
       required:
       - data
       type: object
@@ -71613,6 +72060,154 @@ components:
       required:
       - data
       type: object
+    DecodedLog-2:
+      description: Decoded event log from a blockchain transaction. Note - Additional
+        dynamic properties may be present beyond the required ones.
+      example:
+        blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+        address: 0x1234567890123456789012345678901234567890
+        logIndex: "0"
+        blockNumber: "12345678"
+        transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+      properties:
+        address:
+          description: Contract address that emitted the log
+          example: 0x1234567890123456789012345678901234567890
+          type: string
+        blockHash:
+          description: Hash of the block containing this log
+          example: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+          type: string
+        blockNumber:
+          description: Block number containing this log
+          example: "12345678"
+          type: string
+        transactionHash:
+          description: Hash of the transaction that generated this log
+          example: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+          type: string
+        logIndex:
+          description: Index of the log in the transaction
+          example: "0"
+          type: string
+      required:
+      - address
+      - blockHash
+      - blockNumber
+      - logIndex
+      - transactionHash
+      type: object
+    OnchainTransaction-2:
+      example:
+        blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+        contractAddress: 0x1234567890123456789012345678901234567890
+        transactionIndex: "0"
+        type: "2"
+        toAddress: 0x1234567890123456789012345678901234567890
+        transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        baseAssetId: ETH_TEST3
+        gasUsed: "21000"
+        decodedLogs:
+          blockHash: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+          address: 0x1234567890123456789012345678901234567890
+          logIndex: "0"
+          blockNumber: "12345678"
+          transactionHash: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        chainId: 1
+        blockNumber: 12345678
+        cumulativeGasUsed: "21000"
+        blockTimestamp: 2025-01-16T15:45:00Z
+        fromAddress: 0xabcdef1234567890abcdef1234567890abcdef12
+        id: 550e8400-e29b-41d4-a716-446655440000
+        effectiveGasPrice: "20000000000"
+        status: "1"
+      properties:
+        id:
+          description: Unique identifier for the transaction
+          example: 550e8400-e29b-41d4-a716-446655440000
+          format: uuid
+          type: string
+        baseAssetId:
+          description: The blockchain base asset identifier
+          example: ETH_TEST3
+          type: string
+        blockHash:
+          description: Hash of the block containing this transaction
+          example: 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef
+          type: string
+        blockNumber:
+          description: Block number containing this transaction
+          example: 12345678
+          type: integer
+        blockTimestamp:
+          description: Timestamp when the block was mined
+          example: 2025-01-16T15:45:00Z
+          format: date-time
+          type: string
+        chainId:
+          description: Chain ID of the blockchain
+          example: 1
+          type: integer
+        contractAddress:
+          description: Contract address if this is a contract transaction
+          example: 0x1234567890123456789012345678901234567890
+          nullable: true
+          type: string
+        cumulativeGasUsed:
+          description: Cumulative gas used in the block up to this transaction
+          example: "21000"
+          type: string
+        decodedLogs:
+          $ref: "#/components/schemas/DecodedLog-2"
+        effectiveGasPrice:
+          description: Effective gas price paid for the transaction
+          example: "20000000000"
+          type: string
+        fromAddress:
+          description: Address that initiated the transaction
+          example: 0xabcdef1234567890abcdef1234567890abcdef12
+          type: string
+        gasUsed:
+          description: Amount of gas used by this transaction
+          example: "21000"
+          type: string
+        status:
+          description: Transaction status
+          example: "1"
+          type: string
+        toAddress:
+          description: Address that received the transaction
+          example: 0x1234567890123456789012345678901234567890
+          nullable: true
+          type: string
+        transactionHash:
+          description: Hash of the transaction
+          example: 0xabcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+          type: string
+        transactionIndex:
+          description: Index of the transaction in the block
+          example: "0"
+          type: string
+        type:
+          description: Transaction type
+          example: "2"
+          type: string
+      required:
+      - baseAssetId
+      - blockHash
+      - blockNumber
+      - blockTimestamp
+      - chainId
+      - cumulativeGasUsed
+      - effectiveGasPrice
+      - fromAddress
+      - gasUsed
+      - id
+      - status
+      - transactionHash
+      - transactionIndex
+      - type
+      type: object
     OnchainTransactionsPagedResponse-2:
       example:
         next: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==
@@ -71667,7 +72262,7 @@ components:
         data:
           description: Array of onchain transactions
           items:
-            $ref: "#/components/schemas/OnchainTransaction"
+            $ref: "#/components/schemas/OnchainTransaction-2"
           type: array
         next:
           description: Cursor for next page
@@ -74632,6 +75227,13 @@ components:
       - code
       - message
       type: object
+    TradingPairSymbolFilter:
+      description: Asset display symbol used as an exact-match filter.
+      example: BTC
+      maxLength: 32
+      minLength: 1
+      pattern: "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+      type: string
     TradingPairSide:
       description: "Side of a trading pair. Same as `Side`, plus `BOTH`, meaning the\
         \ pair applies to both BUY and SELL."
@@ -74667,12 +75269,25 @@ components:
       - UNKNOWN
       example: SWAP_DEFI
       type: string
+    TradingPairAggregation:
+      description: |
+        Dimension along which trading pairs are collapsed into one entry. Combine values by repeating the `aggregateBy` query parameter.
+          - `ACCOUNT`: one entry per pair across a provider's accounts.
+          - `PROVIDER`: one entry per pair across providers. Implies `ACCOUNT` (an account belongs to exactly one provider), so `PROVIDER` alone behaves as `PROVIDER` + `ACCOUNT`.
+          - `BASE_ASSET`: groups the base leg by `baseSymbol` instead of `baseAssetId` + `baseChain`.
+          - `QUOTE_ASSET`: groups the quote leg by `quoteSymbol` instead of `quoteAssetId` + `quoteChain`.
+      enum:
+      - ACCOUNT
+      - PROVIDER
+      - BASE_ASSET
+      - QUOTE_ASSET
+      example: PROVIDER
+      type: string
     TradingPair:
-      description: "A supported base/quote asset pair for a provider, optionally scoped\
-        \ to a specific connected account, for a given trading side (BUY/SELL, or\
-        \ `BOTH`), with the transfer rails and amount limits that apply to it. `baseAssetId`\
-        \ / `quoteAssetId` may be the wildcard `*`, meaning any asset on `baseChain`\
-        \ / `quoteChain`; such a row is not expanded."
+      description: |-
+        A supported base/quote asset pair for a provider, optionally scoped to a specific connected account, for a given trading side (BUY/SELL, or `BOTH`), with the transfer rails and amount limits that apply to it. `baseAssetId` / `quoteAssetId` may be the wildcard `*`, meaning any asset on `baseChain` / `quoteChain`; such a row is not expanded.
+
+        **Aggregated results:** when `aggregateBy` is set, an aggregated field carries `~` ("some") if the group spans more than one distinct value, and the real value if it spans exactly one. Fields that can carry `~`: `providerId`, `accountId`, `baseAssetId`, `baseChain`, `quoteAssetId`, `quoteChain`. Provider-specific pair identifiers (such as `providerPairId`) are absent. `min` is the smallest and `max` the largest across the group, and absent if any row in the group has none (no limit).
       example:
         providerId: ACME
         baseAssetId: ETH
@@ -95828,6 +96443,7 @@ components:
             state: PENDING
             type: TAG_UPDATE
           updatedAt: 1717084800000
+        prev: MjAyNS0wNy0wOSAxMDo1MzoxMy40NTI=:NA==
       properties:
         data:
           items:
@@ -95835,6 +96451,12 @@ components:
           type: array
         next:
           description: Cursor to the next page
+          example: MjAyNS0wNy0wOSAxMDo1MzoxMy40NTI=:NA==
+          nullable: true
+          type: string
+        prev:
+          description: Cursor to the previous page. Pass it as `pageCursor` to get
+            that page. Null on the first page.
           example: MjAyNS0wNy0wOSAxMDo1MzoxMy40NTI=:NA==
           nullable: true
           type: string
@@ -99475,7 +100097,7 @@ components:
         type: number
     TransactionRequest_networkFee:
       description: |-
-        For EVM-based blockchains only. The total transaction fee in the blockchain’s largest unit. Note: Only two of the three arguments can be specified in a single transaction: `gasLimit`, `gasPrice` and `networkFee`. Fireblocks recommends using a numeric string for accurate precision. Although a number input exists, it is deprecated. - The transaction blockchain fee.
+        The transaction fee, in the blockchain’s largest unit. For EVM and Bitcoin-based blockchains (BTC, BCH, LTC, DOGE, DASH, BSV, XEC and testnets) it is the total fee paid. On Bitcoin-based blockchains it is fixed, not scaled by size, and the transaction fails if it is below the chain minimum (BTC family: at least 1 sat/vByte and half the current `low` rate from `GET /v1/estimate_network_fee`; DOGE: 0.01 DOGE per started kB). For Cardano (ADA) it is a maximum fee cap. For Zcash (ZEC) it is ignored; the ZIP-317 fee applies. Note: Only two of the three arguments can be specified in a single transaction: `gasLimit`, `gasPrice` and `networkFee`. Fireblocks recommends using a numeric string for accurate precision. Although a number input exists, it is deprecated. - The transaction blockchain fee.
         - For Ethereum, you can't pass gasPrice, gasLimit and networkFee all together.
         - A numeric value representation is required.
       oneOf:
