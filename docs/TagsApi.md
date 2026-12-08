@@ -352,7 +352,7 @@ public class Example {
             .secretKey("my-secret-key");
         Fireblocks fireblocks = new Fireblocks(configurationOptions);
 
-        String pageCursor = "MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="; // String | Page cursor to get the next page.
+        String pageCursor = "MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="; // String | Page cursor to get the next page. Pass the `next` value of a page to get the page after it, or the `prev` value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it.
         BigDecimal pageSize = new BigDecimal("100"); // BigDecimal | Maximum number of items in the page
         String label = "VIP"; // String | Label prefix to filter by.
         List<UUID> tagIds = Arrays.asList(); // List<UUID> | List of tag IDs to filter by.
@@ -382,7 +382,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **pageCursor** | **String**| Page cursor to get the next page. | [optional] |
+| **pageCursor** | **String**| Page cursor to get the next page. Pass the &#x60;next&#x60; value of a page to get the page after it, or the &#x60;prev&#x60; value of a page to get the page before it, in the same order. A cursor only works with the same filters that returned it. | [optional] |
 | **pageSize** | **BigDecimal**| Maximum number of items in the page | [optional] [default to 100] |
 | **label** | **String**| Label prefix to filter by. | [optional] |
 | **tagIds** | [**List&lt;UUID&gt;**](UUID.md)| List of tag IDs to filter by. | [optional] |

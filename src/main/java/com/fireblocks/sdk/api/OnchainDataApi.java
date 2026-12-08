@@ -110,9 +110,13 @@ public class OnchainDataApi {
     }
 
     /**
-     * Get the current state of addresses in an access registry Returns the current state of
-     * addresses in the specified access registry. Only addresses that are currently active (added
-     * but not removed) are included.
+     * Get the current state of addresses in an access registry DEPRECATED - Please use the
+     * &#x60;/tokenization/access_registries/{id}/addresses&#x60; endpoint. To find the token link
+     * ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the token link
+     * ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the current state of addresses in the specified access registry. Only addresses that
+     * are currently active (added but not removed) are included.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param accessRegistryAddress The access registry address (required)
@@ -123,7 +127,9 @@ public class OnchainDataApi {
      * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
      * @return CompletableFuture&lt;ApiResponse&lt;AccessRegistryCurrentStateResponse2&gt;&gt;,
      *     which completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse2>>
             getAccessRegistryCurrentState(
                     String baseAssetId,
@@ -251,14 +257,21 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * Summary of access registry state Returns a summary of the current state of the access
-     * registry for the specified baseAssetId and accessRegistryAddress.
+     * Summary of access registry state DEPRECATED - Please use the
+     * &#x60;/tokenization/access_registries/{id}/summary&#x60; endpoint. To find the token link ID
+     * (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the token link ID
+     * for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns a summary of the current state of the access registry for the specified baseAssetId
+     * and accessRegistryAddress.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param accessRegistryAddress The access registry address (required)
      * @return CompletableFuture&lt;ApiResponse&lt;AccessRegistrySummaryResponse&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> getAccessRegistrySummary(
             String baseAssetId, String accessRegistryAddress) {
         try {
@@ -344,14 +357,20 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * List of active roles for a given contract address and base asset ID Returns a list of
-     * currently active roles for the specified baseAssetId and contractAddress.
+     * List of active roles for a given contract address and base asset ID DEPRECATED - Please use
+     * the &#x60;/tokenization/tokens/{id}/rbac&#x60; endpoint. To find the token link ID
+     * (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the token link ID
+     * for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param contractAddress The contract address (required)
      * @return CompletableFuture&lt;ApiResponse&lt;Map&lt;String, RoleDetails2&gt;&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<Map<String, RoleDetails2>>> getActiveRolesForContract(
             String baseAssetId, String contractAddress) {
         try {
@@ -439,9 +458,13 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * Get historical balance data for a specific account in a contract Returns the paginated
-     * balance history of the specified account in a contract with optional date range and interval
-     * filtering.
+     * Get historical balance data for a specific account in a contract DEPRECATED - Please use the
+     * &#x60;/tokenization/tokens/{id}/balances/{accountAddress}/history&#x60; endpoint. To find the
+     * token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the
+     * token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the paginated balance history of the specified account in a contract with optional
+     * date range and interval filtering.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param contractAddress The contract address (required)
@@ -457,7 +480,9 @@ public class OnchainDataApi {
      * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
      * @return CompletableFuture&lt;ApiResponse&lt;BalanceHistoryPagedResponse2&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<BalanceHistoryPagedResponse2>> getContractBalanceHistory(
             String baseAssetId,
             String contractAddress,
@@ -604,14 +629,21 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * Get summary for the token contract Returns the total number of unique addresses holding
-     * balances and the total supply for the specified contract.
+     * Get summary for the token contract DEPRECATED - Please use the
+     * &#x60;/tokenization/tokens/{id}/summary&#x60; endpoint. To find the token link ID
+     * (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the token link ID
+     * for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the total number of unique addresses holding balances and the total supply for the
+     * specified contract.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param contractAddress The contract address (required)
      * @return CompletableFuture&lt;ApiResponse&lt;TokenContractSummaryResponse&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getContractBalancesSummary(
             String baseAssetId, String contractAddress) {
         try {
@@ -698,8 +730,13 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * Get historical total supply data for a contract Returns the paginated total supply history of
-     * the specified contract with optional date range and interval filtering.
+     * Get historical total supply data for a contract DEPRECATED - Please use the
+     * &#x60;/tokenization/tokens/{id}/total_supply&#x60; endpoint. To find the token link ID
+     * (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the token link ID
+     * for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the paginated total supply history of the specified contract with optional date range
+     * and interval filtering.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param contractAddress The contract address (required)
@@ -714,7 +751,9 @@ public class OnchainDataApi {
      * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
      * @return CompletableFuture&lt;ApiResponse&lt;TotalSupplyPagedResponse2&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<TotalSupplyPagedResponse2>> getContractTotalSupply(
             String baseAssetId,
             String contractAddress,
@@ -854,9 +893,15 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * Get latest balances for all addresses holding tokens from a contract Returns the latest
-     * balance for each unique address with support for numeric balance sorting. The
-     * &#x60;prev&#x60; cursor is reserved for future support.
+     * Get latest balances for all addresses holding tokens from a contract DEPRECATED - Please use
+     * the &#x60;/tokenization/tokens/{id}/balances&#x60; endpoint. If you filter by
+     * &#x60;accountAddress&#x60;, use the
+     * &#x60;/tokenization/tokens/{id}/balances/{accountAddress}&#x60; endpoint instead. To find the
+     * token link ID (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the
+     * token link ID for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns the latest balance for each unique address with support for numeric balance sorting.
+     * The &#x60;prev&#x60; cursor is reserved for future support.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param contractAddress The contract address (required)
@@ -869,7 +914,9 @@ public class OnchainDataApi {
      * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
      * @return CompletableFuture&lt;ApiResponse&lt;AddressBalancePagedResponse2&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<AddressBalancePagedResponse2>>
             getLatestBalancesForContract(
                     String baseAssetId,
@@ -1001,8 +1048,13 @@ public class OnchainDataApi {
         return localVarRequestBuilder;
     }
     /**
-     * Fetch onchain transactions for a contract Returns a paginated list of onchain transactions
-     * for the specified contract address and base asset ID, optionally filtered by date range.
+     * Fetch onchain transactions for a contract DEPRECATED - Please use the
+     * &#x60;/tokenization/tokens/{id}/transactions&#x60; endpoint. To find the token link ID
+     * (&#x60;{id}&#x60;) from a base asset ID and contract address, see [Finding the token link ID
+     * for a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
+     * Returns a paginated list of onchain transactions for the specified contract address and base
+     * asset ID, optionally filtered by date range.
      *
      * @param baseAssetId The blockchain base assetId (required)
      * @param contractAddress The contract address (required)
@@ -1015,7 +1067,9 @@ public class OnchainDataApi {
      * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
      * @return CompletableFuture&lt;ApiResponse&lt;OnchainTransactionsPagedResponse2&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
      */
+    @Deprecated
     public CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse2>> getOnchainTransactions(
             String baseAssetId,
             String contractAddress,

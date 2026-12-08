@@ -216,7 +216,6 @@ docs/CallbackHandler.md
 docs/CallbackHandlerRequest.md
 docs/CancelTransactionResponse.md
 docs/CantonApi.md
-docs/CantonBetaApi.md
 docs/CantonCall.md
 docs/CantonCallAllowListAdd.md
 docs/CantonCallAllowListRemove.md
@@ -412,6 +411,7 @@ docs/DAppAddressConfig.md
 docs/DVPSettlement.md
 docs/DVPSettlementType.md
 docs/DecodedLog.md
+docs/DecodedLog2.md
 docs/DefaultNetworkRoutingDest.md
 docs/Delegation.md
 docs/DelegationBlockchainPositionInfo.md
@@ -732,7 +732,10 @@ docs/OfferResponseTransferWithdraw.md
 docs/OffersResponse.md
 docs/OmnibusAddress.md
 docs/OnchainDataApi.md
+docs/OnchainEvent.md
+docs/OnchainEventsPagedResponse.md
 docs/OnchainTransaction.md
+docs/OnchainTransaction2.md
 docs/OnchainTransactionsPagedResponse.md
 docs/OnchainTransactionsPagedResponse2.md
 docs/OnchainTransferEvent.md
@@ -1202,6 +1205,7 @@ docs/TradingAccountType.md
 docs/TradingApi.md
 docs/TradingErrorSchema.md
 docs/TradingPair.md
+docs/TradingPairAggregation.md
 docs/TradingPairSide.md
 docs/TradingPairsListPage.md
 docs/TradingProvider.md
@@ -1447,7 +1451,6 @@ src/main/java/com/fireblocks/sdk/api/AuditLogsApi.java
 src/main/java/com/fireblocks/sdk/api/BlockchainLinkApi.java
 src/main/java/com/fireblocks/sdk/api/BlockchainsAssetsApi.java
 src/main/java/com/fireblocks/sdk/api/CantonApi.java
-src/main/java/com/fireblocks/sdk/api/CantonBetaApi.java
 src/main/java/com/fireblocks/sdk/api/ComplianceApi.java
 src/main/java/com/fireblocks/sdk/api/ComplianceOrchestratorApi.java
 src/main/java/com/fireblocks/sdk/api/ComplianceScreeningConfigurationApi.java
@@ -1886,6 +1889,7 @@ src/main/java/com/fireblocks/sdk/model/DAppAddressConfig.java
 src/main/java/com/fireblocks/sdk/model/DVPSettlement.java
 src/main/java/com/fireblocks/sdk/model/DVPSettlementType.java
 src/main/java/com/fireblocks/sdk/model/DecodedLog.java
+src/main/java/com/fireblocks/sdk/model/DecodedLog2.java
 src/main/java/com/fireblocks/sdk/model/DefaultNetworkRoutingDest.java
 src/main/java/com/fireblocks/sdk/model/Delegation.java
 src/main/java/com/fireblocks/sdk/model/DelegationBlockchainPositionInfo.java
@@ -2191,7 +2195,10 @@ src/main/java/com/fireblocks/sdk/model/OfferResponseTransferReject.java
 src/main/java/com/fireblocks/sdk/model/OfferResponseTransferWithdraw.java
 src/main/java/com/fireblocks/sdk/model/OffersResponse.java
 src/main/java/com/fireblocks/sdk/model/OmnibusAddress.java
+src/main/java/com/fireblocks/sdk/model/OnchainEvent.java
+src/main/java/com/fireblocks/sdk/model/OnchainEventsPagedResponse.java
 src/main/java/com/fireblocks/sdk/model/OnchainTransaction.java
+src/main/java/com/fireblocks/sdk/model/OnchainTransaction2.java
 src/main/java/com/fireblocks/sdk/model/OnchainTransactionsPagedResponse.java
 src/main/java/com/fireblocks/sdk/model/OnchainTransactionsPagedResponse2.java
 src/main/java/com/fireblocks/sdk/model/OnchainTransferEvent.java
@@ -2648,6 +2655,7 @@ src/main/java/com/fireblocks/sdk/model/TradeClass.java
 src/main/java/com/fireblocks/sdk/model/TradingAccountType.java
 src/main/java/com/fireblocks/sdk/model/TradingErrorSchema.java
 src/main/java/com/fireblocks/sdk/model/TradingPair.java
+src/main/java/com/fireblocks/sdk/model/TradingPairAggregation.java
 src/main/java/com/fireblocks/sdk/model/TradingPairSide.java
 src/main/java/com/fireblocks/sdk/model/TradingPairsListPage.java
 src/main/java/com/fireblocks/sdk/model/TradingProvider.java
@@ -2860,7 +2868,6 @@ src/test/java/com/fireblocks/sdk/api/AuditLogsApiTest.java
 src/test/java/com/fireblocks/sdk/api/BlockchainLinkApiTest.java
 src/test/java/com/fireblocks/sdk/api/BlockchainsAssetsApiTest.java
 src/test/java/com/fireblocks/sdk/api/CantonApiTest.java
-src/test/java/com/fireblocks/sdk/api/CantonBetaApiTest.java
 src/test/java/com/fireblocks/sdk/api/ComplianceApiTest.java
 src/test/java/com/fireblocks/sdk/api/ComplianceOrchestratorApiTest.java
 src/test/java/com/fireblocks/sdk/api/ComplianceScreeningConfigurationApiTest.java
@@ -3297,6 +3304,7 @@ src/test/java/com/fireblocks/sdk/model/CustomRoutingDestTest.java
 src/test/java/com/fireblocks/sdk/model/DAppAddressConfigTest.java
 src/test/java/com/fireblocks/sdk/model/DVPSettlementTest.java
 src/test/java/com/fireblocks/sdk/model/DVPSettlementTypeTest.java
+src/test/java/com/fireblocks/sdk/model/DecodedLog2Test.java
 src/test/java/com/fireblocks/sdk/model/DecodedLogTest.java
 src/test/java/com/fireblocks/sdk/model/DefaultNetworkRoutingDestTest.java
 src/test/java/com/fireblocks/sdk/model/DelegationBlockchainPositionInfoTest.java
@@ -3603,6 +3611,9 @@ src/test/java/com/fireblocks/sdk/model/OfferResponseTransferWithdrawTest.java
 src/test/java/com/fireblocks/sdk/model/OfferTest.java
 src/test/java/com/fireblocks/sdk/model/OffersResponseTest.java
 src/test/java/com/fireblocks/sdk/model/OmnibusAddressTest.java
+src/test/java/com/fireblocks/sdk/model/OnchainEventTest.java
+src/test/java/com/fireblocks/sdk/model/OnchainEventsPagedResponseTest.java
+src/test/java/com/fireblocks/sdk/model/OnchainTransaction2Test.java
 src/test/java/com/fireblocks/sdk/model/OnchainTransactionTest.java
 src/test/java/com/fireblocks/sdk/model/OnchainTransactionsPagedResponse2Test.java
 src/test/java/com/fireblocks/sdk/model/OnchainTransactionsPagedResponseTest.java
@@ -4059,6 +4070,7 @@ src/test/java/com/fireblocks/sdk/model/TotalSupplyPagedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/TradeClassTest.java
 src/test/java/com/fireblocks/sdk/model/TradingAccountTypeTest.java
 src/test/java/com/fireblocks/sdk/model/TradingErrorSchemaTest.java
+src/test/java/com/fireblocks/sdk/model/TradingPairAggregationTest.java
 src/test/java/com/fireblocks/sdk/model/TradingPairSideTest.java
 src/test/java/com/fireblocks/sdk/model/TradingPairTest.java
 src/test/java/com/fireblocks/sdk/model/TradingPairsListPageTest.java

@@ -28,6 +28,7 @@ import com.fireblocks.sdk.model.RatesRequest;
 import com.fireblocks.sdk.model.RatesResponse;
 import com.fireblocks.sdk.model.SubmitOrderRequirementRequest;
 import com.fireblocks.sdk.model.TradeClass;
+import com.fireblocks.sdk.model.TradingPairAggregation;
 import com.fireblocks.sdk.model.TradingPairSide;
 import com.fireblocks.sdk.model.TradingPairsListPage;
 import com.fireblocks.sdk.model.TradingProvider;
@@ -204,9 +205,17 @@ public class TradingApiTest {
      * one provider; an empty &#x60;data&#x60; array means it does not support the pair. - All pairs
      * of one account: &#x60;?providerId&#x3D;ACME&amp;accountId&#x3D;&lt;ACCOUNT_ID&gt;&#x60;. Page
      * through large results with &#x60;pageSize&#x60; and &#x60;pageCursor&#x60;. - Everything you
-     * can buy with euro: &#x60;?baseAsset&#x3D;EUR&amp;tradeClass&#x3D;ON_RAMP&#x60;. **Endpoint
-     * Permission:** Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed
-     * information about error codes and troubleshooting, please refer to our [API Error Codes
+     * can buy with euro: &#x60;?baseAsset&#x3D;EUR&amp;tradeClass&#x3D;ON_RAMP&#x60;. - Symbol
+     * pairs for OTC across all accounts:
+     * &#x60;?tradeClass&#x3D;OTC&amp;aggregateBy&#x3D;PROVIDER&amp;aggregateBy&#x3D;BASE_ASSET&amp;aggregateBy&#x3D;QUOTE_ASSET&#x60;.
+     * - Accounts supporting a symbol pair:
+     * &#x60;?tradeClass&#x3D;OTC&amp;baseSymbol&#x3D;BTC&amp;quoteSymbol&#x3D;USD&#x60;.
+     * **Aggregation:** &#x60;aggregateBy&#x60; collapses rows into one entry per distinct pair. On
+     * an aggregated field the response value is &#x60;~&#x60; (\&quot;some\&quot;) when the group
+     * spans more than one distinct value, and the real value when it spans exactly one.
+     * &#x60;~&#x60; is output-only and is never a valid filter value. **Endpoint Permission:**
+     * Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information
+     * about error codes and troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
      */
     @Test
@@ -215,6 +224,8 @@ public class TradingApiTest {
         String quoteAsset = null;
         String baseChain = null;
         String quoteChain = null;
+        String baseSymbol = null;
+        String quoteSymbol = null;
         TransferRail baseRail = null;
         TransferRail quoteRail = null;
         TradingPairSide side = null;
@@ -224,6 +235,7 @@ public class TradingApiTest {
         Boolean prefunded = null;
         String min = null;
         String max = null;
+        List<TradingPairAggregation> aggregateBy = null;
         Integer pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<TradingPairsListPage>> response =
@@ -232,6 +244,8 @@ public class TradingApiTest {
                         quoteAsset,
                         baseChain,
                         quoteChain,
+                        baseSymbol,
+                        quoteSymbol,
                         baseRail,
                         quoteRail,
                         side,
@@ -241,6 +255,7 @@ public class TradingApiTest {
                         prefunded,
                         min,
                         max,
+                        aggregateBy,
                         pageSize,
                         pageCursor);
     }

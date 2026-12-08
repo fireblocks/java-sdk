@@ -32,7 +32,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.fireblocks.sdk</groupId>
   <artifactId>fireblocks-sdk</artifactId>
-  <version>37.1.0</version>
+  <version>0.0.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "com.fireblocks.sdk:fireblocks-sdk:37.1.0"
+compile "com.fireblocks.sdk:fireblocks-sdk:0.0.0"
 ```
 
 ### Others
@@ -55,7 +55,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/fireblocks-sdk-37.1.0.jar`
+- `target/fireblocks-sdk-0.0.0.jar`
 - `target/lib/*.jar`
 
 ## Versioning
@@ -214,8 +214,8 @@ Class | Method | HTTP request | Description
 *BlockchainsAssetsApi* | [**setAssetPrice**](docs/BlockchainsAssetsApi.md#setAssetPrice) | **POST** /assets/prices/{id} | Set asset price
 *BlockchainsAssetsApi* | [**updateAssetUserMetadata**](docs/BlockchainsAssetsApi.md#updateAssetUserMetadata) | **PATCH** /assets/{id} | Update the user’s metadata for an asset
 *CantonApi* | [**createCantonCall**](docs/CantonApi.md#createCantonCall) | **POST** /operations/canton/calls | Make a Canton call
+*CantonApi* | [**getCantonActiveContracts**](docs/CantonApi.md#getCantonActiveContracts) | **POST** /operations/canton/active_contracts | Get active Canton contracts
 *CantonApi* | [**respondToCantonOffer**](docs/CantonApi.md#respondToCantonOffer) | **POST** /operations/canton/offers/{offerId}/responses | Answer an offer
-*CantonBetaApi* | [**getCantonActiveContracts**](docs/CantonBetaApi.md#getCantonActiveContracts) | **POST** /operations/canton/active_contracts | Get active Canton contracts
 *ComplianceApi* | [**activateArsConfig**](docs/ComplianceApi.md#activateArsConfig) | **POST** /screening/ars/config/activate | Activate ARS (Address Registry Screening)
 *ComplianceApi* | [**activateByorkConfig**](docs/ComplianceApi.md#activateByorkConfig) | **POST** /screening/byork/config/activate | Activate BYORK Light
 *ComplianceApi* | [**addAddressRegistryVaultOptOuts**](docs/ComplianceApi.md#addAddressRegistryVaultOptOuts) | **POST** /address_registry/vaults | Add vault accounts to the address registry opt-out list
@@ -517,6 +517,7 @@ Class | Method | HTTP request | Description
 *TokenizationApi* | [**getTokenBalanceHistory**](docs/TokenizationApi.md#getTokenBalanceHistory) | **GET** /tokenization/tokens/{id}/balances/{accountAddress}/history | Get balance history for a specific account
 *TokenizationApi* | [**getTokenBalances**](docs/TokenizationApi.md#getTokenBalances) | **GET** /tokenization/tokens/{id}/balances | Get latest balances for all holders of a token
 *TokenizationApi* | [**getTokenContractSummary**](docs/TokenizationApi.md#getTokenContractSummary) | **GET** /tokenization/tokens/{id}/summary | Get onchain summary for a token
+*TokenizationApi* | [**getTokenEvents**](docs/TokenizationApi.md#getTokenEvents) | **GET** /tokenization/tokens/{id}/events | Get onchain events for a token
 *TokenizationApi* | [**getTokenRbac**](docs/TokenizationApi.md#getTokenRbac) | **GET** /tokenization/tokens/{id}/rbac | Get active RBAC roles for a token
 *TokenizationApi* | [**getTokenTotalSupply**](docs/TokenizationApi.md#getTokenTotalSupply) | **GET** /tokenization/tokens/{id}/total_supply | Get historical total supply for a token
 *TokenizationApi* | [**getTokenTransactions**](docs/TokenizationApi.md#getTokenTransactions) | **GET** /tokenization/tokens/{id}/transactions | Get onchain transactions for a token
@@ -1085,6 +1086,7 @@ Class | Method | HTTP request | Description
  - [DVPSettlement](docs/DVPSettlement.md)
  - [DVPSettlementType](docs/DVPSettlementType.md)
  - [DecodedLog](docs/DecodedLog.md)
+ - [DecodedLog2](docs/DecodedLog2.md)
  - [DefaultNetworkRoutingDest](docs/DefaultNetworkRoutingDest.md)
  - [Delegation](docs/Delegation.md)
  - [DelegationBlockchainPositionInfo](docs/DelegationBlockchainPositionInfo.md)
@@ -1390,7 +1392,10 @@ Class | Method | HTTP request | Description
  - [OfferResponseTransferWithdraw](docs/OfferResponseTransferWithdraw.md)
  - [OffersResponse](docs/OffersResponse.md)
  - [OmnibusAddress](docs/OmnibusAddress.md)
+ - [OnchainEvent](docs/OnchainEvent.md)
+ - [OnchainEventsPagedResponse](docs/OnchainEventsPagedResponse.md)
  - [OnchainTransaction](docs/OnchainTransaction.md)
+ - [OnchainTransaction2](docs/OnchainTransaction2.md)
  - [OnchainTransactionsPagedResponse](docs/OnchainTransactionsPagedResponse.md)
  - [OnchainTransactionsPagedResponse2](docs/OnchainTransactionsPagedResponse2.md)
  - [OnchainTransferEvent](docs/OnchainTransferEvent.md)
@@ -1847,6 +1852,7 @@ Class | Method | HTTP request | Description
  - [TradingAccountType](docs/TradingAccountType.md)
  - [TradingErrorSchema](docs/TradingErrorSchema.md)
  - [TradingPair](docs/TradingPair.md)
+ - [TradingPairAggregation](docs/TradingPairAggregation.md)
  - [TradingPairSide](docs/TradingPairSide.md)
  - [TradingPairsListPage](docs/TradingPairsListPage.md)
  - [TradingProvider](docs/TradingProvider.md)

@@ -36,7 +36,7 @@ import java.util.StringJoiner;
         comments = "Generator version: 7.14.0")
 public class OnchainTransactionsPagedResponse2 {
     public static final String JSON_PROPERTY_DATA = "data";
-    @jakarta.annotation.Nonnull private List<OnchainTransaction> data;
+    @jakarta.annotation.Nonnull private List<OnchainTransaction2> data;
 
     public static final String JSON_PROPERTY_NEXT = "next";
     @jakarta.annotation.Nullable private String next;
@@ -52,17 +52,17 @@ public class OnchainTransactionsPagedResponse2 {
     @JsonCreator
     public OnchainTransactionsPagedResponse2(
             @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<OnchainTransaction> data) {
+                    List<OnchainTransaction2> data) {
         this.data = data;
     }
 
     public OnchainTransactionsPagedResponse2 data(
-            @jakarta.annotation.Nonnull List<OnchainTransaction> data) {
+            @jakarta.annotation.Nonnull List<OnchainTransaction2> data) {
         this.data = data;
         return this;
     }
 
-    public OnchainTransactionsPagedResponse2 addDataItem(OnchainTransaction dataItem) {
+    public OnchainTransactionsPagedResponse2 addDataItem(OnchainTransaction2 dataItem) {
         if (this.data == null) {
             this.data = new ArrayList<>();
         }
@@ -78,13 +78,13 @@ public class OnchainTransactionsPagedResponse2 {
     @jakarta.annotation.Nonnull
     @JsonProperty(JSON_PROPERTY_DATA)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public List<OnchainTransaction> getData() {
+    public List<OnchainTransaction2> getData() {
         return data;
     }
 
     @JsonProperty(JSON_PROPERTY_DATA)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setData(@jakarta.annotation.Nonnull List<OnchainTransaction> data) {
+    public void setData(@jakarta.annotation.Nonnull List<OnchainTransaction2> data) {
         this.data = data;
     }
 

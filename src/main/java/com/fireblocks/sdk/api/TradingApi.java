@@ -35,6 +35,7 @@ import com.fireblocks.sdk.model.RatesRequest;
 import com.fireblocks.sdk.model.RatesResponse;
 import com.fireblocks.sdk.model.SubmitOrderRequirementRequest;
 import com.fireblocks.sdk.model.TradeClass;
+import com.fireblocks.sdk.model.TradingPairAggregation;
 import com.fireblocks.sdk.model.TradingPairSide;
 import com.fireblocks.sdk.model.TradingPairsListPage;
 import com.fireblocks.sdk.model.TradingProvider;
@@ -865,7 +866,15 @@ public class TradingApi {
      * not support the pair. - All pairs of one account:
      * &#x60;?providerId&#x3D;ACME&amp;accountId&#x3D;&lt;ACCOUNT_ID&gt;&#x60;. Page through large
      * results with &#x60;pageSize&#x60; and &#x60;pageCursor&#x60;. - Everything you can buy with
-     * euro: &#x60;?baseAsset&#x3D;EUR&amp;tradeClass&#x3D;ON_RAMP&#x60;. **Endpoint Permission:**
+     * euro: &#x60;?baseAsset&#x3D;EUR&amp;tradeClass&#x3D;ON_RAMP&#x60;. - Symbol pairs for OTC
+     * across all accounts:
+     * &#x60;?tradeClass&#x3D;OTC&amp;aggregateBy&#x3D;PROVIDER&amp;aggregateBy&#x3D;BASE_ASSET&amp;aggregateBy&#x3D;QUOTE_ASSET&#x60;.
+     * - Accounts supporting a symbol pair:
+     * &#x60;?tradeClass&#x3D;OTC&amp;baseSymbol&#x3D;BTC&amp;quoteSymbol&#x3D;USD&#x60;.
+     * **Aggregation:** &#x60;aggregateBy&#x60; collapses rows into one entry per distinct pair. On
+     * an aggregated field the response value is &#x60;~&#x60; (\&quot;some\&quot;) when the group
+     * spans more than one distinct value, and the real value when it spans exactly one.
+     * &#x60;~&#x60; is output-only and is never a valid filter value. **Endpoint Permission:**
      * Owner, Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer. For detailed information
      * about error codes and troubleshooting, please refer to our [API Error Codes
      * documentation](https://developers.fireblocks.com/reference/api-error-codes).
@@ -880,6 +889,10 @@ public class TradingApi {
      * @param quoteChain Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g.
      *     &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset
      *     rows and &#x60;*&#x60; rows on that chain. (optional)
+     * @param baseSymbol Filter by base asset display symbol (exact match, case-sensitive).
+     *     &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. (optional)
+     * @param quoteSymbol Filter by quote asset display symbol (exact match, case-sensitive).
+     *     &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. (optional)
      * @param baseRail Filter by base asset transfer rail. (optional)
      * @param quoteRail Filter by quote asset transfer rail. (optional)
      * @param side Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows
@@ -898,6 +911,10 @@ public class TradingApi {
      *     &#x60;max&#x60; field (the largest base-asset amount the pair accepts) is at least this
      *     value. For example, &#x60;max&#x3D;1000&#x60; returns pairs with a &#x60;max&#x60; of
      *     1000 or more. (optional)
+     * @param aggregateBy Collapse results into one entry per distinct pair along the given
+     *     dimensions. Repeat the parameter to combine dimensions. See
+     *     &#x60;TradingPairAggregation&#x60;. The returned cursor is bound to the aggregation mode;
+     *     a cursor used with a different &#x60;aggregateBy&#x60; is rejected. (optional
      * @param pageSize Page size for pagination. (optional, default to 100)
      * @param pageCursor Page cursor for pagination. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;TradingPairsListPage&gt;&gt;, which completes
@@ -908,6 +925,8 @@ public class TradingApi {
             String quoteAsset,
             String baseChain,
             String quoteChain,
+            String baseSymbol,
+            String quoteSymbol,
             TransferRail baseRail,
             TransferRail quoteRail,
             TradingPairSide side,
@@ -917,6 +936,7 @@ public class TradingApi {
             Boolean prefunded,
             String min,
             String max,
+            List<TradingPairAggregation> aggregateBy,
             Integer pageSize,
             String pageCursor) {
         try {
@@ -926,6 +946,8 @@ public class TradingApi {
                             quoteAsset,
                             baseChain,
                             quoteChain,
+                            baseSymbol,
+                            quoteSymbol,
                             baseRail,
                             quoteRail,
                             side,
@@ -935,6 +957,7 @@ public class TradingApi {
                             prefunded,
                             min,
                             max,
+                            aggregateBy,
                             pageSize,
                             pageCursor);
             return memberVarHttpClient
@@ -991,6 +1014,8 @@ public class TradingApi {
             String quoteAsset,
             String baseChain,
             String quoteChain,
+            String baseSymbol,
+            String quoteSymbol,
             TransferRail baseRail,
             TransferRail quoteRail,
             TradingPairSide side,
@@ -1000,6 +1025,7 @@ public class TradingApi {
             Boolean prefunded,
             String min,
             String max,
+            List<TradingPairAggregation> aggregateBy,
             Integer pageSize,
             String pageCursor)
             throws ApiException {
@@ -1019,6 +1045,10 @@ public class TradingApi {
         localVarQueryParams.addAll(ApiClient.parameterToPairs("baseChain", baseChain));
         localVarQueryParameterBaseName = "quoteChain";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("quoteChain", quoteChain));
+        localVarQueryParameterBaseName = "baseSymbol";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("baseSymbol", baseSymbol));
+        localVarQueryParameterBaseName = "quoteSymbol";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("quoteSymbol", quoteSymbol));
         localVarQueryParameterBaseName = "baseRail";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("baseRail", baseRail));
         localVarQueryParameterBaseName = "quoteRail";
@@ -1037,6 +1067,8 @@ public class TradingApi {
         localVarQueryParams.addAll(ApiClient.parameterToPairs("min", min));
         localVarQueryParameterBaseName = "max";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("max", max));
+        localVarQueryParameterBaseName = "aggregateBy";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "aggregateBy", aggregateBy));
         localVarQueryParameterBaseName = "pageSize";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
         localVarQueryParameterBaseName = "pageCursor";

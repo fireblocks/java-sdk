@@ -26,7 +26,13 @@ import java.util.StringJoiner;
  * account, for a given trading side (BUY/SELL, or &#x60;BOTH&#x60;), with the transfer rails and
  * amount limits that apply to it. &#x60;baseAssetId&#x60; / &#x60;quoteAssetId&#x60; may be the
  * wildcard &#x60;*&#x60;, meaning any asset on &#x60;baseChain&#x60; / &#x60;quoteChain&#x60;; such
- * a row is not expanded.
+ * a row is not expanded. **Aggregated results:** when &#x60;aggregateBy&#x60; is set, an aggregated
+ * field carries &#x60;~&#x60; (\&quot;some\&quot;) if the group spans more than one distinct value,
+ * and the real value if it spans exactly one. Fields that can carry &#x60;~&#x60;:
+ * &#x60;providerId&#x60;, &#x60;accountId&#x60;, &#x60;baseAssetId&#x60;, &#x60;baseChain&#x60;,
+ * &#x60;quoteAssetId&#x60;, &#x60;quoteChain&#x60;. Provider-specific pair identifiers (such as
+ * &#x60;providerPairId&#x60;) are absent. &#x60;min&#x60; is the smallest and &#x60;max&#x60; the
+ * largest across the group, and absent if any row in the group has none (no limit).
  */
 @JsonPropertyOrder({
     TradingPair.JSON_PROPERTY_PROVIDER_ID,
