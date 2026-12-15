@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -41,6 +42,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -54,12 +56,22 @@ public class DeployedContractsApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public DeployedContractsApi() {
         this(new ApiClient());
     }
 
     public DeployedContractsApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public DeployedContractsApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -67,6 +79,7 @@ public class DeployedContractsApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -83,8 +96,9 @@ public class DeployedContractsApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -92,7 +106,9 @@ public class DeployedContractsApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -118,10 +134,26 @@ public class DeployedContractsApi {
     public CompletableFuture<ApiResponse<ContractWithAbiDto>> addContractABI(
             AddAbiRequestDto addAbiRequestDto, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    addContractABIRequestBuilder(addAbiRequestDto, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    addContractABIRequestBuilder(addAbiRequestDto, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return addContractABIRequestBuilder(
+                                                    addAbiRequestDto, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -162,7 +194,7 @@ public class DeployedContractsApi {
                                                     .<ApiResponse<ContractWithAbiDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -211,10 +243,27 @@ public class DeployedContractsApi {
     public CompletableFuture<ApiResponse<ContractWithAbiDto>> fetchContractAbi(
             FetchAbiRequestDto fetchAbiRequestDto, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    fetchContractAbiRequestBuilder(fetchAbiRequestDto, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    fetchContractAbiRequestBuilder(
+                                            fetchAbiRequestDto, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return fetchContractAbiRequestBuilder(
+                                                    fetchAbiRequestDto, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -255,7 +304,7 @@ public class DeployedContractsApi {
                                                     .<ApiResponse<ContractWithAbiDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -304,10 +353,27 @@ public class DeployedContractsApi {
     public CompletableFuture<ApiResponse<DeployedContractResponseDto>> getDeployedContractByAddress(
             String contractAddress, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getDeployedContractByAddressRequestBuilder(contractAddress, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getDeployedContractByAddressRequestBuilder(
+                                            contractAddress, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getDeployedContractByAddressRequestBuilder(
+                                                    contractAddress, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -352,7 +418,7 @@ public class DeployedContractsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -396,9 +462,25 @@ public class DeployedContractsApi {
     public CompletableFuture<ApiResponse<DeployedContractResponseDto>> getDeployedContractById(
             String id) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getDeployedContractByIdRequestBuilder(id);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getDeployedContractByIdRequestBuilder(id))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getDeployedContractByIdRequestBuilder(id);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -442,7 +524,7 @@ public class DeployedContractsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -489,11 +571,35 @@ public class DeployedContractsApi {
             String baseAssetId,
             String contractTemplateId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getDeployedContractsRequestBuilder(
-                            pageCursor, pageSize, contractAddress, baseAssetId, contractTemplateId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getDeployedContractsRequestBuilder(
+                                            pageCursor,
+                                            pageSize,
+                                            contractAddress,
+                                            baseAssetId,
+                                            contractTemplateId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getDeployedContractsRequestBuilder(
+                                                    pageCursor,
+                                                    pageSize,
+                                                    contractAddress,
+                                                    baseAssetId,
+                                                    contractTemplateId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -538,7 +644,7 @@ public class DeployedContractsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

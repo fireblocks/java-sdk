@@ -1,5 +1,6 @@
 
 import com.fireblocks.sdk.AdditionalOptions;
+import com.fireblocks.sdk.ApiAuthJwtSigner;
 import com.fireblocks.sdk.ConfigurationOptions;
 import org.junit.Assert;
 import org.junit.Test;
@@ -18,6 +19,17 @@ public class ConfigurationOptionsTest {
         ConfigurationOptions options = new ConfigurationOptions();
         options.secretKey("testSecretKey");
         Assert.assertEquals("testSecretKey", options.getSecretKey());
+    }
+
+    @Test
+    public void testApiAuthJwtSigner() throws Exception {
+        ConfigurationOptions options = new ConfigurationOptions();
+        ApiAuthJwtSigner signer = message -> new byte[] {1, 2, 3};
+        Assert.assertNull(options.getApiAuthJwtSigner());
+        Assert.assertSame(options, options.apiAuthJwtSigner(signer));
+        Assert.assertSame(signer, options.getApiAuthJwtSigner());
+        Assert.assertArrayEquals(
+                new byte[] {1, 2, 3}, options.getApiAuthJwtSigner().sign(new byte[0]));
     }
 
     @Test

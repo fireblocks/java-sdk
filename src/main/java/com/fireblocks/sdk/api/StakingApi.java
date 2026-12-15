@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -53,6 +54,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -66,12 +68,22 @@ public class StakingApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public StakingApi() {
         this(new ApiClient());
     }
 
     public StakingApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public StakingApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -79,6 +91,7 @@ public class StakingApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -95,8 +108,9 @@ public class StakingApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -104,7 +118,9 @@ public class StakingApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -131,10 +147,27 @@ public class StakingApi {
     public CompletableFuture<ApiResponse<Void>> approveTermsOfServiceByProviderId(
             StakingProvider providerId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    approveTermsOfServiceByProviderIdRequestBuilder(providerId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    approveTermsOfServiceByProviderIdRequestBuilder(
+                                            providerId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return approveTermsOfServiceByProviderIdRequestBuilder(
+                                                    providerId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -166,7 +199,7 @@ public class StakingApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -217,11 +250,29 @@ public class StakingApi {
             String chainDescriptor,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    claimRewardsRequestBuilder(
-                            claimRewardsRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    claimRewardsRequestBuilder(
+                                            claimRewardsRequest, chainDescriptor, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return claimRewardsRequestBuilder(
+                                                    claimRewardsRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -251,7 +302,7 @@ public class StakingApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -317,11 +368,31 @@ public class StakingApi {
             String chainDescriptor,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    consolidateRequestBuilder(
-                            mergeStakeAccountsRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    consolidateRequestBuilder(
+                                            mergeStakeAccountsRequest,
+                                            chainDescriptor,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return consolidateRequestBuilder(
+                                                    mergeStakeAccountsRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -364,7 +435,7 @@ public class StakingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -425,10 +496,27 @@ public class StakingApi {
     public CompletableFuture<ApiResponse<List<Delegation>>> getAllDelegations(
             ChainDescriptor chainDescriptor, String vaultAccountId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getAllDelegationsRequestBuilder(chainDescriptor, vaultAccountId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getAllDelegationsRequestBuilder(
+                                            chainDescriptor, vaultAccountId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getAllDelegationsRequestBuilder(
+                                                    chainDescriptor, vaultAccountId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -470,7 +558,7 @@ public class StakingApi {
                                                     .<ApiResponse<List<Delegation>>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -526,10 +614,25 @@ public class StakingApi {
     public CompletableFuture<ApiResponse<ChainInfoResponse>> getChainInfo(
             ChainDescriptor chainDescriptor) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getChainInfoRequestBuilder(chainDescriptor);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getChainInfoRequestBuilder(chainDescriptor))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getChainInfoRequestBuilder(chainDescriptor);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -570,7 +673,7 @@ public class StakingApi {
                                                     .<ApiResponse<ChainInfoResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -610,9 +713,24 @@ public class StakingApi {
      */
     public CompletableFuture<ApiResponse<List<ChainDescriptor>>> getChains() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getChainsRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getChainsRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getChainsRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -656,7 +774,7 @@ public class StakingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -690,9 +808,24 @@ public class StakingApi {
      */
     public CompletableFuture<ApiResponse<Delegation>> getDelegationById(String id) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getDelegationByIdRequestBuilder(id);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getDelegationByIdRequestBuilder(id))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getDelegationByIdRequestBuilder(id);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -733,7 +866,7 @@ public class StakingApi {
                                                     .<ApiResponse<Delegation>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -779,10 +912,27 @@ public class StakingApi {
             getPositionRelatedTransactions(
                     String id, Integer pageSize, String pageCursor, String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPositionRelatedTransactionsRequestBuilder(id, pageSize, pageCursor, order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPositionRelatedTransactionsRequestBuilder(
+                                            id, pageSize, pageCursor, order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPositionRelatedTransactionsRequestBuilder(
+                                                    id, pageSize, pageCursor, order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -829,7 +979,7 @@ public class StakingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -903,11 +1053,35 @@ public class StakingApi {
             String pageCursor,
             String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPositionsRequestBuilder(
-                            pageSize, chainDescriptor, vaultAccountId, pageCursor, order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPositionsRequestBuilder(
+                                            pageSize,
+                                            chainDescriptor,
+                                            vaultAccountId,
+                                            pageCursor,
+                                            order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPositionsRequestBuilder(
+                                                    pageSize,
+                                                    chainDescriptor,
+                                                    vaultAccountId,
+                                                    pageCursor,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -951,7 +1125,7 @@ public class StakingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1016,9 +1190,24 @@ public class StakingApi {
      */
     public CompletableFuture<ApiResponse<List<Provider>>> getProviders() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getProvidersRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getProvidersRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getProvidersRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1059,7 +1248,7 @@ public class StakingApi {
                                                     .<ApiResponse<List<Provider>>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1092,9 +1281,24 @@ public class StakingApi {
      */
     public CompletableFuture<ApiResponse<DelegationSummary>> getSummary() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getSummaryRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getSummaryRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getSummaryRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1135,7 +1339,7 @@ public class StakingApi {
                                                     .<ApiResponse<DelegationSummary>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1168,9 +1372,24 @@ public class StakingApi {
      */
     public CompletableFuture<ApiResponse<Map<String, DelegationSummary>>> getSummaryByVault() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getSummaryByVaultRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getSummaryByVaultRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getSummaryByVaultRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1215,7 +1434,7 @@ public class StakingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1259,11 +1478,31 @@ public class StakingApi {
             String chainDescriptor,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    mergeStakeAccountsRequestBuilder(
-                            mergeStakeAccountsRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    mergeStakeAccountsRequestBuilder(
+                                            mergeStakeAccountsRequest,
+                                            chainDescriptor,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return mergeStakeAccountsRequestBuilder(
+                                                    mergeStakeAccountsRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1307,7 +1546,7 @@ public class StakingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1370,10 +1609,27 @@ public class StakingApi {
     public CompletableFuture<ApiResponse<SplitResponse>> split(
             SplitRequest splitRequest, String chainDescriptor, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    splitRequestBuilder(splitRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    splitRequestBuilder(
+                                            splitRequest, chainDescriptor, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return splitRequestBuilder(
+                                                    splitRequest, chainDescriptor, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1414,7 +1670,7 @@ public class StakingApi {
                                                     .<ApiResponse<SplitResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1478,10 +1734,27 @@ public class StakingApi {
     public CompletableFuture<ApiResponse<StakeResponse>> stake(
             StakeRequest stakeRequest, ChainDescriptor chainDescriptor, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    stakeRequestBuilder(stakeRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    stakeRequestBuilder(
+                                            stakeRequest, chainDescriptor, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return stakeRequestBuilder(
+                                                    stakeRequest, chainDescriptor, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1522,7 +1795,7 @@ public class StakingApi {
                                                     .<ApiResponse<StakeResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1579,10 +1852,29 @@ public class StakingApi {
     public CompletableFuture<ApiResponse<Void>> unstake(
             UnstakeRequest unstakeRequest, ChainDescriptor chainDescriptor, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    unstakeRequestBuilder(unstakeRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    unstakeRequestBuilder(
+                                            unstakeRequest, chainDescriptor, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return unstakeRequestBuilder(
+                                                    unstakeRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1612,7 +1904,7 @@ public class StakingApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1676,10 +1968,29 @@ public class StakingApi {
             ChainDescriptor chainDescriptor,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    withdrawRequestBuilder(withdrawRequest, chainDescriptor, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    withdrawRequestBuilder(
+                                            withdrawRequest, chainDescriptor, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return withdrawRequestBuilder(
+                                                    withdrawRequest,
+                                                    chainDescriptor,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1709,7 +2020,7 @@ public class StakingApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

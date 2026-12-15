@@ -17,6 +17,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
 import java.util.Objects;
 import java.util.StringJoiner;
@@ -28,7 +29,8 @@ import java.util.StringJoiner;
     BlockchainResponse.JSON_PROPERTY_DISPLAY_NAME,
     BlockchainResponse.JSON_PROPERTY_NATIVE_ASSET_ID,
     BlockchainResponse.JSON_PROPERTY_ONCHAIN,
-    BlockchainResponse.JSON_PROPERTY_METADATA
+    BlockchainResponse.JSON_PROPERTY_METADATA,
+    BlockchainResponse.JSON_PROPERTY_SLA_LEVEL
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
@@ -51,6 +53,47 @@ public class BlockchainResponse {
 
     public static final String JSON_PROPERTY_METADATA = "metadata";
     @jakarta.annotation.Nonnull private BlockchainMetadata metadata;
+
+    /**
+     * The blockchain&#39;s SLA level (Standard SLA / Basic SLA). Returned only for workspaces where
+     * the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains
+     * are always BASIC. See [Blockchain
+     * SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).
+     */
+    public enum SlaLevelEnum {
+        BASIC(String.valueOf("BASIC")),
+
+        STANDARD(String.valueOf("STANDARD"));
+
+        private String value;
+
+        SlaLevelEnum(String value) {
+            this.value = value;
+        }
+
+        @JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return String.valueOf(value);
+        }
+
+        @JsonCreator
+        public static SlaLevelEnum fromValue(String value) {
+            for (SlaLevelEnum b : SlaLevelEnum.values()) {
+                if (b.value.equals(value)) {
+                    return b;
+                }
+            }
+            throw new IllegalArgumentException("Unexpected value '" + value + "'");
+        }
+    }
+
+    public static final String JSON_PROPERTY_SLA_LEVEL = "slaLevel";
+    @jakarta.annotation.Nullable private SlaLevelEnum slaLevel;
 
     public BlockchainResponse() {}
 
@@ -210,6 +253,32 @@ public class BlockchainResponse {
         this.metadata = metadata;
     }
 
+    public BlockchainResponse slaLevel(@jakarta.annotation.Nullable SlaLevelEnum slaLevel) {
+        this.slaLevel = slaLevel;
+        return this;
+    }
+
+    /**
+     * The blockchain&#39;s SLA level (Standard SLA / Basic SLA). Returned only for workspaces where
+     * the Blockchain SLA feature is enabled; otherwise the field is omitted. Testnet blockchains
+     * are always BASIC. See [Blockchain
+     * SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA).
+     *
+     * @return slaLevel
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(JSON_PROPERTY_SLA_LEVEL)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public SlaLevelEnum getSlaLevel() {
+        return slaLevel;
+    }
+
+    @JsonProperty(JSON_PROPERTY_SLA_LEVEL)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setSlaLevel(@jakarta.annotation.Nullable SlaLevelEnum slaLevel) {
+        this.slaLevel = slaLevel;
+    }
+
     /** Return true if this BlockchainResponse object is equal to o. */
     @Override
     public boolean equals(Object o) {
@@ -225,12 +294,13 @@ public class BlockchainResponse {
                 && Objects.equals(this.displayName, blockchainResponse.displayName)
                 && Objects.equals(this.nativeAssetId, blockchainResponse.nativeAssetId)
                 && Objects.equals(this.onchain, blockchainResponse.onchain)
-                && Objects.equals(this.metadata, blockchainResponse.metadata);
+                && Objects.equals(this.metadata, blockchainResponse.metadata)
+                && Objects.equals(this.slaLevel, blockchainResponse.slaLevel);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, legacyId, displayName, nativeAssetId, onchain, metadata);
+        return Objects.hash(id, legacyId, displayName, nativeAssetId, onchain, metadata, slaLevel);
     }
 
     @Override
@@ -243,6 +313,7 @@ public class BlockchainResponse {
         sb.append("    nativeAssetId: ").append(toIndentedString(nativeAssetId)).append("\n");
         sb.append("    onchain: ").append(toIndentedString(onchain)).append("\n");
         sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
+        sb.append("    slaLevel: ").append(toIndentedString(slaLevel)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -336,6 +407,16 @@ public class BlockchainResponse {
         // add `metadata` to the URL query string
         if (getMetadata() != null) {
             joiner.add(getMetadata().toUrlQueryString(prefix + "metadata" + suffix));
+        }
+
+        // add `slaLevel` to the URL query string
+        if (getSlaLevel() != null) {
+            joiner.add(
+                    String.format(
+                            "%sslaLevel%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getSlaLevel()))));
         }
 
         return joiner.toString();

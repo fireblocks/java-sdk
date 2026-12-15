@@ -16,6 +16,7 @@ package com.fireblocks.sdk;
 public class ConfigurationOptions {
     private String apiKey;
     private String secretKey;
+    private ApiAuthJwtSigner apiAuthJwtSigner;
     private String basePath;
     private AdditionalOptions additionalOptions;
 
@@ -34,6 +35,19 @@ public class ConfigurationOptions {
 
     public ConfigurationOptions secretKey(String secretKey) {
         this.secretKey = secretKey;
+        return this;
+    }
+
+    public ApiAuthJwtSigner getApiAuthJwtSigner() {
+        return apiAuthJwtSigner;
+    }
+
+    /**
+     * Signs the JWT with a key that never leaves its custody (for example AWS KMS). The signer
+     * returns the raw RS256 signature. Mutually exclusive with secretKey.
+     */
+    public ConfigurationOptions apiAuthJwtSigner(ApiAuthJwtSigner apiAuthJwtSigner) {
+        this.apiAuthJwtSigner = apiAuthJwtSigner;
         return this;
     }
 

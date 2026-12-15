@@ -344,7 +344,7 @@ No authorization required
 
 ## listBlockchains
 
-> CompletableFuture<ApiResponse<ListBlockchainsResponse>> listBlockchains listBlockchains(protocol, deprecated, test, ids, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<ListBlockchainsResponse>> listBlockchains listBlockchains(protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize)
 
 List blockchains
 
@@ -377,10 +377,11 @@ public class Example {
         Boolean deprecated = false; // Boolean | Is blockchain deprecated
         Boolean test = false; // Boolean | Is test blockchain
         List<String> ids = Arrays.asList(); // List<String> | A list of blockchain IDs (max 100)
+        String slaLevel = "BASIC"; // String | Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored. 
         String pageCursor = "MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA=="; // String | Page cursor to fetch
         BigDecimal pageSize = new BigDecimal("500"); // BigDecimal | Items per page (max 500)
         try {
-            CompletableFuture<ApiResponse<ListBlockchainsResponse>> response = fireblocks.blockchainsAssets().listBlockchains(protocol, deprecated, test, ids, pageCursor, pageSize);
+            CompletableFuture<ApiResponse<ListBlockchainsResponse>> response = fireblocks.blockchainsAssets().listBlockchains(protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize);
             System.out.println("Status code: " + response.get().getStatusCode());
             System.out.println("Response headers: " + response.get().getHeaders());
             System.out.println("Response body: " + response.get().getData());
@@ -405,6 +406,7 @@ public class Example {
 | **deprecated** | **Boolean**| Is blockchain deprecated | [optional] |
 | **test** | **Boolean**| Is test blockchain | [optional] |
 | **ids** | [**List&lt;String&gt;**](String.md)| A list of blockchain IDs (max 100) | [optional] |
+| **slaLevel** | **String**| Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.  | [optional] [enum: BASIC, STANDARD] |
 | **pageCursor** | **String**| Page cursor to fetch | [optional] |
 | **pageSize** | **BigDecimal**| Items per page (max 500) | [optional] [default to 500] |
 

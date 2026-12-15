@@ -15,6 +15,7 @@ package com.fireblocks.sdk;
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.interfaces.DecodedJWT;
 import com.fireblocks.sdk.api.*;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -28,13 +29,18 @@ import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.time.Instant;
 import java.util.*;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 import java.util.concurrent.Flow;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class Fireblocks {
+    private static final int RSA_4096_SIGNATURE_BYTES = 512;
     private final ApiClient apiClient;
     private final Algorithm signingAlgorithm;
     private final String apiKey;
     private final String userAgent;
+    private final Executor signingExecutor;
 
     private ApiUserApi apiUser;
     private ApprovalsApi approvals;
@@ -101,21 +107,34 @@ public class Fireblocks {
                             + " FIREBLOCKS_API_KEY");
         }
 
-        String secretKey =
-                Optional.ofNullable(conf.getSecretKey())
-                        .orElse(System.getenv("FIREBLOCKS_SECRET_KEY"));
-        if (secretKey == null || secretKey.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "secretKey is required either in the configuration or as environment variable"
-                            + " FIREBLOCKS_SECRET_KEY");
+        ApiAuthJwtSigner apiAuthJwtSigner = conf.getApiAuthJwtSigner();
+        boolean hasConfSecretKey = conf.getSecretKey() != null && !conf.getSecretKey().isEmpty();
+        if (apiAuthJwtSigner != null && hasConfSecretKey) {
+            throw new IllegalArgumentException("Use secretKey or apiAuthJwtSigner, not both");
+        }
+
+        if (apiAuthJwtSigner != null) {
+            // With an external signer the PEM key is never read, not even from the environment.
+            signingAlgorithm = apiAuthJwtSignerAlgorithm(apiAuthJwtSigner);
+            signingExecutor = newSigningExecutor();
         } else {
-            try {
-                signingAlgorithm = Algorithm.RSA256(null, getPrivateKey(secretKey));
-            } catch (NoSuchAlgorithmException
-                    | InvalidKeySpecException
-                    | IllegalArgumentException e) {
-                e.printStackTrace();
-                throw new IllegalArgumentException("Invalid secretKey");
+            signingExecutor = null;
+            String secretKey =
+                    Optional.ofNullable(conf.getSecretKey())
+                            .orElse(System.getenv("FIREBLOCKS_SECRET_KEY"));
+            if (secretKey == null || secretKey.isEmpty()) {
+                throw new IllegalArgumentException(
+                        "secretKey is required either in the configuration or as environment"
+                                + " variable FIREBLOCKS_SECRET_KEY");
+            } else {
+                try {
+                    signingAlgorithm = Algorithm.RSA256(null, getPrivateKey(secretKey));
+                } catch (NoSuchAlgorithmException
+                        | InvalidKeySpecException
+                        | IllegalArgumentException e) {
+                    e.printStackTrace();
+                    throw new IllegalArgumentException("Invalid secretKey");
+                }
             }
         }
 
@@ -157,6 +176,61 @@ public class Fireblocks {
             result.append(String.format("%02x", b));
         }
         return result.toString();
+    }
+
+    /**
+     * An external signer usually makes a network call (KMS, HSM), so requests are signed on these
+     * threads instead of the caller's. Idle threads exit after 60 seconds; daemon threads do not
+     * keep the JVM alive.
+     */
+    private static Executor newSigningExecutor() {
+        AtomicInteger threadCount = new AtomicInteger();
+        return Executors.newCachedThreadPool(
+                runnable -> {
+                    Thread thread =
+                            new Thread(
+                                    runnable,
+                                    "fireblocks-api-auth-jwt-signer-"
+                                            + threadCount.incrementAndGet());
+                    thread.setDaemon(true);
+                    return thread;
+                });
+    }
+
+    /**
+     * java-jwt builds the JWS signing input (base64url(header) + "." + base64url(claims)) and hands
+     * it to Algorithm#sign(byte[]); the external signer returns the raw signature, which java-jwt
+     * appends.
+     */
+    private static Algorithm apiAuthJwtSignerAlgorithm(ApiAuthJwtSigner signer) {
+        return new Algorithm("RS256", "SHA256withRSA") {
+            @Override
+            public void verify(DecodedJWT jwt) {
+                throw new UnsupportedOperationException(
+                        "Tokens signed by an external signer are not verified by the SDK");
+            }
+
+            @Override
+            public byte[] sign(byte[] contentBytes) {
+                byte[] signature;
+                try {
+                    signature = signer.sign(contentBytes);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new FireblocksSigningException("apiAuthJwtSigner was interrupted", e);
+                } catch (Exception e) {
+                    throw new FireblocksSigningException(
+                            "apiAuthJwtSigner failed to sign the request", e);
+                }
+                if (signature == null || signature.length != RSA_4096_SIGNATURE_BYTES) {
+                    throw new FireblocksSigningException(
+                            "apiAuthJwtSigner must return a raw RSA-4096 signature (512 bytes), got"
+                                    + " "
+                                    + (signature == null ? "null" : signature.length + " bytes"));
+                }
+                return signature;
+            }
+        };
     }
 
     private RSAPrivateKey getPrivateKey(String secretKey)
@@ -233,392 +307,394 @@ public class Fireblocks {
 
     public ApiUserApi apiUser() {
         if (apiUser == null) {
-            apiUser = new ApiUserApi(apiClient);
+            apiUser = new ApiUserApi(apiClient, signingExecutor);
         }
         return apiUser;
     }
 
     public ApprovalsApi approvals() {
         if (approvals == null) {
-            approvals = new ApprovalsApi(apiClient);
+            approvals = new ApprovalsApi(apiClient, signingExecutor);
         }
         return approvals;
     }
 
     public AuditLogsApi auditLogs() {
         if (auditLogs == null) {
-            auditLogs = new AuditLogsApi(apiClient);
+            auditLogs = new AuditLogsApi(apiClient, signingExecutor);
         }
         return auditLogs;
     }
 
     public BlockchainLinkApi blockchainLink() {
         if (blockchainLink == null) {
-            blockchainLink = new BlockchainLinkApi(apiClient);
+            blockchainLink = new BlockchainLinkApi(apiClient, signingExecutor);
         }
         return blockchainLink;
     }
 
     public BlockchainsAssetsApi blockchainsAssets() {
         if (blockchainsAssets == null) {
-            blockchainsAssets = new BlockchainsAssetsApi(apiClient);
+            blockchainsAssets = new BlockchainsAssetsApi(apiClient, signingExecutor);
         }
         return blockchainsAssets;
     }
 
     public CantonApi canton() {
         if (canton == null) {
-            canton = new CantonApi(apiClient);
+            canton = new CantonApi(apiClient, signingExecutor);
         }
         return canton;
     }
 
     public ComplianceApi compliance() {
         if (compliance == null) {
-            compliance = new ComplianceApi(apiClient);
+            compliance = new ComplianceApi(apiClient, signingExecutor);
         }
         return compliance;
     }
 
     public ComplianceOrchestratorApi complianceOrchestrator() {
         if (complianceOrchestrator == null) {
-            complianceOrchestrator = new ComplianceOrchestratorApi(apiClient);
+            complianceOrchestrator = new ComplianceOrchestratorApi(apiClient, signingExecutor);
         }
         return complianceOrchestrator;
     }
 
     public ComplianceScreeningConfigurationApi complianceScreeningConfiguration() {
         if (complianceScreeningConfiguration == null) {
-            complianceScreeningConfiguration = new ComplianceScreeningConfigurationApi(apiClient);
+            complianceScreeningConfiguration =
+                    new ComplianceScreeningConfigurationApi(apiClient, signingExecutor);
         }
         return complianceScreeningConfiguration;
     }
 
     public ConnectedAccountsApi connectedAccounts() {
         if (connectedAccounts == null) {
-            connectedAccounts = new ConnectedAccountsApi(apiClient);
+            connectedAccounts = new ConnectedAccountsApi(apiClient, signingExecutor);
         }
         return connectedAccounts;
     }
 
     public ConsoleUserApi consoleUser() {
         if (consoleUser == null) {
-            consoleUser = new ConsoleUserApi(apiClient);
+            consoleUser = new ConsoleUserApi(apiClient, signingExecutor);
         }
         return consoleUser;
     }
 
     public ContactsApi contacts() {
         if (contacts == null) {
-            contacts = new ContactsApi(apiClient);
+            contacts = new ContactsApi(apiClient, signingExecutor);
         }
         return contacts;
     }
 
     public ContractInteractionsApi contractInteractions() {
         if (contractInteractions == null) {
-            contractInteractions = new ContractInteractionsApi(apiClient);
+            contractInteractions = new ContractInteractionsApi(apiClient, signingExecutor);
         }
         return contractInteractions;
     }
 
     public ContractTemplatesApi contractTemplates() {
         if (contractTemplates == null) {
-            contractTemplates = new ContractTemplatesApi(apiClient);
+            contractTemplates = new ContractTemplatesApi(apiClient, signingExecutor);
         }
         return contractTemplates;
     }
 
     public ContractsApi contracts() {
         if (contracts == null) {
-            contracts = new ContractsApi(apiClient);
+            contracts = new ContractsApi(apiClient, signingExecutor);
         }
         return contracts;
     }
 
     public CosignersApi cosigners() {
         if (cosigners == null) {
-            cosigners = new CosignersApi(apiClient);
+            cosigners = new CosignersApi(apiClient, signingExecutor);
         }
         return cosigners;
     }
 
     public DeployedContractsApi deployedContracts() {
         if (deployedContracts == null) {
-            deployedContracts = new DeployedContractsApi(apiClient);
+            deployedContracts = new DeployedContractsApi(apiClient, signingExecutor);
         }
         return deployedContracts;
     }
 
     public EarnApi earn() {
         if (earn == null) {
-            earn = new EarnApi(apiClient);
+            earn = new EarnApi(apiClient, signingExecutor);
         }
         return earn;
     }
 
     public EmbeddedWalletsApi embeddedWallets() {
         if (embeddedWallets == null) {
-            embeddedWallets = new EmbeddedWalletsApi(apiClient);
+            embeddedWallets = new EmbeddedWalletsApi(apiClient, signingExecutor);
         }
         return embeddedWallets;
     }
 
     public ExchangeAccountsApi exchangeAccounts() {
         if (exchangeAccounts == null) {
-            exchangeAccounts = new ExchangeAccountsApi(apiClient);
+            exchangeAccounts = new ExchangeAccountsApi(apiClient, signingExecutor);
         }
         return exchangeAccounts;
     }
 
     public ExternalWalletsApi externalWallets() {
         if (externalWallets == null) {
-            externalWallets = new ExternalWalletsApi(apiClient);
+            externalWallets = new ExternalWalletsApi(apiClient, signingExecutor);
         }
         return externalWallets;
     }
 
     public FiatAccountsApi fiatAccounts() {
         if (fiatAccounts == null) {
-            fiatAccounts = new FiatAccountsApi(apiClient);
+            fiatAccounts = new FiatAccountsApi(apiClient, signingExecutor);
         }
         return fiatAccounts;
     }
 
     public GasStationsApi gasStations() {
         if (gasStations == null) {
-            gasStations = new GasStationsApi(apiClient);
+            gasStations = new GasStationsApi(apiClient, signingExecutor);
         }
         return gasStations;
     }
 
     public GenieApi genie() {
         if (genie == null) {
-            genie = new GenieApi(apiClient);
+            genie = new GenieApi(apiClient, signingExecutor);
         }
         return genie;
     }
 
     public InternalWalletsApi internalWallets() {
         if (internalWallets == null) {
-            internalWallets = new InternalWalletsApi(apiClient);
+            internalWallets = new InternalWalletsApi(apiClient, signingExecutor);
         }
         return internalWallets;
     }
 
     public KeyLinkApi keyLink() {
         if (keyLink == null) {
-            keyLink = new KeyLinkApi(apiClient);
+            keyLink = new KeyLinkApi(apiClient, signingExecutor);
         }
         return keyLink;
     }
 
     public KeysApi keys() {
         if (keys == null) {
-            keys = new KeysApi(apiClient);
+            keys = new KeysApi(apiClient, signingExecutor);
         }
         return keys;
     }
 
     public NetworkConnectionsApi networkConnections() {
         if (networkConnections == null) {
-            networkConnections = new NetworkConnectionsApi(apiClient);
+            networkConnections = new NetworkConnectionsApi(apiClient, signingExecutor);
         }
         return networkConnections;
     }
 
     public NftsApi nfts() {
         if (nfts == null) {
-            nfts = new NftsApi(apiClient);
+            nfts = new NftsApi(apiClient, signingExecutor);
         }
         return nfts;
     }
 
     public OffExchangesApi offExchanges() {
         if (offExchanges == null) {
-            offExchanges = new OffExchangesApi(apiClient);
+            offExchanges = new OffExchangesApi(apiClient, signingExecutor);
         }
         return offExchanges;
     }
 
     public OnchainDataApi onchainData() {
         if (onchainData == null) {
-            onchainData = new OnchainDataApi(apiClient);
+            onchainData = new OnchainDataApi(apiClient, signingExecutor);
         }
         return onchainData;
     }
 
     public OtaApi ota() {
         if (ota == null) {
-            ota = new OtaApi(apiClient);
+            ota = new OtaApi(apiClient, signingExecutor);
         }
         return ota;
     }
 
     public PaymentsPayoutApi paymentsPayout() {
         if (paymentsPayout == null) {
-            paymentsPayout = new PaymentsPayoutApi(apiClient);
+            paymentsPayout = new PaymentsPayoutApi(apiClient, signingExecutor);
         }
         return paymentsPayout;
     }
 
     public PolicyEditorV2Api policyEditorV2() {
         if (policyEditorV2 == null) {
-            policyEditorV2 = new PolicyEditorV2Api(apiClient);
+            policyEditorV2 = new PolicyEditorV2Api(apiClient, signingExecutor);
         }
         return policyEditorV2;
     }
 
     public ReportsApi reports() {
         if (reports == null) {
-            reports = new ReportsApi(apiClient);
+            reports = new ReportsApi(apiClient, signingExecutor);
         }
         return reports;
     }
 
     public ResetDeviceApi resetDevice() {
         if (resetDevice == null) {
-            resetDevice = new ResetDeviceApi(apiClient);
+            resetDevice = new ResetDeviceApi(apiClient, signingExecutor);
         }
         return resetDevice;
     }
 
     public SecurityPostureManagementApi securityPostureManagement() {
         if (securityPostureManagement == null) {
-            securityPostureManagement = new SecurityPostureManagementApi(apiClient);
+            securityPostureManagement =
+                    new SecurityPostureManagementApi(apiClient, signingExecutor);
         }
         return securityPostureManagement;
     }
 
     public SmartTransferApi smartTransfer() {
         if (smartTransfer == null) {
-            smartTransfer = new SmartTransferApi(apiClient);
+            smartTransfer = new SmartTransferApi(apiClient, signingExecutor);
         }
         return smartTransfer;
     }
 
     public StakingApi staking() {
         if (staking == null) {
-            staking = new StakingApi(apiClient);
+            staking = new StakingApi(apiClient, signingExecutor);
         }
         return staking;
     }
 
     public TagsApi tags() {
         if (tags == null) {
-            tags = new TagsApi(apiClient);
+            tags = new TagsApi(apiClient, signingExecutor);
         }
         return tags;
     }
 
     public TempoApi tempo() {
         if (tempo == null) {
-            tempo = new TempoApi(apiClient);
+            tempo = new TempoApi(apiClient, signingExecutor);
         }
         return tempo;
     }
 
     public TokenizationApi tokenization() {
         if (tokenization == null) {
-            tokenization = new TokenizationApi(apiClient);
+            tokenization = new TokenizationApi(apiClient, signingExecutor);
         }
         return tokenization;
     }
 
     public TrLinkApi trLink() {
         if (trLink == null) {
-            trLink = new TrLinkApi(apiClient);
+            trLink = new TrLinkApi(apiClient, signingExecutor);
         }
         return trLink;
     }
 
     public TradingApi trading() {
         if (trading == null) {
-            trading = new TradingApi(apiClient);
+            trading = new TradingApi(apiClient, signingExecutor);
         }
         return trading;
     }
 
     public TransactionsApi transactions() {
         if (transactions == null) {
-            transactions = new TransactionsApi(apiClient);
+            transactions = new TransactionsApi(apiClient, signingExecutor);
         }
         return transactions;
     }
 
     public TravelRuleApi travelRule() {
         if (travelRule == null) {
-            travelRule = new TravelRuleApi(apiClient);
+            travelRule = new TravelRuleApi(apiClient, signingExecutor);
         }
         return travelRule;
     }
 
     public UserGroupsApi userGroups() {
         if (userGroups == null) {
-            userGroups = new UserGroupsApi(apiClient);
+            userGroups = new UserGroupsApi(apiClient, signingExecutor);
         }
         return userGroups;
     }
 
     public UsersApi users() {
         if (users == null) {
-            users = new UsersApi(apiClient);
+            users = new UsersApi(apiClient, signingExecutor);
         }
         return users;
     }
 
     public UtxoManagementApi utxoManagement() {
         if (utxoManagement == null) {
-            utxoManagement = new UtxoManagementApi(apiClient);
+            utxoManagement = new UtxoManagementApi(apiClient, signingExecutor);
         }
         return utxoManagement;
     }
 
     public VaultsApi vaults() {
         if (vaults == null) {
-            vaults = new VaultsApi(apiClient);
+            vaults = new VaultsApi(apiClient, signingExecutor);
         }
         return vaults;
     }
 
     public Web3ConnectionsApi web3Connections() {
         if (web3Connections == null) {
-            web3Connections = new Web3ConnectionsApi(apiClient);
+            web3Connections = new Web3ConnectionsApi(apiClient, signingExecutor);
         }
         return web3Connections;
     }
 
     public WebhooksApi webhooks() {
         if (webhooks == null) {
-            webhooks = new WebhooksApi(apiClient);
+            webhooks = new WebhooksApi(apiClient, signingExecutor);
         }
         return webhooks;
     }
 
     public WebhooksV2Api webhooksV2() {
         if (webhooksV2 == null) {
-            webhooksV2 = new WebhooksV2Api(apiClient);
+            webhooksV2 = new WebhooksV2Api(apiClient, signingExecutor);
         }
         return webhooksV2;
     }
 
     public WhitelistIpAddressesApi whitelistIpAddresses() {
         if (whitelistIpAddresses == null) {
-            whitelistIpAddresses = new WhitelistIpAddressesApi(apiClient);
+            whitelistIpAddresses = new WhitelistIpAddressesApi(apiClient, signingExecutor);
         }
         return whitelistIpAddresses;
     }
 
     public WorkspaceApi workspace() {
         if (workspace == null) {
-            workspace = new WorkspaceApi(apiClient);
+            workspace = new WorkspaceApi(apiClient, signingExecutor);
         }
         return workspace;
     }
 
     public WorkspaceStatusApi workspaceStatus() {
         if (workspaceStatus == null) {
-            workspaceStatus = new WorkspaceStatusApi(apiClient);
+            workspaceStatus = new WorkspaceStatusApi(apiClient, signingExecutor);
         }
         return workspaceStatus;
     }

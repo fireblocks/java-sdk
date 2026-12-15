@@ -29,6 +29,8 @@ public enum WebhookEvent {
 
     TRANSACTION_ALERT_STUCK("transaction.alert.stuck"),
 
+    TRANSACTION_DELETED("transaction.deleted"),
+
     EXTERNAL_WALLET_ASSET_ADDED("external_wallet.asset.added"),
 
     EXTERNAL_WALLET_ASSET_REMOVED("external_wallet.asset.removed"),
@@ -131,7 +133,10 @@ public enum WebhookEvent {
 
     ORDER_UPDATED("order.updated"),
 
-    AUTOMATION_EXECUTION_UPDATE("automation_execution.update");
+    AUTOMATION_EXECUTION_UPDATE("automation_execution.update"),
+
+    LEDGER_CANTON_DEVELOPMENT_FUND_COUPON_RECEIVED(
+            "ledger.canton.development_fund_coupon_received");
 
     private String value;
 

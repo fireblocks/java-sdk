@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -45,6 +46,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -58,12 +60,22 @@ public class OnchainDataApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public OnchainDataApi() {
         this(new ApiClient());
     }
 
     public OnchainDataApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public OnchainDataApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -71,6 +83,7 @@ public class OnchainDataApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -87,8 +100,9 @@ public class OnchainDataApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -96,7 +110,9 @@ public class OnchainDataApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -139,16 +155,37 @@ public class OnchainDataApi {
                     String sortBy,
                     String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getAccessRegistryCurrentStateRequestBuilder(
-                            baseAssetId,
-                            accessRegistryAddress,
-                            pageCursor,
-                            pageSize,
-                            sortBy,
-                            order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getAccessRegistryCurrentStateRequestBuilder(
+                                            baseAssetId,
+                                            accessRegistryAddress,
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getAccessRegistryCurrentStateRequestBuilder(
+                                                    baseAssetId,
+                                                    accessRegistryAddress,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -194,7 +231,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -275,10 +312,27 @@ public class OnchainDataApi {
     public CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> getAccessRegistrySummary(
             String baseAssetId, String accessRegistryAddress) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getAccessRegistrySummaryRequestBuilder(baseAssetId, accessRegistryAddress);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getAccessRegistrySummaryRequestBuilder(
+                                            baseAssetId, accessRegistryAddress))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getAccessRegistrySummaryRequestBuilder(
+                                                    baseAssetId, accessRegistryAddress);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -322,7 +376,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -374,10 +428,27 @@ public class OnchainDataApi {
     public CompletableFuture<ApiResponse<Map<String, RoleDetails2>>> getActiveRolesForContract(
             String baseAssetId, String contractAddress) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getActiveRolesForContractRequestBuilder(baseAssetId, contractAddress);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getActiveRolesForContractRequestBuilder(
+                                            baseAssetId, contractAddress))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getActiveRolesForContractRequestBuilder(
+                                                    baseAssetId, contractAddress);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -423,7 +494,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -495,20 +566,45 @@ public class OnchainDataApi {
             String sortBy,
             String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getContractBalanceHistoryRequestBuilder(
-                            baseAssetId,
-                            contractAddress,
-                            accountAddress,
-                            startDate,
-                            endDate,
-                            interval,
-                            pageCursor,
-                            pageSize,
-                            sortBy,
-                            order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getContractBalanceHistoryRequestBuilder(
+                                            baseAssetId,
+                                            contractAddress,
+                                            accountAddress,
+                                            startDate,
+                                            endDate,
+                                            interval,
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getContractBalanceHistoryRequestBuilder(
+                                                    baseAssetId,
+                                                    contractAddress,
+                                                    accountAddress,
+                                                    startDate,
+                                                    endDate,
+                                                    interval,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -552,7 +648,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -647,10 +743,27 @@ public class OnchainDataApi {
     public CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getContractBalancesSummary(
             String baseAssetId, String contractAddress) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getContractBalancesSummaryRequestBuilder(baseAssetId, contractAddress);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getContractBalancesSummaryRequestBuilder(
+                                            baseAssetId, contractAddress))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getContractBalancesSummaryRequestBuilder(
+                                                    baseAssetId, contractAddress);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -695,7 +808,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -765,19 +878,43 @@ public class OnchainDataApi {
             String sortBy,
             String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getContractTotalSupplyRequestBuilder(
-                            baseAssetId,
-                            contractAddress,
-                            startDate,
-                            endDate,
-                            interval,
-                            pageCursor,
-                            pageSize,
-                            sortBy,
-                            order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getContractTotalSupplyRequestBuilder(
+                                            baseAssetId,
+                                            contractAddress,
+                                            startDate,
+                                            endDate,
+                                            interval,
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getContractTotalSupplyRequestBuilder(
+                                                    baseAssetId,
+                                                    contractAddress,
+                                                    startDate,
+                                                    endDate,
+                                                    interval,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -821,7 +958,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -927,17 +1064,39 @@ public class OnchainDataApi {
                     String sortBy,
                     String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getLatestBalancesForContractRequestBuilder(
-                            baseAssetId,
-                            contractAddress,
-                            accountAddress,
-                            pageCursor,
-                            pageSize,
-                            sortBy,
-                            order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getLatestBalancesForContractRequestBuilder(
+                                            baseAssetId,
+                                            contractAddress,
+                                            accountAddress,
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getLatestBalancesForContractRequestBuilder(
+                                                    baseAssetId,
+                                                    contractAddress,
+                                                    accountAddress,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -982,7 +1141,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1080,18 +1239,41 @@ public class OnchainDataApi {
             String sortBy,
             String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getOnchainTransactionsRequestBuilder(
-                            baseAssetId,
-                            contractAddress,
-                            startDate,
-                            endDate,
-                            pageCursor,
-                            pageSize,
-                            sortBy,
-                            order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getOnchainTransactionsRequestBuilder(
+                                            baseAssetId,
+                                            contractAddress,
+                                            startDate,
+                                            endDate,
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOnchainTransactionsRequestBuilder(
+                                                    baseAssetId,
+                                                    contractAddress,
+                                                    startDate,
+                                                    endDate,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1136,7 +1318,7 @@ public class OnchainDataApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

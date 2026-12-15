@@ -121,10 +121,12 @@ public class BlockchainsAssetsApiTest {
         Boolean deprecated = null;
         Boolean test = null;
         List<String> ids = null;
+        String slaLevel = null;
         String pageCursor = null;
         BigDecimal pageSize = null;
         CompletableFuture<ApiResponse<ListBlockchainsResponse>> response =
-                api.listBlockchains(protocol, deprecated, test, ids, pageCursor, pageSize);
+                api.listBlockchains(
+                        protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize);
     }
 
     /**

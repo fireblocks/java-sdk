@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -38,8 +39,10 @@ import com.fireblocks.sdk.model.CreateVaultAssetResponse;
 import com.fireblocks.sdk.model.GetAutomationSettingsResponse;
 import com.fireblocks.sdk.model.GetMaxBipIndexUsedResponse;
 import com.fireblocks.sdk.model.GetMaxSpendableAmountResponse;
+import com.fireblocks.sdk.model.GetOmnibusBalancesResponse;
 import com.fireblocks.sdk.model.JobCreated;
 import com.fireblocks.sdk.model.ListOmnibusAddressesResponse;
+import com.fireblocks.sdk.model.OmnibusAddress;
 import com.fireblocks.sdk.model.PaginatedAddressResponse;
 import com.fireblocks.sdk.model.PaginatedAssetWalletResponse;
 import com.fireblocks.sdk.model.PublicKeyInformation;
@@ -49,8 +52,11 @@ import com.fireblocks.sdk.model.SaveAutomationSettingsResponse;
 import com.fireblocks.sdk.model.SetAutoFuelRequest;
 import com.fireblocks.sdk.model.SetCustomerRefIdForAddressRequest;
 import com.fireblocks.sdk.model.SetCustomerRefIdRequest;
+import com.fireblocks.sdk.model.TriggerOmnibusSweepRequest;
+import com.fireblocks.sdk.model.TriggerOmnibusSweepResponse;
 import com.fireblocks.sdk.model.UnspentInputsResponse;
 import com.fireblocks.sdk.model.UpdateAutomationSettingsRequest;
+import com.fireblocks.sdk.model.UpdateOmnibusAddressDescriptionRequest;
 import com.fireblocks.sdk.model.UpdateVaultAccountAssetAddressRequest;
 import com.fireblocks.sdk.model.UpdateVaultAccountRequest;
 import com.fireblocks.sdk.model.UsdcGatewayWalletInfoResponse;
@@ -78,6 +84,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -91,12 +98,22 @@ public class VaultsApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public VaultsApi() {
         this(new ApiClient());
     }
 
     public VaultsApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public VaultsApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -104,6 +121,7 @@ public class VaultsApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -120,8 +138,9 @@ public class VaultsApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -129,7 +148,9 @@ public class VaultsApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -164,11 +185,33 @@ public class VaultsApi {
             String idempotencyKey,
             String blockchainWalletType) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    activateAssetForVaultAccountRequestBuilder(
-                            vaultAccountId, assetId, idempotencyKey, blockchainWalletType);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    activateAssetForVaultAccountRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            idempotencyKey,
+                                            blockchainWalletType))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return activateAssetForVaultAccountRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    idempotencyKey,
+                                                    blockchainWalletType);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -213,7 +256,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -284,10 +327,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>>
             activateUsdcGatewayWalletBeta(String vaultAccountId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    activateUsdcGatewayWalletBetaRequestBuilder(vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    activateUsdcGatewayWalletBetaRequestBuilder(
+                                            vaultAccountId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return activateUsdcGatewayWalletBetaRequestBuilder(
+                                                    vaultAccountId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -332,7 +392,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -385,11 +445,29 @@ public class VaultsApi {
                             vaultAccountsTagAttachmentOperationsRequest,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    attachOrDetachTagsFromVaultAccountsRequestBuilder(
-                            vaultAccountsTagAttachmentOperationsRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    attachOrDetachTagsFromVaultAccountsRequestBuilder(
+                                            vaultAccountsTagAttachmentOperationsRequest,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return attachOrDetachTagsFromVaultAccountsRequestBuilder(
+                                                    vaultAccountsTagAttachmentOperationsRequest,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -436,7 +514,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -495,11 +573,30 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<CreateAddressResponse>> createLegacyAddress(
             String vaultAccountId, String assetId, String addressId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createLegacyAddressRequestBuilder(
-                            vaultAccountId, assetId, addressId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createLegacyAddressRequestBuilder(
+                                            vaultAccountId, assetId, addressId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createLegacyAddressRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    addressId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -543,7 +640,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -598,11 +695,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<JobCreated>> createMultipleAccounts(
             CreateMultipleAccountsRequest createMultipleAccountsRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createMultipleAccountsRequestBuilder(
-                            createMultipleAccountsRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createMultipleAccountsRequestBuilder(
+                                            createMultipleAccountsRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createMultipleAccountsRequestBuilder(
+                                                    createMultipleAccountsRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -644,7 +757,7 @@ public class VaultsApi {
                                                     .<ApiResponse<JobCreated>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -703,11 +816,28 @@ public class VaultsApi {
             CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createMultipleDepositAddressesRequestBuilder(
-                            createMultipleDepositAddressesRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createMultipleDepositAddressesRequestBuilder(
+                                            createMultipleDepositAddressesRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createMultipleDepositAddressesRequestBuilder(
+                                                    createMultipleDepositAddressesRequest,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -750,7 +880,7 @@ public class VaultsApi {
                                                     .<ApiResponse<JobCreated>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -815,15 +945,35 @@ public class VaultsApi {
             String assetId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createOmnibusAddressesRequestBuilder(
-                            createOmnibusAddressesRequest,
-                            vaultAccountId,
-                            protocol,
-                            assetId,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createOmnibusAddressesRequestBuilder(
+                                            createOmnibusAddressesRequest,
+                                            vaultAccountId,
+                                            protocol,
+                                            assetId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createOmnibusAddressesRequestBuilder(
+                                                    createOmnibusAddressesRequest,
+                                                    vaultAccountId,
+                                                    protocol,
+                                                    assetId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -867,7 +1017,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -938,10 +1088,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<VaultAccount>> createVaultAccount(
             CreateVaultAccountRequest createVaultAccountRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createVaultAccountRequestBuilder(createVaultAccountRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createVaultAccountRequestBuilder(
+                                            createVaultAccountRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createVaultAccountRequestBuilder(
+                                                    createVaultAccountRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -983,7 +1150,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultAccount>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1047,15 +1214,35 @@ public class VaultsApi {
             String idempotencyKey,
             String blockchainWalletType) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createVaultAccountAssetRequestBuilder(
-                            vaultAccountId,
-                            assetId,
-                            createAssetsRequest,
-                            idempotencyKey,
-                            blockchainWalletType);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createVaultAccountAssetRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            createAssetsRequest,
+                                            idempotencyKey,
+                                            blockchainWalletType))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createVaultAccountAssetRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    createAssetsRequest,
+                                                    idempotencyKey,
+                                                    blockchainWalletType);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1099,7 +1286,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1182,11 +1369,33 @@ public class VaultsApi {
             CreateAddressRequest createAddressRequest,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createVaultAccountAssetAddressRequestBuilder(
-                            vaultAccountId, assetId, createAddressRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createVaultAccountAssetAddressRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            createAddressRequest,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createVaultAccountAssetAddressRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    createAddressRequest,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1231,7 +1440,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1291,10 +1500,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>>
             deactivateUsdcGatewayWalletBeta(String vaultAccountId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    deactivateUsdcGatewayWalletBetaRequestBuilder(vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    deactivateUsdcGatewayWalletBetaRequestBuilder(
+                                            vaultAccountId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return deactivateUsdcGatewayWalletBetaRequestBuilder(
+                                                    vaultAccountId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1339,7 +1565,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1387,11 +1613,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<Void>> disableUsdcGatewayDepositAutomationScheduleBeta(
             String vaultAccountId, UUID automationId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    disableUsdcGatewayDepositAutomationScheduleBetaRequestBuilder(
-                            vaultAccountId, automationId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    disableUsdcGatewayDepositAutomationScheduleBetaRequestBuilder(
+                                            vaultAccountId, automationId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return disableUsdcGatewayDepositAutomationScheduleBetaRequestBuilder(
+                                                    vaultAccountId, automationId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1423,7 +1665,7 @@ public class VaultsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1487,11 +1729,37 @@ public class VaultsApi {
             String after,
             BigDecimal limit) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getAssetWalletsRequestBuilder(
-                            totalAmountLargerThan, assetId, orderBy, before, after, limit);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getAssetWalletsRequestBuilder(
+                                            totalAmountLargerThan,
+                                            assetId,
+                                            orderBy,
+                                            before,
+                                            after,
+                                            limit))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getAssetWalletsRequestBuilder(
+                                                    totalAmountLargerThan,
+                                                    assetId,
+                                                    orderBy,
+                                                    before,
+                                                    after,
+                                                    limit);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1534,7 +1802,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1604,10 +1872,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<CreateMultipleDepositAddressesJobStatus>>
             getCreateMultipleDepositAddressesJobStatus(String jobId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getCreateMultipleDepositAddressesJobStatusRequestBuilder(jobId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getCreateMultipleDepositAddressesJobStatusRequestBuilder(jobId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getCreateMultipleDepositAddressesJobStatusRequestBuilder(
+                                                    jobId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1654,7 +1938,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1695,10 +1979,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<CreateMultipleVaultAccountsJobStatus>>
             getCreateMultipleVaultAccountsJobStatus(String jobId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getCreateMultipleVaultAccountsJobStatusRequestBuilder(jobId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getCreateMultipleVaultAccountsJobStatusRequestBuilder(jobId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getCreateMultipleVaultAccountsJobStatusRequestBuilder(
+                                                    jobId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1744,7 +2044,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1785,10 +2085,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<GetMaxBipIndexUsedResponse>> getMaxBipIndexUsed(
             String vaultAccountId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getMaxBipIndexUsedRequestBuilder(vaultAccountId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getMaxBipIndexUsedRequestBuilder(vaultAccountId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getMaxBipIndexUsedRequestBuilder(
+                                                    vaultAccountId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1832,7 +2148,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1900,19 +2216,43 @@ public class VaultsApi {
             String minAmount,
             String maxAmount) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getMaxSpendableAmountRequestBuilder(
-                            vaultAccountId,
-                            assetId,
-                            manualSignging,
-                            includeAllLabels,
-                            includeAnyLabels,
-                            excludeAnyLabels,
-                            address,
-                            minAmount,
-                            maxAmount);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getMaxSpendableAmountRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            manualSignging,
+                                            includeAllLabels,
+                                            includeAnyLabels,
+                                            excludeAnyLabels,
+                                            address,
+                                            minAmount,
+                                            maxAmount))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getMaxSpendableAmountRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    manualSignging,
+                                                    includeAllLabels,
+                                                    includeAnyLabels,
+                                                    excludeAnyLabels,
+                                                    address,
+                                                    minAmount,
+                                                    maxAmount);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1956,7 +2296,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2055,17 +2395,39 @@ public class VaultsApi {
             String pageCursor,
             Integer pageSize) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getOmnibusAddressesRequestBuilder(
-                            vaultAccountId,
-                            protocol,
-                            assetId,
-                            fromIndex,
-                            search,
-                            pageCursor,
-                            pageSize);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getOmnibusAddressesRequestBuilder(
+                                            vaultAccountId,
+                                            protocol,
+                                            assetId,
+                                            fromIndex,
+                                            search,
+                                            pageCursor,
+                                            pageSize))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOmnibusAddressesRequestBuilder(
+                                                    vaultAccountId,
+                                                    protocol,
+                                                    assetId,
+                                                    fromIndex,
+                                                    search,
+                                                    pageCursor,
+                                                    pageSize);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2109,7 +2471,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2143,6 +2505,187 @@ public class VaultsApi {
         localVarQueryParams.addAll(ApiClient.parameterToPairs("fromIndex", fromIndex));
         localVarQueryParameterBaseName = "search";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("search", search));
+        localVarQueryParameterBaseName = "pageCursor";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("pageCursor", pageCursor));
+        localVarQueryParameterBaseName = "pageSize";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("pageSize", pageSize));
+
+        if (!localVarQueryParams.isEmpty() || localVarQueryStringJoiner.length() != 0) {
+            StringJoiner queryJoiner = new StringJoiner("&");
+            localVarQueryParams.forEach(p -> queryJoiner.add(p.getName() + '=' + p.getValue()));
+            if (localVarQueryStringJoiner.length() != 0) {
+                queryJoiner.add(localVarQueryStringJoiner.toString());
+            }
+            localVarRequestBuilder.uri(
+                    URI.create(memberVarBaseUri + localVarPath + '?' + queryJoiner.toString()));
+        } else {
+            localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+        }
+
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        localVarRequestBuilder.method("GET", HttpRequest.BodyPublishers.noBody());
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+    /**
+     * List omnibus deposit address balances Returns a page of the per-address balances of the asset
+     * in the EVM omnibus account of the given vault account. Without &#x60;sortBy&#x60; and
+     * &#x60;excludeZeroBalances&#x60;, addresses are ordered by index, highest first. Every address
+     * in the page is returned, including zero balances, unless &#x60;excludeZeroBalances&#x60; is
+     * set. **Note:** This endpoint is currently in early availability and might be subject to
+     * changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param search Return only addresses that start with this value (case-insensitive).
+     *     Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and
+     *     &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same
+     *     &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances
+     *     of the addresses on that list&#39;s page. (optional)
+     * @param excludeZeroBalances Omit addresses whose available balance is 0. Pages are still
+     *     filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when
+     *     a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan.
+     *     (optional, default to false)
+     * @param sortBy Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit
+     *     first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other
+     *     address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only
+     *     addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60;
+     *     lists every address with a recorded deposit first, whatever its balance. When omitted,
+     *     &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60;
+     *     is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was
+     *     returned for. (optional)
+     * @param pageCursor The cursor returned in &#x60;next&#x60; of the previous page. Omit for the
+     *     first page. (optional)
+     * @param pageSize The number of addresses per page. (optional, default to 100)
+     * @return CompletableFuture&lt;ApiResponse&lt;GetOmnibusBalancesResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> getOmnibusBalances(
+            String vaultAccountId,
+            String assetId,
+            String search,
+            Boolean excludeZeroBalances,
+            String sortBy,
+            String pageCursor,
+            Integer pageSize) {
+        try {
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getOmnibusBalancesRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            search,
+                                            excludeZeroBalances,
+                                            sortBy,
+                                            pageCursor,
+                                            pageSize))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOmnibusBalancesRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    search,
+                                                    excludeZeroBalances,
+                                                    sortBy,
+                                                    pageCursor,
+                                                    pageSize);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "getOmnibusBalances",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "getOmnibusBalances", localVarResponse));
+                                }
+                                try {
+                                    String responseBody = localVarResponse.body();
+                                    return CompletableFuture.completedFuture(
+                                            new ApiResponse<GetOmnibusBalancesResponse>(
+                                                    localVarResponse.statusCode(),
+                                                    localVarResponse.headers().map(),
+                                                    responseBody == null || responseBody.isBlank()
+                                                            ? null
+                                                            : memberVarObjectMapper.readValue(
+                                                                    responseBody,
+                                                                    new TypeReference<
+                                                                            GetOmnibusBalancesResponse>() {})));
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<GetOmnibusBalancesResponse>>
+                                                            failedFuture(
+                                                                    toApiFailure(
+                                                                            localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException | FireblocksSigningException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder getOmnibusBalancesRequestBuilder(
+            String vaultAccountId,
+            String assetId,
+            String search,
+            Boolean excludeZeroBalances,
+            String sortBy,
+            String pageCursor,
+            Integer pageSize)
+            throws ApiException {
+        ValidationUtils.assertParamExistsAndNotEmpty(
+                "getOmnibusBalances", "vaultAccountId", vaultAccountId);
+        ValidationUtils.assertParamExistsAndNotEmpty("getOmnibusBalances", "assetId", assetId);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath =
+                "/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances"
+                        .replace("{vaultAccountId}", ApiClient.urlEncode(vaultAccountId.toString()))
+                        .replace("{assetId}", ApiClient.urlEncode(assetId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<>();
+        StringJoiner localVarQueryStringJoiner = new StringJoiner("&");
+        String localVarQueryParameterBaseName;
+        localVarQueryParameterBaseName = "search";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("search", search));
+        localVarQueryParameterBaseName = "excludeZeroBalances";
+        localVarQueryParams.addAll(
+                ApiClient.parameterToPairs("excludeZeroBalances", excludeZeroBalances));
+        localVarQueryParameterBaseName = "sortBy";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("sortBy", sortBy));
         localVarQueryParameterBaseName = "pageCursor";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("pageCursor", pageCursor));
         localVarQueryParameterBaseName = "pageSize";
@@ -2207,21 +2750,47 @@ public class VaultsApi {
             List<UUID> includeTagIds,
             List<UUID> excludeTagIds) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPagedVaultAccountsRequestBuilder(
-                            namePrefix,
-                            nameSuffix,
-                            minAmountThreshold,
-                            assetId,
-                            orderBy,
-                            before,
-                            after,
-                            limit,
-                            tagIds,
-                            includeTagIds,
-                            excludeTagIds);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPagedVaultAccountsRequestBuilder(
+                                            namePrefix,
+                                            nameSuffix,
+                                            minAmountThreshold,
+                                            assetId,
+                                            orderBy,
+                                            before,
+                                            after,
+                                            limit,
+                                            tagIds,
+                                            includeTagIds,
+                                            excludeTagIds))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPagedVaultAccountsRequestBuilder(
+                                                    namePrefix,
+                                                    nameSuffix,
+                                                    minAmountThreshold,
+                                                    assetId,
+                                                    orderBy,
+                                                    before,
+                                                    after,
+                                                    limit,
+                                                    tagIds,
+                                                    includeTagIds,
+                                                    excludeTagIds);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2265,7 +2834,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2353,10 +2922,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfo(
             String derivationPath, String algorithm, Boolean compressed) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPublicKeyInfoRequestBuilder(derivationPath, algorithm, compressed);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPublicKeyInfoRequestBuilder(
+                                            derivationPath, algorithm, compressed))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPublicKeyInfoRequestBuilder(
+                                                    derivationPath, algorithm, compressed);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2399,7 +2985,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2466,11 +3052,35 @@ public class VaultsApi {
             BigDecimal addressIndex,
             Boolean compressed) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPublicKeyInfoForAddressRequestBuilder(
-                            vaultAccountId, assetId, change, addressIndex, compressed);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPublicKeyInfoForAddressRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            change,
+                                            addressIndex,
+                                            compressed))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPublicKeyInfoForAddressRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    change,
+                                                    addressIndex,
+                                                    compressed);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2515,7 +3125,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2586,10 +3196,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<List<UnspentInputsResponse>>> getUnspentInputs(
             String vaultAccountId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getUnspentInputsRequestBuilder(vaultAccountId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getUnspentInputsRequestBuilder(vaultAccountId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getUnspentInputsRequestBuilder(
+                                                    vaultAccountId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2633,7 +3259,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2676,10 +3302,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<GetAutomationSettingsResponse>>
             getUsdcGatewayDepositAutomationBeta(String vaultAccountId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getUsdcGatewayDepositAutomationBetaRequestBuilder(vaultAccountId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                            vaultAccountId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                                    vaultAccountId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2724,7 +3367,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2766,10 +3409,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>>
             getUsdcGatewayWalletInfoBeta(String vaultAccountId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getUsdcGatewayWalletInfoBetaRequestBuilder(vaultAccountId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getUsdcGatewayWalletInfoBetaRequestBuilder(vaultAccountId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getUsdcGatewayWalletInfoBetaRequestBuilder(
+                                                    vaultAccountId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2814,7 +3473,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2854,10 +3513,25 @@ public class VaultsApi {
      */
     public CompletableFuture<ApiResponse<VaultAccount>> getVaultAccount(String vaultAccountId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultAccountRequestBuilder(vaultAccountId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultAccountRequestBuilder(vaultAccountId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultAccountRequestBuilder(vaultAccountId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2898,7 +3572,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultAccount>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2941,10 +3615,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<VaultAsset>> getVaultAccountAsset(
             String vaultAccountId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultAccountAssetRequestBuilder(vaultAccountId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultAccountAssetRequestBuilder(vaultAccountId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultAccountAssetRequestBuilder(
+                                                    vaultAccountId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2986,7 +3676,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultAsset>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3038,10 +3728,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<List<VaultWalletAddress>>> getVaultAccountAssetAddresses(
             String vaultAccountId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultAccountAssetAddressesRequestBuilder(vaultAccountId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultAccountAssetAddressesRequestBuilder(
+                                            vaultAccountId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultAccountAssetAddressesRequestBuilder(
+                                                    vaultAccountId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3087,7 +3794,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3140,11 +3847,27 @@ public class VaultsApi {
                     String before,
                     String after) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultAccountAssetAddressesPaginatedRequestBuilder(
-                            vaultAccountId, assetId, limit, before, after);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultAccountAssetAddressesPaginatedRequestBuilder(
+                                            vaultAccountId, assetId, limit, before, after))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultAccountAssetAddressesPaginatedRequestBuilder(
+                                                    vaultAccountId, assetId, limit, before, after);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3189,7 +3912,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3258,11 +3981,30 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<List<VaultAccount>>> getVaultAccounts(
             String namePrefix, String nameSuffix, BigDecimal minAmountThreshold, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultAccountsRequestBuilder(
-                            namePrefix, nameSuffix, minAmountThreshold, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultAccountsRequestBuilder(
+                                            namePrefix, nameSuffix, minAmountThreshold, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultAccountsRequestBuilder(
+                                                    namePrefix,
+                                                    nameSuffix,
+                                                    minAmountThreshold,
+                                                    assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3304,7 +4046,7 @@ public class VaultsApi {
                                                     .<ApiResponse<List<VaultAccount>>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3366,10 +4108,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<List<VaultAsset>>> getVaultAssets(
             String accountNamePrefix, String accountNameSuffix) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultAssetsRequestBuilder(accountNamePrefix, accountNameSuffix);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultAssetsRequestBuilder(
+                                            accountNamePrefix, accountNameSuffix))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultAssetsRequestBuilder(
+                                                    accountNamePrefix, accountNameSuffix);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3411,7 +4170,7 @@ public class VaultsApi {
                                                     .<ApiResponse<List<VaultAsset>>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3466,10 +4225,25 @@ public class VaultsApi {
      */
     public CompletableFuture<ApiResponse<VaultAsset>> getVaultBalanceByAsset(String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getVaultBalanceByAssetRequestBuilder(assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getVaultBalanceByAssetRequestBuilder(assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getVaultBalanceByAssetRequestBuilder(assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3511,7 +4285,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultAsset>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3559,10 +4333,26 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<VaultActionStatus>> hideVaultAccount(
             String vaultAccountId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    hideVaultAccountRequestBuilder(vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    hideVaultAccountRequestBuilder(vaultAccountId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return hideVaultAccountRequestBuilder(
+                                                    vaultAccountId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3603,7 +4393,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultActionStatus>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3648,10 +4438,25 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<AddressReverseLookupResponse>> lookupVaultByAddress(
             String address) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    lookupVaultByAddressRequestBuilder(address);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    lookupVaultByAddressRequestBuilder(address))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return lookupVaultByAddressRequestBuilder(address);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3695,7 +4500,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3754,11 +4559,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<RegisterTempoOmnibusResponse>> registerTempoOmnibusWallet(
             String vaultAccountId, String assetId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    registerTempoOmnibusWalletRequestBuilder(
-                            vaultAccountId, assetId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    registerTempoOmnibusWalletRequestBuilder(
+                                            vaultAccountId, assetId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return registerTempoOmnibusWalletRequestBuilder(
+                                                    vaultAccountId, assetId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3803,7 +4624,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3860,15 +4681,35 @@ public class VaultsApi {
             String addressId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setCustomerRefIdForAddressRequestBuilder(
-                            setCustomerRefIdForAddressRequest,
-                            vaultAccountId,
-                            assetId,
-                            addressId,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setCustomerRefIdForAddressRequestBuilder(
+                                            setCustomerRefIdForAddressRequest,
+                                            vaultAccountId,
+                                            assetId,
+                                            addressId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setCustomerRefIdForAddressRequestBuilder(
+                                                    setCustomerRefIdForAddressRequest,
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    addressId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3911,7 +4752,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultActionStatus>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -3986,11 +4827,31 @@ public class VaultsApi {
                     String vaultAccountId,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setUsdcGatewayDepositAutomationBetaRequestBuilder(
-                            automationSettingsRequest, vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                            automationSettingsRequest,
+                                            vaultAccountId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                                    automationSettingsRequest,
+                                                    vaultAccountId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4035,7 +4896,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4101,11 +4962,29 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountAutoFuel(
             SetAutoFuelRequest setAutoFuelRequest, String vaultAccountId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setVaultAccountAutoFuelRequestBuilder(
-                            setAutoFuelRequest, vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setVaultAccountAutoFuelRequestBuilder(
+                                            setAutoFuelRequest, vaultAccountId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setVaultAccountAutoFuelRequestBuilder(
+                                                    setAutoFuelRequest,
+                                                    vaultAccountId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4147,7 +5026,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultActionStatus>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4209,11 +5088,31 @@ public class VaultsApi {
             String vaultAccountId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setVaultAccountCustomerRefIdRequestBuilder(
-                            setCustomerRefIdRequest, vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setVaultAccountCustomerRefIdRequestBuilder(
+                                            setCustomerRefIdRequest,
+                                            vaultAccountId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setVaultAccountCustomerRefIdRequestBuilder(
+                                                    setCustomerRefIdRequest,
+                                                    vaultAccountId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4256,7 +5155,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultActionStatus>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4303,6 +5202,149 @@ public class VaultsApi {
         return localVarRequestBuilder;
     }
     /**
+     * Sweep omnibus deposit addresses Sweeps the balances of the deposit addresses of the omnibus
+     * account of the given vault account and asset into the main vault account. Send an empty
+     * object to sweep the available balance of every deposit address, or
+     * &#x60;addressesAmounts&#x60; to sweep specific amounts from specific addresses. The sweep is
+     * accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain
+     * confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is
+     * currently in early availability and might be subject to changes. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param triggerOmnibusSweepRequest (required)
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @return CompletableFuture&lt;ApiResponse&lt;TriggerOmnibusSweepResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> triggerOmnibusSweep(
+            TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
+            String vaultAccountId,
+            String assetId,
+            String idempotencyKey) {
+        try {
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    triggerOmnibusSweepRequestBuilder(
+                                            triggerOmnibusSweepRequest,
+                                            vaultAccountId,
+                                            assetId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return triggerOmnibusSweepRequestBuilder(
+                                                    triggerOmnibusSweepRequest,
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "triggerOmnibusSweep",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "triggerOmnibusSweep", localVarResponse));
+                                }
+                                try {
+                                    String responseBody = localVarResponse.body();
+                                    return CompletableFuture.completedFuture(
+                                            new ApiResponse<TriggerOmnibusSweepResponse>(
+                                                    localVarResponse.statusCode(),
+                                                    localVarResponse.headers().map(),
+                                                    responseBody == null || responseBody.isBlank()
+                                                            ? null
+                                                            : memberVarObjectMapper.readValue(
+                                                                    responseBody,
+                                                                    new TypeReference<
+                                                                            TriggerOmnibusSweepResponse>() {})));
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<TriggerOmnibusSweepResponse>>
+                                                            failedFuture(
+                                                                    toApiFailure(
+                                                                            localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException | FireblocksSigningException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder triggerOmnibusSweepRequestBuilder(
+            TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
+            String vaultAccountId,
+            String assetId,
+            String idempotencyKey)
+            throws ApiException {
+        ValidationUtils.assertParamExists(
+                "triggerOmnibusSweep", "triggerOmnibusSweepRequest", triggerOmnibusSweepRequest);
+        ValidationUtils.assertParamExistsAndNotEmpty(
+                "triggerOmnibusSweep", "vaultAccountId", vaultAccountId);
+        ValidationUtils.assertParamExistsAndNotEmpty("triggerOmnibusSweep", "assetId", assetId);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath =
+                "/vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep"
+                        .replace("{vaultAccountId}", ApiClient.urlEncode(vaultAccountId.toString()))
+                        .replace("{assetId}", ApiClient.urlEncode(assetId.toString()));
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        if (idempotencyKey != null) {
+            localVarRequestBuilder.header("Idempotency-Key", idempotencyKey.toString());
+        }
+        localVarRequestBuilder.header("Content-Type", "application/json");
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        try {
+            byte[] localVarPostBody =
+                    memberVarObjectMapper.writeValueAsBytes(triggerOmnibusSweepRequest);
+            localVarRequestBuilder.method(
+                    "POST", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+    /**
      * Unhide a vault account in the console Makes a hidden vault account visible in web console
      * view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
      *
@@ -4316,10 +5358,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<VaultActionStatus>> unhideVaultAccount(
             String vaultAccountId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    unhideVaultAccountRequestBuilder(vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    unhideVaultAccountRequestBuilder(
+                                            vaultAccountId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return unhideVaultAccountRequestBuilder(
+                                                    vaultAccountId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4361,7 +5420,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultActionStatus>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4395,6 +5454,154 @@ public class VaultsApi {
         return localVarRequestBuilder;
     }
     /**
+     * Update an omnibus deposit address description Sets or clears the description of one deposit
+     * address of the omnibus account of the given vault account, protocol and asset. Returns the
+     * updated address. For EVM, the description also appears in transaction history. **Note:** This
+     * endpoint is currently in early availability and might be subject to changes. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param updateOmnibusAddressDescriptionRequest (required)
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param protocol The omnibus protocol (required)
+     * @param assetId The ID of the asset (required)
+     * @param addressIndex The index of the deposit address within the omnibus account (required)
+     * @return CompletableFuture&lt;ApiResponse&lt;OmnibusAddress&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OmnibusAddress>> updateOmnibusAddressDescription(
+            UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
+            String vaultAccountId,
+            String protocol,
+            String assetId,
+            Integer addressIndex) {
+        try {
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateOmnibusAddressDescriptionRequestBuilder(
+                                            updateOmnibusAddressDescriptionRequest,
+                                            vaultAccountId,
+                                            protocol,
+                                            assetId,
+                                            addressIndex))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateOmnibusAddressDescriptionRequestBuilder(
+                                                    updateOmnibusAddressDescriptionRequest,
+                                                    vaultAccountId,
+                                                    protocol,
+                                                    assetId,
+                                                    addressIndex);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
+                    .thenComposeAsync(
+                            localVarResponse -> {
+                                if (memberVarAsyncResponseInterceptor != null) {
+                                    memberVarAsyncResponseInterceptor.accept(localVarResponse);
+                                }
+                                // Ahead of the status check, which fails the future: the lifecycle
+                                // header
+                                // is present on allowed error responses too.
+                                LifecycleWarning.warn(
+                                        localVarResponse.headers(),
+                                        "updateOmnibusAddressDescription",
+                                        localVarResponse.statusCode());
+                                if (localVarResponse.statusCode() / 100 != 2) {
+                                    return CompletableFuture.failedFuture(
+                                            getApiException(
+                                                    "updateOmnibusAddressDescription",
+                                                    localVarResponse));
+                                }
+                                try {
+                                    String responseBody = localVarResponse.body();
+                                    return CompletableFuture.completedFuture(
+                                            new ApiResponse<OmnibusAddress>(
+                                                    localVarResponse.statusCode(),
+                                                    localVarResponse.headers().map(),
+                                                    responseBody == null || responseBody.isBlank()
+                                                            ? null
+                                                            : memberVarObjectMapper.readValue(
+                                                                    responseBody,
+                                                                    new TypeReference<
+                                                                            OmnibusAddress>() {})));
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
+                            })
+                    .handle(
+                            (localVarApiResponse, localVarThrowable) ->
+                                    localVarThrowable == null
+                                            ? CompletableFuture.completedFuture(localVarApiResponse)
+                                            : CompletableFuture
+                                                    .<ApiResponse<OmnibusAddress>>failedFuture(
+                                                            toApiFailure(localVarThrowable)))
+                    .thenCompose(localVarNormalized -> localVarNormalized);
+        } catch (ApiException | FireblocksSigningException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+
+    private HttpRequest.Builder updateOmnibusAddressDescriptionRequestBuilder(
+            UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
+            String vaultAccountId,
+            String protocol,
+            String assetId,
+            Integer addressIndex)
+            throws ApiException {
+        ValidationUtils.assertParamExists(
+                "updateOmnibusAddressDescription",
+                "updateOmnibusAddressDescriptionRequest",
+                updateOmnibusAddressDescriptionRequest);
+        ValidationUtils.assertParamExistsAndNotEmpty(
+                "updateOmnibusAddressDescription", "vaultAccountId", vaultAccountId);
+        ValidationUtils.assertParamExistsAndNotEmpty(
+                "updateOmnibusAddressDescription", "protocol", protocol);
+        ValidationUtils.assertParamExistsAndNotEmpty(
+                "updateOmnibusAddressDescription", "assetId", assetId);
+        ValidationUtils.assertParamExists(
+                "updateOmnibusAddressDescription", "addressIndex", addressIndex);
+
+        HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
+
+        String localVarPath =
+                "/vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex}"
+                        .replace("{vaultAccountId}", ApiClient.urlEncode(vaultAccountId.toString()))
+                        .replace("{protocol}", ApiClient.urlEncode(protocol.toString()))
+                        .replace("{assetId}", ApiClient.urlEncode(assetId.toString()))
+                        .replace("{addressIndex}", ApiClient.urlEncode(addressIndex.toString()));
+
+        localVarRequestBuilder.uri(URI.create(memberVarBaseUri + localVarPath));
+
+        localVarRequestBuilder.header("Content-Type", "application/json");
+        localVarRequestBuilder.header("Accept", "application/json");
+
+        try {
+            byte[] localVarPostBody =
+                    memberVarObjectMapper.writeValueAsBytes(updateOmnibusAddressDescriptionRequest);
+            localVarRequestBuilder.method(
+                    "PATCH", HttpRequest.BodyPublishers.ofByteArray(localVarPostBody));
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+        if (memberVarReadTimeout != null) {
+            localVarRequestBuilder.timeout(memberVarReadTimeout);
+        }
+        if (memberVarInterceptor != null) {
+            memberVarInterceptor.accept(localVarRequestBuilder);
+        }
+        return localVarRequestBuilder;
+    }
+    /**
      * Change a USDC Gateway deposit automation Changes an existing USDC Gateway deposit automation
      * for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
      *
@@ -4415,14 +5622,33 @@ public class VaultsApi {
                     UUID automationId,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateUsdcGatewayDepositAutomationBetaRequestBuilder(
-                            updateAutomationSettingsRequest,
-                            vaultAccountId,
-                            automationId,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                            updateAutomationSettingsRequest,
+                                            vaultAccountId,
+                                            automationId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                                    updateAutomationSettingsRequest,
+                                                    vaultAccountId,
+                                                    automationId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4467,7 +5693,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4535,11 +5761,31 @@ public class VaultsApi {
             String vaultAccountId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateVaultAccountRequestBuilder(
-                            updateVaultAccountRequest, vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateVaultAccountRequestBuilder(
+                                            updateVaultAccountRequest,
+                                            vaultAccountId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateVaultAccountRequestBuilder(
+                                                    updateVaultAccountRequest,
+                                                    vaultAccountId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4583,7 +5829,7 @@ public class VaultsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4651,15 +5897,35 @@ public class VaultsApi {
             UpdateVaultAccountAssetAddressRequest updateVaultAccountAssetAddressRequest,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateVaultAccountAssetAddressRequestBuilder(
-                            vaultAccountId,
-                            assetId,
-                            addressId,
-                            updateVaultAccountAssetAddressRequest,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateVaultAccountAssetAddressRequestBuilder(
+                                            vaultAccountId,
+                                            assetId,
+                                            addressId,
+                                            updateVaultAccountAssetAddressRequest,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateVaultAccountAssetAddressRequestBuilder(
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    addressId,
+                                                    updateVaultAccountAssetAddressRequest,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4702,7 +5968,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultActionStatus>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -4769,11 +6035,27 @@ public class VaultsApi {
     public CompletableFuture<ApiResponse<VaultAsset>> updateVaultAccountAssetBalance(
             String vaultAccountId, String assetId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateVaultAccountAssetBalanceRequestBuilder(
-                            vaultAccountId, assetId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateVaultAccountAssetBalanceRequestBuilder(
+                                            vaultAccountId, assetId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateVaultAccountAssetBalanceRequestBuilder(
+                                                    vaultAccountId, assetId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4816,7 +6098,7 @@ public class VaultsApi {
                                                     .<ApiResponse<VaultAsset>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
