@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -53,6 +54,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -66,12 +68,22 @@ public class EmbeddedWalletsApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public EmbeddedWalletsApi() {
         this(new ApiClient());
     }
 
     public EmbeddedWalletsApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public EmbeddedWalletsApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -79,6 +91,7 @@ public class EmbeddedWalletsApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -95,8 +108,9 @@ public class EmbeddedWalletsApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -104,7 +118,9 @@ public class EmbeddedWalletsApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -133,11 +149,27 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletAddressDetails>> addEmbeddedWalletAsset(
             String walletId, String accountId, String assetId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    addEmbeddedWalletAssetRequestBuilder(
-                            walletId, accountId, assetId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    addEmbeddedWalletAssetRequestBuilder(
+                                            walletId, accountId, assetId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return addEmbeddedWalletAssetRequestBuilder(
+                                                    walletId, accountId, assetId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -181,7 +213,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -232,10 +264,26 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWallet>> assignEmbeddedWallet(
             String walletId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    assignEmbeddedWalletRequestBuilder(walletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    assignEmbeddedWalletRequestBuilder(walletId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return assignEmbeddedWalletRequestBuilder(
+                                                    walletId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -277,7 +325,7 @@ public class EmbeddedWalletsApi {
                                                     .<ApiResponse<EmbeddedWallet>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -320,10 +368,26 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWallet>> createEmbeddedWallet(
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createEmbeddedWalletRequestBuilder(idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createEmbeddedWalletRequestBuilder(idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createEmbeddedWalletRequestBuilder(
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -365,7 +429,7 @@ public class EmbeddedWalletsApi {
                                                     .<ApiResponse<EmbeddedWallet>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -406,10 +470,27 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletAccount>> createEmbeddedWalletAccount(
             String walletId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createEmbeddedWalletAccountRequestBuilder(walletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createEmbeddedWalletAccountRequestBuilder(
+                                            walletId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createEmbeddedWalletAccountRequestBuilder(
+                                                    walletId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -454,7 +535,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -495,9 +576,25 @@ public class EmbeddedWalletsApi {
      */
     public CompletableFuture<ApiResponse<EmbeddedWallet>> getEmbeddedWallet(String walletId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getEmbeddedWalletRequestBuilder(walletId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletRequestBuilder(walletId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletRequestBuilder(walletId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -538,7 +635,7 @@ public class EmbeddedWalletsApi {
                                                     .<ApiResponse<EmbeddedWallet>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -577,10 +674,26 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletAccount>> getEmbeddedWalletAccount(
             String walletId, String accountId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletAccountRequestBuilder(walletId, accountId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletAccountRequestBuilder(walletId, accountId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletAccountRequestBuilder(
+                                                    walletId, accountId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -624,7 +737,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -682,18 +795,41 @@ public class EmbeddedWalletsApi {
                     String order,
                     Boolean enabled) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletAddressesRequestBuilder(
-                            walletId,
-                            accountId,
-                            assetId,
-                            pageCursor,
-                            pageSize,
-                            sort,
-                            order,
-                            enabled);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletAddressesRequestBuilder(
+                                            walletId,
+                                            accountId,
+                                            assetId,
+                                            pageCursor,
+                                            pageSize,
+                                            sort,
+                                            order,
+                                            enabled))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletAddressesRequestBuilder(
+                                                    walletId,
+                                                    accountId,
+                                                    assetId,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sort,
+                                                    order,
+                                                    enabled);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -740,7 +876,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -819,10 +955,27 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletAssetResponse>> getEmbeddedWalletAsset(
             String walletId, String accountId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletAssetRequestBuilder(walletId, accountId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletAssetRequestBuilder(
+                                            walletId, accountId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletAssetRequestBuilder(
+                                                    walletId, accountId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -866,7 +1019,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -912,10 +1065,27 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> getEmbeddedWalletAssetBalance(
             String walletId, String accountId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletAssetBalanceRequestBuilder(walletId, accountId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletAssetBalanceRequestBuilder(
+                                            walletId, accountId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletAssetBalanceRequestBuilder(
+                                                    walletId, accountId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -960,7 +1130,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1016,11 +1186,32 @@ public class EmbeddedWalletsApi {
                     BigDecimal pageSize,
                     String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletAssetsRequestBuilder(
-                            walletId, accountId, sort, pageCursor, pageSize, order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletAssetsRequestBuilder(
+                                            walletId, accountId, sort, pageCursor, pageSize, order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletAssetsRequestBuilder(
+                                                    walletId,
+                                                    accountId,
+                                                    sort,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1065,7 +1256,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1136,10 +1327,26 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletDevice>> getEmbeddedWalletDevice(
             String walletId, String deviceId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletDeviceRequestBuilder(walletId, deviceId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletDeviceRequestBuilder(walletId, deviceId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletDeviceRequestBuilder(
+                                                    walletId, deviceId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1183,7 +1390,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1227,10 +1434,27 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletDeviceKeySetupResponse>>
             getEmbeddedWalletDeviceSetupState(String walletId, String deviceId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletDeviceSetupStateRequestBuilder(walletId, deviceId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletDeviceSetupStateRequestBuilder(
+                                            walletId, deviceId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletDeviceSetupStateRequestBuilder(
+                                                    walletId, deviceId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1276,7 +1500,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1328,11 +1552,27 @@ public class EmbeddedWalletsApi {
                     BigDecimal pageSize,
                     String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletDevicesPaginatedRequestBuilder(
-                            walletId, sort, pageCursor, pageSize, order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletDevicesPaginatedRequestBuilder(
+                                            walletId, sort, pageCursor, pageSize, order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletDevicesPaginatedRequestBuilder(
+                                                    walletId, sort, pageCursor, pageSize, order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1378,7 +1618,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1445,10 +1685,26 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletLatestBackupResponse>>
             getEmbeddedWalletLatestBackup(String walletId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletLatestBackupRequestBuilder(walletId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletLatestBackupRequestBuilder(walletId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletLatestBackupRequestBuilder(
+                                                    walletId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1494,7 +1750,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1548,17 +1804,39 @@ public class EmbeddedWalletsApi {
                     BigDecimal addressIndex,
                     Boolean compressed) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletPublicKeyInfoForAddressRequestBuilder(
-                            xEndUserWalletId,
-                            walletId,
-                            accountId,
-                            assetId,
-                            change,
-                            addressIndex,
-                            compressed);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletPublicKeyInfoForAddressRequestBuilder(
+                                            xEndUserWalletId,
+                                            walletId,
+                                            accountId,
+                                            assetId,
+                                            change,
+                                            addressIndex,
+                                            compressed))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletPublicKeyInfoForAddressRequestBuilder(
+                                                    xEndUserWalletId,
+                                                    walletId,
+                                                    accountId,
+                                                    assetId,
+                                                    change,
+                                                    addressIndex,
+                                                    compressed);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1603,7 +1881,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1685,10 +1963,26 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<EmbeddedWalletSetupStatusResponse>>
             getEmbeddedWalletSetupStatus(String walletId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletSetupStatusRequestBuilder(walletId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletSetupStatusRequestBuilder(walletId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletSetupStatusRequestBuilder(
+                                                    walletId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1734,7 +2028,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1776,11 +2070,27 @@ public class EmbeddedWalletsApi {
             getEmbeddedWalletSupportedAssets(
                     String pageCursor, BigDecimal pageSize, Boolean onlyBaseAssets) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletSupportedAssetsRequestBuilder(
-                            pageCursor, pageSize, onlyBaseAssets);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletSupportedAssetsRequestBuilder(
+                                            pageCursor, pageSize, onlyBaseAssets))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletSupportedAssetsRequestBuilder(
+                                                    pageCursor, pageSize, onlyBaseAssets);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1826,7 +2136,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1890,10 +2200,27 @@ public class EmbeddedWalletsApi {
                     String order,
                     Boolean enabled) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getEmbeddedWalletsRequestBuilder(pageCursor, pageSize, sort, order, enabled);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getEmbeddedWalletsRequestBuilder(
+                                            pageCursor, pageSize, sort, order, enabled))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getEmbeddedWalletsRequestBuilder(
+                                                    pageCursor, pageSize, sort, order, enabled);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1938,7 +2265,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2014,17 +2341,39 @@ public class EmbeddedWalletsApi {
             BigDecimal addressIndex,
             Boolean compressed) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPublicKeyInfoForAddressNcwRequestBuilder(
-                            xEndUserWalletId,
-                            walletId,
-                            accountId,
-                            assetId,
-                            change,
-                            addressIndex,
-                            compressed);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPublicKeyInfoForAddressNcwRequestBuilder(
+                                            xEndUserWalletId,
+                                            walletId,
+                                            accountId,
+                                            assetId,
+                                            change,
+                                            addressIndex,
+                                            compressed))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPublicKeyInfoForAddressNcwRequestBuilder(
+                                                    xEndUserWalletId,
+                                                    walletId,
+                                                    accountId,
+                                                    assetId,
+                                                    change,
+                                                    addressIndex,
+                                                    compressed);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2069,7 +2418,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2159,11 +2508,35 @@ public class EmbeddedWalletsApi {
             String algorithm,
             Boolean compressed) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getPublicKeyInfoNcwRequestBuilder(
-                            xEndUserWalletId, walletId, derivationPath, algorithm, compressed);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getPublicKeyInfoNcwRequestBuilder(
+                                            xEndUserWalletId,
+                                            walletId,
+                                            derivationPath,
+                                            algorithm,
+                                            compressed))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getPublicKeyInfoNcwRequestBuilder(
+                                                    xEndUserWalletId,
+                                                    walletId,
+                                                    derivationPath,
+                                                    algorithm,
+                                                    compressed);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2207,7 +2580,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2284,11 +2657,27 @@ public class EmbeddedWalletsApi {
             refreshEmbeddedWalletAssetBalance(
                     String walletId, String accountId, String assetId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    refreshEmbeddedWalletAssetBalanceRequestBuilder(
-                            walletId, accountId, assetId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    refreshEmbeddedWalletAssetBalanceRequestBuilder(
+                                            walletId, accountId, assetId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return refreshEmbeddedWalletAssetBalanceRequestBuilder(
+                                                    walletId, accountId, assetId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2333,7 +2722,7 @@ public class EmbeddedWalletsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2388,11 +2777,30 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<Void>> updateEmbeddedWalletDeviceStatus(
             EnableDevice enableDevice, String walletId, String deviceId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateEmbeddedWalletDeviceStatusRequestBuilder(
-                            enableDevice, walletId, deviceId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateEmbeddedWalletDeviceStatusRequestBuilder(
+                                            enableDevice, walletId, deviceId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateEmbeddedWalletDeviceStatusRequestBuilder(
+                                                    enableDevice,
+                                                    walletId,
+                                                    deviceId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2424,7 +2832,7 @@ public class EmbeddedWalletsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2483,11 +2891,27 @@ public class EmbeddedWalletsApi {
     public CompletableFuture<ApiResponse<Void>> updateEmbeddedWalletStatus(
             EnableWallet enableWallet, String walletId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateEmbeddedWalletStatusRequestBuilder(
-                            enableWallet, walletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateEmbeddedWalletStatusRequestBuilder(
+                                            enableWallet, walletId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateEmbeddedWalletStatusRequestBuilder(
+                                                    enableWallet, walletId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2519,7 +2943,7 @@ public class EmbeddedWalletsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

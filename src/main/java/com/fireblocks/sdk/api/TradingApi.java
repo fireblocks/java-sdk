@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -60,6 +61,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 import org.apache.http.HttpEntity;
 import org.apache.http.entity.mime.MultipartEntityBuilder;
@@ -75,12 +77,22 @@ public class TradingApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public TradingApi() {
         this(new ApiClient());
     }
 
     public TradingApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public TradingApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -88,6 +100,7 @@ public class TradingApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -104,8 +117,9 @@ public class TradingApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -113,7 +127,9 @@ public class TradingApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -142,10 +158,26 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<OrderDetails>> createOrder(
             CreateOrderRequest createOrderRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createOrderRequestBuilder(createOrderRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createOrderRequestBuilder(createOrderRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createOrderRequestBuilder(
+                                                    createOrderRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -186,7 +218,7 @@ public class TradingApi {
                                                     .<ApiResponse<OrderDetails>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -242,10 +274,26 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<QuotesResponse>> createQuote(
             CreateQuote createQuote, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createQuoteRequestBuilder(createQuote, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createQuoteRequestBuilder(createQuote, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createQuoteRequestBuilder(
+                                                    createQuote, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -286,7 +334,7 @@ public class TradingApi {
                                                     .<ApiResponse<QuotesResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -345,10 +393,27 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<OffersResponse>> fetchAllOffers(
             CreateOffersRequest createOffersRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    fetchAllOffersRequestBuilder(createOffersRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    fetchAllOffersRequestBuilder(
+                                            createOffersRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return fetchAllOffersRequestBuilder(
+                                                    createOffersRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -389,7 +454,7 @@ public class TradingApi {
                                                     .<ApiResponse<OffersResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -447,10 +512,26 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<RatesResponse>> fetchRates(
             RatesRequest ratesRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    fetchRatesRequestBuilder(ratesRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    fetchRatesRequestBuilder(ratesRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return fetchRatesRequestBuilder(
+                                                    ratesRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -491,7 +572,7 @@ public class TradingApi {
                                                     .<ApiResponse<RatesResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -539,9 +620,24 @@ public class TradingApi {
      */
     public CompletableFuture<ApiResponse<OrderDetails>> getOrder(String orderId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getOrderRequestBuilder(orderId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getOrderRequestBuilder(orderId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOrderRequestBuilder(orderId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -582,7 +678,7 @@ public class TradingApi {
                                                     .<ApiResponse<OrderDetails>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -628,10 +724,25 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<OrderRequirementDetails>> getOrderRequirements(
             String orderId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getOrderRequirementsRequestBuilder(orderId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getOrderRequirementsRequestBuilder(orderId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOrderRequirementsRequestBuilder(orderId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -675,7 +786,7 @@ public class TradingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -733,19 +844,43 @@ public class TradingApi {
             Integer endTime,
             String assetConversionType) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getOrdersRequestBuilder(
-                            pageSize,
-                            pageCursor,
-                            order,
-                            accountId,
-                            providerId,
-                            statuses,
-                            startTime,
-                            endTime,
-                            assetConversionType);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getOrdersRequestBuilder(
+                                            pageSize,
+                                            pageCursor,
+                                            order,
+                                            accountId,
+                                            providerId,
+                                            statuses,
+                                            startTime,
+                                            endTime,
+                                            assetConversionType))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOrdersRequestBuilder(
+                                                    pageSize,
+                                                    pageCursor,
+                                                    order,
+                                                    accountId,
+                                                    providerId,
+                                                    statuses,
+                                                    startTime,
+                                                    endTime,
+                                                    assetConversionType);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -786,7 +921,7 @@ public class TradingApi {
                                                     .<ApiResponse<GetOrdersResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -940,28 +1075,61 @@ public class TradingApi {
             Integer pageSize,
             String pageCursor) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTradingPairsRequestBuilder(
-                            baseAsset,
-                            quoteAsset,
-                            baseChain,
-                            quoteChain,
-                            baseSymbol,
-                            quoteSymbol,
-                            baseRail,
-                            quoteRail,
-                            side,
-                            tradeClass,
-                            providerId,
-                            accountId,
-                            prefunded,
-                            min,
-                            max,
-                            aggregateBy,
-                            pageSize,
-                            pageCursor);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTradingPairsRequestBuilder(
+                                            baseAsset,
+                                            quoteAsset,
+                                            baseChain,
+                                            quoteChain,
+                                            baseSymbol,
+                                            quoteSymbol,
+                                            baseRail,
+                                            quoteRail,
+                                            side,
+                                            tradeClass,
+                                            providerId,
+                                            accountId,
+                                            prefunded,
+                                            min,
+                                            max,
+                                            aggregateBy,
+                                            pageSize,
+                                            pageCursor))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTradingPairsRequestBuilder(
+                                                    baseAsset,
+                                                    quoteAsset,
+                                                    baseChain,
+                                                    quoteChain,
+                                                    baseSymbol,
+                                                    quoteSymbol,
+                                                    baseRail,
+                                                    quoteRail,
+                                                    side,
+                                                    tradeClass,
+                                                    providerId,
+                                                    accountId,
+                                                    prefunded,
+                                                    min,
+                                                    max,
+                                                    aggregateBy,
+                                                    pageSize,
+                                                    pageCursor);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1004,7 +1172,7 @@ public class TradingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1110,10 +1278,25 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<TradingProvider>> getTradingProviderById(
             String providerId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTradingProviderByIdRequestBuilder(providerId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTradingProviderByIdRequestBuilder(providerId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTradingProviderByIdRequestBuilder(providerId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1155,7 +1338,7 @@ public class TradingApi {
                                                     .<ApiResponse<TradingProvider>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1199,10 +1382,26 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<ProvidersListResponse>> getTradingProviders(
             Integer pageSize, String pageCursor) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTradingProvidersRequestBuilder(pageSize, pageCursor);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTradingProvidersRequestBuilder(pageSize, pageCursor))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTradingProvidersRequestBuilder(
+                                                    pageSize, pageCursor);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1246,7 +1445,7 @@ public class TradingApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1312,11 +1511,29 @@ public class TradingApi {
             String orderId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    submitOrderRequirementsRequestBuilder(
-                            submitOrderRequirementRequest, orderId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    submitOrderRequirementsRequestBuilder(
+                                            submitOrderRequirementRequest, orderId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return submitOrderRequirementsRequestBuilder(
+                                                    submitOrderRequirementRequest,
+                                                    orderId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1347,7 +1564,7 @@ public class TradingApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1420,11 +1637,27 @@ public class TradingApi {
     public CompletableFuture<ApiResponse<Void>> uploadOrderRequirementFile(
             String fileKey, File _file, String orderId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    uploadOrderRequirementFileRequestBuilder(
-                            fileKey, _file, orderId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    uploadOrderRequirementFileRequestBuilder(
+                                            fileKey, _file, orderId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return uploadOrderRequirementFileRequestBuilder(
+                                                    fileKey, _file, orderId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1456,7 +1689,7 @@ public class TradingApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

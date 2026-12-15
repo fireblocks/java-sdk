@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -64,6 +65,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -77,12 +79,22 @@ public class TrLinkApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public TrLinkApi() {
         this(new ApiClient());
     }
 
     public TrLinkApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public TrLinkApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -90,6 +102,7 @@ public class TrLinkApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -106,8 +119,9 @@ public class TrLinkApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -115,7 +129,9 @@ public class TrLinkApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -147,11 +163,31 @@ public class TrLinkApi {
                     UUID customerIntegrationId,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    assessTRLinkTravelRuleRequirementRequestBuilder(
-                            trLinkAssessTravelRuleRequest, customerIntegrationId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    assessTRLinkTravelRuleRequirementRequestBuilder(
+                                            trLinkAssessTravelRuleRequest,
+                                            customerIntegrationId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return assessTRLinkTravelRuleRequirementRequestBuilder(
+                                                    trLinkAssessTravelRuleRequest,
+                                                    customerIntegrationId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -196,7 +232,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -266,11 +302,33 @@ public class TrLinkApi {
             String trmId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    cancelTRLinkTrmRequestBuilder(
-                            trLinkCancelTrmRequest, customerIntegrationId, trmId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    cancelTRLinkTrmRequestBuilder(
+                                            trLinkCancelTrmRequest,
+                                            customerIntegrationId,
+                                            trmId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return cancelTRLinkTrmRequestBuilder(
+                                                    trLinkCancelTrmRequest,
+                                                    customerIntegrationId,
+                                                    trmId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -313,7 +371,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -381,11 +439,31 @@ public class TrLinkApi {
                     UUID customerIntegrationId,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    connectTRLinkIntegrationRequestBuilder(
-                            trLinkConnectIntegrationRequest, customerIntegrationId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    connectTRLinkIntegrationRequestBuilder(
+                                            trLinkConnectIntegrationRequest,
+                                            customerIntegrationId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return connectTRLinkIntegrationRequestBuilder(
+                                                    trLinkConnectIntegrationRequest,
+                                                    customerIntegrationId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -430,7 +508,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -496,10 +574,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> createTRLinkCustomer(
             TRLinkCreateCustomerRequest trLinkCreateCustomerRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createTRLinkCustomerRequestBuilder(trLinkCreateCustomerRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createTRLinkCustomerRequestBuilder(
+                                            trLinkCreateCustomerRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createTRLinkCustomerRequestBuilder(
+                                                    trLinkCreateCustomerRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -543,7 +638,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -601,11 +696,27 @@ public class TrLinkApi {
                     TRLinkCreateIntegrationRequest trLinkCreateIntegrationRequest,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createTRLinkIntegrationRequestBuilder(
-                            trLinkCreateIntegrationRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createTRLinkIntegrationRequestBuilder(
+                                            trLinkCreateIntegrationRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createTRLinkIntegrationRequestBuilder(
+                                                    trLinkCreateIntegrationRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -650,7 +761,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -714,14 +825,33 @@ public class TrLinkApi {
             UUID txId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createTRLinkManualDecisionRequestBuilder(
-                            trLinkManualDecisionRequest,
-                            customerIntegrationId,
-                            txId,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createTRLinkManualDecisionRequestBuilder(
+                                            trLinkManualDecisionRequest,
+                                            customerIntegrationId,
+                                            txId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createTRLinkManualDecisionRequestBuilder(
+                                                    trLinkManualDecisionRequest,
+                                                    customerIntegrationId,
+                                                    txId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -766,7 +896,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -838,11 +968,31 @@ public class TrLinkApi {
             UUID customerIntegrationId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createTRLinkTrmRequestBuilder(
-                            trLinkCreateTrmRequest, customerIntegrationId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createTRLinkTrmRequestBuilder(
+                                            trLinkCreateTrmRequest,
+                                            customerIntegrationId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createTRLinkTrmRequestBuilder(
+                                                    trLinkCreateTrmRequest,
+                                                    customerIntegrationId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -885,7 +1035,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -942,10 +1092,25 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<Void>> deleteTRLinkCustomer(UUID customerId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    deleteTRLinkCustomerRequestBuilder(customerId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    deleteTRLinkCustomerRequestBuilder(customerId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return deleteTRLinkCustomerRequestBuilder(customerId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -976,7 +1141,7 @@ public class TrLinkApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1019,10 +1184,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<Void>> disconnectTRLinkIntegration(
             UUID customerIntegrationId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    disconnectTRLinkIntegrationRequestBuilder(customerIntegrationId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    disconnectTRLinkIntegrationRequestBuilder(
+                                            customerIntegrationId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return disconnectTRLinkIntegrationRequestBuilder(
+                                                    customerIntegrationId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1054,7 +1236,7 @@ public class TrLinkApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1098,10 +1280,25 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> getTRLinkCustomerById(
             UUID customerId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkCustomerByIdRequestBuilder(customerId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkCustomerByIdRequestBuilder(customerId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkCustomerByIdRequestBuilder(customerId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1145,7 +1342,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1186,11 +1383,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
             getTRLinkCustomerIntegrationById(UUID customerId, UUID customerIntegrationId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkCustomerIntegrationByIdRequestBuilder(
-                            customerId, customerIntegrationId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkCustomerIntegrationByIdRequestBuilder(
+                                            customerId, customerIntegrationId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkCustomerIntegrationByIdRequestBuilder(
+                                                    customerId, customerIntegrationId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1236,7 +1449,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1284,10 +1497,26 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<List<TRLinkCustomerIntegrationResponse>>>
             getTRLinkCustomerIntegrations(UUID customerId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkCustomerIntegrationsRequestBuilder(customerId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkCustomerIntegrationsRequestBuilder(customerId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkCustomerIntegrationsRequestBuilder(
+                                                    customerId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1336,7 +1565,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1374,9 +1603,24 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<List<TRLinkCustomerResponse>>> getTRLinkCustomers() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getTRLinkCustomersRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getTRLinkCustomersRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkCustomersRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1421,7 +1665,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1457,10 +1701,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkPublicKeyResponse>> getTRLinkIntegrationPublicKey(
             UUID customerIntegrationId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkIntegrationPublicKeyRequestBuilder(customerIntegrationId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkIntegrationPublicKeyRequestBuilder(
+                                            customerIntegrationId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkIntegrationPublicKeyRequestBuilder(
+                                                    customerIntegrationId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1505,7 +1766,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1551,10 +1812,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> getTRLinkManualDecision(
             UUID customerIntegrationId, UUID txId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkManualDecisionRequestBuilder(customerIntegrationId, txId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkManualDecisionRequestBuilder(
+                                            customerIntegrationId, txId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkManualDecisionRequestBuilder(
+                                                    customerIntegrationId, txId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1598,7 +1876,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1644,9 +1922,24 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<List<TRLinkPartnerResponse>>> getTRLinkPartners() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getTRLinkPartnersRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getTRLinkPartnersRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkPartnersRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1690,7 +1983,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1726,9 +2019,24 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<TRLinkPolicyResponse>> getTRLinkPolicy() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getTRLinkPolicyRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getTRLinkPolicyRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkPolicyRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1771,7 +2079,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1808,10 +2116,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkGetSupportedAssetResponse>> getTRLinkSupportedAsset(
             UUID customerIntegrationId, String assetId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkSupportedAssetRequestBuilder(customerIntegrationId, assetId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkSupportedAssetRequestBuilder(
+                                            customerIntegrationId, assetId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkSupportedAssetRequestBuilder(
+                                                    customerIntegrationId, assetId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1855,7 +2180,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1903,10 +2228,26 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> getTRLinkTrmById(
             UUID customerIntegrationId, String trmId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkTrmByIdRequestBuilder(customerIntegrationId, trmId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkTrmByIdRequestBuilder(customerIntegrationId, trmId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkTrmByIdRequestBuilder(
+                                                    customerIntegrationId, trmId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1949,7 +2290,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1994,10 +2335,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkGetRequiredActionsResponse>>
             getTRLinkTrmRequiredActions(UUID customerIntegrationId, String trmId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkTrmRequiredActionsRequestBuilder(customerIntegrationId, trmId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkTrmRequiredActionsRequestBuilder(
+                                            customerIntegrationId, trmId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkTrmRequiredActionsRequestBuilder(
+                                                    customerIntegrationId, trmId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2042,7 +2400,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2089,10 +2447,26 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkVaspDto>> getTRLinkVaspById(
             UUID customerIntegrationId, String vaspId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getTRLinkVaspByIdRequestBuilder(customerIntegrationId, vaspId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkVaspByIdRequestBuilder(customerIntegrationId, vaspId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getTRLinkVaspByIdRequestBuilder(
+                                                    customerIntegrationId, vaspId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2133,7 +2507,7 @@ public class TrLinkApi {
                                                     .<ApiResponse<TRLinkVaspDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2180,11 +2554,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkAssetsListPagedResponse>> listTRLinkSupportedAssets(
             UUID customerIntegrationId, Integer pageSize, String pageCursor) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    listTRLinkSupportedAssetsRequestBuilder(
-                            customerIntegrationId, pageSize, pageCursor);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    listTRLinkSupportedAssetsRequestBuilder(
+                                            customerIntegrationId, pageSize, pageCursor))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return listTRLinkSupportedAssetsRequestBuilder(
+                                                    customerIntegrationId, pageSize, pageCursor);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2228,7 +2618,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2292,10 +2682,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkAPIPagedResponse>> listTRLinkVasps(
             UUID customerIntegrationId, Integer pageSize, String pageCursor) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    listTRLinkVaspsRequestBuilder(customerIntegrationId, pageSize, pageCursor);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    listTRLinkVaspsRequestBuilder(
+                                            customerIntegrationId, pageSize, pageCursor))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return listTRLinkVaspsRequestBuilder(
+                                                    customerIntegrationId, pageSize, pageCursor);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2338,7 +2745,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2406,11 +2813,33 @@ public class TrLinkApi {
             String trmId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    redirectTRLinkTrmRequestBuilder(
-                            trLinkRedirectTrmRequest, customerIntegrationId, trmId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    redirectTRLinkTrmRequestBuilder(
+                                            trLinkRedirectTrmRequest,
+                                            customerIntegrationId,
+                                            trmId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return redirectTRLinkTrmRequestBuilder(
+                                                    trLinkRedirectTrmRequest,
+                                                    customerIntegrationId,
+                                                    trmId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2453,7 +2882,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2522,14 +2951,33 @@ public class TrLinkApi {
             String trmId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    resolveActionTRLinkTrmRequestBuilder(
-                            trLinkResolveActionRequest,
-                            customerIntegrationId,
-                            trmId,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    resolveActionTRLinkTrmRequestBuilder(
+                                            trLinkResolveActionRequest,
+                                            customerIntegrationId,
+                                            trmId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return resolveActionTRLinkTrmRequestBuilder(
+                                                    trLinkResolveActionRequest,
+                                                    customerIntegrationId,
+                                                    trmId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2573,7 +3021,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2646,11 +3094,31 @@ public class TrLinkApi {
                     UUID txId,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setTRLinkDestinationTravelRuleMessageIdRequestBuilder(
-                            trLinkSetDestinationTravelRuleMessageIdRequest, txId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setTRLinkDestinationTravelRuleMessageIdRequestBuilder(
+                                            trLinkSetDestinationTravelRuleMessageIdRequest,
+                                            txId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setTRLinkDestinationTravelRuleMessageIdRequestBuilder(
+                                                    trLinkSetDestinationTravelRuleMessageIdRequest,
+                                                    txId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2697,7 +3165,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2766,11 +3234,31 @@ public class TrLinkApi {
                     UUID txId,
                     String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setTRLinkTransactionTravelRuleMessageIdRequestBuilder(
-                            trLinkSetTransactionTravelRuleMessageIdRequest, txId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setTRLinkTransactionTravelRuleMessageIdRequestBuilder(
+                                            trLinkSetTransactionTravelRuleMessageIdRequest,
+                                            txId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setTRLinkTransactionTravelRuleMessageIdRequestBuilder(
+                                                    trLinkSetTransactionTravelRuleMessageIdRequest,
+                                                    txId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2817,7 +3305,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2881,11 +3369,27 @@ public class TrLinkApi {
     public CompletableFuture<ApiResponse<TRLinkTestConnectionResponse>>
             testTRLinkIntegrationConnection(UUID customerIntegrationId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    testTRLinkIntegrationConnectionRequestBuilder(
-                            customerIntegrationId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    testTRLinkIntegrationConnectionRequestBuilder(
+                                            customerIntegrationId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return testTRLinkIntegrationConnectionRequestBuilder(
+                                                    customerIntegrationId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2930,7 +3434,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -2983,11 +3487,31 @@ public class TrLinkApi {
             UUID customerId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateTRLinkCustomerRequestBuilder(
-                            trLinkUpdateCustomerRequest, customerId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateTRLinkCustomerRequestBuilder(
+                                            trLinkUpdateCustomerRequest,
+                                            customerId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateTRLinkCustomerRequestBuilder(
+                                                    trLinkUpdateCustomerRequest,
+                                                    customerId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3031,7 +3555,7 @@ public class TrLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

@@ -60,4 +60,10 @@ class BlockchainResponseTest {
     void metadataTest() {
         // TODO: test metadata
     }
+
+    /** Test the property 'slaLevel' */
+    @Test
+    void slaLevelTest() {
+        // TODO: test slaLevel
+    }
 }

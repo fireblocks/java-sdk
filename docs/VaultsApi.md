@@ -22,6 +22,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**getMaxBipIndexUsed**](VaultsApi.md#getMaxBipIndexUsed) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_bip44_index_used | Get maximum BIP44 index used |
 | [**getMaxSpendableAmount**](VaultsApi.md#getMaxSpendableAmount) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_spendable_amount | Get max spendable amount in a transaction |
 | [**getOmnibusAddresses**](VaultsApi.md#getOmnibusAddresses) | **GET** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses | List omnibus deposit addresses |
+| [**getOmnibusBalances**](VaultsApi.md#getOmnibusBalances) | **GET** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances | List omnibus deposit address balances |
 | [**getPagedVaultAccounts**](VaultsApi.md#getPagedVaultAccounts) | **GET** /vault/accounts_paged | Get vault accounts (Paginated) |
 | [**getPublicKeyInfo**](VaultsApi.md#getPublicKeyInfo) | **GET** /vault/public_key_info | Get the public key for a derivation path |
 | [**getPublicKeyInfoForAddress**](VaultsApi.md#getPublicKeyInfoForAddress) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset&#39;s public key |
@@ -42,7 +43,9 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 | [**setUsdcGatewayDepositAutomationBeta**](VaultsApi.md#setUsdcGatewayDepositAutomationBeta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account |
 | [**setVaultAccountAutoFuel**](VaultsApi.md#setVaultAccountAutoFuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off |
 | [**setVaultAccountCustomerRefId**](VaultsApi.md#setVaultAccountCustomerRefId) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account |
+| [**triggerOmnibusSweep**](VaultsApi.md#triggerOmnibusSweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses |
 | [**unhideVaultAccount**](VaultsApi.md#unhideVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console |
+| [**updateOmnibusAddressDescription**](VaultsApi.md#updateOmnibusAddressDescription) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description |
 | [**updateUsdcGatewayDepositAutomationBeta**](VaultsApi.md#updateUsdcGatewayDepositAutomationBeta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation |
 | [**updateVaultAccount**](VaultsApi.md#updateVaultAccount) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account |
 | [**updateVaultAccountAssetAddress**](VaultsApi.md#updateVaultAccountAssetAddress) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description |
@@ -1520,6 +1523,95 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | A page of deposit addresses |  * X-Request-ID -  <br>  |
+| **0** | Error Response |  * X-Request-ID -  <br>  |
+
+
+## getOmnibusBalances
+
+> CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> getOmnibusBalances getOmnibusBalances(vaultAccountId, assetId, search, excludeZeroBalances, sortBy, pageCursor, pageSize)
+
+List omnibus deposit address balances
+
+Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless &#x60;excludeZeroBalances&#x60; is set. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.VaultsApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        String vaultAccountId = "vaultAccountId_example"; // String | The ID of the omnibus vault account
+        String assetId = "assetId_example"; // String | The ID of the asset
+        String search = "search_example"; // String | Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without `sortBy` and `excludeZeroBalances`, pages line up with the deposit addresses list: the same `search`, `pageSize` and `pageCursor` return the balances of the addresses on that list's page.
+        Boolean excludeZeroBalances = false; // Boolean | Omit addresses whose available balance is 0. Pages are still filled up to `pageSize`; a page comes back short only on the last page or when a request reaches its scan limit, in which case `next` resumes the scan.
+        String sortBy = "LAST_DEPOSIT_AT"; // String | Sort descending only: `LAST_DEPOSIT_AT` puts the newest deposit first, `AVAILABLE_BALANCE` the highest available balance first. Every other address follows by index, highest first. With `excludeZeroBalances`, only addresses with an available balance are listed; without it, `LAST_DEPOSIT_AT` lists every address with a recorded deposit first, whatever its balance. When omitted, `excludeZeroBalances` orders by newest deposit first. A `pageCursor` is valid only with the same `sortBy` and `excludeZeroBalances` it was returned for.
+        String pageCursor = "pageCursor_example"; // String | The cursor returned in `next` of the previous page. Omit for the first page.
+        Integer pageSize = 100; // Integer | The number of addresses per page.
+        try {
+            CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> response = fireblocks.vaults().getOmnibusBalances(vaultAccountId, assetId, search, excludeZeroBalances, sortBy, pageCursor, pageSize);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling VaultsApi#getOmnibusBalances");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **vaultAccountId** | **String**| The ID of the omnibus vault account | |
+| **assetId** | **String**| The ID of the asset | |
+| **search** | **String**| Return only addresses that start with this value (case-insensitive). Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances of the addresses on that list&#39;s page. | [optional] |
+| **excludeZeroBalances** | **Boolean**| Omit addresses whose available balance is 0. Pages are still filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan. | [optional] [default to false] |
+| **sortBy** | **String**| Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60; lists every address with a recorded deposit first, whatever its balance. When omitted, &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60; is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was returned for. | [optional] [enum: LAST_DEPOSIT_AT, AVAILABLE_BALANCE] |
+| **pageCursor** | **String**| The cursor returned in &#x60;next&#x60; of the previous page. Omit for the first page. | [optional] |
+| **pageSize** | **Integer**| The number of addresses per page. | [optional] [default to 100] |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**GetOmnibusBalancesResponse**](GetOmnibusBalancesResponse.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | A page of deposit address balances |  * X-Request-ID -  <br>  |
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
@@ -3146,6 +3238,89 @@ No authorization required
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 
+## triggerOmnibusSweep
+
+> CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> triggerOmnibusSweep triggerOmnibusSweep(triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey)
+
+Sweep omnibus deposit addresses
+
+Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or &#x60;addressesAmounts&#x60; to sweep specific amounts from specific addresses. The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.VaultsApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        TriggerOmnibusSweepRequest triggerOmnibusSweepRequest = new TriggerOmnibusSweepRequest(); // TriggerOmnibusSweepRequest | 
+        String vaultAccountId = "vaultAccountId_example"; // String | The ID of the omnibus vault account
+        String assetId = "assetId_example"; // String | The ID of the asset
+        String idempotencyKey = "idempotencyKey_example"; // String | A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours.
+        try {
+            CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> response = fireblocks.vaults().triggerOmnibusSweep(triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling VaultsApi#triggerOmnibusSweep");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **triggerOmnibusSweepRequest** | [**TriggerOmnibusSweepRequest**](TriggerOmnibusSweepRequest.md)|  | |
+| **vaultAccountId** | **String**| The ID of the omnibus vault account | |
+| **assetId** | **String**| The ID of the asset | |
+| **idempotencyKey** | **String**| A unique identifier for the request. If the request is sent multiple times with the same idempotency key, the server will return the same response as the first request. The idempotency key is valid for 24 hours. | [optional] |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**TriggerOmnibusSweepResponse**](TriggerOmnibusSweepResponse.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | The sweep was accepted |  * X-Request-ID -  <br>  |
+| **0** | Error Response |  * X-Request-ID -  <br>  |
+
+
 ## unhideVaultAccount
 
 > CompletableFuture<ApiResponse<VaultActionStatus>> unhideVaultAccount unhideVaultAccount(vaultAccountId, idempotencyKey)
@@ -3222,6 +3397,91 @@ No authorization required
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | OK |  * X-Request-ID -  <br>  |
+| **0** | Error Response |  * X-Request-ID -  <br>  |
+
+
+## updateOmnibusAddressDescription
+
+> CompletableFuture<ApiResponse<OmnibusAddress>> updateOmnibusAddressDescription updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest, vaultAccountId, protocol, assetId, addressIndex)
+
+Update an omnibus deposit address description
+
+Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address. For EVM, the description also appears in transaction history. **Note:** This endpoint is currently in early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+
+### Example
+
+```java
+// Import classes:
+import com.fireblocks.sdk.ApiClient;
+import com.fireblocks.sdk.ApiException;
+import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.model.*;
+import com.fireblocks.sdk.api.VaultsApi;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+public class Example {
+    public static void main(String[] args) {
+        ConfigurationOptions configurationOptions = new ConfigurationOptions()
+            .basePath(BasePath.Sandbox)
+            .apiKey("my-api-key")
+            .secretKey("my-secret-key");
+        Fireblocks fireblocks = new Fireblocks(configurationOptions);
+
+        UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest = new UpdateOmnibusAddressDescriptionRequest(); // UpdateOmnibusAddressDescriptionRequest | 
+        String vaultAccountId = "vaultAccountId_example"; // String | The ID of the omnibus vault account
+        String protocol = "EVM"; // String | The omnibus protocol
+        String assetId = "assetId_example"; // String | The ID of the asset
+        Integer addressIndex = 56; // Integer | The index of the deposit address within the omnibus account
+        try {
+            CompletableFuture<ApiResponse<OmnibusAddress>> response = fireblocks.vaults().updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest, vaultAccountId, protocol, assetId, addressIndex);
+            System.out.println("Status code: " + response.get().getStatusCode());
+            System.out.println("Response headers: " + response.get().getHeaders());
+            System.out.println("Response body: " + response.get().getData());
+        } catch (InterruptedException | ExecutionException e) {
+            ApiException apiException = (ApiException)e.getCause();
+            System.err.println("Exception when calling VaultsApi#updateOmnibusAddressDescription");
+            System.err.println("Status code: " + apiException.getCode());
+            System.err.println("Response headers: " + apiException.getResponseHeaders());
+            System.err.println("Reason: " + apiException.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **updateOmnibusAddressDescriptionRequest** | [**UpdateOmnibusAddressDescriptionRequest**](UpdateOmnibusAddressDescriptionRequest.md)|  | |
+| **vaultAccountId** | **String**| The ID of the omnibus vault account | |
+| **protocol** | **String**| The omnibus protocol | [enum: EVM, TEMPO] |
+| **assetId** | **String**| The ID of the asset | |
+| **addressIndex** | **Integer**| The index of the deposit address within the omnibus account | |
+
+### Return type
+
+CompletableFuture<ApiResponse<[**OmnibusAddress**](OmnibusAddress.md)>>
+
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The updated deposit address |  * X-Request-ID -  <br>  |
 | **0** | Error Response |  * X-Request-ID -  <br>  |
 
 

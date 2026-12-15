@@ -598,6 +598,7 @@ docs/GetMaxBipIndexUsedResponse.md
 docs/GetMaxSpendableAmountResponse.md
 docs/GetMpcKeysResponse.md
 docs/GetNFTsResponse.md
+docs/GetOmnibusBalancesResponse.md
 docs/GetOpportunitiesResponse.md
 docs/GetOrdersResponse.md
 docs/GetOtaStatusResponse.md
@@ -731,6 +732,9 @@ docs/OfferResponseTransferReject.md
 docs/OfferResponseTransferWithdraw.md
 docs/OffersResponse.md
 docs/OmnibusAddress.md
+docs/OmnibusAddressAmount.md
+docs/OmnibusAddressBalances.md
+docs/OmnibusAssetBalance.md
 docs/OnchainDataApi.md
 docs/OnchainEvent.md
 docs/OnchainEventsPagedResponse.md
@@ -1298,6 +1302,8 @@ docs/TravelRuleValidateTransactionRequest.md
 docs/TravelRuleValidateTransactionResponse.md
 docs/TravelRuleVaspForVault.md
 docs/TravelRuleVerdictEnum.md
+docs/TriggerOmnibusSweepRequest.md
+docs/TriggerOmnibusSweepResponse.md
 docs/TriggerRuleOutcomeEnum.md
 docs/TriggerScreeningRequest.md
 docs/TriggerScreeningResponse.md
@@ -1325,6 +1331,7 @@ docs/UpdateCounterpartyGroupRequest.md
 docs/UpdateDraftRequest.md
 docs/UpdateFindingExternalRequest.md
 docs/UpdateLegalEntityRequest.md
+docs/UpdateOmnibusAddressDescriptionRequest.md
 docs/UpdateTagRequest.md
 docs/UpdateTokenOwnershipStatusDto.md
 docs/UpdateVaultAccountAssetAddressRequest.md
@@ -1426,6 +1433,7 @@ pom.xml
 settings.gradle
 src/main/AndroidManifest.xml
 src/main/java/com/fireblocks/sdk/AdditionalOptions.java
+src/main/java/com/fireblocks/sdk/ApiAuthJwtSigner.java
 src/main/java/com/fireblocks/sdk/ApiClient.java
 src/main/java/com/fireblocks/sdk/ApiException.java
 src/main/java/com/fireblocks/sdk/ApiResponse.java
@@ -1433,6 +1441,7 @@ src/main/java/com/fireblocks/sdk/BasePath.java
 src/main/java/com/fireblocks/sdk/Configuration.java
 src/main/java/com/fireblocks/sdk/ConfigurationOptions.java
 src/main/java/com/fireblocks/sdk/Fireblocks.java
+src/main/java/com/fireblocks/sdk/FireblocksSigningException.java
 src/main/java/com/fireblocks/sdk/InstanceTimeWrapper.java
 src/main/java/com/fireblocks/sdk/JSON.java
 src/main/java/com/fireblocks/sdk/LifecycleWarning.java
@@ -2068,6 +2077,7 @@ src/main/java/com/fireblocks/sdk/model/GetMaxBipIndexUsedResponse.java
 src/main/java/com/fireblocks/sdk/model/GetMaxSpendableAmountResponse.java
 src/main/java/com/fireblocks/sdk/model/GetMpcKeysResponse.java
 src/main/java/com/fireblocks/sdk/model/GetNFTsResponse.java
+src/main/java/com/fireblocks/sdk/model/GetOmnibusBalancesResponse.java
 src/main/java/com/fireblocks/sdk/model/GetOpportunitiesResponse.java
 src/main/java/com/fireblocks/sdk/model/GetOrdersResponse.java
 src/main/java/com/fireblocks/sdk/model/GetOtaStatusResponse.java
@@ -2195,6 +2205,9 @@ src/main/java/com/fireblocks/sdk/model/OfferResponseTransferReject.java
 src/main/java/com/fireblocks/sdk/model/OfferResponseTransferWithdraw.java
 src/main/java/com/fireblocks/sdk/model/OffersResponse.java
 src/main/java/com/fireblocks/sdk/model/OmnibusAddress.java
+src/main/java/com/fireblocks/sdk/model/OmnibusAddressAmount.java
+src/main/java/com/fireblocks/sdk/model/OmnibusAddressBalances.java
+src/main/java/com/fireblocks/sdk/model/OmnibusAssetBalance.java
 src/main/java/com/fireblocks/sdk/model/OnchainEvent.java
 src/main/java/com/fireblocks/sdk/model/OnchainEventsPagedResponse.java
 src/main/java/com/fireblocks/sdk/model/OnchainTransaction.java
@@ -2746,6 +2759,8 @@ src/main/java/com/fireblocks/sdk/model/TravelRuleValidateTransactionRequest.java
 src/main/java/com/fireblocks/sdk/model/TravelRuleValidateTransactionResponse.java
 src/main/java/com/fireblocks/sdk/model/TravelRuleVaspForVault.java
 src/main/java/com/fireblocks/sdk/model/TravelRuleVerdictEnum.java
+src/main/java/com/fireblocks/sdk/model/TriggerOmnibusSweepRequest.java
+src/main/java/com/fireblocks/sdk/model/TriggerOmnibusSweepResponse.java
 src/main/java/com/fireblocks/sdk/model/TriggerRuleOutcomeEnum.java
 src/main/java/com/fireblocks/sdk/model/TriggerScreeningRequest.java
 src/main/java/com/fireblocks/sdk/model/TriggerScreeningResponse.java
@@ -2773,6 +2788,7 @@ src/main/java/com/fireblocks/sdk/model/UpdateCounterpartyGroupRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateDraftRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateFindingExternalRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateLegalEntityRequest.java
+src/main/java/com/fireblocks/sdk/model/UpdateOmnibusAddressDescriptionRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateTagRequest.java
 src/main/java/com/fireblocks/sdk/model/UpdateTokenOwnershipStatusDto.java
 src/main/java/com/fireblocks/sdk/model/UpdateVaultAccountAssetAddressRequest.java
@@ -3484,6 +3500,7 @@ src/test/java/com/fireblocks/sdk/model/GetMaxBipIndexUsedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GetMaxSpendableAmountResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GetMpcKeysResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GetNFTsResponseTest.java
+src/test/java/com/fireblocks/sdk/model/GetOmnibusBalancesResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GetOpportunitiesResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GetOrdersResponseTest.java
 src/test/java/com/fireblocks/sdk/model/GetOtaStatusResponseTest.java
@@ -3610,7 +3627,10 @@ src/test/java/com/fireblocks/sdk/model/OfferResponseTransferRejectTest.java
 src/test/java/com/fireblocks/sdk/model/OfferResponseTransferWithdrawTest.java
 src/test/java/com/fireblocks/sdk/model/OfferTest.java
 src/test/java/com/fireblocks/sdk/model/OffersResponseTest.java
+src/test/java/com/fireblocks/sdk/model/OmnibusAddressAmountTest.java
+src/test/java/com/fireblocks/sdk/model/OmnibusAddressBalancesTest.java
 src/test/java/com/fireblocks/sdk/model/OmnibusAddressTest.java
+src/test/java/com/fireblocks/sdk/model/OmnibusAssetBalanceTest.java
 src/test/java/com/fireblocks/sdk/model/OnchainEventTest.java
 src/test/java/com/fireblocks/sdk/model/OnchainEventsPagedResponseTest.java
 src/test/java/com/fireblocks/sdk/model/OnchainTransaction2Test.java
@@ -4162,6 +4182,8 @@ src/test/java/com/fireblocks/sdk/model/TravelRuleValidateTransactionRequestTest.
 src/test/java/com/fireblocks/sdk/model/TravelRuleValidateTransactionResponseTest.java
 src/test/java/com/fireblocks/sdk/model/TravelRuleVaspForVaultTest.java
 src/test/java/com/fireblocks/sdk/model/TravelRuleVerdictEnumTest.java
+src/test/java/com/fireblocks/sdk/model/TriggerOmnibusSweepRequestTest.java
+src/test/java/com/fireblocks/sdk/model/TriggerOmnibusSweepResponseTest.java
 src/test/java/com/fireblocks/sdk/model/TriggerRuleOutcomeEnumTest.java
 src/test/java/com/fireblocks/sdk/model/TriggerScreeningRequestTest.java
 src/test/java/com/fireblocks/sdk/model/TriggerScreeningResponseTest.java
@@ -4189,6 +4211,7 @@ src/test/java/com/fireblocks/sdk/model/UpdateCounterpartyGroupRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateDraftRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateFindingExternalRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateLegalEntityRequestTest.java
+src/test/java/com/fireblocks/sdk/model/UpdateOmnibusAddressDescriptionRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateTagRequestTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateTokenOwnershipStatusDtoTest.java
 src/test/java/com/fireblocks/sdk/model/UpdateVaultAccountAssetAddressRequestTest.java

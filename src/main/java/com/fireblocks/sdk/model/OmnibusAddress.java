@@ -42,7 +42,7 @@ public class OmnibusAddress {
     @jakarta.annotation.Nullable private String description;
 
     public static final String JSON_PROPERTY_CREATED_AT = "createdAt";
-    @jakarta.annotation.Nonnull private String createdAt;
+    @jakarta.annotation.Nonnull private Long createdAt;
 
     public OmnibusAddress() {}
 
@@ -50,7 +50,7 @@ public class OmnibusAddress {
     public OmnibusAddress(
             @JsonProperty(value = JSON_PROPERTY_INDEX, required = true) Integer index,
             @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt) {
+            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt) {
         this.index = index;
         this.address = address;
         this.createdAt = createdAt;
@@ -125,7 +125,7 @@ public class OmnibusAddress {
         this.description = description;
     }
 
-    public OmnibusAddress createdAt(@jakarta.annotation.Nonnull String createdAt) {
+    public OmnibusAddress createdAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
         return this;
     }
@@ -138,13 +138,13 @@ public class OmnibusAddress {
     @jakarta.annotation.Nonnull
     @JsonProperty(JSON_PROPERTY_CREATED_AT)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public String getCreatedAt() {
+    public Long getCreatedAt() {
         return createdAt;
     }
 
     @JsonProperty(JSON_PROPERTY_CREATED_AT)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
-    public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
+    public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
     }
 

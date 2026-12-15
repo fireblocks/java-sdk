@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -48,6 +49,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -61,12 +63,22 @@ public class BlockchainsAssetsApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public BlockchainsAssetsApi() {
         this(new ApiClient());
     }
 
     public BlockchainsAssetsApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public BlockchainsAssetsApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -74,6 +86,7 @@ public class BlockchainsAssetsApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -90,8 +103,9 @@ public class BlockchainsAssetsApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -99,7 +113,9 @@ public class BlockchainsAssetsApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -126,9 +142,25 @@ public class BlockchainsAssetsApi {
      */
     public CompletableFuture<ApiResponse<Asset>> getAsset(String id, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getAssetRequestBuilder(id, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getAssetRequestBuilder(id, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getAssetRequestBuilder(id, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -168,7 +200,7 @@ public class BlockchainsAssetsApi {
                                             : CompletableFuture.<ApiResponse<Asset>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -206,9 +238,24 @@ public class BlockchainsAssetsApi {
      */
     public CompletableFuture<ApiResponse<BlockchainResponse>> getBlockchain(String id) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getBlockchainRequestBuilder(id);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getBlockchainRequestBuilder(id))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getBlockchainRequestBuilder(id);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -249,7 +296,7 @@ public class BlockchainsAssetsApi {
                                                     .<ApiResponse<BlockchainResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -288,9 +335,24 @@ public class BlockchainsAssetsApi {
      */
     public CompletableFuture<ApiResponse<List<AssetTypeResponse>>> getSupportedAssets() {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getSupportedAssetsRequestBuilder();
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getSupportedAssetsRequestBuilder())
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getSupportedAssetsRequestBuilder();
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -335,7 +397,7 @@ public class BlockchainsAssetsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -390,19 +452,43 @@ public class BlockchainsAssetsApi {
             BigDecimal pageSize,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    listAssetsRequestBuilder(
-                            blockchainId,
-                            assetClass,
-                            symbol,
-                            scope,
-                            deprecated,
-                            ids,
-                            pageCursor,
-                            pageSize,
-                            idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    listAssetsRequestBuilder(
+                                            blockchainId,
+                                            assetClass,
+                                            symbol,
+                                            scope,
+                                            deprecated,
+                                            ids,
+                                            pageCursor,
+                                            pageSize,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return listAssetsRequestBuilder(
+                                                    blockchainId,
+                                                    assetClass,
+                                                    symbol,
+                                                    scope,
+                                                    deprecated,
+                                                    ids,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -443,7 +529,7 @@ public class BlockchainsAssetsApi {
                                                     .<ApiResponse<ListAssetsResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -517,6 +603,8 @@ public class BlockchainsAssetsApi {
      * @param deprecated Is blockchain deprecated (optional)
      * @param test Is test blockchain (optional)
      * @param ids A list of blockchain IDs (max 100) (optional
+     * @param slaLevel Only blockchains with this SLA level. Applied only for workspaces with the
+     *     Blockchain SLA feature enabled; otherwise ignored. (optional)
      * @param pageCursor Page cursor to fetch (optional)
      * @param pageSize Items per page (max 500) (optional, default to 500)
      * @return CompletableFuture&lt;ApiResponse&lt;ListBlockchainsResponse&gt;&gt;, which completes
@@ -527,14 +615,43 @@ public class BlockchainsAssetsApi {
             Boolean deprecated,
             Boolean test,
             List<String> ids,
+            String slaLevel,
             String pageCursor,
             BigDecimal pageSize) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    listBlockchainsRequestBuilder(
-                            protocol, deprecated, test, ids, pageCursor, pageSize);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    listBlockchainsRequestBuilder(
+                                            protocol,
+                                            deprecated,
+                                            test,
+                                            ids,
+                                            slaLevel,
+                                            pageCursor,
+                                            pageSize))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return listBlockchainsRequestBuilder(
+                                                    protocol,
+                                                    deprecated,
+                                                    test,
+                                                    ids,
+                                                    slaLevel,
+                                                    pageCursor,
+                                                    pageSize);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -577,7 +694,7 @@ public class BlockchainsAssetsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -587,6 +704,7 @@ public class BlockchainsAssetsApi {
             Boolean deprecated,
             Boolean test,
             List<String> ids,
+            String slaLevel,
             String pageCursor,
             BigDecimal pageSize)
             throws ApiException {
@@ -606,6 +724,8 @@ public class BlockchainsAssetsApi {
         localVarQueryParams.addAll(ApiClient.parameterToPairs("test", test));
         localVarQueryParameterBaseName = "ids";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("multi", "ids", ids));
+        localVarQueryParameterBaseName = "slaLevel";
+        localVarQueryParams.addAll(ApiClient.parameterToPairs("slaLevel", slaLevel));
         localVarQueryParameterBaseName = "pageCursor";
         localVarQueryParams.addAll(ApiClient.parameterToPairs("pageCursor", pageCursor));
         localVarQueryParameterBaseName = "pageSize";
@@ -649,10 +769,27 @@ public class BlockchainsAssetsApi {
     public CompletableFuture<ApiResponse<AssetResponse>> registerNewAsset(
             RegisterNewAssetRequest registerNewAssetRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    registerNewAssetRequestBuilder(registerNewAssetRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    registerNewAssetRequestBuilder(
+                                            registerNewAssetRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return registerNewAssetRequestBuilder(
+                                                    registerNewAssetRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -693,7 +830,7 @@ public class BlockchainsAssetsApi {
                                                     .<ApiResponse<AssetResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -744,10 +881,27 @@ public class BlockchainsAssetsApi {
     public CompletableFuture<ApiResponse<AssetPriceResponse>> setAssetPrice(
             String id, SetAssetPriceRequest setAssetPriceRequest, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setAssetPriceRequestBuilder(id, setAssetPriceRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setAssetPriceRequestBuilder(
+                                            id, setAssetPriceRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setAssetPriceRequestBuilder(
+                                                    id, setAssetPriceRequest, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -788,7 +942,7 @@ public class BlockchainsAssetsApi {
                                                     .<ApiResponse<AssetPriceResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -843,11 +997,29 @@ public class BlockchainsAssetsApi {
             UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateAssetUserMetadataRequestBuilder(
-                            id, updateAssetUserMetadataRequest, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateAssetUserMetadataRequestBuilder(
+                                            id, updateAssetUserMetadataRequest, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateAssetUserMetadataRequestBuilder(
+                                                    id,
+                                                    updateAssetUserMetadataRequest,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -888,7 +1060,7 @@ public class BlockchainsAssetsApi {
                                             : CompletableFuture.<ApiResponse<Asset>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

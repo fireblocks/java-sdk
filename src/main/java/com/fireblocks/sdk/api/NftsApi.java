@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -45,6 +46,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -58,12 +60,22 @@ public class NftsApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public NftsApi() {
         this(new ApiClient());
     }
 
     public NftsApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public NftsApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -71,6 +83,7 @@ public class NftsApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -87,8 +100,9 @@ public class NftsApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -96,7 +110,9 @@ public class NftsApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -118,9 +134,24 @@ public class NftsApi {
      */
     public CompletableFuture<ApiResponse<TokenResponse>> getNFT(String id) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getNFTRequestBuilder(id);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getNFTRequestBuilder(id))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getNFTRequestBuilder(id);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -161,7 +192,7 @@ public class NftsApi {
                                                     .<ApiResponse<TokenResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -204,10 +235,26 @@ public class NftsApi {
     public CompletableFuture<ApiResponse<GetNFTsResponse>> getNFTs(
             String ids, String pageCursor, BigDecimal pageSize, List<String> sort, String order) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getNFTsRequestBuilder(ids, pageCursor, pageSize, sort, order);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getNFTsRequestBuilder(ids, pageCursor, pageSize, sort, order))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getNFTsRequestBuilder(
+                                                    ids, pageCursor, pageSize, sort, order);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -248,7 +295,7 @@ public class NftsApi {
                                                     .<ApiResponse<GetNFTsResponse>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -346,24 +393,53 @@ public class NftsApi {
             String search,
             String spam) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getOwnershipTokensRequestBuilder(
-                            blockchainDescriptor,
-                            vaultAccountIds,
-                            ncwId,
-                            ncwAccountIds,
-                            walletType,
-                            ids,
-                            collectionIds,
-                            pageCursor,
-                            pageSize,
-                            sort,
-                            order,
-                            status,
-                            search,
-                            spam);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getOwnershipTokensRequestBuilder(
+                                            blockchainDescriptor,
+                                            vaultAccountIds,
+                                            ncwId,
+                                            ncwAccountIds,
+                                            walletType,
+                                            ids,
+                                            collectionIds,
+                                            pageCursor,
+                                            pageSize,
+                                            sort,
+                                            order,
+                                            status,
+                                            search,
+                                            spam))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getOwnershipTokensRequestBuilder(
+                                                    blockchainDescriptor,
+                                                    vaultAccountIds,
+                                                    ncwId,
+                                                    ncwAccountIds,
+                                                    walletType,
+                                                    ids,
+                                                    collectionIds,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sort,
+                                                    order,
+                                                    status,
+                                                    search,
+                                                    spam);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -407,7 +483,7 @@ public class NftsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -517,11 +593,41 @@ public class NftsApi {
             String order,
             String status) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    listOwnedCollectionsRequestBuilder(
-                            ncwId, walletType, search, pageCursor, pageSize, sort, order, status);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    listOwnedCollectionsRequestBuilder(
+                                            ncwId,
+                                            walletType,
+                                            search,
+                                            pageCursor,
+                                            pageSize,
+                                            sort,
+                                            order,
+                                            status))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return listOwnedCollectionsRequestBuilder(
+                                                    ncwId,
+                                                    walletType,
+                                                    search,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sort,
+                                                    order,
+                                                    status);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -565,7 +671,7 @@ public class NftsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -658,19 +764,43 @@ public class NftsApi {
             String search,
             String spam) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    listOwnedTokensRequestBuilder(
-                            ncwId,
-                            walletType,
-                            pageCursor,
-                            pageSize,
-                            sort,
-                            order,
-                            status,
-                            search,
-                            spam);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    listOwnedTokensRequestBuilder(
+                                            ncwId,
+                                            walletType,
+                                            pageCursor,
+                                            pageSize,
+                                            sort,
+                                            order,
+                                            status,
+                                            search,
+                                            spam))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return listOwnedTokensRequestBuilder(
+                                                    ncwId,
+                                                    walletType,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sort,
+                                                    order,
+                                                    status,
+                                                    search,
+                                                    spam);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -713,7 +843,7 @@ public class NftsApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -794,10 +924,27 @@ public class NftsApi {
     public CompletableFuture<ApiResponse<Void>> refreshNFTMetadata(
             String id, UUID xEndUserWalletId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    refreshNFTMetadataRequestBuilder(id, xEndUserWalletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    refreshNFTMetadataRequestBuilder(
+                                            id, xEndUserWalletId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return refreshNFTMetadataRequestBuilder(
+                                                    id, xEndUserWalletId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -828,7 +975,7 @@ public class NftsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -878,11 +1025,29 @@ public class NftsApi {
     public CompletableFuture<ApiResponse<Void>> updateOwnershipTokens(
             String blockchainDescriptor, String vaultAccountId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateOwnershipTokensRequestBuilder(
-                            blockchainDescriptor, vaultAccountId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateOwnershipTokensRequestBuilder(
+                                            blockchainDescriptor, vaultAccountId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateOwnershipTokensRequestBuilder(
+                                                    blockchainDescriptor,
+                                                    vaultAccountId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -913,7 +1078,7 @@ public class NftsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -984,11 +1149,33 @@ public class NftsApi {
             UUID xEndUserWalletId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateTokenOwnershipStatusRequestBuilder(
-                            updateTokenOwnershipStatusDto, id, xEndUserWalletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateTokenOwnershipStatusRequestBuilder(
+                                            updateTokenOwnershipStatusDto,
+                                            id,
+                                            xEndUserWalletId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateTokenOwnershipStatusRequestBuilder(
+                                                    updateTokenOwnershipStatusDto,
+                                                    id,
+                                                    xEndUserWalletId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1020,7 +1207,7 @@ public class NftsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1088,11 +1275,31 @@ public class NftsApi {
             UUID xEndUserWalletId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateTokensOwnershipSpamRequestBuilder(
-                            tokenOwnershipSpamUpdatePayload, xEndUserWalletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateTokensOwnershipSpamRequestBuilder(
+                                            tokenOwnershipSpamUpdatePayload,
+                                            xEndUserWalletId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateTokensOwnershipSpamRequestBuilder(
+                                                    tokenOwnershipSpamUpdatePayload,
+                                                    xEndUserWalletId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1123,7 +1330,7 @@ public class NftsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1186,11 +1393,31 @@ public class NftsApi {
             UUID xEndUserWalletId,
             String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateTokensOwnershipStatusRequestBuilder(
-                            tokenOwnershipStatusUpdatePayload, xEndUserWalletId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateTokensOwnershipStatusRequestBuilder(
+                                            tokenOwnershipStatusUpdatePayload,
+                                            xEndUserWalletId,
+                                            idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateTokensOwnershipStatusRequestBuilder(
+                                                    tokenOwnershipStatusUpdatePayload,
+                                                    xEndUserWalletId,
+                                                    idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1222,7 +1449,7 @@ public class NftsApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }

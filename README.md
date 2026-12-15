@@ -32,7 +32,7 @@ Add this dependency to your project's POM:
 <dependency>
   <groupId>com.fireblocks.sdk</groupId>
   <artifactId>fireblocks-sdk</artifactId>
-  <version>38.0.0</version>
+  <version>0.0.0</version>
   <scope>compile</scope>
 </dependency>
 ```
@@ -42,7 +42,7 @@ Add this dependency to your project's POM:
 Add this dependency to your project's build file:
 
 ```groovy
-compile "com.fireblocks.sdk:fireblocks-sdk:38.0.0"
+compile "com.fireblocks.sdk:fireblocks-sdk:0.0.0"
 ```
 
 ### Others
@@ -55,7 +55,7 @@ mvn clean package
 
 Then manually install the following JARs:
 
-- `target/fireblocks-sdk-38.0.0.jar`
+- `target/fireblocks-sdk-0.0.0.jar`
 - `target/lib/*.jar`
 
 ## Versioning
@@ -99,6 +99,50 @@ ConfigurationOptions configurationOptions = new ConfigurationOptions()
     .secretKey("my-secret-key");
 Fireblocks fireblocks = new Fireblocks(configurationOptions);
 ```
+
+
+### Signing with an external key (AWS KMS)
+If your RSA key is held in AWS KMS (or another service that never exports the private key), pass an `apiAuthJwtSigner` instead of `secretKey`. The two options are mutually exclusive, and when `apiAuthJwtSigner` is set the SDK does not read `FIREBLOCKS_SECRET_KEY`.
+
+The SDK builds the JWT signing input and hands it to your `ApiAuthJwtSigner` as a `byte[]`. The signer must return the **raw** RSASSA-PKCS1-v1_5 SHA-256 signature (512 bytes for an RSA-4096 key). Never return an empty signature: the SDK rejects anything that is not 512 bytes with a `FireblocksSigningException`, and signer failures are wrapped in the same exception with the original as the cause.
+
+KMS setup:
+- Key spec `RSA_4096`, key usage `SIGN_VERIFY`.
+- The application role needs only `kms:Sign` on the key.
+- Call `Sign` with `MessageType.DIGEST` over a local SHA-256 of the message, and `SigningAlgorithmSpec.RSASSA_PKCS1_V1_5_SHA_256`.
+
+Creating the API user from an external key: the Console creates an API user from a CSR, and the CSR must be signed with the API user's private key. When that key is held in a KMS or HSM (AWS KMS, Google Cloud KMS, Azure Key Vault, and so on), the CSR has to be built from the key's public key and signed by that service. Upload it in the Console as usual, and use the API key you get back with the signer below.
+
+```java
+import java.security.MessageDigest;
+import software.amazon.awssdk.core.SdkBytes;
+import software.amazon.awssdk.services.kms.KmsClient;
+import software.amazon.awssdk.services.kms.model.MessageType;
+import software.amazon.awssdk.services.kms.model.SignRequest;
+import software.amazon.awssdk.services.kms.model.SigningAlgorithmSpec;
+import com.fireblocks.sdk.BasePath;
+import com.fireblocks.sdk.ConfigurationOptions;
+import com.fireblocks.sdk.Fireblocks;
+
+KmsClient kms = KmsClient.create();
+String keyId = "arn:aws:kms:us-east-1:111122223333:key/my-key-id";
+
+ConfigurationOptions configurationOptions = new ConfigurationOptions()
+    .basePath(BasePath.Sandbox)
+    .apiKey("my-api-key")
+    .apiAuthJwtSigner(message -> kms.sign(SignRequest.builder()
+            .keyId(keyId)
+            .message(SdkBytes.fromByteArray(MessageDigest.getInstance("SHA-256").digest(message)))
+            .messageType(MessageType.DIGEST)
+            .signingAlgorithm(SigningAlgorithmSpec.RSASSA_PKCS1_V1_5_SHA_256)
+            .build())
+        .signature()
+        .asByteArray());
+Fireblocks fireblocks = new Fireblocks(configurationOptions);
+```
+
+The signer is called once per request, so each request adds one KMS round trip. The SDK calls it on a background thread, so the API method returns its `CompletableFuture` without waiting for the signature. It may be called concurrently from parallel requests, so it must be thread-safe.
+
 
 
 ## Examples
@@ -627,6 +671,7 @@ Class | Method | HTTP request | Description
 *VaultsApi* | [**getMaxBipIndexUsed**](docs/VaultsApi.md#getMaxBipIndexUsed) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_bip44_index_used | Get maximum BIP44 index used
 *VaultsApi* | [**getMaxSpendableAmount**](docs/VaultsApi.md#getMaxSpendableAmount) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/max_spendable_amount | Get max spendable amount in a transaction
 *VaultsApi* | [**getOmnibusAddresses**](docs/VaultsApi.md#getOmnibusAddresses) | **GET** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses | List omnibus deposit addresses
+*VaultsApi* | [**getOmnibusBalances**](docs/VaultsApi.md#getOmnibusBalances) | **GET** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances | List omnibus deposit address balances
 *VaultsApi* | [**getPagedVaultAccounts**](docs/VaultsApi.md#getPagedVaultAccounts) | **GET** /vault/accounts_paged | Get vault accounts (Paginated)
 *VaultsApi* | [**getPublicKeyInfo**](docs/VaultsApi.md#getPublicKeyInfo) | **GET** /vault/public_key_info | Get the public key for a derivation path
 *VaultsApi* | [**getPublicKeyInfoForAddress**](docs/VaultsApi.md#getPublicKeyInfoForAddress) | **GET** /vault/accounts/{vaultAccountId}/{assetId}/{change}/{addressIndex}/public_key_info | Get an asset&#39;s public key
@@ -647,7 +692,9 @@ Class | Method | HTTP request | Description
 *VaultsApi* | [**setUsdcGatewayDepositAutomationBeta**](docs/VaultsApi.md#setUsdcGatewayDepositAutomationBeta) | **POST** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation | Set up a USDC Gateway deposit automation for a vault account
 *VaultsApi* | [**setVaultAccountAutoFuel**](docs/VaultsApi.md#setVaultAccountAutoFuel) | **POST** /vault/accounts/{vaultAccountId}/set_auto_fuel | Set auto fueling to on or off
 *VaultsApi* | [**setVaultAccountCustomerRefId**](docs/VaultsApi.md#setVaultAccountCustomerRefId) | **POST** /vault/accounts/{vaultAccountId}/set_customer_ref_id | Set an AML/KYT ID for a vault account
+*VaultsApi* | [**triggerOmnibusSweep**](docs/VaultsApi.md#triggerOmnibusSweep) | **POST** /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep | Sweep omnibus deposit addresses
 *VaultsApi* | [**unhideVaultAccount**](docs/VaultsApi.md#unhideVaultAccount) | **POST** /vault/accounts/{vaultAccountId}/unhide | Unhide a vault account in the console
+*VaultsApi* | [**updateOmnibusAddressDescription**](docs/VaultsApi.md#updateOmnibusAddressDescription) | **PATCH** /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex} | Update an omnibus deposit address description
 *VaultsApi* | [**updateUsdcGatewayDepositAutomationBeta**](docs/VaultsApi.md#updateUsdcGatewayDepositAutomationBeta) | **PATCH** /vault/accounts/{vaultAccountId}/virtual_asset_wallet/usdc_gateway/deposit_automation/{automationId} | Change a USDC Gateway deposit automation
 *VaultsApi* | [**updateVaultAccount**](docs/VaultsApi.md#updateVaultAccount) | **PUT** /vault/accounts/{vaultAccountId} | Rename a vault account
 *VaultsApi* | [**updateVaultAccountAssetAddress**](docs/VaultsApi.md#updateVaultAccountAssetAddress) | **PUT** /vault/accounts/{vaultAccountId}/{assetId}/addresses/{addressId} | Update address description
@@ -1265,6 +1312,7 @@ Class | Method | HTTP request | Description
  - [GetMaxSpendableAmountResponse](docs/GetMaxSpendableAmountResponse.md)
  - [GetMpcKeysResponse](docs/GetMpcKeysResponse.md)
  - [GetNFTsResponse](docs/GetNFTsResponse.md)
+ - [GetOmnibusBalancesResponse](docs/GetOmnibusBalancesResponse.md)
  - [GetOpportunitiesResponse](docs/GetOpportunitiesResponse.md)
  - [GetOrdersResponse](docs/GetOrdersResponse.md)
  - [GetOtaStatusResponse](docs/GetOtaStatusResponse.md)
@@ -1392,6 +1440,9 @@ Class | Method | HTTP request | Description
  - [OfferResponseTransferWithdraw](docs/OfferResponseTransferWithdraw.md)
  - [OffersResponse](docs/OffersResponse.md)
  - [OmnibusAddress](docs/OmnibusAddress.md)
+ - [OmnibusAddressAmount](docs/OmnibusAddressAmount.md)
+ - [OmnibusAddressBalances](docs/OmnibusAddressBalances.md)
+ - [OmnibusAssetBalance](docs/OmnibusAssetBalance.md)
  - [OnchainEvent](docs/OnchainEvent.md)
  - [OnchainEventsPagedResponse](docs/OnchainEventsPagedResponse.md)
  - [OnchainTransaction](docs/OnchainTransaction.md)
@@ -1943,6 +1994,8 @@ Class | Method | HTTP request | Description
  - [TravelRuleValidateTransactionResponse](docs/TravelRuleValidateTransactionResponse.md)
  - [TravelRuleVaspForVault](docs/TravelRuleVaspForVault.md)
  - [TravelRuleVerdictEnum](docs/TravelRuleVerdictEnum.md)
+ - [TriggerOmnibusSweepRequest](docs/TriggerOmnibusSweepRequest.md)
+ - [TriggerOmnibusSweepResponse](docs/TriggerOmnibusSweepResponse.md)
  - [TriggerRuleOutcomeEnum](docs/TriggerRuleOutcomeEnum.md)
  - [TriggerScreeningRequest](docs/TriggerScreeningRequest.md)
  - [TriggerScreeningResponse](docs/TriggerScreeningResponse.md)
@@ -1970,6 +2023,7 @@ Class | Method | HTTP request | Description
  - [UpdateDraftRequest](docs/UpdateDraftRequest.md)
  - [UpdateFindingExternalRequest](docs/UpdateFindingExternalRequest.md)
  - [UpdateLegalEntityRequest](docs/UpdateLegalEntityRequest.md)
+ - [UpdateOmnibusAddressDescriptionRequest](docs/UpdateOmnibusAddressDescriptionRequest.md)
  - [UpdateTagRequest](docs/UpdateTagRequest.md)
  - [UpdateTokenOwnershipStatusDto](docs/UpdateTokenOwnershipStatusDto.md)
  - [UpdateVaultAccountAssetAddressRequest](docs/UpdateVaultAccountAssetAddressRequest.md)

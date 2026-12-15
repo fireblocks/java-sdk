@@ -31,8 +31,10 @@ import com.fireblocks.sdk.model.CreateVaultAssetResponse;
 import com.fireblocks.sdk.model.GetAutomationSettingsResponse;
 import com.fireblocks.sdk.model.GetMaxBipIndexUsedResponse;
 import com.fireblocks.sdk.model.GetMaxSpendableAmountResponse;
+import com.fireblocks.sdk.model.GetOmnibusBalancesResponse;
 import com.fireblocks.sdk.model.JobCreated;
 import com.fireblocks.sdk.model.ListOmnibusAddressesResponse;
+import com.fireblocks.sdk.model.OmnibusAddress;
 import com.fireblocks.sdk.model.PaginatedAddressResponse;
 import com.fireblocks.sdk.model.PaginatedAssetWalletResponse;
 import com.fireblocks.sdk.model.PublicKeyInformation;
@@ -42,8 +44,11 @@ import com.fireblocks.sdk.model.SaveAutomationSettingsResponse;
 import com.fireblocks.sdk.model.SetAutoFuelRequest;
 import com.fireblocks.sdk.model.SetCustomerRefIdForAddressRequest;
 import com.fireblocks.sdk.model.SetCustomerRefIdRequest;
+import com.fireblocks.sdk.model.TriggerOmnibusSweepRequest;
+import com.fireblocks.sdk.model.TriggerOmnibusSweepResponse;
 import com.fireblocks.sdk.model.UnspentInputsResponse;
 import com.fireblocks.sdk.model.UpdateAutomationSettingsRequest;
+import com.fireblocks.sdk.model.UpdateOmnibusAddressDescriptionRequest;
 import com.fireblocks.sdk.model.UpdateVaultAccountAssetAddressRequest;
 import com.fireblocks.sdk.model.UpdateVaultAccountRequest;
 import com.fireblocks.sdk.model.UsdcGatewayWalletInfoResponse;
@@ -396,6 +401,36 @@ public class VaultsApiTest {
     }
 
     /**
+     * List omnibus deposit address balances
+     *
+     * <p>Returns a page of the per-address balances of the asset in the EVM omnibus account of the
+     * given vault account. Without &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60;,
+     * addresses are ordered by index, highest first. Every address in the page is returned,
+     * including zero balances, unless &#x60;excludeZeroBalances&#x60; is set. **Note:** This
+     * endpoint is currently in early availability and might be subject to changes. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     */
+    @Test
+    public void getOmnibusBalancesTest() {
+        String vaultAccountId = null;
+        String assetId = null;
+        String search = null;
+        Boolean excludeZeroBalances = null;
+        String sortBy = null;
+        String pageCursor = null;
+        Integer pageSize = null;
+        CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> response =
+                api.getOmnibusBalances(
+                        vaultAccountId,
+                        assetId,
+                        search,
+                        excludeZeroBalances,
+                        sortBy,
+                        pageCursor,
+                        pageSize);
+    }
+
+    /**
      * Get vault accounts (Paginated)
      *
      * <p>Gets all vault accounts in your workspace. This endpoint returns a limited amount of
@@ -735,6 +770,28 @@ public class VaultsApiTest {
     }
 
     /**
+     * Sweep omnibus deposit addresses
+     *
+     * <p>Sweeps the balances of the deposit addresses of the omnibus account of the given vault
+     * account and asset into the main vault account. Send an empty object to sweep the available
+     * balance of every deposit address, or &#x60;addressesAmounts&#x60; to sweep specific amounts
+     * from specific addresses. The sweep is accepted asynchronously: the response carries the ID of
+     * the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be
+     * swept. **Note:** This endpoint is currently in early availability and might be subject to
+     * changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     */
+    @Test
+    public void triggerOmnibusSweepTest() {
+        TriggerOmnibusSweepRequest triggerOmnibusSweepRequest = null;
+        String vaultAccountId = null;
+        String assetId = null;
+        String idempotencyKey = null;
+        CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> response =
+                api.triggerOmnibusSweep(
+                        triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey);
+    }
+
+    /**
      * Unhide a vault account in the console
      *
      * <p>Makes a hidden vault account visible in web console view. Endpoint Permission: Admin,
@@ -746,6 +803,31 @@ public class VaultsApiTest {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultActionStatus>> response =
                 api.unhideVaultAccount(vaultAccountId, idempotencyKey);
+    }
+
+    /**
+     * Update an omnibus deposit address description
+     *
+     * <p>Sets or clears the description of one deposit address of the omnibus account of the given
+     * vault account, protocol and asset. Returns the updated address. For EVM, the description also
+     * appears in transaction history. **Note:** This endpoint is currently in early availability
+     * and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     */
+    @Test
+    public void updateOmnibusAddressDescriptionTest() {
+        UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest = null;
+        String vaultAccountId = null;
+        String protocol = null;
+        String assetId = null;
+        Integer addressIndex = null;
+        CompletableFuture<ApiResponse<OmnibusAddress>> response =
+                api.updateOmnibusAddressDescription(
+                        updateOmnibusAddressDescriptionRequest,
+                        vaultAccountId,
+                        protocol,
+                        assetId,
+                        addressIndex);
     }
 
     /**

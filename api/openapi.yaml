@@ -2370,6 +2370,19 @@ paths:
             type: string
           type: array
         style: form
+      - description: |
+          Only blockchains with this SLA level. Applied only for workspaces with the Blockchain SLA feature enabled; otherwise ignored.
+        example: STANDARD
+        explode: true
+        in: query
+        name: slaLevel
+        required: false
+        schema:
+          enum:
+          - BASIC
+          - STANDARD
+          type: string
+        style: form
       - description: Page cursor to fetch
         example: MjAyMy0xMi0xMyAyMDozNjowOC4zMDI=:MTEwMA==
         explode: true
@@ -2427,11 +2440,11 @@ paths:
         - language: java
           code: "CompletableFuture<ApiResponse<ListBlockchainsResponse>> response\
             \ = fireblocks.blockchainsAssets().listBlockchains(protocol, deprecated,\
-            \ test, ids, pageCursor, pageSize);"
+            \ test, ids, slaLevel, pageCursor, pageSize);"
           name: Fireblocks SDK Java example
         - language: python
           code: "response = fireblocks.blockchains_&_assets.list_blockchains(protocol,\
-            \ deprecated, test, ids, page_cursor, page_size);"
+            \ deprecated, test, ids, sla_level, page_cursor, page_size);"
           name: Fireblocks SDK Python example
       x-codeSamples:
       - lang: TypeScript
@@ -2440,10 +2453,10 @@ paths:
       - lang: Java
         source: "CompletableFuture<ApiResponse<ListBlockchainsResponse>> response\
           \ = fireblocks.blockchainsAssets().listBlockchains(protocol, deprecated,\
-          \ test, ids, pageCursor, pageSize);"
+          \ test, ids, slaLevel, pageCursor, pageSize);"
       - lang: Python
         source: "response = fireblocks.blockchains_&_assets.list_blockchains(protocol,\
-          \ deprecated, test, ids, page_cursor, page_size);"
+          \ deprecated, test, ids, sla_level, page_cursor, page_size);"
       x-accepts:
       - application/json
   /blockchains/{id}:
@@ -21669,7 +21682,7 @@ paths:
       - Policy Editor V2
       x-rate-limit-category: read
       x-lifecycle:
-        state: ea
+        state: ga
       x-readme:
         code-samples:
         - language: javascript
@@ -38473,6 +38486,104 @@ paths:
           \ protocol, asset_id, from_index, search, page_cursor, page_size);"
       x-accepts:
       - application/json
+  /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/{addressIndex}:
+    patch:
+      description: |-
+        Sets or clears the description of one deposit address of the omnibus account of the given vault account, protocol and asset. Returns the updated address.
+        For EVM, the description also appears in transaction history.
+        **Note:** This endpoint is currently in early availability and might be subject to changes.
+        Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+      operationId: updateOmnibusAddressDescription
+      parameters:
+      - description: The ID of the omnibus vault account
+        explode: false
+        in: path
+        name: vaultAccountId
+        required: true
+        schema:
+          format: numeric
+          type: string
+          x-fb-entity: vault_account
+        style: simple
+      - description: The omnibus protocol
+        explode: false
+        in: path
+        name: protocol
+        required: true
+        schema:
+          enum:
+          - EVM
+          - TEMPO
+          type: string
+        style: simple
+      - description: The ID of the asset
+        explode: false
+        in: path
+        name: assetId
+        required: true
+        schema:
+          type: string
+          x-fb-entity: asset
+        style: simple
+      - description: The index of the deposit address within the omnibus account
+        explode: false
+        in: path
+        name: addressIndex
+        required: true
+        schema:
+          format: int32
+          minimum: 1
+          type: integer
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOmnibusAddressDescriptionRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OmnibusAddress"
+          description: The updated deposit address
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          $ref: "#/components/responses/Error"
+      summary: Update an omnibus deposit address description
+      tags:
+      - Vaults
+      x-rate-limit-category: write
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<OmnibusAddress>> = fireblocks.vaults.updateOmnibusAddressDescription(vaultsApiUpdateOmnibusAddressDescriptionRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<OmnibusAddress>> response = fireblocks.vaults().updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest,\
+            \ vaultAccountId, protocol, assetId, addressIndex);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.vaults.update_omnibus_address_description(update_omnibus_address_description_request,\
+            \ vault_account_id, protocol, asset_id, address_index);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<OmnibusAddress>> = fireblocks.vaults.updateOmnibusAddressDescription(vaultsApiUpdateOmnibusAddressDescriptionRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<OmnibusAddress>> response = fireblocks.vaults().updateOmnibusAddressDescription(updateOmnibusAddressDescriptionRequest,\
+          \ vaultAccountId, protocol, assetId, addressIndex);"
+      - lang: Python
+        source: "response = fireblocks.vaults.update_omnibus_address_description(update_omnibus_address_description_request,\
+          \ vault_account_id, protocol, asset_id, address_index);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
   /vault/accounts/{vaultAccountId}/omnibus/{protocol}/{assetId}/addresses/bulk:
     post:
       description: |-
@@ -38572,6 +38683,234 @@ paths:
       - lang: Python
         source: "response = fireblocks.vaults.create_omnibus_addresses(create_omnibus_addresses_request,\
           \ vault_account_id, protocol, asset_id, idempotency_key);"
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/balances:
+    get:
+      description: |-
+        Returns a page of the per-address balances of the asset in the EVM omnibus account of the given vault account. Without `sortBy` and `excludeZeroBalances`, addresses are ordered by index, highest first. Every address in the page is returned, including zero balances, unless `excludeZeroBalances` is set.
+        **Note:** This endpoint is currently in early availability and might be subject to changes.
+        Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+      operationId: getOmnibusBalances
+      parameters:
+      - description: The ID of the omnibus vault account
+        explode: false
+        in: path
+        name: vaultAccountId
+        required: true
+        schema:
+          format: numeric
+          type: string
+          x-fb-entity: vault_account
+        style: simple
+      - description: The ID of the asset
+        explode: false
+        in: path
+        name: assetId
+        required: true
+        schema:
+          type: string
+          x-fb-entity: asset
+        style: simple
+      - description: "Return only addresses that start with this value (case-insensitive).\
+          \ Surrounding whitespace is ignored. Without `sortBy` and `excludeZeroBalances`,\
+          \ pages line up with the deposit addresses list: the same `search`, `pageSize`\
+          \ and `pageCursor` return the balances of the addresses on that list's page."
+        explode: true
+        in: query
+        name: search
+        required: false
+        schema:
+          maxLength: 255
+          type: string
+        style: form
+      - description: "Omit addresses whose available balance is 0. Pages are still\
+          \ filled up to `pageSize`; a page comes back short only on the last page\
+          \ or when a request reaches its scan limit, in which case `next` resumes\
+          \ the scan."
+        explode: true
+        in: query
+        name: excludeZeroBalances
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: "Sort descending only: `LAST_DEPOSIT_AT` puts the newest deposit\
+          \ first, `AVAILABLE_BALANCE` the highest available balance first. Every\
+          \ other address follows by index, highest first. With `excludeZeroBalances`,\
+          \ only addresses with an available balance are listed; without it, `LAST_DEPOSIT_AT`\
+          \ lists every address with a recorded deposit first, whatever its balance.\
+          \ When omitted, `excludeZeroBalances` orders by newest deposit first. A\
+          \ `pageCursor` is valid only with the same `sortBy` and `excludeZeroBalances`\
+          \ it was returned for."
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          enum:
+          - LAST_DEPOSIT_AT
+          - AVAILABLE_BALANCE
+          type: string
+        style: form
+      - description: The cursor returned in `next` of the previous page. Omit for
+          the first page.
+        explode: true
+        in: query
+        name: pageCursor
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: The number of addresses per page.
+        explode: true
+        in: query
+        name: pageSize
+        required: false
+        schema:
+          default: 100
+          format: int32
+          maximum: 1000
+          minimum: 1
+          type: integer
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetOmnibusBalancesResponse"
+          description: A page of deposit address balances
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          $ref: "#/components/responses/Error"
+      summary: List omnibus deposit address balances
+      tags:
+      - Vaults
+      x-rate-limit-category: query
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<GetOmnibusBalancesResponse>>\
+            \ = fireblocks.vaults.getOmnibusBalances(vaultsApiGetOmnibusBalancesRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> response\
+            \ = fireblocks.vaults().getOmnibusBalances(vaultAccountId, assetId, search,\
+            \ excludeZeroBalances, sortBy, pageCursor, pageSize);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.vaults.get_omnibus_balances(vault_account_id,\
+            \ asset_id, search, exclude_zero_balances, sort_by, page_cursor, page_size);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<GetOmnibusBalancesResponse>>\
+          \ = fireblocks.vaults.getOmnibusBalances(vaultsApiGetOmnibusBalancesRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> response\
+          \ = fireblocks.vaults().getOmnibusBalances(vaultAccountId, assetId, search,\
+          \ excludeZeroBalances, sortBy, pageCursor, pageSize);"
+      - lang: Python
+        source: "response = fireblocks.vaults.get_omnibus_balances(vault_account_id,\
+          \ asset_id, search, exclude_zero_balances, sort_by, page_cursor, page_size);"
+      x-accepts:
+      - application/json
+  /vault/accounts/{vaultAccountId}/omnibus/EVM/{assetId}/sweep:
+    post:
+      description: |-
+        Sweeps the balances of the deposit addresses of the omnibus account of the given vault account and asset into the main vault account. Send an empty object to sweep the available balance of every deposit address, or `addressesAmounts` to sweep specific amounts from specific addresses.
+        The sweep is accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be swept.
+        **Note:** This endpoint is currently in early availability and might be subject to changes.
+        Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+      operationId: triggerOmnibusSweep
+      parameters:
+      - description: The ID of the omnibus vault account
+        explode: false
+        in: path
+        name: vaultAccountId
+        required: true
+        schema:
+          format: numeric
+          type: string
+          x-fb-entity: vault_account
+        style: simple
+      - description: The ID of the asset
+        explode: false
+        in: path
+        name: assetId
+        required: true
+        schema:
+          type: string
+          x-fb-entity: asset
+        style: simple
+      - description: "A unique identifier for the request. If the request is sent\
+          \ multiple times with the same idempotency key, the server will return the\
+          \ same response as the first request. The idempotency key is valid for 24\
+          \ hours."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TriggerOmnibusSweepRequest"
+        required: true
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TriggerOmnibusSweepResponse"
+          description: The sweep was accepted
+          headers:
+            X-Request-ID:
+              $ref: "#/components/headers/X-Request-ID"
+        default:
+          $ref: "#/components/responses/Error"
+      summary: Sweep omnibus deposit addresses
+      tags:
+      - Vaults
+      x-rate-limit-category: async
+      x-lifecycle:
+        state: ea
+      x-readme:
+        code-samples:
+        - language: typescript
+          code: "const response: Promise<FireblocksResponse<TriggerOmnibusSweepResponse>>\
+            \ = fireblocks.vaults.triggerOmnibusSweep(vaultsApiTriggerOmnibusSweepRequest);"
+          name: Fireblocks SDK TypeScript example
+        - language: java
+          code: "CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> response\
+            \ = fireblocks.vaults().triggerOmnibusSweep(triggerOmnibusSweepRequest,\
+            \ vaultAccountId, assetId, idempotencyKey);"
+          name: Fireblocks SDK Java example
+        - language: python
+          code: "response = fireblocks.vaults.trigger_omnibus_sweep(trigger_omnibus_sweep_request,\
+            \ vault_account_id, asset_id, idempotency_key);"
+          name: Fireblocks SDK Python example
+      x-codeSamples:
+      - lang: TypeScript
+        source: "const response: Promise<FireblocksResponse<TriggerOmnibusSweepResponse>>\
+          \ = fireblocks.vaults.triggerOmnibusSweep(vaultsApiTriggerOmnibusSweepRequest);"
+      - lang: Java
+        source: "CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> response\
+          \ = fireblocks.vaults().triggerOmnibusSweep(triggerOmnibusSweepRequest,\
+          \ vaultAccountId, assetId, idempotencyKey);"
+      - lang: Python
+        source: "response = fireblocks.vaults.trigger_omnibus_sweep(trigger_omnibus_sweep_request,\
+          \ vault_account_id, asset_id, idempotency_key);"
       x-content-type: application/json
       x-accepts:
       - application/json
@@ -44576,6 +44915,11 @@ components:
       - count
       type: object
     OmnibusAddress:
+      example:
+        createdAt: 1759838400000
+        address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+        index: 1
+        description: customer-1234
       properties:
         index:
           description: The index of the deposit address within the omnibus account
@@ -44593,8 +44937,9 @@ components:
           type: string
         createdAt:
           description: "The time the address was created, in epoch milliseconds"
-          example: "1759838400000"
-          type: string
+          example: 1759838400000
+          format: int64
+          type: integer
       required:
       - address
       - createdAt
@@ -44606,7 +44951,7 @@ components:
         - index: 1
           address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
           description: customer-1234
-          createdAt: "1759838400000"
+          createdAt: 1759838400000
       properties:
         data:
           description: The created deposit addresses
@@ -44614,7 +44959,7 @@ components:
           - index: 1
             address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
             description: customer-1234
-            createdAt: "1759838400000"
+            createdAt: 1759838400000
           items:
             $ref: "#/components/schemas/OmnibusAddress"
           type: array
@@ -44629,7 +44974,7 @@ components:
         - index: 1
           address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
           description: customer-1234
-          createdAt: "1759838400000"
+          createdAt: 1759838400000
       properties:
         total:
           description: "The total number of addresses matching the request (respecting\
@@ -44644,7 +44989,7 @@ components:
           - index: 1
             address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
             description: customer-1234
-            createdAt: "1759838400000"
+            createdAt: 1759838400000
           items:
             $ref: "#/components/schemas/OmnibusAddress"
           type: array
@@ -44654,6 +44999,179 @@ components:
           type: string
       required:
       - data
+      type: object
+    UpdateOmnibusAddressDescriptionRequest:
+      example:
+        description: customer-1234
+      properties:
+        description:
+          description: The new description of the address. Surrounding whitespace
+            is trimmed; an empty string clears the description.
+          example: customer-1234
+          maxLength: 255
+          type: string
+      required:
+      - description
+      type: object
+    OmnibusAssetBalance:
+      properties:
+        id:
+          description: The ID of the asset
+          example: ETH_TEST5
+          type: string
+        total:
+          description: "The total balance, as a decimal string"
+          example: "2.5"
+          type: string
+        pending:
+          description: "The balance of incoming and outgoing transactions in progress,\
+            \ as a decimal string"
+          example: "0.5"
+          type: string
+        frozen:
+          description: "The frozen balance, as a decimal string"
+          example: "0"
+          type: string
+        available:
+          description: "The balance that can be swept (total minus pending and frozen),\
+            \ as a decimal string"
+          example: "2"
+          type: string
+      required:
+      - available
+      - frozen
+      - id
+      - pending
+      - total
+      type: object
+    OmnibusAddressBalances:
+      properties:
+        address:
+          description: The deposit address
+          example: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+          type: string
+        index:
+          description: The index of the deposit address within the omnibus account
+          example: 1
+          format: int32
+          type: integer
+        description:
+          description: The caller-supplied label of the address. Absent when no label
+            was set.
+          example: customer-1234
+          type: string
+        lastDepositAt:
+          description: "The time of the last recorded deposit of the asset at the\
+            \ address, in epoch milliseconds. Returned only when `sortBy` or `excludeZeroBalances`\
+            \ is set, and absent when no deposit was recorded."
+          example: 1759838400000
+          format: int64
+          type: integer
+        assets:
+          description: The balance of the requested asset at the address
+          example:
+          - id: ETH_TEST5
+            total: "2.5"
+            pending: "0.5"
+            frozen: "0"
+            available: "2"
+          items:
+            $ref: "#/components/schemas/OmnibusAssetBalance"
+          maxItems: 1
+          type: array
+      required:
+      - address
+      - assets
+      - index
+      type: object
+    GetOmnibusBalancesResponse:
+      example:
+        next: MTAw
+        total: 250
+        data:
+        - address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+          index: 1
+          description: customer-1234
+          assets:
+          - id: ETH_TEST5
+            total: "2.5"
+            pending: "0.5"
+            frozen: "0"
+            available: "2"
+      properties:
+        total:
+          description: "The total number of addresses matching the request (respecting\
+            \ `search` and `excludeZeroBalances`, ignoring pagination). With `excludeZeroBalances`,\
+            \ only addresses whose available balance is above 0 are counted. Returned\
+            \ only on the first page."
+          example: 250
+          format: int32
+          type: integer
+        data:
+          description: A page of per-address balances
+          example:
+          - address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+            index: 1
+            description: customer-1234
+            assets:
+            - id: ETH_TEST5
+              total: "2.5"
+              pending: "0.5"
+              frozen: "0"
+              available: "2"
+          items:
+            $ref: "#/components/schemas/OmnibusAddressBalances"
+          type: array
+        next:
+          description: The cursor for the next page. Absent on the last page.
+          example: MTAw
+          type: string
+      required:
+      - data
+      type: object
+    OmnibusAddressAmount:
+      properties:
+        address:
+          description: A deposit address of the omnibus account
+          example: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+          type: string
+        amount:
+          description: "The amount to sweep, as a positive decimal string"
+          example: "1.5"
+          pattern: "^(?=.*[1-9])\\d+(\\.\\d+)?$"
+          type: string
+      required:
+      - address
+      - amount
+      type: object
+    TriggerOmnibusSweepRequest:
+      example:
+        addressesAmounts:
+        - address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+          amount: "1.5"
+      properties:
+        addressesAmounts:
+          description: "The amount to sweep from each address, for a partial sweep.\
+            \ Omit to sweep the available balance of every deposit address. Addresses\
+            \ must be unique."
+          example:
+          - address: 0x2f1a9b6e3c4d5e6f708192a3b4c5d6e7f8091a2b
+            amount: "1.5"
+          items:
+            $ref: "#/components/schemas/OmnibusAddressAmount"
+          maxItems: 250
+          type: array
+      type: object
+    TriggerOmnibusSweepResponse:
+      example:
+        txId: b68a9e08-b59c-4ff9-893f-52d4f78c21e6
+      properties:
+        txId:
+          description: The ID of the sweep transaction
+          example: b68a9e08-b59c-4ff9-893f-52d4f78c21e6
+          type: string
+      required:
+      - txId
       type: object
     RegisterTempoOmnibusResponse:
       example:
@@ -51198,6 +51716,7 @@ components:
       type: object
     BlockchainResponse:
       example:
+        slaLevel: STANDARD
         nativeAssetId: 9f9f7062-df90-4fc0-8697-96685184356a
         metadata:
           scope: GLOBAL
@@ -51241,6 +51760,16 @@ components:
           $ref: "#/components/schemas/BlockchainOnchain"
         metadata:
           $ref: "#/components/schemas/BlockchainMetadata"
+        slaLevel:
+          description: "The blockchain's SLA level (Standard SLA / Basic SLA). Returned\
+            \ only for workspaces where the Blockchain SLA feature is enabled; otherwise\
+            \ the field is omitted. Testnet blockchains are always BASIC. See [Blockchain\
+            \ SLA](https://support.fireblocks.io/hc/en-us/articles/15948217169436-Blockchains-SLA)."
+          enum:
+          - BASIC
+          - STANDARD
+          example: STANDARD
+          type: string
       required:
       - displayName
       - id
@@ -51253,7 +51782,8 @@ components:
       example:
         next: eJ0eXAiOiJKV1QiLCJhbGcOiJIUzI1NiJ9
         data:
-        - nativeAssetId: 9f9f7062-df90-4fc0-8697-96685184356a
+        - slaLevel: STANDARD
+          nativeAssetId: 9f9f7062-df90-4fc0-8697-96685184356a
           metadata:
             scope: GLOBAL
             deprecated: false
@@ -51275,7 +51805,8 @@ components:
             test: false
             chainId: "1"
             signingAlgo: ECDSA_SECP256K1
-        - nativeAssetId: 9f9f7062-df90-4fc0-8697-96685184356a
+        - slaLevel: STANDARD
+          nativeAssetId: 9f9f7062-df90-4fc0-8697-96685184356a
           metadata:
             scope: GLOBAL
             deprecated: false
@@ -65561,6 +66092,7 @@ components:
       - transaction.approval_status.updated
       - transaction.network_records.processing_completed
       - transaction.alert.stuck
+      - transaction.deleted
       - external_wallet.asset.added
       - external_wallet.asset.removed
       - internal_wallet.asset.added
@@ -65613,6 +66145,7 @@ components:
       - settlement.created
       - order.updated
       - automation_execution.update
+      - ledger.canton.development_fund_coupon_received
       type: string
     Webhook:
       example:
@@ -94101,7 +94634,8 @@ components:
             $ref: "#/components/schemas/PolicyType"
           type: array
         rules:
-          description: Array of policy rules
+          description: "Array of policy rules. Each rule can include amount or amountOverTime,\
+            \ but not both. Neither field is required."
           items:
             $ref: "#/components/schemas/PolicyRule"
           type: array

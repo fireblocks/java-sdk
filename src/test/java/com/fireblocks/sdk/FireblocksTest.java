@@ -3,25 +3,41 @@ import static org.mockito.Mockito.*;
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTCreator;
 import com.auth0.jwt.algorithms.Algorithm;
+import com.auth0.jwt.interfaces.DecodedJWT;
 import com.fireblocks.sdk.AdditionalOptions;
+import com.fireblocks.sdk.ApiAuthJwtSigner;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.ConfigurationOptions;
 import com.fireblocks.sdk.Fireblocks;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.InstanceTimeWrapper;
 import com.fireblocks.sdk.api.*;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.security.KeyFactory;
+import java.security.MessageDigest;
+import java.security.Signature;
+import java.security.interfaces.RSAPrivateCrtKey;
+import java.security.interfaces.RSAPublicKey;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.RSAPublicKeySpec;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 import org.junit.Assert;
 import org.junit.Test;
@@ -353,6 +369,220 @@ public class FireblocksTest {
                 "Bearer"
                     + " eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJ0ZXN0QXBpS2V5IiwiYm9keUhhc2giOiJjYjU3OWU5ODdmMDNhZjIyMDE5NWNhZDhjNGMxOTVmNWY5NTYzZjE0ZTZlMjgxYTljNTM2M2Q0ZGYzMzhkNzZjIiwiZXhwIjoxNzExMDI3MDM3LCJ1cmkiOiIvcGF0aFBhcmFtJTIwMS9wYXRoUGFyYW0yIiwibm9uY2UiOiIxMjNlNDU2Ny1lODliLTEyZDMtYTQ1Ni00MjY2MTQxNzQwMDAiLCJpYXQiOjE3MTEwMjY5ODJ9.Bf8MDXydWYjDOfdkW6sZ2AYPHfiADo-64MIiEKH5q1726DfWiCAjKaIPZofF6dqq-kPOFdhccL5N7eL-nl6bW9mdx3hoWEuWOIpHVhBT8pCt9laVer6wkG8RheAw8oX0HKJo2NYZlxF23KGmRFIuSd9MUUvdy9kaPSk-Ls1Jlgz8xBvL8N2IfFIREoG5azBVSDsCn0c_B0QrrwKfexRziy_O1pSQ0VJjKiUbGgba3NG-8y8XoIopIDVJ_3b_1N9LFLURAfFFcXrX46tWWzHB7n7RBSmCOqGLNhGa6Wce-Nc7e7eX1xKq6W7kEnK5L9lZ11f3a51NB0I9XAXQ77p_XitCHSaXiviLvPbamagX23TcCsxu7oMoCFebOKzpV3qPWyikF2M2qJTgDDAXyahlsNisW15Ykm4HTUcYpsK8goiqBQQ4IOjV8sQvESMkHg8pUdd_t1TgdIiIFl1M82BaSUL0jvsxRKW3RAuAKyeakjL5MY9Q56wVdUF_2A-ayz9XkjzFWLU-8DNAvdZQTbDdhgpXdvB9emBEDChN9eczWZ06SQw6PQUCBTmLIfnnPNCdsgL3c5StSNHlRr-CTEkKKmm4zfKDOjWVhrGDh5BxVKEU6pqN5kOFR0XnrQAV7ZwQ0snxMWRnvPmX2lmhGAc7RrXPK7I5q59K6hpjjgZnZF8";
         runAndVerifyAuthorizationValue(requestBuilder, expectedAuthorizationValue);
+    }
+
+    // ---- External signer ----
+
+    private static RSAPrivateCrtKey loadDummyPrivateKey() throws Exception {
+        String pem =
+                new String(
+                        Files.readAllBytes(
+                                Paths.get("src/test/java/com/fireblocks/sdk/DummyTestKey.txt")));
+        String base64 =
+                pem.replaceAll("-----(BEGIN|END) PRIVATE KEY-----", "").replaceAll("\\s", "");
+        RSAPrivateCrtKey key =
+                (RSAPrivateCrtKey)
+                        KeyFactory.getInstance("RSA")
+                                .generatePrivate(
+                                        new PKCS8EncodedKeySpec(
+                                                Base64.getDecoder().decode(base64)));
+        // The dummy test key is RSA-4096, so its signatures are 512 bytes.
+        Assert.assertEquals(4096, key.getModulus().bitLength());
+        return key;
+    }
+
+    private static RSAPublicKey publicKeyOf(RSAPrivateCrtKey key) throws Exception {
+        return (RSAPublicKey)
+                KeyFactory.getInstance("RSA")
+                        .generatePublic(
+                                new RSAPublicKeySpec(key.getModulus(), key.getPublicExponent()));
+    }
+
+    private static byte[] rsaSign(RSAPrivateCrtKey key, byte[] message) throws Exception {
+        Signature signature = Signature.getInstance("SHA256withRSA");
+        signature.initSign(key);
+        signature.update(message);
+        return signature.sign();
+    }
+
+    private static ConfigurationOptions signerConf(ApiAuthJwtSigner signer) {
+        return new ConfigurationOptions()
+                .basePath("https://api.fireblocks.io/v1")
+                .apiKey("testApiKey")
+                .apiAuthJwtSigner(signer);
+    }
+
+    private static String bearerToken(Fireblocks client, HttpRequest.Builder requestBuilder) {
+        client.getApiClient().getRequestInterceptor().accept(requestBuilder);
+        String header = requestBuilder.build().headers().firstValue("Authorization").get();
+        Assert.assertTrue(header.startsWith("Bearer "));
+        return header.substring("Bearer ".length());
+    }
+
+    private static String sha256Hex(String body) throws Exception {
+        byte[] digest =
+                MessageDigest.getInstance("SHA-256").digest(body.getBytes(StandardCharsets.UTF_8));
+        StringBuilder hex = new StringBuilder();
+        for (byte b : digest) {
+            hex.append(String.format("%02x", b));
+        }
+        return hex.toString();
+    }
+
+    @Test
+    public void testApiAuthJwtSignerTokenVerifiesWithPublicKey() throws Exception {
+        RSAPrivateCrtKey key = loadDummyPrivateKey();
+        List<byte[]> signedInputs = new java.util.ArrayList<>();
+        Fireblocks client =
+                new Fireblocks(
+                        signerConf(
+                                message -> {
+                                    signedInputs.add(message);
+                                    return rsaSign(key, message);
+                                }));
+
+        String token =
+                bearerToken(
+                        client,
+                        HttpRequest.newBuilder().uri(URI.create("http://localhost/path?a=1")));
+
+        DecodedJWT decoded =
+                JWT.require(Algorithm.RSA256(publicKeyOf(key), null)).build().verify(token);
+        Assert.assertEquals("RS256", decoded.getAlgorithm());
+        Assert.assertEquals("/path?a=1", decoded.getClaim("uri").asString());
+        Assert.assertEquals("testApiKey", decoded.getClaim("sub").asString());
+        Assert.assertEquals(sha256Hex(""), decoded.getClaim("bodyHash").asString());
+        Assert.assertEquals(
+                55L, decoded.getClaim("exp").asLong() - decoded.getClaim("iat").asLong());
+        Assert.assertEquals(1, signedInputs.size());
+        String signingInput = token.substring(0, token.lastIndexOf('.'));
+        Assert.assertEquals(signingInput, new String(signedInputs.get(0), StandardCharsets.UTF_8));
+        Assert.assertFalse(token.contains("="));
+    }
+
+    @Test
+    public void testApiAuthJwtSignerTokenHashesPostBody() throws Exception {
+        RSAPrivateCrtKey key = loadDummyPrivateKey();
+        Fireblocks client = new Fireblocks(signerConf(message -> rsaSign(key, message)));
+        String body = "{\"key\":\"value\"}";
+
+        String token =
+                bearerToken(
+                        client,
+                        HttpRequest.newBuilder()
+                                .uri(URI.create("http://localhost/path"))
+                                .POST(HttpRequest.BodyPublishers.ofString(body)));
+
+        DecodedJWT decoded =
+                JWT.require(Algorithm.RSA256(publicKeyOf(key), null)).build().verify(token);
+        Assert.assertEquals(sha256Hex(body), decoded.getClaim("bodyHash").asString());
+    }
+
+    @Test
+    public void testPemTokenExpiresAfter55Seconds() throws Exception {
+        setupFireblocks(false, null, null);
+        String token =
+                bearerToken(
+                        fireblocks,
+                        HttpRequest.newBuilder().uri(URI.create("http://localhost/path")));
+        DecodedJWT decoded = JWT.decode(token);
+        Assert.assertEquals(
+                55L, decoded.getClaim("exp").asLong() - decoded.getClaim("iat").asLong());
+    }
+
+    @Test
+    public void testApiAuthJwtSignerIsNotCalledByConstructor() {
+        AtomicInteger calls = new AtomicInteger();
+        new Fireblocks(
+                signerConf(
+                        message -> {
+                            calls.incrementAndGet();
+                            return new byte[512];
+                        }));
+        Assert.assertEquals(0, calls.get());
+    }
+
+    @Test
+    public void testBothSecretKeyAndApiAuthJwtSignerThrows() {
+        ConfigurationOptions conf = signerConf(message -> new byte[512]).secretKey("testSecretKey");
+        try {
+            new Fireblocks(conf);
+            Assert.fail("Expected IllegalArgumentException was not thrown");
+        } catch (IllegalArgumentException e) {
+            Assert.assertEquals("Use secretKey or apiAuthJwtSigner, not both", e.getMessage());
+        }
+    }
+
+    @Test
+    public void testApiAuthJwtSignerFailurePropagatesAndRequestIsNotSent() {
+        IllegalStateException original = new IllegalStateException("kms down");
+        Fireblocks client =
+                new Fireblocks(
+                        signerConf(
+                                message -> {
+                                    throw original;
+                                }));
+        HttpRequest.Builder builder =
+                HttpRequest.newBuilder().uri(URI.create("http://localhost/path"));
+
+        try {
+            client.getApiClient().getRequestInterceptor().accept(builder);
+            Assert.fail("Expected FireblocksSigningException was not thrown");
+        } catch (FireblocksSigningException e) {
+            Assert.assertSame(original, e.getCause());
+        }
+        // The interceptor threw before the Authorization header was set.
+        Assert.assertFalse(builder.build().headers().firstValue("Authorization").isPresent());
+    }
+
+    @Test
+    public void testApiAuthJwtSignerWrongSignatureLengthIsRejected() {
+        for (byte[] badSignature : new byte[][] {null, new byte[0], new byte[256], new byte[513]}) {
+            Fireblocks client = new Fireblocks(signerConf(message -> badSignature));
+            try {
+                client.getApiClient()
+                        .getRequestInterceptor()
+                        .accept(HttpRequest.newBuilder().uri(URI.create("http://localhost/path")));
+                Assert.fail("Expected FireblocksSigningException was not thrown");
+            } catch (FireblocksSigningException e) {
+                String got = badSignature == null ? "null" : badSignature.length + " bytes";
+                Assert.assertEquals(
+                        "apiAuthJwtSigner must return a raw RSA-4096 signature (512 bytes), got "
+                                + got,
+                        e.getMessage());
+            }
+        }
+    }
+
+    @Test
+    public void testApiAuthJwtSignerRunsOffTheCallersThread() throws Exception {
+        CountDownLatch release = new CountDownLatch(1);
+        AtomicReference<Thread> signerThread = new AtomicReference<>();
+        IllegalStateException original = new IllegalStateException("kms down");
+        Fireblocks client =
+                new Fireblocks(
+                        signerConf(
+                                message -> {
+                                    signerThread.set(Thread.currentThread());
+                                    // Signing on the caller's thread would hold the call here, and
+                                    // the future would be done.
+                                    release.await(5, TimeUnit.SECONDS);
+                                    throw original;
+                                }));
+
+        CompletableFuture<?> response = client.blockchainsAssets().getSupportedAssets();
+
+        Assert.assertFalse(response.isDone());
+        release.countDown();
+        try {
+            response.get(5, TimeUnit.SECONDS);
+            Assert.fail("Expected FireblocksSigningException was not thrown");
+        } catch (ExecutionException e) {
+            Assert.assertTrue(e.getCause() instanceof FireblocksSigningException);
+            Assert.assertSame(original, e.getCause().getCause());
+        }
+        Assert.assertNotSame(Thread.currentThread(), signerThread.get());
+        Assert.assertTrue(signerThread.get().isDaemon());
     }
 
     @Test

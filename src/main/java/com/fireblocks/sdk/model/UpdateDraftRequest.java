@@ -95,7 +95,8 @@ public class UpdateDraftRequest {
     }
 
     /**
-     * Array of policy rules
+     * Array of policy rules. Each rule can include amount or amountOverTime, but not both. Neither
+     * field is required.
      *
      * @return rules
      */

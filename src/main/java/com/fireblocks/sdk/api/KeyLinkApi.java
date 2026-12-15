@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.ValidationUtils;
@@ -50,6 +51,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.ExecutionException;
+import java.util.concurrent.Executor;
 import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
@@ -63,12 +65,22 @@ public class KeyLinkApi {
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
     private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Executor memberVarSigningExecutor;
 
     public KeyLinkApi() {
         this(new ApiClient());
     }
 
     public KeyLinkApi(ApiClient apiClient) {
+        this(apiClient, null);
+    }
+
+    /**
+     * @param apiClient the client to send requests with
+     * @param signingExecutor if set, each request is built and signed on this executor, so a slow
+     *     signer does not block the thread that calls the API method
+     */
+    public KeyLinkApi(ApiClient apiClient, Executor signingExecutor) {
         memberVarHttpClient = apiClient.getHttpClient();
         memberVarObjectMapper = apiClient.getObjectMapper();
         memberVarBaseUri = apiClient.getBaseUri();
@@ -76,6 +88,7 @@ public class KeyLinkApi {
         memberVarReadTimeout = apiClient.getReadTimeout();
         memberVarResponseInterceptor = apiClient.getResponseInterceptor();
         memberVarAsyncResponseInterceptor = apiClient.getAsyncResponseInterceptor();
+        memberVarSigningExecutor = signingExecutor;
     }
 
     private ApiException getApiException(String operationId, HttpResponse<String> response) {
@@ -92,8 +105,9 @@ public class KeyLinkApi {
      * a raw {@link java.io.IOException}, which makes the documented {@code (ApiException)
      * e.getCause()} throw {@link ClassCastException}.
      *
-     * <p>{@link CancellationException} is passed through unchanged: a cancelled call is not an API
-     * failure.
+     * <p>{@link FireblocksSigningException} is passed through unchanged, as when signing fails on
+     * the caller's thread. {@link CancellationException} is passed through unchanged: a cancelled
+     * call is not an API failure.
      */
     private static Throwable toApiFailure(Throwable throwable) {
         Throwable cause = throwable;
@@ -101,7 +115,9 @@ public class KeyLinkApi {
                 && cause.getCause() != null) {
             cause = cause.getCause();
         }
-        if (cause instanceof ApiException || cause instanceof CancellationException) {
+        if (cause instanceof ApiException
+                || cause instanceof FireblocksSigningException
+                || cause instanceof CancellationException) {
             return cause;
         }
         return new ApiException(cause);
@@ -135,10 +151,27 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<CreateBulkSigningKeysResponse>> createBulkSigningKeys(
             CreateBulkSigningKeys createBulkSigningKeys, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createBulkSigningKeysRequestBuilder(createBulkSigningKeys, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createBulkSigningKeysRequestBuilder(
+                                            createBulkSigningKeys, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createBulkSigningKeysRequestBuilder(
+                                                    createBulkSigningKeys, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -182,7 +215,7 @@ public class KeyLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -236,10 +269,27 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<SigningKeyDto>> createSigningKey(
             CreateSigningKeyDto createSigningKeyDto, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createSigningKeyRequestBuilder(createSigningKeyDto, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createSigningKeyRequestBuilder(
+                                            createSigningKeyDto, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createSigningKeyRequestBuilder(
+                                                    createSigningKeyDto, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -280,7 +330,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<SigningKeyDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -331,10 +381,27 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<CreateValidationKeyResponseDto>> createValidationKey(
             CreateValidationKeyDto createValidationKeyDto, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    createValidationKeyRequestBuilder(createValidationKeyDto, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    createValidationKeyRequestBuilder(
+                                            createValidationKeyDto, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return createValidationKeyRequestBuilder(
+                                                    createValidationKeyDto, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -378,7 +445,7 @@ public class KeyLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -433,10 +500,27 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<ValidationKeyDto>> disableValidationKey(
             ModifyValidationKeyDto modifyValidationKeyDto, String keyId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    disableValidationKeyRequestBuilder(modifyValidationKeyDto, keyId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    disableValidationKeyRequestBuilder(
+                                            modifyValidationKeyDto, keyId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return disableValidationKeyRequestBuilder(
+                                                    modifyValidationKeyDto, keyId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -478,7 +562,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<ValidationKeyDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -527,9 +611,25 @@ public class KeyLinkApi {
      */
     public CompletableFuture<ApiResponse<BulkSigningKeyJob>> getBulkSigningKeysJob(String jobId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getBulkSigningKeysJobRequestBuilder(jobId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getBulkSigningKeysJobRequestBuilder(jobId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getBulkSigningKeysJobRequestBuilder(jobId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -571,7 +671,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<BulkSigningKeyJob>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -611,10 +711,26 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<GetBulkSigningKeysJobsResponse>> getBulkSigningKeysJobs(
             String pageCursor, Integer pageSize) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getBulkSigningKeysJobsRequestBuilder(pageCursor, pageSize);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getBulkSigningKeysJobsRequestBuilder(pageCursor, pageSize))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getBulkSigningKeysJobsRequestBuilder(
+                                                    pageCursor, pageSize);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -658,7 +774,7 @@ public class KeyLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -711,9 +827,24 @@ public class KeyLinkApi {
      */
     public CompletableFuture<ApiResponse<SigningKeyDto>> getSigningKey(String keyId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getSigningKeyRequestBuilder(keyId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(getSigningKeyRequestBuilder(keyId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getSigningKeyRequestBuilder(keyId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -754,7 +885,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<SigningKeyDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -813,21 +944,47 @@ public class KeyLinkApi {
             Boolean isAssigned,
             String keyPrefix) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getSigningKeysListRequestBuilder(
-                            pageCursor,
-                            pageSize,
-                            sortBy,
-                            order,
-                            vaultAccountId,
-                            agentUserId,
-                            algorithm,
-                            enabled,
-                            available,
-                            isAssigned,
-                            keyPrefix);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getSigningKeysListRequestBuilder(
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order,
+                                            vaultAccountId,
+                                            agentUserId,
+                                            algorithm,
+                                            enabled,
+                                            available,
+                                            isAssigned,
+                                            keyPrefix))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getSigningKeysListRequestBuilder(
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order,
+                                                    vaultAccountId,
+                                                    agentUserId,
+                                                    algorithm,
+                                                    enabled,
+                                                    available,
+                                                    isAssigned,
+                                                    keyPrefix);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -871,7 +1028,7 @@ public class KeyLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -953,9 +1110,25 @@ public class KeyLinkApi {
      */
     public CompletableFuture<ApiResponse<ValidationKeyDto>> getValidationKey(String keyId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder = getValidationKeyRequestBuilder(keyId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getValidationKeyRequestBuilder(keyId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getValidationKeyRequestBuilder(keyId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -996,7 +1169,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<ValidationKeyDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1044,11 +1217,31 @@ public class KeyLinkApi {
             String order,
             Boolean includeRevoked) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    getValidationKeysListRequestBuilder(
-                            pageCursor, pageSize, sortBy, order, includeRevoked);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    getValidationKeysListRequestBuilder(
+                                            pageCursor, pageSize, sortBy, order, includeRevoked))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return getValidationKeysListRequestBuilder(
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order,
+                                                    includeRevoked);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1092,7 +1285,7 @@ public class KeyLinkApi {
                                                                     toApiFailure(
                                                                             localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1161,10 +1354,26 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<ValidationKeyDto>> revokeValidationKey(
             String keyId, String idempotencyKey) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    revokeValidationKeyRequestBuilder(keyId, idempotencyKey);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    revokeValidationKeyRequestBuilder(keyId, idempotencyKey))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return revokeValidationKeyRequestBuilder(
+                                                    keyId, idempotencyKey);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1206,7 +1415,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<ValidationKeyDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1250,10 +1459,26 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<Void>> setAgentId(
             ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto, String keyId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    setAgentIdRequestBuilder(modifySigningKeyAgentIdDto, keyId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    setAgentIdRequestBuilder(modifySigningKeyAgentIdDto, keyId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return setAgentIdRequestBuilder(
+                                                    modifySigningKeyAgentIdDto, keyId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1283,7 +1508,7 @@ public class KeyLinkApi {
                                             : CompletableFuture.<ApiResponse<Void>>failedFuture(
                                                     toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
@@ -1334,10 +1559,26 @@ public class KeyLinkApi {
     public CompletableFuture<ApiResponse<SigningKeyDto>> updateSigningKey(
             ModifySigningKeyDto modifySigningKeyDto, String keyId) {
         try {
-            HttpRequest.Builder localVarRequestBuilder =
-                    updateSigningKeyRequestBuilder(modifySigningKeyDto, keyId);
-            return memberVarHttpClient
-                    .sendAsync(localVarRequestBuilder.build(), HttpResponse.BodyHandlers.ofString())
+            CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
+                    memberVarSigningExecutor == null
+                            ? CompletableFuture.completedFuture(
+                                    updateSigningKeyRequestBuilder(modifySigningKeyDto, keyId))
+                            : CompletableFuture.supplyAsync(
+                                    () -> {
+                                        try {
+                                            return updateSigningKeyRequestBuilder(
+                                                    modifySigningKeyDto, keyId);
+                                        } catch (ApiException e) {
+                                            throw new CompletionException(e);
+                                        }
+                                    },
+                                    memberVarSigningExecutor);
+            return localVarRequestBuilderFuture
+                    .thenCompose(
+                            localVarRequestBuilder ->
+                                    memberVarHttpClient.sendAsync(
+                                            localVarRequestBuilder.build(),
+                                            HttpResponse.BodyHandlers.ofString()))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1378,7 +1619,7 @@ public class KeyLinkApi {
                                                     .<ApiResponse<SigningKeyDto>>failedFuture(
                                                             toApiFailure(localVarThrowable)))
                     .thenCompose(localVarNormalized -> localVarNormalized);
-        } catch (ApiException e) {
+        } catch (ApiException | FireblocksSigningException e) {
             return CompletableFuture.failedFuture(e);
         }
     }
