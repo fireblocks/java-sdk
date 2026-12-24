@@ -13,7 +13,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## depositFundsFromLinkedDDA
 
-> CompletableFuture<ApiResponse<DepositFundsFromLinkedDDAResponse>> depositFundsFromLinkedDDA depositFundsFromLinkedDDA(accountId, funds, idempotencyKey)
+> CompletableFuture<ApiResponse<DepositFundsFromLinkedDDAResponse>> depositFundsFromLinkedDDA(accountId, funds, idempotencyKey)
 
 Deposit funds from DDA
 
@@ -94,7 +94,7 @@ No authorization required
 
 ## getFiatAccount
 
-> CompletableFuture<ApiResponse<FiatAccount>> getFiatAccount getFiatAccount(accountId)
+> CompletableFuture<ApiResponse<FiatAccount>> getFiatAccount(accountId)
 
 Find a specific fiat account
 
@@ -171,7 +171,7 @@ No authorization required
 
 ## getFiatAccounts
 
-> CompletableFuture<ApiResponse<List<FiatAccount>>> getFiatAccounts getFiatAccounts()
+> CompletableFuture<ApiResponse<List<FiatAccount>>> getFiatAccounts()
 
 List fiat accounts
 
@@ -244,7 +244,7 @@ No authorization required
 
 ## redeemFundsToLinkedDDA
 
-> CompletableFuture<ApiResponse<RedeemFundsToLinkedDDAResponse>> redeemFundsToLinkedDDA redeemFundsToLinkedDDA(accountId, funds, idempotencyKey)
+> CompletableFuture<ApiResponse<RedeemFundsToLinkedDDAResponse>> redeemFundsToLinkedDDA(accountId, funds, idempotencyKey)
 
 Redeem funds to DDA
 

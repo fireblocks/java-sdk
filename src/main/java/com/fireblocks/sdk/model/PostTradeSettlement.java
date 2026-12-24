@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({PostTradeSettlement.JSON_PROPERTY_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PostTradeSettlement {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private PostTradeSettlementType type;
@@ -33,9 +33,7 @@ public class PostTradeSettlement {
     public PostTradeSettlement() {}
 
     @JsonCreator
-    public PostTradeSettlement(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-                    PostTradeSettlementType type) {
+    public PostTradeSettlement(@JsonProperty(JSON_PROPERTY_TYPE) PostTradeSettlementType type) {
         this.type = type;
     }
 
@@ -50,13 +48,13 @@ public class PostTradeSettlement {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PostTradeSettlementType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull PostTradeSettlementType type) {
         this.type = type;
@@ -94,10 +92,7 @@ public class PostTradeSettlement {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +131,7 @@ public class PostTradeSettlement {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

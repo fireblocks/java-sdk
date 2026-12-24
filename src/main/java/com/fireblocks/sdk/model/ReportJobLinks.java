@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ReportJobLinks {
     public static final String JSON_PROPERTY_DOWNLOAD_URL = "downloadUrl";
     @jakarta.annotation.Nonnull private String downloadUrl;
@@ -43,9 +43,8 @@ public class ReportJobLinks {
 
     @JsonCreator
     public ReportJobLinks(
-            @JsonProperty(value = JSON_PROPERTY_DOWNLOAD_URL, required = true) String downloadUrl,
-            @JsonProperty(value = JSON_PROPERTY_DOWNLOAD_URL_EXPIRES_AT, required = true)
-                    Long downloadUrlExpiresAt) {
+            @JsonProperty(JSON_PROPERTY_DOWNLOAD_URL) String downloadUrl,
+            @JsonProperty(JSON_PROPERTY_DOWNLOAD_URL_EXPIRES_AT) Long downloadUrlExpiresAt) {
         this.downloadUrl = downloadUrl;
         this.downloadUrlExpiresAt = downloadUrlExpiresAt;
     }
@@ -63,13 +62,13 @@ public class ReportJobLinks {
      * @return downloadUrl
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DOWNLOAD_URL)
+    @JsonProperty(value = JSON_PROPERTY_DOWNLOAD_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDownloadUrl() {
         return downloadUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_DOWNLOAD_URL)
+    @JsonProperty(value = JSON_PROPERTY_DOWNLOAD_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDownloadUrl(@jakarta.annotation.Nonnull String downloadUrl) {
         this.downloadUrl = downloadUrl;
@@ -87,13 +86,13 @@ public class ReportJobLinks {
      * @return downloadUrlExpiresAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DOWNLOAD_URL_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_DOWNLOAD_URL_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getDownloadUrlExpiresAt() {
         return downloadUrlExpiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_DOWNLOAD_URL_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_DOWNLOAD_URL_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDownloadUrlExpiresAt(@jakarta.annotation.Nonnull Long downloadUrlExpiresAt) {
         this.downloadUrlExpiresAt = downloadUrlExpiresAt;
@@ -135,10 +134,7 @@ public class ReportJobLinks {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -177,6 +173,7 @@ public class ReportJobLinks {
         if (getDownloadUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdownloadUrl%s=%s",
                             prefix,
                             suffix,
@@ -187,6 +184,7 @@ public class ReportJobLinks {
         if (getDownloadUrlExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdownloadUrlExpiresAt%s=%s",
                             prefix,
                             suffix,

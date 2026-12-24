@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GasStationPropertiesResponse {
     public static final String JSON_PROPERTY_BALANCE = "balance";
     @jakarta.annotation.Nullable private Object balance;
@@ -48,13 +48,13 @@ public class GasStationPropertiesResponse {
      * @return balance
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBalance(@jakarta.annotation.Nullable Object balance) {
         this.balance = balance;
@@ -72,13 +72,13 @@ public class GasStationPropertiesResponse {
      * @return _configuration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIGURATION)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public GasStationConfigurationResponse getConfiguration() {
         return _configuration;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIGURATION)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfiguration(
             @jakarta.annotation.Nullable GasStationConfigurationResponse _configuration) {
@@ -120,10 +120,7 @@ public class GasStationPropertiesResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -162,6 +159,7 @@ public class GasStationPropertiesResponse {
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,

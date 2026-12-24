@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkPublicKeyResponse {
     public static final String JSON_PROPERTY_ISSUER = "issuer";
     @jakarta.annotation.Nonnull private String issuer;
@@ -40,9 +40,8 @@ public class TRLinkPublicKeyResponse {
 
     @JsonCreator
     public TRLinkPublicKeyResponse(
-            @JsonProperty(value = JSON_PROPERTY_ISSUER, required = true) String issuer,
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
-                    TRLinkJwkPublicKey publicKey) {
+            @JsonProperty(JSON_PROPERTY_ISSUER) String issuer,
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY) TRLinkJwkPublicKey publicKey) {
         this.issuer = issuer;
         this.publicKey = publicKey;
     }
@@ -58,13 +57,13 @@ public class TRLinkPublicKeyResponse {
      * @return issuer
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ISSUER)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIssuer() {
         return issuer;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUER)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIssuer(@jakarta.annotation.Nonnull String issuer) {
         this.issuer = issuer;
@@ -82,13 +81,13 @@ public class TRLinkPublicKeyResponse {
      * @return publicKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkJwkPublicKey getPublicKey() {
         return publicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKey(@jakarta.annotation.Nonnull TRLinkJwkPublicKey publicKey) {
         this.publicKey = publicKey;
@@ -128,10 +127,7 @@ public class TRLinkPublicKeyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class TRLinkPublicKeyResponse {
         if (getIssuer() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuer%s=%s",
                             prefix,
                             suffix,

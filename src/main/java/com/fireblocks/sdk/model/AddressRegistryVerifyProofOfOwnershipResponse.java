@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryVerifyProofOfOwnershipResponse {
     public static final String JSON_PROPERTY_VALID = "valid";
     @jakarta.annotation.Nonnull private Boolean valid;
@@ -43,8 +43,8 @@ public class AddressRegistryVerifyProofOfOwnershipResponse {
 
     @JsonCreator
     public AddressRegistryVerifyProofOfOwnershipResponse(
-            @JsonProperty(value = JSON_PROPERTY_VALID, required = true) Boolean valid,
-            @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true) String expiresAt) {
+            @JsonProperty(JSON_PROPERTY_VALID) Boolean valid,
+            @JsonProperty(JSON_PROPERTY_EXPIRES_AT) String expiresAt) {
         this.valid = valid;
         this.expiresAt = expiresAt;
     }
@@ -62,13 +62,13 @@ public class AddressRegistryVerifyProofOfOwnershipResponse {
      * @return valid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALID)
+    @JsonProperty(value = JSON_PROPERTY_VALID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getValid() {
         return valid;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALID)
+    @JsonProperty(value = JSON_PROPERTY_VALID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValid(@jakarta.annotation.Nonnull Boolean valid) {
         this.valid = valid;
@@ -87,13 +87,13 @@ public class AddressRegistryVerifyProofOfOwnershipResponse {
      * @return expiresAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExpiresAt(@jakarta.annotation.Nonnull String expiresAt) {
         this.expiresAt = expiresAt;
@@ -136,10 +136,7 @@ public class AddressRegistryVerifyProofOfOwnershipResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -178,6 +175,7 @@ public class AddressRegistryVerifyProofOfOwnershipResponse {
         if (getValid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalid%s=%s",
                             prefix,
                             suffix,
@@ -188,6 +186,7 @@ public class AddressRegistryVerifyProofOfOwnershipResponse {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,

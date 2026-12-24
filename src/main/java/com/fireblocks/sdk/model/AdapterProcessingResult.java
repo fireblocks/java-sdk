@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AdapterProcessingResult {
     public static final String JSON_PROPERTY_INPUT_TOKEN_LINK_ID = "inputTokenLinkId";
     @jakarta.annotation.Nonnull private String inputTokenLinkId;
@@ -40,10 +40,8 @@ public class AdapterProcessingResult {
 
     @JsonCreator
     public AdapterProcessingResult(
-            @JsonProperty(value = JSON_PROPERTY_INPUT_TOKEN_LINK_ID, required = true)
-                    String inputTokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_LINK_ID, required = true)
-                    String adapterLinkId) {
+            @JsonProperty(JSON_PROPERTY_INPUT_TOKEN_LINK_ID) String inputTokenLinkId,
+            @JsonProperty(JSON_PROPERTY_ADAPTER_LINK_ID) String adapterLinkId) {
         this.inputTokenLinkId = inputTokenLinkId;
         this.adapterLinkId = adapterLinkId;
     }
@@ -60,13 +58,13 @@ public class AdapterProcessingResult {
      * @return inputTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_INPUT_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getInputTokenLinkId() {
         return inputTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_INPUT_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInputTokenLinkId(@jakarta.annotation.Nonnull String inputTokenLinkId) {
         this.inputTokenLinkId = inputTokenLinkId;
@@ -83,13 +81,13 @@ public class AdapterProcessingResult {
      * @return adapterLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAdapterLinkId() {
         return adapterLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterLinkId(@jakarta.annotation.Nonnull String adapterLinkId) {
         this.adapterLinkId = adapterLinkId;
@@ -129,10 +127,7 @@ public class AdapterProcessingResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +166,7 @@ public class AdapterProcessingResult {
         if (getInputTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinputTokenLinkId%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +177,7 @@ public class AdapterProcessingResult {
         if (getAdapterLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadapterLinkId%s=%s",
                             prefix,
                             suffix,

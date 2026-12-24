@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OmnibusAddressAmount {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nonnull private String address;
@@ -40,8 +40,8 @@ public class OmnibusAddressAmount {
 
     @JsonCreator
     public OmnibusAddressAmount(
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.address = address;
         this.amount = amount;
     }
@@ -57,13 +57,13 @@ public class OmnibusAddressAmount {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -80,13 +80,13 @@ public class OmnibusAddressAmount {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -126,10 +126,7 @@ public class OmnibusAddressAmount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class OmnibusAddressAmount {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +176,7 @@ public class OmnibusAddressAmount {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

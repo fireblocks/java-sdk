@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.Asset;
 import com.fireblocks.sdk.model.AssetClass;
@@ -29,11 +30,11 @@ import com.fireblocks.sdk.model.UpdateAssetUserMetadataRequest;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for BlockchainsAssetsApi */
-@Ignore
+@Disabled
 public class BlockchainsAssetsApiTest {
 
     private final BlockchainsAssetsApi api = new BlockchainsAssetsApi();
@@ -44,23 +45,31 @@ public class BlockchainsAssetsApiTest {
      * <p>Returns an asset by ID or legacyID. **Note**: - We will continue displaying and supporting
      * the legacy ID (API ID). Since not all Fireblocks services fully support the new Assets UUID,
      * please use only the legacy ID until further notice.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAssetTest() {
+    public void getAssetTest() throws ApiException {
         String id = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<Asset>> response = api.getAsset(id, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get a Blockchain by ID
      *
      * <p>Returns a blockchain by ID or legacyID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getBlockchainTest() {
+    public void getBlockchainTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<BlockchainResponse>> response = api.getBlockchain(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -72,10 +81,14 @@ public class BlockchainsAssetsApiTest {
      * performance and to retrieve more detailed asset information.** Retrieves all assets supported
      * by Fireblocks in your workspace. **Endpoint Permissions:** Admin, Non-Signing Admin, Signer,
      * Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSupportedAssetsTest() {
+    public void getSupportedAssetsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<AssetTypeResponse>>> response = api.getSupportedAssets();
+
+        // TODO: test validations
     }
 
     /**
@@ -85,9 +98,11 @@ public class BlockchainsAssetsApiTest {
      * **Note:** We will continue to support and display the legacy ID (API ID). Since not all
      * Fireblocks services fully support the new Assets UUID, please use only the legacy ID until
      * further notice.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listAssetsTest() {
+    public void listAssetsTest() throws ApiException {
         String blockchainId = null;
         AssetClass assetClass = null;
         String symbol = null;
@@ -108,15 +123,19 @@ public class BlockchainsAssetsApiTest {
                         pageCursor,
                         pageSize,
                         idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * List blockchains
      *
      * <p>Returns all blockchains supported by Fireblocks.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listBlockchainsTest() {
+    public void listBlockchainsTest() throws ApiException {
         String protocol = null;
         Boolean deprecated = null;
         Boolean test = null;
@@ -127,6 +146,8 @@ public class BlockchainsAssetsApiTest {
         CompletableFuture<ApiResponse<ListBlockchainsResponse>> response =
                 api.listBlockchains(
                         protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -135,27 +156,35 @@ public class BlockchainsAssetsApiTest {
      * <p>Register a new asset to a workspace and return the newly created asset&#39;s details.
      * Currently supported chains are: - EVM based chains - Stellar - Algorand - TRON - NEAR -
      * Solana - Sui - TON
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void registerNewAssetTest() {
+    public void registerNewAssetTest() throws ApiException {
         RegisterNewAssetRequest registerNewAssetRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AssetResponse>> response =
                 api.registerNewAsset(registerNewAssetRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Set asset price
      *
      * <p>Set asset price for the given asset id. Returns the asset price response.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setAssetPriceTest() {
+    public void setAssetPriceTest() throws ApiException {
         String id = null;
         SetAssetPriceRequest setAssetPriceRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AssetPriceResponse>> response =
                 api.setAssetPrice(id, setAssetPriceRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -163,13 +192,17 @@ public class BlockchainsAssetsApiTest {
      *
      * <p>Update the user’s metadata for an asset. Endpoint Permission: Owner, Admin, Non-Signing
      * Admin, NCW Admin, Signer, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateAssetUserMetadataTest() {
+    public void updateAssetUserMetadataTest() throws ApiException {
         String id = null;
         UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<Asset>> response =
                 api.updateAssetUserMetadata(id, updateAssetUserMetadataRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

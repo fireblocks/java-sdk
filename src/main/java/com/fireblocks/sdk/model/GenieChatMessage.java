@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GenieChatMessage {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -52,10 +52,10 @@ public class GenieChatMessage {
 
     @JsonCreator
     public GenieChatMessage(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_SESSION_ID, required = true) String sessionId,
-            @JsonProperty(value = JSON_PROPERTY_ROLE, required = true) String role,
-            @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true) String content) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_SESSION_ID) String sessionId,
+            @JsonProperty(JSON_PROPERTY_ROLE) String role,
+            @JsonProperty(JSON_PROPERTY_CONTENT) String content) {
         this.id = id;
         this.sessionId = sessionId;
         this.role = role;
@@ -73,13 +73,13 @@ public class GenieChatMessage {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -96,13 +96,13 @@ public class GenieChatMessage {
      * @return sessionId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SESSION_ID)
+    @JsonProperty(value = JSON_PROPERTY_SESSION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSessionId() {
         return sessionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SESSION_ID)
+    @JsonProperty(value = JSON_PROPERTY_SESSION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSessionId(@jakarta.annotation.Nonnull String sessionId) {
         this.sessionId = sessionId;
@@ -120,13 +120,13 @@ public class GenieChatMessage {
      * @return role
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRole() {
         return role;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRole(@jakarta.annotation.Nonnull String role) {
         this.role = role;
@@ -143,13 +143,13 @@ public class GenieChatMessage {
      * @return content
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTENT)
+    @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContent() {
         return content;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTENT)
+    @JsonProperty(value = JSON_PROPERTY_CONTENT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContent(@jakarta.annotation.Nonnull String content) {
         this.content = content;
@@ -166,13 +166,13 @@ public class GenieChatMessage {
      * @return createdAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedAt(@jakarta.annotation.Nullable Long createdAt) {
         this.createdAt = createdAt;
@@ -218,10 +218,7 @@ public class GenieChatMessage {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -260,14 +257,18 @@ public class GenieChatMessage {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `sessionId` to the URL query string
         if (getSessionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssessionId%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +279,7 @@ public class GenieChatMessage {
         if (getRole() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srole%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +290,7 @@ public class GenieChatMessage {
         if (getContent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontent%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +301,7 @@ public class GenieChatMessage {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,

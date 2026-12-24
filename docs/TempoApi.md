@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createTempoTransfer
 
-> CompletableFuture<ApiResponse<CreateTempoTransferResponse>> createTempoTransfer createTempoTransfer(createTempoTransferRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateTempoTransferResponse>> createTempoTransfer(createTempoTransferRequest, idempotencyKey)
 
 Create a Tempo transfer transaction
 

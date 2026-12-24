@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ModifyValidationKeyDto.JSON_PROPERTY_ENABLED})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ModifyValidationKeyDto {
     public static final String JSON_PROPERTY_ENABLED = "enabled";
     @jakarta.annotation.Nonnull private Boolean enabled;
@@ -33,8 +33,7 @@ public class ModifyValidationKeyDto {
     public ModifyValidationKeyDto() {}
 
     @JsonCreator
-    public ModifyValidationKeyDto(
-            @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true) Boolean enabled) {
+    public ModifyValidationKeyDto(@JsonProperty(JSON_PROPERTY_ENABLED) Boolean enabled) {
         this.enabled = enabled;
     }
 
@@ -49,13 +48,13 @@ public class ModifyValidationKeyDto {
      * @return enabled
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnabled(@jakarta.annotation.Nonnull Boolean enabled) {
         this.enabled = enabled;
@@ -93,10 +92,7 @@ public class ModifyValidationKeyDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class ModifyValidationKeyDto {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,

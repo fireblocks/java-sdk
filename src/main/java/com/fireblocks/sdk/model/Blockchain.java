@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Blockchain {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -207,16 +207,13 @@ public class Blockchain {
 
     @JsonCreator
     public Blockchain(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_STATE, required = true)
-                    BlockchainStateEnum blockchainState,
-            @JsonProperty(value = JSON_PROPERTY_DECLARED_PROPERTIES, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_STATE) BlockchainStateEnum blockchainState,
+            @JsonProperty(JSON_PROPERTY_DECLARED_PROPERTIES)
                     BlockchainDeclaredProperties declaredProperties,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT_UTC, required = true)
-                    BigDecimal createdAtUtc,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT_UTC, required = true)
-                    BigDecimal updatedAtUtc,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE_REASONS, required = true)
+            @JsonProperty(JSON_PROPERTY_CREATED_AT_UTC) BigDecimal createdAtUtc,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT_UTC) BigDecimal updatedAtUtc,
+            @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE_REASONS)
                     List<String> validationFailureReasons) {
         this.id = id;
         this.blockchainState = blockchainState;
@@ -237,13 +234,13 @@ public class Blockchain {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -261,13 +258,13 @@ public class Blockchain {
      * @return blockchainState
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_STATE)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_STATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainStateEnum getBlockchainState() {
         return blockchainState;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_STATE)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_STATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainState(
             @jakarta.annotation.Nonnull BlockchainStateEnum blockchainState) {
@@ -286,13 +283,13 @@ public class Blockchain {
      * @return declaredProperties
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DECLARED_PROPERTIES)
+    @JsonProperty(value = JSON_PROPERTY_DECLARED_PROPERTIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainDeclaredProperties getDeclaredProperties() {
         return declaredProperties;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECLARED_PROPERTIES)
+    @JsonProperty(value = JSON_PROPERTY_DECLARED_PROPERTIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeclaredProperties(
             @jakarta.annotation.Nonnull BlockchainDeclaredProperties declaredProperties) {
@@ -310,13 +307,13 @@ public class Blockchain {
      * @return createdAtUtc
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT_UTC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreatedAtUtc() {
         return createdAtUtc;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT_UTC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAtUtc(@jakarta.annotation.Nonnull BigDecimal createdAtUtc) {
         this.createdAtUtc = createdAtUtc;
@@ -333,13 +330,13 @@ public class Blockchain {
      * @return updatedAtUtc
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT_UTC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getUpdatedAtUtc() {
         return updatedAtUtc;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT_UTC, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAtUtc(@jakarta.annotation.Nonnull BigDecimal updatedAtUtc) {
         this.updatedAtUtc = updatedAtUtc;
@@ -356,13 +353,13 @@ public class Blockchain {
      * @return validationSessionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_SESSION_ID)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_SESSION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getValidationSessionId() {
         return validationSessionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_SESSION_ID)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_SESSION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationSessionId(@jakarta.annotation.Nullable String validationSessionId) {
         this.validationSessionId = validationSessionId;
@@ -380,13 +377,13 @@ public class Blockchain {
      * @return validationStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ValidationStatusEnum getValidationStatus() {
         return validationStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationStatus(
             @jakarta.annotation.Nullable ValidationStatusEnum validationStatus) {
@@ -405,13 +402,13 @@ public class Blockchain {
      * @return validationCreatedAtUtc
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_CREATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_CREATED_AT_UTC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getValidationCreatedAtUtc() {
         return validationCreatedAtUtc;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_CREATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_CREATED_AT_UTC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationCreatedAtUtc(
             @jakarta.annotation.Nullable BigDecimal validationCreatedAtUtc) {
@@ -430,13 +427,13 @@ public class Blockchain {
      * @return validationUpdatedAtUtc
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_UPDATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_UPDATED_AT_UTC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getValidationUpdatedAtUtc() {
         return validationUpdatedAtUtc;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_UPDATED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_UPDATED_AT_UTC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationUpdatedAtUtc(
             @jakarta.annotation.Nullable BigDecimal validationUpdatedAtUtc) {
@@ -455,13 +452,13 @@ public class Blockchain {
      * @return validationCompletedAtUtc
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_COMPLETED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_COMPLETED_AT_UTC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getValidationCompletedAtUtc() {
         return validationCompletedAtUtc;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_COMPLETED_AT_UTC)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_COMPLETED_AT_UTC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationCompletedAtUtc(
             @jakarta.annotation.Nullable BigDecimal validationCompletedAtUtc) {
@@ -488,13 +485,13 @@ public class Blockchain {
      * @return validationFailureReasons
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE_REASONS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE_REASONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getValidationFailureReasons() {
         return validationFailureReasons;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE_REASONS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE_REASONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidationFailureReasons(
             @jakarta.annotation.Nonnull List<String> validationFailureReasons) {
@@ -512,13 +509,13 @@ public class Blockchain {
      * @return failedStep
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILED_STEP)
+    @JsonProperty(value = JSON_PROPERTY_FAILED_STEP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FailedStepEnum getFailedStep() {
         return failedStep;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILED_STEP)
+    @JsonProperty(value = JSON_PROPERTY_FAILED_STEP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailedStep(@jakarta.annotation.Nullable FailedStepEnum failedStep) {
         this.failedStep = failedStep;
@@ -604,10 +601,7 @@ public class Blockchain {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -646,14 +640,18 @@ public class Blockchain {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `blockchainState` to the URL query string
         if (getBlockchainState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainState%s=%s",
                             prefix,
                             suffix,
@@ -671,6 +669,7 @@ public class Blockchain {
         if (getCreatedAtUtc() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAtUtc%s=%s",
                             prefix,
                             suffix,
@@ -681,6 +680,7 @@ public class Blockchain {
         if (getUpdatedAtUtc() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAtUtc%s=%s",
                             prefix,
                             suffix,
@@ -691,6 +691,7 @@ public class Blockchain {
         if (getValidationSessionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidationSessionId%s=%s",
                             prefix,
                             suffix,
@@ -702,6 +703,7 @@ public class Blockchain {
         if (getValidationStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidationStatus%s=%s",
                             prefix,
                             suffix,
@@ -712,6 +714,7 @@ public class Blockchain {
         if (getValidationCreatedAtUtc() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidationCreatedAtUtc%s=%s",
                             prefix,
                             suffix,
@@ -723,6 +726,7 @@ public class Blockchain {
         if (getValidationUpdatedAtUtc() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidationUpdatedAtUtc%s=%s",
                             prefix,
                             suffix,
@@ -734,6 +738,7 @@ public class Blockchain {
         if (getValidationCompletedAtUtc() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidationCompletedAtUtc%s=%s",
                             prefix,
                             suffix,
@@ -746,13 +751,18 @@ public class Blockchain {
             for (int i = 0; i < getValidationFailureReasons().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%svalidationFailureReasons%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(
                                                 getValidationFailureReasons().get(i)))));
@@ -763,6 +773,7 @@ public class Blockchain {
         if (getFailedStep() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailedStep%s=%s",
                             prefix,
                             suffix,

@@ -17,7 +17,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## deleteContractTemplateById
 
-> CompletableFuture<ApiResponse<Void>> deleteContractTemplateById deleteContractTemplateById(contractTemplateId)
+> CompletableFuture<ApiResponse<Void>> deleteContractTemplateById(contractTemplateId)
 
 Delete a contract template by id
 
@@ -94,7 +94,7 @@ No authorization required
 
 ## deployContract
 
-> CompletableFuture<ApiResponse<ContractDeployResponse>> deployContract deployContract(contractDeployRequest, contractTemplateId, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractDeployResponse>> deployContract(contractDeployRequest, contractTemplateId, idempotencyKey)
 
 Deploy contract
 
@@ -176,7 +176,7 @@ No authorization required
 
 ## getConstructorByContractTemplateId
 
-> CompletableFuture<ApiResponse<AbiFunction>> getConstructorByContractTemplateId getConstructorByContractTemplateId(contractTemplateId, withDocs)
+> CompletableFuture<ApiResponse<AbiFunction>> getConstructorByContractTemplateId(contractTemplateId, withDocs)
 
 Return contract template&#39;s constructor
 
@@ -256,7 +256,7 @@ No authorization required
 
 ## getContractTemplateById
 
-> CompletableFuture<ApiResponse<ContractTemplateDto>> getContractTemplateById getContractTemplateById(contractTemplateId)
+> CompletableFuture<ApiResponse<ContractTemplateDto>> getContractTemplateById(contractTemplateId)
 
 Return contract template by id
 
@@ -334,7 +334,7 @@ No authorization required
 
 ## getContractTemplates
 
-> CompletableFuture<ApiResponse<TemplatesPaginatedResponse>> getContractTemplates getContractTemplates(limit, offset, pageCursor, pageSize, type, initializationPhase)
+> CompletableFuture<ApiResponse<TemplatesPaginatedResponse>> getContractTemplates(limit, offset, pageCursor, pageSize, type, initializationPhase)
 
 List all contract templates
 
@@ -421,7 +421,7 @@ No authorization required
 
 ## getFunctionAbiByContractTemplateId
 
-> CompletableFuture<ApiResponse<AbiFunction>> getFunctionAbiByContractTemplateId getFunctionAbiByContractTemplateId(contractTemplateId, functionSignature)
+> CompletableFuture<ApiResponse<AbiFunction>> getFunctionAbiByContractTemplateId(contractTemplateId, functionSignature)
 
 Return contract template&#39;s function
 
@@ -501,7 +501,7 @@ No authorization required
 
 ## getSupportedBlockchainsByTemplateId
 
-> CompletableFuture<ApiResponse<SupportedBlockChainsResponse>> getSupportedBlockchainsByTemplateId getSupportedBlockchainsByTemplateId(contractTemplateId)
+> CompletableFuture<ApiResponse<SupportedBlockChainsResponse>> getSupportedBlockchainsByTemplateId(contractTemplateId)
 
 Get supported blockchains for the template
 
@@ -579,7 +579,7 @@ No authorization required
 
 ## uploadContractTemplate
 
-> CompletableFuture<ApiResponse<ContractTemplateDto>> uploadContractTemplate uploadContractTemplate(contractUploadRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractTemplateDto>> uploadContractTemplate(contractUploadRequest, idempotencyKey)
 
 Upload contract template
 

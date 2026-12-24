@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OfferResponseAccepted {
     public static final String JSON_PROPERTY_TRANSACTION_ID = "transactionId";
     @jakarta.annotation.Nonnull private String transactionId;
@@ -47,11 +47,9 @@ public class OfferResponseAccepted {
 
     @JsonCreator
     public OfferResponseAccepted(
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
-                    String transactionId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status,
-            @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
-                    String responseType) {
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_ID) String transactionId,
+            @JsonProperty(JSON_PROPERTY_STATUS) String status,
+            @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE) String responseType) {
         this.transactionId = transactionId;
         this.status = status;
         this.responseType = responseType;
@@ -68,13 +66,13 @@ public class OfferResponseAccepted {
      * @return transactionId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionId() {
         return transactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionId(@jakarta.annotation.Nonnull String transactionId) {
         this.transactionId = transactionId;
@@ -91,13 +89,13 @@ public class OfferResponseAccepted {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -114,13 +112,13 @@ public class OfferResponseAccepted {
      * @return responseType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getResponseType() {
         return responseType;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResponseType(@jakarta.annotation.Nonnull String responseType) {
         this.responseType = responseType;
@@ -162,10 +160,7 @@ public class OfferResponseAccepted {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -204,6 +199,7 @@ public class OfferResponseAccepted {
         if (getTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionId%s=%s",
                             prefix,
                             suffix,
@@ -214,6 +210,7 @@ public class OfferResponseAccepted {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -224,6 +221,7 @@ public class OfferResponseAccepted {
         if (getResponseType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresponseType%s=%s",
                             prefix,
                             suffix,

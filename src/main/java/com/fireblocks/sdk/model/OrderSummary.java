@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OrderSummary {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -77,18 +77,15 @@ public class OrderSummary {
 
     @JsonCreator
     public OrderSummary(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_VIA, required = true) AccessTypeResponse via,
-            @JsonProperty(value = JSON_PROPERTY_SIDE, required = true) Side side,
-            @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true) String baseAmount,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) OrderStatus status,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
-                    AccountReference destination,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_VIA) AccessTypeResponse via,
+            @JsonProperty(JSON_PROPERTY_SIDE) Side side,
+            @JsonProperty(JSON_PROPERTY_BASE_AMOUNT) String baseAmount,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId,
+            @JsonProperty(JSON_PROPERTY_STATUS) OrderStatus status,
+            @JsonProperty(JSON_PROPERTY_DESTINATION) AccountReference destination,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt) {
         this.id = id;
         this.via = via;
         this.side = side;
@@ -111,13 +108,13 @@ public class OrderSummary {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -134,13 +131,13 @@ public class OrderSummary {
      * @return via
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccessTypeResponse getVia() {
         return via;
     }
 
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVia(@jakarta.annotation.Nonnull AccessTypeResponse via) {
         this.via = via;
@@ -157,13 +154,13 @@ public class OrderSummary {
      * @return side
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Side getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSide(@jakarta.annotation.Nonnull Side side) {
         this.side = side;
@@ -180,13 +177,13 @@ public class OrderSummary {
      * @return baseAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAmount() {
         return baseAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAmount(@jakarta.annotation.Nonnull String baseAmount) {
         this.baseAmount = baseAmount;
@@ -203,13 +200,13 @@ public class OrderSummary {
      * @return quoteAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getQuoteAmount() {
         return quoteAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAmount(@jakarta.annotation.Nullable String quoteAmount) {
         this.quoteAmount = quoteAmount;
@@ -226,13 +223,13 @@ public class OrderSummary {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -249,13 +246,13 @@ public class OrderSummary {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -272,13 +269,13 @@ public class OrderSummary {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OrderStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull OrderStatus status) {
         this.status = status;
@@ -295,13 +292,13 @@ public class OrderSummary {
      * @return destination
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountReference getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestination(@jakarta.annotation.Nonnull AccountReference destination) {
         this.destination = destination;
@@ -318,13 +315,13 @@ public class OrderSummary {
      * @return source
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SettlementSourceAccount getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSource(@jakarta.annotation.Nullable SettlementSourceAccount source) {
         this.source = source;
@@ -341,13 +338,13 @@ public class OrderSummary {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -416,10 +413,7 @@ public class OrderSummary {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -458,8 +452,11 @@ public class OrderSummary {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `via` to the URL query string
@@ -471,6 +468,7 @@ public class OrderSummary {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,
@@ -481,6 +479,7 @@ public class OrderSummary {
         if (getBaseAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAmount%s=%s",
                             prefix,
                             suffix,
@@ -491,6 +490,7 @@ public class OrderSummary {
         if (getQuoteAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAmount%s=%s",
                             prefix,
                             suffix,
@@ -501,6 +501,7 @@ public class OrderSummary {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -511,6 +512,7 @@ public class OrderSummary {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -521,6 +523,7 @@ public class OrderSummary {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -541,6 +544,7 @@ public class OrderSummary {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,

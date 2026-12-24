@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenCollectionResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -43,8 +43,7 @@ public class TokenCollectionResponse {
     public TokenCollectionResponse() {}
 
     @JsonCreator
-    public TokenCollectionResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id) {
+    public TokenCollectionResponse(@JsonProperty(JSON_PROPERTY_ID) String id) {
         this.id = id;
     }
 
@@ -59,13 +58,13 @@ public class TokenCollectionResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -82,13 +81,13 @@ public class TokenCollectionResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -105,13 +104,13 @@ public class TokenCollectionResponse {
      * @return symbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -153,10 +152,7 @@ public class TokenCollectionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -195,14 +191,18 @@ public class TokenCollectionResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -213,6 +213,7 @@ public class TokenCollectionResponse {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,

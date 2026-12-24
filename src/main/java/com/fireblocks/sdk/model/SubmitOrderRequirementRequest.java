@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SubmitOrderRequirementRequest.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SubmitOrderRequirementRequest {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private Map<String, Object> data;
@@ -40,7 +40,7 @@ public class SubmitOrderRequirementRequest {
 
     @JsonCreator
     public SubmitOrderRequirementRequest(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) Map<String, Object> data) {
+            @JsonProperty(JSON_PROPERTY_DATA) Map<String, Object> data) {
         this.data = data;
     }
 
@@ -65,13 +65,13 @@ public class SubmitOrderRequirementRequest {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull Map<String, Object> data) {
         this.data = data;
@@ -110,10 +110,7 @@ public class SubmitOrderRequirementRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -153,13 +150,18 @@ public class SubmitOrderRequirementRequest {
             for (String _key : getData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdata%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getData().get(_key),
                                 ApiClient.urlEncode(ApiClient.valueToString(getData().get(_key)))));
             }

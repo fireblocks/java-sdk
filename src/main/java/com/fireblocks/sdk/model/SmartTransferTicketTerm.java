@@ -44,7 +44,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferTicketTerm {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -198,25 +198,20 @@ public class SmartTransferTicketTerm {
 
     @JsonCreator
     public SmartTransferTicketTerm(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_TICKET_ID, required = true) String ticketId,
-            @JsonProperty(value = JSON_PROPERTY_ASSET, required = true) String asset,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_FROM_NETWORK_ID, required = true)
-                    String fromNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_FROM_NETWORK_ID_NAME, required = true)
-                    String fromNetworkIdName,
-            @JsonProperty(value = JSON_PROPERTY_TO_NETWORK_ID, required = true) String toNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_TO_NETWORK_ID_NAME, required = true)
-                    String toNetworkIdName,
-            @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true) String txHash,
-            @JsonProperty(value = JSON_PROPERTY_FB_TX_ID, required = true) String fbTxId,
-            @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = true) TxStatusEnum txStatus,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
-                    OffsetDateTime updatedAt) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_TICKET_ID) String ticketId,
+            @JsonProperty(JSON_PROPERTY_ASSET) String asset,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_FROM_NETWORK_ID) String fromNetworkId,
+            @JsonProperty(JSON_PROPERTY_FROM_NETWORK_ID_NAME) String fromNetworkIdName,
+            @JsonProperty(JSON_PROPERTY_TO_NETWORK_ID) String toNetworkId,
+            @JsonProperty(JSON_PROPERTY_TO_NETWORK_ID_NAME) String toNetworkIdName,
+            @JsonProperty(JSON_PROPERTY_TX_HASH) String txHash,
+            @JsonProperty(JSON_PROPERTY_FB_TX_ID) String fbTxId,
+            @JsonProperty(JSON_PROPERTY_TX_STATUS) TxStatusEnum txStatus,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt) {
         this.id = id;
         this.ticketId = ticketId;
         this.asset = asset;
@@ -244,13 +239,13 @@ public class SmartTransferTicketTerm {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -267,13 +262,13 @@ public class SmartTransferTicketTerm {
      * @return ticketId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TICKET_ID)
+    @JsonProperty(value = JSON_PROPERTY_TICKET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTicketId() {
         return ticketId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TICKET_ID)
+    @JsonProperty(value = JSON_PROPERTY_TICKET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTicketId(@jakarta.annotation.Nonnull String ticketId) {
         this.ticketId = ticketId;
@@ -290,13 +285,13 @@ public class SmartTransferTicketTerm {
      * @return asset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAsset(@jakarta.annotation.Nonnull String asset) {
         this.asset = asset;
@@ -313,13 +308,13 @@ public class SmartTransferTicketTerm {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -337,13 +332,13 @@ public class SmartTransferTicketTerm {
      * @return dvpSrcDstVaultId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DVP_SRC_DST_VAULT_ID)
+    @JsonProperty(value = JSON_PROPERTY_DVP_SRC_DST_VAULT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDvpSrcDstVaultId() {
         return dvpSrcDstVaultId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DVP_SRC_DST_VAULT_ID)
+    @JsonProperty(value = JSON_PROPERTY_DVP_SRC_DST_VAULT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDvpSrcDstVaultId(@jakarta.annotation.Nullable String dvpSrcDstVaultId) {
         this.dvpSrcDstVaultId = dvpSrcDstVaultId;
@@ -360,13 +355,13 @@ public class SmartTransferTicketTerm {
      * @return amountUsd
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_USD)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_USD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmountUsd() {
         return amountUsd;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_USD)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_USD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountUsd(@jakarta.annotation.Nullable String amountUsd) {
         this.amountUsd = amountUsd;
@@ -383,13 +378,13 @@ public class SmartTransferTicketTerm {
      * @return fromNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FROM_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_FROM_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFromNetworkId() {
         return fromNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROM_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_FROM_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFromNetworkId(@jakarta.annotation.Nonnull String fromNetworkId) {
         this.fromNetworkId = fromNetworkId;
@@ -407,13 +402,13 @@ public class SmartTransferTicketTerm {
      * @return fromNetworkIdName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FROM_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FROM_NETWORK_ID_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFromNetworkIdName() {
         return fromNetworkIdName;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROM_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FROM_NETWORK_ID_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFromNetworkIdName(@jakarta.annotation.Nonnull String fromNetworkIdName) {
         this.fromNetworkIdName = fromNetworkIdName;
@@ -430,13 +425,13 @@ public class SmartTransferTicketTerm {
      * @return toNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TO_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_TO_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getToNetworkId() {
         return toNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TO_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_TO_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setToNetworkId(@jakarta.annotation.Nonnull String toNetworkId) {
         this.toNetworkId = toNetworkId;
@@ -454,13 +449,13 @@ public class SmartTransferTicketTerm {
      * @return toNetworkIdName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TO_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_TO_NETWORK_ID_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getToNetworkIdName() {
         return toNetworkIdName;
     }
 
-    @JsonProperty(JSON_PROPERTY_TO_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_TO_NETWORK_ID_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setToNetworkIdName(@jakarta.annotation.Nonnull String toNetworkIdName) {
         this.toNetworkIdName = toNetworkIdName;
@@ -477,13 +472,13 @@ public class SmartTransferTicketTerm {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -500,13 +495,13 @@ public class SmartTransferTicketTerm {
      * @return fbTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FB_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_FB_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFbTxId() {
         return fbTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FB_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_FB_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFbTxId(@jakarta.annotation.Nullable String fbTxId) {
         this.fbTxId = fbTxId;
@@ -523,13 +518,13 @@ public class SmartTransferTicketTerm {
      * @return txStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TxStatusEnum getTxStatus() {
         return txStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_TX_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxStatus(@jakarta.annotation.Nullable TxStatusEnum txStatus) {
         this.txStatus = txStatus;
@@ -546,13 +541,13 @@ public class SmartTransferTicketTerm {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -569,13 +564,13 @@ public class SmartTransferTicketTerm {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -592,13 +587,13 @@ public class SmartTransferTicketTerm {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -684,10 +679,7 @@ public class SmartTransferTicketTerm {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -726,14 +718,18 @@ public class SmartTransferTicketTerm {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `ticketId` to the URL query string
         if (getTicketId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sticketId%s=%s",
                             prefix,
                             suffix,
@@ -744,6 +740,7 @@ public class SmartTransferTicketTerm {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -754,6 +751,7 @@ public class SmartTransferTicketTerm {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -764,6 +762,7 @@ public class SmartTransferTicketTerm {
         if (getDvpSrcDstVaultId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdvpSrcDstVaultId%s=%s",
                             prefix,
                             suffix,
@@ -774,6 +773,7 @@ public class SmartTransferTicketTerm {
         if (getAmountUsd() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUsd%s=%s",
                             prefix,
                             suffix,
@@ -784,6 +784,7 @@ public class SmartTransferTicketTerm {
         if (getFromNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfromNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -794,6 +795,7 @@ public class SmartTransferTicketTerm {
         if (getFromNetworkIdName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfromNetworkIdName%s=%s",
                             prefix,
                             suffix,
@@ -804,6 +806,7 @@ public class SmartTransferTicketTerm {
         if (getToNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stoNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -814,6 +817,7 @@ public class SmartTransferTicketTerm {
         if (getToNetworkIdName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stoNetworkIdName%s=%s",
                             prefix,
                             suffix,
@@ -824,6 +828,7 @@ public class SmartTransferTicketTerm {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -834,6 +839,7 @@ public class SmartTransferTicketTerm {
         if (getFbTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfbTxId%s=%s",
                             prefix,
                             suffix,
@@ -844,6 +850,7 @@ public class SmartTransferTicketTerm {
         if (getTxStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxStatus%s=%s",
                             prefix,
                             suffix,
@@ -854,6 +861,7 @@ public class SmartTransferTicketTerm {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -864,6 +872,7 @@ public class SmartTransferTicketTerm {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -874,6 +883,7 @@ public class SmartTransferTicketTerm {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

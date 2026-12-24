@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApproversConfig {
     public static final String JSON_PROPERTY_CAN_INITIATOR_APPROVE = "canInitiatorApprove";
     @jakarta.annotation.Nonnull private Boolean canInitiatorApprove;
@@ -85,8 +85,7 @@ public class ApproversConfig {
 
     @JsonCreator
     public ApproversConfig(
-            @JsonProperty(value = JSON_PROPERTY_CAN_INITIATOR_APPROVE, required = true)
-                    Boolean canInitiatorApprove) {
+            @JsonProperty(JSON_PROPERTY_CAN_INITIATOR_APPROVE) Boolean canInitiatorApprove) {
         this.canInitiatorApprove = canInitiatorApprove;
     }
 
@@ -102,13 +101,13 @@ public class ApproversConfig {
      * @return canInitiatorApprove
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CAN_INITIATOR_APPROVE)
+    @JsonProperty(value = JSON_PROPERTY_CAN_INITIATOR_APPROVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getCanInitiatorApprove() {
         return canInitiatorApprove;
     }
 
-    @JsonProperty(JSON_PROPERTY_CAN_INITIATOR_APPROVE)
+    @JsonProperty(value = JSON_PROPERTY_CAN_INITIATOR_APPROVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCanInitiatorApprove(@jakarta.annotation.Nonnull Boolean canInitiatorApprove) {
         this.canInitiatorApprove = canInitiatorApprove;
@@ -125,13 +124,13 @@ public class ApproversConfig {
      * @return operator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OperatorEnum getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperator(@jakarta.annotation.Nullable OperatorEnum operator) {
         this.operator = operator;
@@ -149,13 +148,13 @@ public class ApproversConfig {
      * @return allowOperatorAsAuthorizer
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER)
+    @JsonProperty(value = JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAllowOperatorAsAuthorizer() {
         return allowOperatorAsAuthorizer;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER)
+    @JsonProperty(value = JSON_PROPERTY_ALLOW_OPERATOR_AS_AUTHORIZER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAllowOperatorAsAuthorizer(
             @jakarta.annotation.Nullable Boolean allowOperatorAsAuthorizer) {
@@ -183,13 +182,13 @@ public class ApproversConfig {
      * @return approvalGroups
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVAL_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ApproversConfigApprovalGroupsInner> getApprovalGroups() {
         return approvalGroups;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApprovalGroups(
             @jakarta.annotation.Nullable List<ApproversConfigApprovalGroupsInner> approvalGroups) {
@@ -240,10 +239,7 @@ public class ApproversConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -282,6 +278,7 @@ public class ApproversConfig {
         if (getCanInitiatorApprove() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scanInitiatorApprove%s=%s",
                             prefix,
                             suffix,
@@ -293,6 +290,7 @@ public class ApproversConfig {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,
@@ -303,6 +301,7 @@ public class ApproversConfig {
         if (getAllowOperatorAsAuthorizer() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sallowOperatorAsAuthorizer%s=%s",
                             prefix,
                             suffix,
@@ -319,12 +318,14 @@ public class ApproversConfig {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sapprovalGroups%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

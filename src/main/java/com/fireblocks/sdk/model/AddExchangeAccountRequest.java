@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddExchangeAccountRequest {
     public static final String JSON_PROPERTY_EXCHANGE_TYPE = "exchangeType";
     @jakarta.annotation.Nonnull private ExchangeType exchangeType;
@@ -52,9 +52,8 @@ public class AddExchangeAccountRequest {
 
     @JsonCreator
     public AddExchangeAccountRequest(
-            @JsonProperty(value = JSON_PROPERTY_EXCHANGE_TYPE, required = true)
-                    ExchangeType exchangeType,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name) {
+            @JsonProperty(JSON_PROPERTY_EXCHANGE_TYPE) ExchangeType exchangeType,
+            @JsonProperty(JSON_PROPERTY_NAME) String name) {
         this.exchangeType = exchangeType;
         this.name = name;
     }
@@ -71,13 +70,13 @@ public class AddExchangeAccountRequest {
      * @return exchangeType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXCHANGE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExchangeType getExchangeType() {
         return exchangeType;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCHANGE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExchangeType(@jakarta.annotation.Nonnull ExchangeType exchangeType) {
         this.exchangeType = exchangeType;
@@ -94,13 +93,13 @@ public class AddExchangeAccountRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -117,13 +116,13 @@ public class AddExchangeAccountRequest {
      * @return creds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREDS)
+    @JsonProperty(value = JSON_PROPERTY_CREDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCreds() {
         return creds;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREDS)
+    @JsonProperty(value = JSON_PROPERTY_CREDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreds(@jakarta.annotation.Nullable String creds) {
         this.creds = creds;
@@ -140,13 +139,13 @@ public class AddExchangeAccountRequest {
      * @return key
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_KEY)
+    @JsonProperty(value = JSON_PROPERTY_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getKey() {
         return key;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY)
+    @JsonProperty(value = JSON_PROPERTY_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setKey(@jakarta.annotation.Nullable String key) {
         this.key = key;
@@ -164,13 +163,13 @@ public class AddExchangeAccountRequest {
      * @return mainAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAIN_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_MAIN_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMainAccountId() {
         return mainAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAIN_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_MAIN_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMainAccountId(@jakarta.annotation.Nullable String mainAccountId) {
         this.mainAccountId = mainAccountId;
@@ -216,10 +215,7 @@ public class AddExchangeAccountRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -258,6 +254,7 @@ public class AddExchangeAccountRequest {
         if (getExchangeType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexchangeType%s=%s",
                             prefix,
                             suffix,
@@ -268,6 +265,7 @@ public class AddExchangeAccountRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +276,7 @@ public class AddExchangeAccountRequest {
         if (getCreds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screds%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +287,7 @@ public class AddExchangeAccountRequest {
         if (getKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skey%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +298,7 @@ public class AddExchangeAccountRequest {
         if (getMainAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smainAccountId%s=%s",
                             prefix,
                             suffix,

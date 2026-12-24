@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ValidationKeyDto {
     public static final String JSON_PROPERTY_KEY_ID = "keyId";
     @jakarta.annotation.Nonnull private String keyId;
@@ -61,16 +61,13 @@ public class ValidationKeyDto {
 
     @JsonCreator
     public ValidationKeyDto(
-            @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true) String keyId,
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
-                    String publicKeyPem,
-            @JsonProperty(value = JSON_PROPERTY_DAYS_TILL_EXPIRED, required = true)
-                    BigDecimal daysTillExpired,
-            @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true) Boolean enabled,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) BigDecimal createdAt,
-            @JsonProperty(value = JSON_PROPERTY_EXPIRATION_TIME, required = true)
-                    BigDecimal expirationTime,
-            @JsonProperty(value = JSON_PROPERTY_REVOKED, required = true) Boolean revoked) {
+            @JsonProperty(JSON_PROPERTY_KEY_ID) String keyId,
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM) String publicKeyPem,
+            @JsonProperty(JSON_PROPERTY_DAYS_TILL_EXPIRED) BigDecimal daysTillExpired,
+            @JsonProperty(JSON_PROPERTY_ENABLED) Boolean enabled,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) BigDecimal createdAt,
+            @JsonProperty(JSON_PROPERTY_EXPIRATION_TIME) BigDecimal expirationTime,
+            @JsonProperty(JSON_PROPERTY_REVOKED) Boolean revoked) {
         this.keyId = keyId;
         this.publicKeyPem = publicKeyPem;
         this.daysTillExpired = daysTillExpired;
@@ -91,13 +88,13 @@ public class ValidationKeyDto {
      * @return keyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKeyId() {
         return keyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyId(@jakarta.annotation.Nonnull String keyId) {
         this.keyId = keyId;
@@ -114,13 +111,13 @@ public class ValidationKeyDto {
      * @return publicKeyPem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPublicKeyPem() {
         return publicKeyPem;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKeyPem(@jakarta.annotation.Nonnull String publicKeyPem) {
         this.publicKeyPem = publicKeyPem;
@@ -138,13 +135,13 @@ public class ValidationKeyDto {
      * @return daysTillExpired
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DAYS_TILL_EXPIRED)
+    @JsonProperty(value = JSON_PROPERTY_DAYS_TILL_EXPIRED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getDaysTillExpired() {
         return daysTillExpired;
     }
 
-    @JsonProperty(JSON_PROPERTY_DAYS_TILL_EXPIRED)
+    @JsonProperty(value = JSON_PROPERTY_DAYS_TILL_EXPIRED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDaysTillExpired(@jakarta.annotation.Nonnull BigDecimal daysTillExpired) {
         this.daysTillExpired = daysTillExpired;
@@ -161,13 +158,13 @@ public class ValidationKeyDto {
      * @return enabled
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnabled(@jakarta.annotation.Nonnull Boolean enabled) {
         this.enabled = enabled;
@@ -184,13 +181,13 @@ public class ValidationKeyDto {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull BigDecimal createdAt) {
         this.createdAt = createdAt;
@@ -207,13 +204,13 @@ public class ValidationKeyDto {
      * @return expirationTime
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPIRATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRATION_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getExpirationTime() {
         return expirationTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRATION_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExpirationTime(@jakarta.annotation.Nonnull BigDecimal expirationTime) {
         this.expirationTime = expirationTime;
@@ -230,13 +227,13 @@ public class ValidationKeyDto {
      * @return revoked
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REVOKED)
+    @JsonProperty(value = JSON_PROPERTY_REVOKED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getRevoked() {
         return revoked;
     }
 
-    @JsonProperty(JSON_PROPERTY_REVOKED)
+    @JsonProperty(value = JSON_PROPERTY_REVOKED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRevoked(@jakarta.annotation.Nonnull Boolean revoked) {
         this.revoked = revoked;
@@ -287,10 +284,7 @@ public class ValidationKeyDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -329,6 +323,7 @@ public class ValidationKeyDto {
         if (getKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyId%s=%s",
                             prefix,
                             suffix,
@@ -339,6 +334,7 @@ public class ValidationKeyDto {
         if (getPublicKeyPem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKeyPem%s=%s",
                             prefix,
                             suffix,
@@ -349,6 +345,7 @@ public class ValidationKeyDto {
         if (getDaysTillExpired() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdaysTillExpired%s=%s",
                             prefix,
                             suffix,
@@ -359,6 +356,7 @@ public class ValidationKeyDto {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,
@@ -369,6 +367,7 @@ public class ValidationKeyDto {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -379,6 +378,7 @@ public class ValidationKeyDto {
         if (getExpirationTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpirationTime%s=%s",
                             prefix,
                             suffix,
@@ -389,6 +389,7 @@ public class ValidationKeyDto {
         if (getRevoked() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srevoked%s=%s",
                             prefix,
                             suffix,

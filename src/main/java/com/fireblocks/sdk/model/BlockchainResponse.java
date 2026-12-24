@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -99,14 +99,12 @@ public class BlockchainResponse {
 
     @JsonCreator
     public BlockchainResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true) String legacyId,
-            @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true) String displayName,
-            @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET_ID, required = true)
-                    String nativeAssetId,
-            @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = true) BlockchainOnchain onchain,
-            @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
-                    BlockchainMetadata metadata) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_LEGACY_ID) String legacyId,
+            @JsonProperty(JSON_PROPERTY_DISPLAY_NAME) String displayName,
+            @JsonProperty(JSON_PROPERTY_NATIVE_ASSET_ID) String nativeAssetId,
+            @JsonProperty(JSON_PROPERTY_ONCHAIN) BlockchainOnchain onchain,
+            @JsonProperty(JSON_PROPERTY_METADATA) BlockchainMetadata metadata) {
         this.id = id;
         this.legacyId = legacyId;
         this.displayName = displayName;
@@ -126,13 +124,13 @@ public class BlockchainResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -149,13 +147,13 @@ public class BlockchainResponse {
      * @return legacyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegacyId() {
         return legacyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegacyId(@jakarta.annotation.Nonnull String legacyId) {
         this.legacyId = legacyId;
@@ -172,13 +170,13 @@ public class BlockchainResponse {
      * @return displayName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDisplayName(@jakarta.annotation.Nonnull String displayName) {
         this.displayName = displayName;
@@ -195,13 +193,13 @@ public class BlockchainResponse {
      * @return nativeAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNativeAssetId() {
         return nativeAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNativeAssetId(@jakarta.annotation.Nonnull String nativeAssetId) {
         this.nativeAssetId = nativeAssetId;
@@ -218,13 +216,13 @@ public class BlockchainResponse {
      * @return onchain
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ONCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainOnchain getOnchain() {
         return onchain;
     }
 
-    @JsonProperty(JSON_PROPERTY_ONCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOnchain(@jakarta.annotation.Nonnull BlockchainOnchain onchain) {
         this.onchain = onchain;
@@ -241,13 +239,13 @@ public class BlockchainResponse {
      * @return metadata
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainMetadata getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMetadata(@jakarta.annotation.Nonnull BlockchainMetadata metadata) {
         this.metadata = metadata;
@@ -267,13 +265,13 @@ public class BlockchainResponse {
      * @return slaLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SLA_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_SLA_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SlaLevelEnum getSlaLevel() {
         return slaLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_SLA_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_SLA_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSlaLevel(@jakarta.annotation.Nullable SlaLevelEnum slaLevel) {
         this.slaLevel = slaLevel;
@@ -323,10 +321,7 @@ public class BlockchainResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -365,14 +360,18 @@ public class BlockchainResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `legacyId` to the URL query string
         if (getLegacyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyId%s=%s",
                             prefix,
                             suffix,
@@ -383,6 +382,7 @@ public class BlockchainResponse {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,
@@ -393,6 +393,7 @@ public class BlockchainResponse {
         if (getNativeAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snativeAssetId%s=%s",
                             prefix,
                             suffix,
@@ -413,6 +414,7 @@ public class BlockchainResponse {
         if (getSlaLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sslaLevel%s=%s",
                             prefix,
                             suffix,

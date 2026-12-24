@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainTransfer {
     /** Gets or Sets type */
     public enum TypeEnum {
@@ -75,8 +75,7 @@ public class BlockchainTransfer {
     public BlockchainTransfer() {}
 
     @JsonCreator
-    public BlockchainTransfer(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+    public BlockchainTransfer(@JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.amount = amount;
     }
 
@@ -91,13 +90,13 @@ public class BlockchainTransfer {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -114,13 +113,13 @@ public class BlockchainTransfer {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -137,13 +136,13 @@ public class BlockchainTransfer {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -185,10 +184,7 @@ public class BlockchainTransfer {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -227,6 +223,7 @@ public class BlockchainTransfer {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +234,7 @@ public class BlockchainTransfer {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +245,7 @@ public class BlockchainTransfer {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * Configuration for one operation the step&#39;s connector handles. The operation arrives on the
@@ -48,7 +51,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StepOperationConfig {
     public static final String JSON_PROPERTY_OPERATION = "operation";
     @jakarta.annotation.Nullable private ScreeningOperationEnum operation;
@@ -73,13 +76,13 @@ public class StepOperationConfig {
     @jakarta.annotation.Nullable private RuleSet triggerRuleSetStruct;
 
     public static final String JSON_PROPERTY_TRIGGER_RULE_SET_JSON = "triggerRuleSetJson";
-    @jakarta.annotation.Nullable private String triggerRuleSetJson;
+    private JsonNullable<String> triggerRuleSetJson = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_OUTCOME_RULE_SET_STRUCT = "outcomeRuleSetStruct";
     @jakarta.annotation.Nullable private RuleSet outcomeRuleSetStruct;
 
     public static final String JSON_PROPERTY_OUTCOME_RULE_SET_JSON = "outcomeRuleSetJson";
-    @jakarta.annotation.Nullable private String outcomeRuleSetJson;
+    private JsonNullable<String> outcomeRuleSetJson = JsonNullable.<String>undefined();
 
     public StepOperationConfig() {}
 
@@ -95,13 +98,13 @@ public class StepOperationConfig {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningOperationEnum getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperation(@jakarta.annotation.Nullable ScreeningOperationEnum operation) {
         this.operation = operation;
@@ -128,13 +131,13 @@ public class StepOperationConfig {
      * @return requiredParameters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUIRED_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getRequiredParameters() {
         return requiredParameters;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRED_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequiredParameters(
             @jakarta.annotation.Nullable List<String> requiredParameters) {
@@ -161,13 +164,13 @@ public class StepOperationConfig {
      * @return optionalParameters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPTIONAL_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_OPTIONAL_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getOptionalParameters() {
         return optionalParameters;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPTIONAL_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_OPTIONAL_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOptionalParameters(
             @jakarta.annotation.Nullable List<String> optionalParameters) {
@@ -194,13 +197,13 @@ public class StepOperationConfig {
      * @return triggerRuleParameters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getTriggerRuleParameters() {
         return triggerRuleParameters;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTriggerRuleParameters(
             @jakarta.annotation.Nullable List<String> triggerRuleParameters) {
@@ -228,13 +231,13 @@ public class StepOperationConfig {
      * @return outcomeEvaluationParameters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME_EVALUATION_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_EVALUATION_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getOutcomeEvaluationParameters() {
         return outcomeEvaluationParameters;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTCOME_EVALUATION_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_EVALUATION_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutcomeEvaluationParameters(
             @jakarta.annotation.Nullable List<String> outcomeEvaluationParameters) {
@@ -262,13 +265,13 @@ public class StepOperationConfig {
      * @return outcomeMetaParameters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME_META_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_META_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getOutcomeMetaParameters() {
         return outcomeMetaParameters;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTCOME_META_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_META_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutcomeMetaParameters(
             @jakarta.annotation.Nullable List<String> outcomeMetaParameters) {
@@ -287,13 +290,13 @@ public class StepOperationConfig {
      * @return triggerRuleSetStruct
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_SET_STRUCT)
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_SET_STRUCT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RuleSet getTriggerRuleSetStruct() {
         return triggerRuleSetStruct;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_SET_STRUCT)
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_SET_STRUCT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTriggerRuleSetStruct(@jakarta.annotation.Nullable RuleSet triggerRuleSetStruct) {
         this.triggerRuleSetStruct = triggerRuleSetStruct;
@@ -301,7 +304,7 @@ public class StepOperationConfig {
 
     public StepOperationConfig triggerRuleSetJson(
             @jakarta.annotation.Nullable String triggerRuleSetJson) {
-        this.triggerRuleSetJson = triggerRuleSetJson;
+        this.triggerRuleSetJson = JsonNullable.<String>of(triggerRuleSetJson);
         return this;
     }
 
@@ -313,16 +316,24 @@ public class StepOperationConfig {
      * @return triggerRuleSetJson
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_SET_JSON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTriggerRuleSetJson() {
+        return triggerRuleSetJson.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_SET_JSON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTriggerRuleSetJson_JsonNullable() {
         return triggerRuleSetJson;
     }
 
     @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_SET_JSON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTriggerRuleSetJson(@jakarta.annotation.Nullable String triggerRuleSetJson) {
+    public void setTriggerRuleSetJson_JsonNullable(JsonNullable<String> triggerRuleSetJson) {
         this.triggerRuleSetJson = triggerRuleSetJson;
+    }
+
+    public void setTriggerRuleSetJson(@jakarta.annotation.Nullable String triggerRuleSetJson) {
+        this.triggerRuleSetJson = JsonNullable.<String>of(triggerRuleSetJson);
     }
 
     public StepOperationConfig outcomeRuleSetStruct(
@@ -337,13 +348,13 @@ public class StepOperationConfig {
      * @return outcomeRuleSetStruct
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_SET_STRUCT)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_RULE_SET_STRUCT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RuleSet getOutcomeRuleSetStruct() {
         return outcomeRuleSetStruct;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_SET_STRUCT)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_RULE_SET_STRUCT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutcomeRuleSetStruct(@jakarta.annotation.Nullable RuleSet outcomeRuleSetStruct) {
         this.outcomeRuleSetStruct = outcomeRuleSetStruct;
@@ -351,7 +362,7 @@ public class StepOperationConfig {
 
     public StepOperationConfig outcomeRuleSetJson(
             @jakarta.annotation.Nullable String outcomeRuleSetJson) {
-        this.outcomeRuleSetJson = outcomeRuleSetJson;
+        this.outcomeRuleSetJson = JsonNullable.<String>of(outcomeRuleSetJson);
         return this;
     }
 
@@ -363,16 +374,24 @@ public class StepOperationConfig {
      * @return outcomeRuleSetJson
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_SET_JSON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getOutcomeRuleSetJson() {
+        return outcomeRuleSetJson.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_RULE_SET_JSON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getOutcomeRuleSetJson_JsonNullable() {
         return outcomeRuleSetJson;
     }
 
     @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_SET_JSON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setOutcomeRuleSetJson(@jakarta.annotation.Nullable String outcomeRuleSetJson) {
+    public void setOutcomeRuleSetJson_JsonNullable(JsonNullable<String> outcomeRuleSetJson) {
         this.outcomeRuleSetJson = outcomeRuleSetJson;
+    }
+
+    public void setOutcomeRuleSetJson(@jakarta.annotation.Nullable String outcomeRuleSetJson) {
+        this.outcomeRuleSetJson = JsonNullable.<String>of(outcomeRuleSetJson);
     }
 
     /** Return true if this StepOperationConfig object is equal to o. */
@@ -397,10 +416,19 @@ public class StepOperationConfig {
                         this.outcomeMetaParameters, stepOperationConfig.outcomeMetaParameters)
                 && Objects.equals(
                         this.triggerRuleSetStruct, stepOperationConfig.triggerRuleSetStruct)
-                && Objects.equals(this.triggerRuleSetJson, stepOperationConfig.triggerRuleSetJson)
+                && equalsNullable(this.triggerRuleSetJson, stepOperationConfig.triggerRuleSetJson)
                 && Objects.equals(
                         this.outcomeRuleSetStruct, stepOperationConfig.outcomeRuleSetStruct)
-                && Objects.equals(this.outcomeRuleSetJson, stepOperationConfig.outcomeRuleSetJson);
+                && equalsNullable(this.outcomeRuleSetJson, stepOperationConfig.outcomeRuleSetJson);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -413,9 +441,16 @@ public class StepOperationConfig {
                 outcomeEvaluationParameters,
                 outcomeMetaParameters,
                 triggerRuleSetStruct,
-                triggerRuleSetJson,
+                hashCodeNullable(triggerRuleSetJson),
                 outcomeRuleSetStruct,
-                outcomeRuleSetJson);
+                hashCodeNullable(outcomeRuleSetJson));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -459,10 +494,7 @@ public class StepOperationConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -501,6 +533,7 @@ public class StepOperationConfig {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -512,13 +545,18 @@ public class StepOperationConfig {
             for (int i = 0; i < getRequiredParameters().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%srequiredParameters%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getRequiredParameters().get(i)))));
             }
@@ -529,13 +567,18 @@ public class StepOperationConfig {
             for (int i = 0; i < getOptionalParameters().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%soptionalParameters%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getOptionalParameters().get(i)))));
             }
@@ -546,13 +589,18 @@ public class StepOperationConfig {
             for (int i = 0; i < getTriggerRuleParameters().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%striggerRuleParameters%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(
                                                 getTriggerRuleParameters().get(i)))));
@@ -564,13 +612,18 @@ public class StepOperationConfig {
             for (int i = 0; i < getOutcomeEvaluationParameters().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%soutcomeEvaluationParameters%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(
                                                 getOutcomeEvaluationParameters().get(i)))));
@@ -582,13 +635,18 @@ public class StepOperationConfig {
             for (int i = 0; i < getOutcomeMetaParameters().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%soutcomeMetaParameters%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(
                                                 getOutcomeMetaParameters().get(i)))));
@@ -606,6 +664,7 @@ public class StepOperationConfig {
         if (getTriggerRuleSetJson() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%striggerRuleSetJson%s=%s",
                             prefix,
                             suffix,
@@ -623,6 +682,7 @@ public class StepOperationConfig {
         if (getOutcomeRuleSetJson() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutcomeRuleSetJson%s=%s",
                             prefix,
                             suffix,

@@ -54,7 +54,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyRule {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -169,15 +169,14 @@ public class PolicyRule {
 
     @JsonCreator
     public PolicyRule(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_POLICY_ENGINE_VERSION, required = true)
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_POLICY_ENGINE_VERSION)
                     PolicyEngineVersionEnum policyEngineVersion,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) PolicyType type,
-            @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = true)
-                    InitiatorConfigPattern initiator,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true) SourceConfig source,
-            @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true) VerdictConfig verdict) {
+            @JsonProperty(JSON_PROPERTY_TYPE) PolicyType type,
+            @JsonProperty(JSON_PROPERTY_INITIATOR) InitiatorConfigPattern initiator,
+            @JsonProperty(JSON_PROPERTY_SOURCE) SourceConfig source,
+            @JsonProperty(JSON_PROPERTY_VERDICT) VerdictConfig verdict) {
         this.name = name;
         this.id = id;
         this.policyEngineVersion = policyEngineVersion;
@@ -198,13 +197,13 @@ public class PolicyRule {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -221,13 +220,13 @@ public class PolicyRule {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -245,13 +244,13 @@ public class PolicyRule {
      * @return policyEngineVersion
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POLICY_ENGINE_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_ENGINE_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyEngineVersionEnum getPolicyEngineVersion() {
         return policyEngineVersion;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY_ENGINE_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_ENGINE_VERSION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPolicyEngineVersion(
             @jakarta.annotation.Nonnull PolicyEngineVersionEnum policyEngineVersion) {
@@ -269,13 +268,13 @@ public class PolicyRule {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull PolicyType type) {
         this.type = type;
@@ -292,13 +291,13 @@ public class PolicyRule {
      * @return subType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyType getSubType() {
         return subType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubType(@jakarta.annotation.Nullable PolicyType subType) {
         this.subType = subType;
@@ -315,13 +314,13 @@ public class PolicyRule {
      * @return initiator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public InitiatorConfigPattern getInitiator() {
         return initiator;
     }
 
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInitiator(@jakarta.annotation.Nonnull InitiatorConfigPattern initiator) {
         this.initiator = initiator;
@@ -338,13 +337,13 @@ public class PolicyRule {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AssetConfig getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable AssetConfig asset) {
         this.asset = asset;
@@ -361,13 +360,13 @@ public class PolicyRule {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SourceConfig getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull SourceConfig source) {
         this.source = source;
@@ -384,13 +383,13 @@ public class PolicyRule {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DestinationConfig getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(@jakarta.annotation.Nullable DestinationConfig destination) {
         this.destination = destination;
@@ -407,13 +406,13 @@ public class PolicyRule {
      * @return account
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AccountConfig getAccount() {
         return account;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccount(@jakarta.annotation.Nullable AccountConfig account) {
         this.account = account;
@@ -430,13 +429,13 @@ public class PolicyRule {
      * @return side
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OrderSide getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSide(@jakarta.annotation.Nullable OrderSide side) {
         this.side = side;
@@ -453,13 +452,13 @@ public class PolicyRule {
      * @return verdict
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public VerdictConfig getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerdict(@jakarta.annotation.Nonnull VerdictConfig verdict) {
         this.verdict = verdict;
@@ -477,13 +476,13 @@ public class PolicyRule {
      * @return amountOverTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_OVER_TIME)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_OVER_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmountOverTimeConfig getAmountOverTime() {
         return amountOverTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_OVER_TIME)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_OVER_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountOverTime(
             @jakarta.annotation.Nullable AmountOverTimeConfig amountOverTime) {
@@ -501,13 +500,13 @@ public class PolicyRule {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmountConfig getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable AmountConfig amount) {
         this.amount = amount;
@@ -524,13 +523,13 @@ public class PolicyRule {
      * @return externalDescriptor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_DESCRIPTOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalDescriptor() {
         return externalDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_DESCRIPTOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalDescriptor(@jakarta.annotation.Nullable String externalDescriptor) {
         this.externalDescriptor = externalDescriptor;
@@ -547,13 +546,13 @@ public class PolicyRule {
      * @return method
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ContractMethodPattern getMethod() {
         return method;
     }
 
-    @JsonProperty(JSON_PROPERTY_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMethod(@jakarta.annotation.Nullable ContractMethodPattern method) {
         this.method = method;
@@ -570,13 +569,13 @@ public class PolicyRule {
      * @return isGlobalPolicy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_GLOBAL_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_IS_GLOBAL_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsGlobalPolicy() {
         return isGlobalPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_GLOBAL_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_IS_GLOBAL_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsGlobalPolicy(@jakarta.annotation.Nullable Boolean isGlobalPolicy) {
         this.isGlobalPolicy = isGlobalPolicy;
@@ -593,13 +592,13 @@ public class PolicyRule {
      * @return programCall
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROGRAM_CALL)
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_CALL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ProgramCallConfig getProgramCall() {
         return programCall;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROGRAM_CALL)
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_CALL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProgramCall(@jakarta.annotation.Nullable ProgramCallConfig programCall) {
         this.programCall = programCall;
@@ -617,13 +616,13 @@ public class PolicyRule {
      * @return screeningMetadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SCREENING_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningMetadataConfig getScreeningMetadata() {
         return screeningMetadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCREENING_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setScreeningMetadata(
             @jakarta.annotation.Nullable ScreeningMetadataConfig screeningMetadata) {
@@ -641,13 +640,13 @@ public class PolicyRule {
      * @return quoteAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AssetConfig getQuoteAsset() {
         return quoteAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAsset(@jakarta.annotation.Nullable AssetConfig quoteAsset) {
         this.quoteAsset = quoteAsset;
@@ -664,13 +663,13 @@ public class PolicyRule {
      * @return baseAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AssetConfig getBaseAsset() {
         return baseAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAsset(@jakarta.annotation.Nullable AssetConfig baseAsset) {
         this.baseAsset = baseAsset;
@@ -687,13 +686,13 @@ public class PolicyRule {
      * @return quoteAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmountRange getQuoteAmount() {
         return quoteAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAmount(@jakarta.annotation.Nullable AmountRange quoteAmount) {
         this.quoteAmount = quoteAmount;
@@ -710,13 +709,13 @@ public class PolicyRule {
      * @return baseAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmountRange getBaseAmount() {
         return baseAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAmount(@jakarta.annotation.Nullable AmountRange baseAmount) {
         this.baseAmount = baseAmount;
@@ -733,13 +732,13 @@ public class PolicyRule {
      * @return dAppAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_D_APP_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_D_APP_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DAppAddressConfig getdAppAddress() {
         return dAppAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_D_APP_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_D_APP_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setdAppAddress(@jakarta.annotation.Nullable DAppAddressConfig dAppAddress) {
         this.dAppAddress = dAppAddress;
@@ -757,13 +756,13 @@ public class PolicyRule {
      * @return derivationPath
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DERIVATION_PATH)
+    @JsonProperty(value = JSON_PROPERTY_DERIVATION_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DerivationPathConfig getDerivationPath() {
         return derivationPath;
     }
 
-    @JsonProperty(JSON_PROPERTY_DERIVATION_PATH)
+    @JsonProperty(value = JSON_PROPERTY_DERIVATION_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDerivationPath(
             @jakarta.annotation.Nullable DerivationPathConfig derivationPath) {
@@ -781,13 +780,13 @@ public class PolicyRule {
      * @return index
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getIndex() {
         return index;
     }
 
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIndex(@jakarta.annotation.Nullable BigDecimal index) {
         this.index = index;
@@ -907,10 +906,7 @@ public class PolicyRule {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -949,6 +945,7 @@ public class PolicyRule {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -959,14 +956,18 @@ public class PolicyRule {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `policyEngineVersion` to the URL query string
         if (getPolicyEngineVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spolicyEngineVersion%s=%s",
                             prefix,
                             suffix,
@@ -978,6 +979,7 @@ public class PolicyRule {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -988,6 +990,7 @@ public class PolicyRule {
         if (getSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubType%s=%s",
                             prefix,
                             suffix,
@@ -1023,6 +1026,7 @@ public class PolicyRule {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,
@@ -1048,6 +1052,7 @@ public class PolicyRule {
         if (getExternalDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -1063,6 +1068,7 @@ public class PolicyRule {
         if (getIsGlobalPolicy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisGlobalPolicy%s=%s",
                             prefix,
                             suffix,
@@ -1114,6 +1120,7 @@ public class PolicyRule {
         if (getIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sindex%s=%s",
                             prefix,
                             suffix,

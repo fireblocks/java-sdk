@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateUserGroupResponse;
 import com.fireblocks.sdk.model.UserGroupCreateRequest;
@@ -21,11 +22,11 @@ import com.fireblocks.sdk.model.UserGroupResponse;
 import com.fireblocks.sdk.model.UserGroupUpdateRequest;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for UserGroupsApi */
-@Ignore
+@Disabled
 public class UserGroupsApiTest {
 
     private final UserGroupsApi api = new UserGroupsApi();
@@ -35,13 +36,17 @@ public class UserGroupsApiTest {
      *
      * <p>Create a new user group. Users with the Viewer role cannot be added to groups. Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createUserGroupTest() {
+    public void createUserGroupTest() throws ApiException {
         UserGroupCreateRequest userGroupCreateRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateUserGroupResponse>> response =
                 api.createUserGroup(userGroupCreateRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -49,12 +54,16 @@ public class UserGroupsApiTest {
      *
      * <p>Delete a user group by ID. **Note**: - Please note that this endpoint is available only
      * for API keys with Admin permissions.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteUserGroupTest() {
+    public void deleteUserGroupTest() throws ApiException {
         String groupId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteUserGroup(groupId);
+
+        // TODO: test validations
     }
 
     /**
@@ -62,11 +71,15 @@ public class UserGroupsApiTest {
      *
      * <p>Get a user group by ID. **Note**: - Please note that this endpoint is available only for
      * API keys with Admin permissions.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUserGroupTest() {
+    public void getUserGroupTest() throws ApiException {
         String groupId = null;
         CompletableFuture<ApiResponse<UserGroupResponse>> response = api.getUserGroup(groupId);
+
+        // TODO: test validations
     }
 
     /**
@@ -75,10 +88,14 @@ public class UserGroupsApiTest {
      * <p>Get all user groups in your workspace - Please note that this endpoint is available only
      * for API keys with Admin/Non Signing Admin permissions. Endpoint Permission: Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUserGroupsTest() {
+    public void getUserGroupsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<UserGroupResponse>>> response = api.getUserGroups();
+
+        // TODO: test validations
     }
 
     /**
@@ -86,13 +103,17 @@ public class UserGroupsApiTest {
      *
      * <p>Update a user group by ID. **Note**: - Please note that this endpoint is available only
      * for API keys with Admin permissions.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateUserGroupTest() {
+    public void updateUserGroupTest() throws ApiException {
         UserGroupUpdateRequest userGroupUpdateRequest = null;
         String groupId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UserGroupCreateResponse>> response =
                 api.updateUserGroup(userGroupUpdateRequest, groupId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

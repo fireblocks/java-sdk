@@ -31,7 +31,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TrustProofOfAddressResponse {
     public static final String JSON_PROPERTY_TRANSACTION_ID = "transactionId";
     @jakarta.annotation.Nonnull private UUID transactionId;
@@ -49,10 +49,9 @@ public class TrustProofOfAddressResponse {
 
     @JsonCreator
     public TrustProofOfAddressResponse(
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true) UUID transactionId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    TypedMessageTransactionStatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true) String signature) {
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_ID) UUID transactionId,
+            @JsonProperty(JSON_PROPERTY_STATUS) TypedMessageTransactionStatusEnum status,
+            @JsonProperty(JSON_PROPERTY_SIGNATURE) String signature) {
         this.transactionId = transactionId;
         this.status = status;
         this.signature = signature;
@@ -70,13 +69,13 @@ public class TrustProofOfAddressResponse {
      * @return transactionId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTransactionId() {
         return transactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionId(@jakarta.annotation.Nonnull UUID transactionId) {
         this.transactionId = transactionId;
@@ -94,13 +93,13 @@ public class TrustProofOfAddressResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypedMessageTransactionStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull TypedMessageTransactionStatusEnum status) {
         this.status = status;
@@ -117,13 +116,13 @@ public class TrustProofOfAddressResponse {
      * @return signature
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSignature() {
         return signature;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSignature(@jakarta.annotation.Nonnull String signature) {
         this.signature = signature;
@@ -143,13 +142,13 @@ public class TrustProofOfAddressResponse {
      * @return publicKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPublicKey() {
         return publicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPublicKey(@jakarta.annotation.Nullable String publicKey) {
         this.publicKey = publicKey;
@@ -193,10 +192,7 @@ public class TrustProofOfAddressResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -235,6 +231,7 @@ public class TrustProofOfAddressResponse {
         if (getTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionId%s=%s",
                             prefix,
                             suffix,
@@ -245,6 +242,7 @@ public class TrustProofOfAddressResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -255,6 +253,7 @@ public class TrustProofOfAddressResponse {
         if (getSignature() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssignature%s=%s",
                             prefix,
                             suffix,
@@ -265,6 +264,7 @@ public class TrustProofOfAddressResponse {
         if (getPublicKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKey%s=%s",
                             prefix,
                             suffix,

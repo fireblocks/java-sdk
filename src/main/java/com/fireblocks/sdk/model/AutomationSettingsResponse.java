@@ -33,7 +33,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AutomationSettingsResponse {
     public static final String JSON_PROPERTY_AUTOMATION_ID = "automationId";
     @jakarta.annotation.Nonnull private UUID automationId;
@@ -85,13 +85,10 @@ public class AutomationSettingsResponse {
 
     @JsonCreator
     public AutomationSettingsResponse(
-            @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ID, required = true) UUID automationId,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_AUTOMATION_TYPE, required = true)
-                    AutomationTypeEnum automationType,
-            @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
-                    TimeBasedTrigger timeBased) {
+            @JsonProperty(JSON_PROPERTY_AUTOMATION_ID) UUID automationId,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_AUTOMATION_TYPE) AutomationTypeEnum automationType,
+            @JsonProperty(JSON_PROPERTY_TIME_BASED) TimeBasedTrigger timeBased) {
         this.automationId = automationId;
         this.vaultAccountId = vaultAccountId;
         this.automationType = automationType;
@@ -109,13 +106,13 @@ public class AutomationSettingsResponse {
      * @return automationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getAutomationId() {
         return automationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAutomationId(@jakarta.annotation.Nonnull UUID automationId) {
         this.automationId = automationId;
@@ -133,13 +130,13 @@ public class AutomationSettingsResponse {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -156,13 +153,13 @@ public class AutomationSettingsResponse {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -180,13 +177,13 @@ public class AutomationSettingsResponse {
      * @return automationType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AutomationTypeEnum getAutomationType() {
         return automationType;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAutomationType(@jakarta.annotation.Nonnull AutomationTypeEnum automationType) {
         this.automationType = automationType;
@@ -204,13 +201,13 @@ public class AutomationSettingsResponse {
      * @return timeBased
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_BASED)
+    @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimeBasedTrigger getTimeBased() {
         return timeBased;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_BASED)
+    @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimeBased(@jakarta.annotation.Nonnull TimeBasedTrigger timeBased) {
         this.timeBased = timeBased;
@@ -256,10 +253,7 @@ public class AutomationSettingsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -298,6 +292,7 @@ public class AutomationSettingsResponse {
         if (getAutomationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautomationId%s=%s",
                             prefix,
                             suffix,
@@ -308,6 +303,7 @@ public class AutomationSettingsResponse {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -318,6 +314,7 @@ public class AutomationSettingsResponse {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -328,6 +325,7 @@ public class AutomationSettingsResponse {
         if (getAutomationType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautomationType%s=%s",
                             prefix,
                             suffix,

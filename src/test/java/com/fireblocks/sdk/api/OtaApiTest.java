@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetOtaStatusResponse;
 import com.fireblocks.sdk.model.SetOtaStatusRequest;
 import com.fireblocks.sdk.model.SetOtaStatusResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for OtaApi */
-@Ignore
+@Disabled
 public class OtaApiTest {
 
     private final OtaApi api = new OtaApi();
@@ -31,10 +32,14 @@ public class OtaApiTest {
      * Returns current OTA status
      *
      * <p>Returns current OTA status
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOtaStatusTest() {
+    public void getOtaStatusTest() throws ApiException {
         CompletableFuture<ApiResponse<GetOtaStatusResponse>> response = api.getOtaStatus();
+
+        // TODO: test validations
     }
 
     /**
@@ -43,12 +48,16 @@ public class OtaApiTest {
      * <p>Enable or disable transactions to One Time Addresses (Non Whitelisted addresses). Learn
      * more about [One Time
      * Addresses](https://support.fireblocks.io/hc/en-us/articles/4409104568338-One-Time-Address-OTA-feature)
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setOtaStatusTest() {
+    public void setOtaStatusTest() throws ApiException {
         SetOtaStatusRequest setOtaStatusRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SetOtaStatusResponse>> response =
                 api.setOtaStatus(setOtaStatusRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

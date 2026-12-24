@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DirectAccessProviderInfo {
     public static final String JSON_PROPERTY_APPROVED = "approved";
     @jakarta.annotation.Nullable private Boolean approved;
@@ -48,8 +48,7 @@ public class DirectAccessProviderInfo {
 
     @JsonCreator
     public DirectAccessProviderInfo(
-            @JsonProperty(value = JSON_PROPERTY_HAS_TERMS_OF_SERVICE, required = true)
-                    Boolean hasTermsOfService) {
+            @JsonProperty(JSON_PROPERTY_HAS_TERMS_OF_SERVICE) Boolean hasTermsOfService) {
         this.hasTermsOfService = hasTermsOfService;
     }
 
@@ -64,13 +63,13 @@ public class DirectAccessProviderInfo {
      * @return approved
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getApproved() {
         return approved;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApproved(@jakarta.annotation.Nullable Boolean approved) {
         this.approved = approved;
@@ -88,13 +87,13 @@ public class DirectAccessProviderInfo {
      * @return hasTermsOfService
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HAS_TERMS_OF_SERVICE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_TERMS_OF_SERVICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getHasTermsOfService() {
         return hasTermsOfService;
     }
 
-    @JsonProperty(JSON_PROPERTY_HAS_TERMS_OF_SERVICE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_TERMS_OF_SERVICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setHasTermsOfService(@jakarta.annotation.Nonnull Boolean hasTermsOfService) {
         this.hasTermsOfService = hasTermsOfService;
@@ -112,13 +111,13 @@ public class DirectAccessProviderInfo {
      * @return termsOfServiceUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTermsOfServiceUrl() {
         return termsOfServiceUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTermsOfServiceUrl(@jakarta.annotation.Nullable String termsOfServiceUrl) {
         this.termsOfServiceUrl = termsOfServiceUrl;
@@ -136,13 +135,13 @@ public class DirectAccessProviderInfo {
      * @return privacyPolicyUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRIVACY_POLICY_URL)
+    @JsonProperty(value = JSON_PROPERTY_PRIVACY_POLICY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrivacyPolicyUrl() {
         return privacyPolicyUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRIVACY_POLICY_URL)
+    @JsonProperty(value = JSON_PROPERTY_PRIVACY_POLICY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrivacyPolicyUrl(@jakarta.annotation.Nullable String privacyPolicyUrl) {
         this.privacyPolicyUrl = privacyPolicyUrl;
@@ -192,10 +191,7 @@ public class DirectAccessProviderInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -234,6 +230,7 @@ public class DirectAccessProviderInfo {
         if (getApproved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapproved%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +241,7 @@ public class DirectAccessProviderInfo {
         if (getHasTermsOfService() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shasTermsOfService%s=%s",
                             prefix,
                             suffix,
@@ -254,6 +252,7 @@ public class DirectAccessProviderInfo {
         if (getTermsOfServiceUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stermsOfServiceUrl%s=%s",
                             prefix,
                             suffix,
@@ -264,6 +263,7 @@ public class DirectAccessProviderInfo {
         if (getPrivacyPolicyUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprivacyPolicyUrl%s=%s",
                             prefix,
                             suffix,

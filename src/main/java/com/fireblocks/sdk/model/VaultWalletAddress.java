@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultWalletAddress {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
     @jakarta.annotation.Nullable private String assetId;
@@ -123,13 +123,13 @@ public class VaultWalletAddress {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -146,13 +146,13 @@ public class VaultWalletAddress {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -169,13 +169,13 @@ public class VaultWalletAddress {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -192,13 +192,13 @@ public class VaultWalletAddress {
      * @return tag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTag() {
         return tag;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTag(@jakarta.annotation.Nullable String tag) {
         this.tag = tag;
@@ -215,13 +215,13 @@ public class VaultWalletAddress {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable String type) {
         this.type = type;
@@ -238,13 +238,13 @@ public class VaultWalletAddress {
      * @return customerRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerRefId() {
         return customerRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerRefId(@jakarta.annotation.Nullable String customerRefId) {
         this.customerRefId = customerRefId;
@@ -262,13 +262,13 @@ public class VaultWalletAddress {
      * @return addressFormat
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_FORMAT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AddressFormatEnum getAddressFormat() {
         return addressFormat;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_FORMAT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressFormat(@jakarta.annotation.Nullable AddressFormatEnum addressFormat) {
         this.addressFormat = addressFormat;
@@ -285,13 +285,13 @@ public class VaultWalletAddress {
      * @return legacyAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLegacyAddress() {
         return legacyAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegacyAddress(@jakarta.annotation.Nullable String legacyAddress) {
         this.legacyAddress = legacyAddress;
@@ -309,13 +309,13 @@ public class VaultWalletAddress {
      * @return enterpriseAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENTERPRISE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ENTERPRISE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEnterpriseAddress() {
         return enterpriseAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTERPRISE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ENTERPRISE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEnterpriseAddress(@jakarta.annotation.Nullable String enterpriseAddress) {
         this.enterpriseAddress = enterpriseAddress;
@@ -333,13 +333,13 @@ public class VaultWalletAddress {
      * @return bip44AddressIndex
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BIP44_ADDRESS_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_BIP44_ADDRESS_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getBip44AddressIndex() {
         return bip44AddressIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_BIP44_ADDRESS_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_BIP44_ADDRESS_INDEX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBip44AddressIndex(@jakarta.annotation.Nullable Integer bip44AddressIndex) {
         this.bip44AddressIndex = bip44AddressIndex;
@@ -356,13 +356,13 @@ public class VaultWalletAddress {
      * @return userDefined
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_DEFINED)
+    @JsonProperty(value = JSON_PROPERTY_USER_DEFINED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUserDefined() {
         return userDefined;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_DEFINED)
+    @JsonProperty(value = JSON_PROPERTY_USER_DEFINED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserDefined(@jakarta.annotation.Nullable Boolean userDefined) {
         this.userDefined = userDefined;
@@ -435,10 +435,7 @@ public class VaultWalletAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -477,6 +474,7 @@ public class VaultWalletAddress {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -487,6 +485,7 @@ public class VaultWalletAddress {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -497,6 +496,7 @@ public class VaultWalletAddress {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -507,6 +507,7 @@ public class VaultWalletAddress {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,
@@ -517,6 +518,7 @@ public class VaultWalletAddress {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -527,6 +529,7 @@ public class VaultWalletAddress {
         if (getCustomerRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerRefId%s=%s",
                             prefix,
                             suffix,
@@ -537,6 +540,7 @@ public class VaultWalletAddress {
         if (getAddressFormat() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressFormat%s=%s",
                             prefix,
                             suffix,
@@ -547,6 +551,7 @@ public class VaultWalletAddress {
         if (getLegacyAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyAddress%s=%s",
                             prefix,
                             suffix,
@@ -557,6 +562,7 @@ public class VaultWalletAddress {
         if (getEnterpriseAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senterpriseAddress%s=%s",
                             prefix,
                             suffix,
@@ -567,6 +573,7 @@ public class VaultWalletAddress {
         if (getBip44AddressIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbip44AddressIndex%s=%s",
                             prefix,
                             suffix,
@@ -577,6 +584,7 @@ public class VaultWalletAddress {
         if (getUserDefined() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserDefined%s=%s",
                             prefix,
                             suffix,

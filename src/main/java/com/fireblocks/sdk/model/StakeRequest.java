@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StakeRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -68,11 +68,9 @@ public class StakeRequest {
 
     @JsonCreator
     public StakeRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
-                    StakingProvider providerId,
-            @JsonProperty(value = JSON_PROPERTY_STAKE_AMOUNT, required = true) String stakeAmount) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) StakingProvider providerId,
+            @JsonProperty(JSON_PROPERTY_STAKE_AMOUNT) String stakeAmount) {
         this.vaultAccountId = vaultAccountId;
         this.providerId = providerId;
         this.stakeAmount = stakeAmount;
@@ -89,13 +87,13 @@ public class StakeRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -112,13 +110,13 @@ public class StakeRequest {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StakingProvider getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull StakingProvider providerId) {
         this.providerId = providerId;
@@ -136,13 +134,13 @@ public class StakeRequest {
      * @return stakeAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STAKE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_STAKE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStakeAmount() {
         return stakeAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_STAKE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_STAKE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStakeAmount(@jakarta.annotation.Nonnull String stakeAmount) {
         this.stakeAmount = stakeAmount;
@@ -160,13 +158,13 @@ public class StakeRequest {
      * @return txNote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxNote() {
         return txNote;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_TX_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxNote(@jakarta.annotation.Nullable String txNote) {
         this.txNote = txNote;
@@ -185,13 +183,13 @@ public class StakeRequest {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -208,13 +206,13 @@ public class StakeRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevel getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevel feeLevel) {
         this.feeLevel = feeLevel;
@@ -231,13 +229,13 @@ public class StakeRequest {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChainDescriptor(@jakarta.annotation.Nullable String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -257,13 +255,13 @@ public class StakeRequest {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -284,13 +282,13 @@ public class StakeRequest {
      * @return isCompoundingValidator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR)
+    @JsonProperty(value = JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsCompoundingValidator() {
         return isCompoundingValidator;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR)
+    @JsonProperty(value = JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsCompoundingValidator(
             @jakarta.annotation.Nullable Boolean isCompoundingValidator) {
@@ -356,10 +354,7 @@ public class StakeRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -398,6 +393,7 @@ public class StakeRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +404,7 @@ public class StakeRequest {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -418,6 +415,7 @@ public class StakeRequest {
         if (getStakeAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstakeAmount%s=%s",
                             prefix,
                             suffix,
@@ -428,6 +426,7 @@ public class StakeRequest {
         if (getTxNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxNote%s=%s",
                             prefix,
                             suffix,
@@ -438,6 +437,7 @@ public class StakeRequest {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -448,6 +448,7 @@ public class StakeRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -458,6 +459,7 @@ public class StakeRequest {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -468,14 +470,18 @@ public class StakeRequest {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `isCompoundingValidator` to the URL query string
         if (getIsCompoundingValidator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisCompoundingValidator%s=%s",
                             prefix,
                             suffix,

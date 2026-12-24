@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SignedMessageSignature {
     public static final String JSON_PROPERTY_FULL_SIG = "fullSig";
     @jakarta.annotation.Nullable private String fullSig;
@@ -57,13 +57,13 @@ public class SignedMessageSignature {
      * @return fullSig
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FULL_SIG)
+    @JsonProperty(value = JSON_PROPERTY_FULL_SIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFullSig() {
         return fullSig;
     }
 
-    @JsonProperty(JSON_PROPERTY_FULL_SIG)
+    @JsonProperty(value = JSON_PROPERTY_FULL_SIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFullSig(@jakarta.annotation.Nullable String fullSig) {
         this.fullSig = fullSig;
@@ -80,13 +80,13 @@ public class SignedMessageSignature {
      * @return r
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_R)
+    @JsonProperty(value = JSON_PROPERTY_R, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getR() {
         return r;
     }
 
-    @JsonProperty(JSON_PROPERTY_R)
+    @JsonProperty(value = JSON_PROPERTY_R, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setR(@jakarta.annotation.Nullable String r) {
         this.r = r;
@@ -103,13 +103,13 @@ public class SignedMessageSignature {
      * @return s
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_S)
+    @JsonProperty(value = JSON_PROPERTY_S, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getS() {
         return s;
     }
 
-    @JsonProperty(JSON_PROPERTY_S)
+    @JsonProperty(value = JSON_PROPERTY_S, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setS(@jakarta.annotation.Nullable String s) {
         this.s = s;
@@ -126,13 +126,13 @@ public class SignedMessageSignature {
      * @return v
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_V)
+    @JsonProperty(value = JSON_PROPERTY_V, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getV() {
         return v;
     }
 
-    @JsonProperty(JSON_PROPERTY_V)
+    @JsonProperty(value = JSON_PROPERTY_V, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setV(@jakarta.annotation.Nullable BigDecimal v) {
         this.v = v;
@@ -176,10 +176,7 @@ public class SignedMessageSignature {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +215,7 @@ public class SignedMessageSignature {
         if (getFullSig() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfullSig%s=%s",
                             prefix,
                             suffix,
@@ -228,24 +226,33 @@ public class SignedMessageSignature {
         if (getR() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sr%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getR()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getR()))));
         }
 
         // add `s` to the URL query string
         if (getS() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ss%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getS()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getS()))));
         }
 
         // add `v` to the URL query string
         if (getV() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sv%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getV()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getV()))));
         }
 
         return joiner.toString();

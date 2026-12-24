@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenLinkExistsHttpError {
     public static final String JSON_PROPERTY_STATUS_CODE = "statusCode";
     @jakarta.annotation.Nullable private Integer statusCode;
@@ -52,13 +52,13 @@ public class TokenLinkExistsHttpError {
      * @return statusCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS_CODE)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getStatusCode() {
         return statusCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS_CODE)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatusCode(@jakarta.annotation.Nullable Integer statusCode) {
         this.statusCode = statusCode;
@@ -75,13 +75,13 @@ public class TokenLinkExistsHttpError {
      * @return message
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMessage(@jakarta.annotation.Nullable String message) {
         this.message = message;
@@ -98,13 +98,13 @@ public class TokenLinkExistsHttpError {
      * @return error
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR)
+    @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getError() {
         return error;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR)
+    @JsonProperty(value = JSON_PROPERTY_ERROR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setError(@jakarta.annotation.Nullable String error) {
         this.error = error;
@@ -146,10 +146,7 @@ public class TokenLinkExistsHttpError {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,6 +185,7 @@ public class TokenLinkExistsHttpError {
         if (getStatusCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatusCode%s=%s",
                             prefix,
                             suffix,
@@ -198,6 +196,7 @@ public class TokenLinkExistsHttpError {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -208,6 +207,7 @@ public class TokenLinkExistsHttpError {
         if (getError() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serror%s=%s",
                             prefix,
                             suffix,

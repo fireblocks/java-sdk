@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** ParameterWithValue */
 @JsonPropertyOrder({
@@ -35,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ParameterWithValue {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -53,7 +56,7 @@ public class ParameterWithValue {
     @jakarta.annotation.Nullable private List<Parameter> components;
 
     public static final String JSON_PROPERTY_VALUE = "value";
-    @jakarta.annotation.Nullable private Object value = null;
+    private JsonNullable<Object> value = JsonNullable.<Object>of(null);
 
     public static final String JSON_PROPERTY_FUNCTION_VALUE = "functionValue";
     @jakarta.annotation.Nullable private LeanAbiFunction functionValue;
@@ -62,8 +65,8 @@ public class ParameterWithValue {
 
     @JsonCreator
     public ParameterWithValue(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type) {
         this.name = name;
         this.type = type;
     }
@@ -79,13 +82,13 @@ public class ParameterWithValue {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -102,13 +105,13 @@ public class ParameterWithValue {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -125,13 +128,13 @@ public class ParameterWithValue {
      * @return internalType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INTERNAL_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_INTERNAL_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getInternalType() {
         return internalType;
     }
 
-    @JsonProperty(JSON_PROPERTY_INTERNAL_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_INTERNAL_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInternalType(@jakarta.annotation.Nullable String internalType) {
         this.internalType = internalType;
@@ -148,13 +151,13 @@ public class ParameterWithValue {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -179,20 +182,20 @@ public class ParameterWithValue {
      * @return components
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMPONENTS)
+    @JsonProperty(value = JSON_PROPERTY_COMPONENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Parameter> getComponents() {
         return components;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPONENTS)
+    @JsonProperty(value = JSON_PROPERTY_COMPONENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setComponents(@jakarta.annotation.Nullable List<Parameter> components) {
         this.components = components;
     }
 
     public ParameterWithValue value(@jakarta.annotation.Nullable Object value) {
-        this.value = value;
+        this.value = JsonNullable.<Object>of(value);
         return this;
     }
 
@@ -206,16 +209,24 @@ public class ParameterWithValue {
      * @return value
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALUE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Object getValue() {
+        return value.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Object> getValue_JsonNullable() {
         return value;
     }
 
     @JsonProperty(JSON_PROPERTY_VALUE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setValue(@jakarta.annotation.Nullable Object value) {
+    public void setValue_JsonNullable(JsonNullable<Object> value) {
         this.value = value;
+    }
+
+    public void setValue(@jakarta.annotation.Nullable Object value) {
+        this.value = JsonNullable.<Object>of(value);
     }
 
     public ParameterWithValue functionValue(
@@ -231,13 +242,13 @@ public class ParameterWithValue {
      * @return functionValue
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FUNCTION_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_FUNCTION_VALUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public LeanAbiFunction getFunctionValue() {
         return functionValue;
     }
 
-    @JsonProperty(JSON_PROPERTY_FUNCTION_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_FUNCTION_VALUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFunctionValue(@jakarta.annotation.Nullable LeanAbiFunction functionValue) {
         this.functionValue = functionValue;
@@ -258,14 +269,36 @@ public class ParameterWithValue {
                 && Objects.equals(this.internalType, parameterWithValue.internalType)
                 && Objects.equals(this.type, parameterWithValue.type)
                 && Objects.equals(this.components, parameterWithValue.components)
-                && Objects.equals(this.value, parameterWithValue.value)
+                && equalsNullable(this.value, parameterWithValue.value)
                 && Objects.equals(this.functionValue, parameterWithValue.functionValue);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                name, description, internalType, type, components, value, functionValue);
+                name,
+                description,
+                internalType,
+                type,
+                components,
+                hashCodeNullable(value),
+                functionValue);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -288,10 +321,7 @@ public class ParameterWithValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -330,6 +360,7 @@ public class ParameterWithValue {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -340,6 +371,7 @@ public class ParameterWithValue {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -350,6 +382,7 @@ public class ParameterWithValue {
         if (getInternalType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinternalType%s=%s",
                             prefix,
                             suffix,
@@ -360,6 +393,7 @@ public class ParameterWithValue {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -375,12 +409,14 @@ public class ParameterWithValue {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%scomponents%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -393,6 +429,7 @@ public class ParameterWithValue {
         if (getValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalue%s=%s",
                             prefix,
                             suffix,

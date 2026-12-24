@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class InteracPaymentInfo {
     /** The payment rail type for Interac transfers */
     public enum RailEnum {
@@ -158,19 +158,15 @@ public class InteracPaymentInfo {
 
     @JsonCreator
     public InteracPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country,
-            @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE_TYPE, required = true)
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country,
+            @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE_TYPE)
                     RecipientHandleTypeEnum recipientHandleType,
-            @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE_VALUE, required = true)
-                    String recipientHandleValue,
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message) {
+            @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE_VALUE) String recipientHandleValue,
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -192,13 +188,13 @@ public class InteracPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -216,13 +212,13 @@ public class InteracPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -241,13 +237,13 @@ public class InteracPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -266,13 +262,13 @@ public class InteracPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -289,13 +285,13 @@ public class InteracPaymentInfo {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -313,13 +309,13 @@ public class InteracPaymentInfo {
      * @return recipientHandleType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RecipientHandleTypeEnum getRecipientHandleType() {
         return recipientHandleType;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRecipientHandleType(
             @jakarta.annotation.Nonnull RecipientHandleTypeEnum recipientHandleType) {
@@ -338,13 +334,13 @@ public class InteracPaymentInfo {
      * @return recipientHandleValue
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRecipientHandleValue() {
         return recipientHandleValue;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRecipientHandleValue(@jakarta.annotation.Nonnull String recipientHandleValue) {
         this.recipientHandleValue = recipientHandleValue;
@@ -361,13 +357,13 @@ public class InteracPaymentInfo {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -438,10 +434,7 @@ public class InteracPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -480,6 +473,7 @@ public class InteracPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -490,6 +484,7 @@ public class InteracPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -500,6 +495,7 @@ public class InteracPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -511,6 +507,7 @@ public class InteracPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -522,6 +519,7 @@ public class InteracPaymentInfo {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -532,6 +530,7 @@ public class InteracPaymentInfo {
         if (getRecipientHandleType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srecipientHandleType%s=%s",
                             prefix,
                             suffix,
@@ -543,6 +542,7 @@ public class InteracPaymentInfo {
         if (getRecipientHandleValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srecipientHandleValue%s=%s",
                             prefix,
                             suffix,
@@ -554,6 +554,7 @@ public class InteracPaymentInfo {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,

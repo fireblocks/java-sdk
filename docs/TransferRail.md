@@ -47,5 +47,7 @@
 
 * `PESONET` (value: `"PESONET"`)
 
+* `FEDWIRE` (value: `"FEDWIRE"`)
+
 
 

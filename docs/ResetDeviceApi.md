@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## resetDevice
 
-> CompletableFuture<ApiResponse<Void>> resetDevice resetDevice(id, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> resetDevice(id, idempotencyKey)
 
 Resets device
 

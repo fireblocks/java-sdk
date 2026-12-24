@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** GetWhitelistIpAddressesResponse */
 @JsonPropertyOrder({
@@ -29,13 +32,13 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetWhitelistIpAddressesResponse {
     public static final String JSON_PROPERTY_USER_ID = "userId";
     @jakarta.annotation.Nullable private String userId;
 
     public static final String JSON_PROPERTY_WHITELISTED_IPS = "whitelistedIps";
-    @jakarta.annotation.Nullable private List<String> whitelistedIps;
+    private JsonNullable<List<String>> whitelistedIps = JsonNullable.<List<String>>undefined();
 
     public GetWhitelistIpAddressesResponse() {}
 
@@ -50,13 +53,13 @@ public class GetWhitelistIpAddressesResponse {
      * @return userId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserId(@jakarta.annotation.Nullable String userId) {
         this.userId = userId;
@@ -64,15 +67,21 @@ public class GetWhitelistIpAddressesResponse {
 
     public GetWhitelistIpAddressesResponse whitelistedIps(
             @jakarta.annotation.Nullable List<String> whitelistedIps) {
-        this.whitelistedIps = whitelistedIps;
+        this.whitelistedIps = JsonNullable.<List<String>>of(whitelistedIps);
         return this;
     }
 
     public GetWhitelistIpAddressesResponse addWhitelistedIpsItem(String whitelistedIpsItem) {
-        if (this.whitelistedIps == null) {
-            this.whitelistedIps = new ArrayList<>();
+        if (this.whitelistedIps == null
+                || !this.whitelistedIps.isPresent()
+                || this.whitelistedIps.get() == null) {
+            this.whitelistedIps = JsonNullable.<List<String>>of(new ArrayList<>());
         }
-        this.whitelistedIps.add(whitelistedIpsItem);
+        try {
+            this.whitelistedIps.get().add(whitelistedIpsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -83,16 +92,24 @@ public class GetWhitelistIpAddressesResponse {
      * @return whitelistedIps
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WHITELISTED_IPS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<String> getWhitelistedIps() {
+        return whitelistedIps.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_WHITELISTED_IPS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<String>> getWhitelistedIps_JsonNullable() {
         return whitelistedIps;
     }
 
     @JsonProperty(JSON_PROPERTY_WHITELISTED_IPS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setWhitelistedIps(@jakarta.annotation.Nullable List<String> whitelistedIps) {
+    public void setWhitelistedIps_JsonNullable(JsonNullable<List<String>> whitelistedIps) {
         this.whitelistedIps = whitelistedIps;
+    }
+
+    public void setWhitelistedIps(@jakarta.annotation.Nullable List<String> whitelistedIps) {
+        this.whitelistedIps = JsonNullable.<List<String>>of(whitelistedIps);
     }
 
     /** Return true if this GetWhitelistIpAddressesResponse object is equal to o. */
@@ -107,13 +124,29 @@ public class GetWhitelistIpAddressesResponse {
         GetWhitelistIpAddressesResponse getWhitelistIpAddressesResponse =
                 (GetWhitelistIpAddressesResponse) o;
         return Objects.equals(this.userId, getWhitelistIpAddressesResponse.userId)
-                && Objects.equals(
+                && equalsNullable(
                         this.whitelistedIps, getWhitelistIpAddressesResponse.whitelistedIps);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(userId, whitelistedIps);
+        return Objects.hash(userId, hashCodeNullable(whitelistedIps));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -131,10 +164,7 @@ public class GetWhitelistIpAddressesResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +203,7 @@ public class GetWhitelistIpAddressesResponse {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -184,13 +215,18 @@ public class GetWhitelistIpAddressesResponse {
             for (int i = 0; i < getWhitelistedIps().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%swhitelistedIps%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getWhitelistedIps().get(i)))));
             }

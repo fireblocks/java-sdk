@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningPolicyAmount {
     public static final String JSON_PROPERTY_RANGE = "range";
     @jakarta.annotation.Nonnull private ScreeningPolicyAmountRange range;
@@ -42,10 +42,8 @@ public class ScreeningPolicyAmount {
 
     @JsonCreator
     public ScreeningPolicyAmount(
-            @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
-                    ScreeningPolicyAmountRange range,
-            @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
-                    ScreeningPolicyCurrency currency) {
+            @JsonProperty(JSON_PROPERTY_RANGE) ScreeningPolicyAmountRange range,
+            @JsonProperty(JSON_PROPERTY_CURRENCY) ScreeningPolicyCurrency currency) {
         this.range = range;
         this.currency = currency;
     }
@@ -62,13 +60,13 @@ public class ScreeningPolicyAmount {
      * @return range
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningPolicyAmountRange getRange() {
         return range;
     }
 
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRange(@jakarta.annotation.Nonnull ScreeningPolicyAmountRange range) {
         this.range = range;
@@ -86,13 +84,13 @@ public class ScreeningPolicyAmount {
      * @return currency
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningPolicyCurrency getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrency(@jakarta.annotation.Nonnull ScreeningPolicyCurrency currency) {
         this.currency = currency;
@@ -132,10 +130,7 @@ public class ScreeningPolicyAmount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -179,6 +174,7 @@ public class ScreeningPolicyAmount {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,

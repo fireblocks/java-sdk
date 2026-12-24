@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ManifestBase {
     public static final String JSON_PROPERTY_SUPPORTED = "supported";
     @jakarta.annotation.Nonnull private Boolean supported;
@@ -48,8 +48,7 @@ public class ManifestBase {
     public ManifestBase() {}
 
     @JsonCreator
-    public ManifestBase(
-            @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true) Boolean supported) {
+    public ManifestBase(@JsonProperty(JSON_PROPERTY_SUPPORTED) Boolean supported) {
         this.supported = supported;
     }
 
@@ -64,13 +63,13 @@ public class ManifestBase {
      * @return supported
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSupported() {
         return supported;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSupported(@jakarta.annotation.Nonnull Boolean supported) {
         this.supported = supported;
@@ -89,13 +88,13 @@ public class ManifestBase {
      * @return participantsIdentificationPolicy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantsIdentificationPolicy getParticipantsIdentificationPolicy() {
         return participantsIdentificationPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParticipantsIdentificationPolicy(
             @jakarta.annotation.Nullable
@@ -123,13 +122,13 @@ public class ManifestBase {
      * @return supportedParties
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_PARTIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ParticipantRelationshipType> getSupportedParties() {
         return supportedParties;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_PARTIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSupportedParties(
             @jakarta.annotation.Nullable List<ParticipantRelationshipType> supportedParties) {
@@ -176,10 +175,7 @@ public class ManifestBase {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +214,7 @@ public class ManifestBase {
         if (getSupported() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssupported%s=%s",
                             prefix,
                             suffix,
@@ -238,13 +235,18 @@ public class ManifestBase {
                 if (getSupportedParties().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%ssupportedParties%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getSupportedParties().get(i)))));

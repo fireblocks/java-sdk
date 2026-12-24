@@ -13,15 +13,16 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.UserResponse;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for UsersApi */
-@Ignore
+@Disabled
 public class UsersApiTest {
 
     private final UsersApi api = new UsersApi();
@@ -31,9 +32,13 @@ public class UsersApiTest {
      *
      * <p>List all users for the workspace. Please note that this endpoint is available only for API
      * keys with Admin permissions.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUsersTest() {
+    public void getUsersTest() throws ApiException {
         CompletableFuture<ApiResponse<List<UserResponse>>> response = api.getUsers();
+
+        // TODO: test validations
     }
 }

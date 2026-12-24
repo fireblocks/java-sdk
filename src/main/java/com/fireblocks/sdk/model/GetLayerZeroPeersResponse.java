@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetLayerZeroPeersResponse {
     public static final String JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID = "adapterTokenLinkId";
     @jakarta.annotation.Nonnull private UUID adapterTokenLinkId;
@@ -47,12 +47,9 @@ public class GetLayerZeroPeersResponse {
 
     @JsonCreator
     public GetLayerZeroPeersResponse(
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
-                    UUID adapterTokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_ADDRESS, required = true)
-                    String adapterAddress,
-            @JsonProperty(value = JSON_PROPERTY_PEERS, required = true)
-                    List<PeerAdapterInfo> peers) {
+            @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID) UUID adapterTokenLinkId,
+            @JsonProperty(JSON_PROPERTY_ADAPTER_ADDRESS) String adapterAddress,
+            @JsonProperty(JSON_PROPERTY_PEERS) List<PeerAdapterInfo> peers) {
         this.adapterTokenLinkId = adapterTokenLinkId;
         this.adapterAddress = adapterAddress;
         this.peers = peers;
@@ -70,13 +67,13 @@ public class GetLayerZeroPeersResponse {
      * @return adapterTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getAdapterTokenLinkId() {
         return adapterTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterTokenLinkId(@jakarta.annotation.Nonnull UUID adapterTokenLinkId) {
         this.adapterTokenLinkId = adapterTokenLinkId;
@@ -94,13 +91,13 @@ public class GetLayerZeroPeersResponse {
      * @return adapterAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAdapterAddress() {
         return adapterAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterAddress(@jakarta.annotation.Nonnull String adapterAddress) {
         this.adapterAddress = adapterAddress;
@@ -126,13 +123,13 @@ public class GetLayerZeroPeersResponse {
      * @return peers
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PEERS)
+    @JsonProperty(value = JSON_PROPERTY_PEERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PeerAdapterInfo> getPeers() {
         return peers;
     }
 
-    @JsonProperty(JSON_PROPERTY_PEERS)
+    @JsonProperty(value = JSON_PROPERTY_PEERS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPeers(@jakarta.annotation.Nonnull List<PeerAdapterInfo> peers) {
         this.peers = peers;
@@ -176,10 +173,7 @@ public class GetLayerZeroPeersResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +212,7 @@ public class GetLayerZeroPeersResponse {
         if (getAdapterTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadapterTokenLinkId%s=%s",
                             prefix,
                             suffix,
@@ -228,6 +223,7 @@ public class GetLayerZeroPeersResponse {
         if (getAdapterAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadapterAddress%s=%s",
                             prefix,
                             suffix,
@@ -243,12 +239,14 @@ public class GetLayerZeroPeersResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%speers%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConfigDisbursementOperationSnapshot {
     public static final String JSON_PROPERTY_OPERATION_ID = "operationId";
     @jakarta.annotation.Nonnull private String operationId;
@@ -44,11 +44,9 @@ public class ConfigDisbursementOperationSnapshot {
 
     @JsonCreator
     public ConfigDisbursementOperationSnapshot(
-            @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true) String operationId,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
-                    DisbursementOperationType type,
-            @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
-                    DisbursementOperationConfigParams params) {
+            @JsonProperty(JSON_PROPERTY_OPERATION_ID) String operationId,
+            @JsonProperty(JSON_PROPERTY_TYPE) DisbursementOperationType type,
+            @JsonProperty(JSON_PROPERTY_PARAMS) DisbursementOperationConfigParams params) {
         this.operationId = operationId;
         this.type = type;
         this.params = params;
@@ -66,13 +64,13 @@ public class ConfigDisbursementOperationSnapshot {
      * @return operationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOperationId() {
         return operationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperationId(@jakarta.annotation.Nonnull String operationId) {
         this.operationId = operationId;
@@ -90,13 +88,13 @@ public class ConfigDisbursementOperationSnapshot {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DisbursementOperationType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull DisbursementOperationType type) {
         this.type = type;
@@ -114,13 +112,13 @@ public class ConfigDisbursementOperationSnapshot {
      * @return params
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DisbursementOperationConfigParams getParams() {
         return params;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setParams(@jakarta.annotation.Nonnull DisbursementOperationConfigParams params) {
         this.params = params;
@@ -163,10 +161,7 @@ public class ConfigDisbursementOperationSnapshot {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -205,6 +200,7 @@ public class ConfigDisbursementOperationSnapshot {
         if (getOperationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperationId%s=%s",
                             prefix,
                             suffix,
@@ -215,6 +211,7 @@ public class ConfigDisbursementOperationSnapshot {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

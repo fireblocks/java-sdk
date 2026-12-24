@@ -32,7 +32,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addEmbeddedWalletAsset
 
-> CompletableFuture<ApiResponse<EmbeddedWalletAddressDetails>> addEmbeddedWalletAsset addEmbeddedWalletAsset(walletId, accountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<EmbeddedWalletAddressDetails>> addEmbeddedWalletAsset(walletId, accountId, assetId, idempotencyKey)
 
 Add asset to account
 
@@ -115,7 +115,7 @@ No authorization required
 
 ## assignEmbeddedWallet
 
-> CompletableFuture<ApiResponse<EmbeddedWallet>> assignEmbeddedWallet assignEmbeddedWallet(walletId, idempotencyKey)
+> CompletableFuture<ApiResponse<EmbeddedWallet>> assignEmbeddedWallet(walletId, idempotencyKey)
 
 Assign a wallet
 
@@ -194,7 +194,7 @@ No authorization required
 
 ## createEmbeddedWallet
 
-> CompletableFuture<ApiResponse<EmbeddedWallet>> createEmbeddedWallet createEmbeddedWallet(idempotencyKey)
+> CompletableFuture<ApiResponse<EmbeddedWallet>> createEmbeddedWallet(idempotencyKey)
 
 Create a new wallet
 
@@ -271,7 +271,7 @@ No authorization required
 
 ## createEmbeddedWalletAccount
 
-> CompletableFuture<ApiResponse<EmbeddedWalletAccount>> createEmbeddedWalletAccount createEmbeddedWalletAccount(walletId, idempotencyKey)
+> CompletableFuture<ApiResponse<EmbeddedWalletAccount>> createEmbeddedWalletAccount(walletId, idempotencyKey)
 
 Create a new account
 
@@ -350,7 +350,7 @@ No authorization required
 
 ## getEmbeddedWallet
 
-> CompletableFuture<ApiResponse<EmbeddedWallet>> getEmbeddedWallet getEmbeddedWallet(walletId)
+> CompletableFuture<ApiResponse<EmbeddedWallet>> getEmbeddedWallet(walletId)
 
 Get a wallet
 
@@ -427,7 +427,7 @@ No authorization required
 
 ## getEmbeddedWalletAccount
 
-> CompletableFuture<ApiResponse<EmbeddedWalletAccount>> getEmbeddedWalletAccount getEmbeddedWalletAccount(walletId, accountId)
+> CompletableFuture<ApiResponse<EmbeddedWalletAccount>> getEmbeddedWalletAccount(walletId, accountId)
 
 Get a account
 
@@ -506,7 +506,7 @@ No authorization required
 
 ## getEmbeddedWalletAddresses
 
-> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAddressesResponse>> getEmbeddedWalletAddresses getEmbeddedWalletAddresses(walletId, accountId, assetId, pageCursor, pageSize, sort, order, enabled)
+> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAddressesResponse>> getEmbeddedWalletAddresses(walletId, accountId, assetId, pageCursor, pageSize, sort, order, enabled)
 
 Retrieve asset addresses
 
@@ -597,7 +597,7 @@ No authorization required
 
 ## getEmbeddedWalletAsset
 
-> CompletableFuture<ApiResponse<EmbeddedWalletAssetResponse>> getEmbeddedWalletAsset getEmbeddedWalletAsset(walletId, accountId, assetId)
+> CompletableFuture<ApiResponse<EmbeddedWalletAssetResponse>> getEmbeddedWalletAsset(walletId, accountId, assetId)
 
 Retrieve asset
 
@@ -678,7 +678,7 @@ No authorization required
 
 ## getEmbeddedWalletAssetBalance
 
-> CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> getEmbeddedWalletAssetBalance getEmbeddedWalletAssetBalance(walletId, accountId, assetId)
+> CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> getEmbeddedWalletAssetBalance(walletId, accountId, assetId)
 
 Retrieve asset balance
 
@@ -759,7 +759,7 @@ No authorization required
 
 ## getEmbeddedWalletAssets
 
-> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAssetsResponse>> getEmbeddedWalletAssets getEmbeddedWalletAssets(walletId, accountId, sort, pageCursor, pageSize, order)
+> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAssetsResponse>> getEmbeddedWalletAssets(walletId, accountId, sort, pageCursor, pageSize, order)
 
 Retrieve assets
 
@@ -846,7 +846,7 @@ No authorization required
 
 ## getEmbeddedWalletDevice
 
-> CompletableFuture<ApiResponse<EmbeddedWalletDevice>> getEmbeddedWalletDevice getEmbeddedWalletDevice(walletId, deviceId)
+> CompletableFuture<ApiResponse<EmbeddedWalletDevice>> getEmbeddedWalletDevice(walletId, deviceId)
 
 Get Embedded Wallet Device
 
@@ -925,7 +925,7 @@ No authorization required
 
 ## getEmbeddedWalletDeviceSetupState
 
-> CompletableFuture<ApiResponse<EmbeddedWalletDeviceKeySetupResponse>> getEmbeddedWalletDeviceSetupState getEmbeddedWalletDeviceSetupState(walletId, deviceId)
+> CompletableFuture<ApiResponse<EmbeddedWalletDeviceKeySetupResponse>> getEmbeddedWalletDeviceSetupState(walletId, deviceId)
 
 Get device key setup state
 
@@ -1004,7 +1004,7 @@ No authorization required
 
 ## getEmbeddedWalletDevicesPaginated
 
-> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedDevicesResponse>> getEmbeddedWalletDevicesPaginated getEmbeddedWalletDevicesPaginated(walletId, sort, pageCursor, pageSize, order)
+> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedDevicesResponse>> getEmbeddedWalletDevicesPaginated(walletId, sort, pageCursor, pageSize, order)
 
 Get registered devices - paginated
 
@@ -1090,7 +1090,7 @@ No authorization required
 
 ## getEmbeddedWalletLatestBackup
 
-> CompletableFuture<ApiResponse<EmbeddedWalletLatestBackupResponse>> getEmbeddedWalletLatestBackup getEmbeddedWalletLatestBackup(walletId)
+> CompletableFuture<ApiResponse<EmbeddedWalletLatestBackupResponse>> getEmbeddedWalletLatestBackup(walletId)
 
 Get wallet Latest Backup details
 
@@ -1167,7 +1167,7 @@ No authorization required
 
 ## getEmbeddedWalletPublicKeyInfoForAddress
 
-> CompletableFuture<ApiResponse<PublicKeyInformation>> getEmbeddedWalletPublicKeyInfoForAddress getEmbeddedWalletPublicKeyInfoForAddress(xEndUserWalletId, walletId, accountId, assetId, change, addressIndex, compressed)
+> CompletableFuture<ApiResponse<PublicKeyInformation>> getEmbeddedWalletPublicKeyInfoForAddress(xEndUserWalletId, walletId, accountId, assetId, change, addressIndex, compressed)
 
 Get the public key of an asset
 
@@ -1256,7 +1256,7 @@ No authorization required
 
 ## getEmbeddedWalletSetupStatus
 
-> CompletableFuture<ApiResponse<EmbeddedWalletSetupStatusResponse>> getEmbeddedWalletSetupStatus getEmbeddedWalletSetupStatus(walletId)
+> CompletableFuture<ApiResponse<EmbeddedWalletSetupStatusResponse>> getEmbeddedWalletSetupStatus(walletId)
 
 Get wallet key setup state
 
@@ -1333,7 +1333,7 @@ No authorization required
 
 ## getEmbeddedWalletSupportedAssets
 
-> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAssetsResponse>> getEmbeddedWalletSupportedAssets getEmbeddedWalletSupportedAssets(pageCursor, pageSize, onlyBaseAssets)
+> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedAssetsResponse>> getEmbeddedWalletSupportedAssets(pageCursor, pageSize, onlyBaseAssets)
 
 Retrieve supported assets
 
@@ -1414,7 +1414,7 @@ No authorization required
 
 ## getEmbeddedWallets
 
-> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedWalletsResponse>> getEmbeddedWallets getEmbeddedWallets(pageCursor, pageSize, sort, order, enabled)
+> CompletableFuture<ApiResponse<EmbeddedWalletPaginatedWalletsResponse>> getEmbeddedWallets(pageCursor, pageSize, sort, order, enabled)
 
 List wallets
 
@@ -1499,7 +1499,7 @@ No authorization required
 
 ## getPublicKeyInfoForAddressNcw
 
-> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoForAddressNcw getPublicKeyInfoForAddressNcw(xEndUserWalletId, walletId, accountId, assetId, change, addressIndex, compressed)
+> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoForAddressNcw(xEndUserWalletId, walletId, accountId, assetId, change, addressIndex, compressed)
 
 Get the public key of an asset
 
@@ -1588,7 +1588,7 @@ No authorization required
 
 ## getPublicKeyInfoNcw
 
-> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoNcw getPublicKeyInfoNcw(xEndUserWalletId, walletId, derivationPath, algorithm, compressed)
+> CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoNcw(xEndUserWalletId, walletId, derivationPath, algorithm, compressed)
 
 Get the public key for a derivation path
 
@@ -1673,7 +1673,7 @@ No authorization required
 
 ## refreshEmbeddedWalletAssetBalance
 
-> CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> refreshEmbeddedWalletAssetBalance refreshEmbeddedWalletAssetBalance(walletId, accountId, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<EmbeddedWalletAssetBalance>> refreshEmbeddedWalletAssetBalance(walletId, accountId, assetId, idempotencyKey)
 
 Refresh asset balance
 
@@ -1756,7 +1756,7 @@ No authorization required
 
 ## updateEmbeddedWalletDeviceStatus
 
-> CompletableFuture<ApiResponse<Void>> updateEmbeddedWalletDeviceStatus updateEmbeddedWalletDeviceStatus(enableDevice, walletId, deviceId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> updateEmbeddedWalletDeviceStatus(enableDevice, walletId, deviceId, idempotencyKey)
 
 Update device status
 
@@ -1838,7 +1838,7 @@ No authorization required
 
 ## updateEmbeddedWalletStatus
 
-> CompletableFuture<ApiResponse<Void>> updateEmbeddedWalletStatus updateEmbeddedWalletStatus(enableWallet, walletId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> updateEmbeddedWalletStatus(enableWallet, walletId, idempotencyKey)
 
 Update wallet status
 

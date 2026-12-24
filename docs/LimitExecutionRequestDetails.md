@@ -9,7 +9,7 @@
 |------------ | ------------- | ------------- | -------------|
 |**type** | **LimitTypeEnum** |  |  |
 |**price** | **String** | Limit price for the order |  |
-|**timeInForce** | [**FokTimeInForce**](FokTimeInForce.md) |  |  |
+|**timeInForce** | [**TimeInForce**](TimeInForce.md) |  |  |
 |**side** | **Side** |  |  |
 |**baseAmount** | **String** | Amount in baseAssetId. BUY &#x3D; base amount to receive; SELL &#x3D; base amount to sell. |  |
 |**baseAssetId** | **String** | The asset you receive on BUY / give on SELL. |  |

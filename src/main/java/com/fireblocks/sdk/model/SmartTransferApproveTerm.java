@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferApproveTerm {
     public static final String JSON_PROPERTY_ASSET = "asset";
     @jakarta.annotation.Nonnull private String asset;
@@ -92,9 +92,9 @@ public class SmartTransferApproveTerm {
 
     @JsonCreator
     public SmartTransferApproveTerm(
-            @JsonProperty(value = JSON_PROPERTY_ASSET, required = true) String asset,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_SRC_ID, required = true) String srcId) {
+            @JsonProperty(JSON_PROPERTY_ASSET) String asset,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_SRC_ID) String srcId) {
         this.asset = asset;
         this.amount = amount;
         this.srcId = srcId;
@@ -111,13 +111,13 @@ public class SmartTransferApproveTerm {
      * @return asset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAsset(@jakarta.annotation.Nonnull String asset) {
         this.asset = asset;
@@ -134,13 +134,13 @@ public class SmartTransferApproveTerm {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -157,13 +157,13 @@ public class SmartTransferApproveTerm {
      * @return srcId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SRC_ID)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSrcId() {
         return srcId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_ID)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSrcId(@jakarta.annotation.Nonnull String srcId) {
         this.srcId = srcId;
@@ -180,13 +180,13 @@ public class SmartTransferApproveTerm {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -203,13 +203,13 @@ public class SmartTransferApproveTerm {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -226,13 +226,13 @@ public class SmartTransferApproveTerm {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -280,10 +280,7 @@ public class SmartTransferApproveTerm {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -322,6 +319,7 @@ public class SmartTransferApproveTerm {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -332,6 +330,7 @@ public class SmartTransferApproveTerm {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -342,6 +341,7 @@ public class SmartTransferApproveTerm {
         if (getSrcId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcId%s=%s",
                             prefix,
                             suffix,
@@ -352,6 +352,7 @@ public class SmartTransferApproveTerm {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -362,6 +363,7 @@ public class SmartTransferApproveTerm {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -372,6 +374,7 @@ public class SmartTransferApproveTerm {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,

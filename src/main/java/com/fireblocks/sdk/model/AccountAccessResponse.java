@@ -13,12 +13,16 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -30,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AccountAccessResponse {
     /** Indicates this uses account-based access */
     public enum TypeEnum {
@@ -76,8 +80,8 @@ public class AccountAccessResponse {
 
     @JsonCreator
     public AccountAccessResponse(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId) {
         this.type = type;
         this.accountId = accountId;
     }
@@ -93,13 +97,13 @@ public class AccountAccessResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -116,13 +120,13 @@ public class AccountAccessResponse {
      * @return providerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderId(@jakarta.annotation.Nullable String providerId) {
         this.providerId = providerId;
@@ -139,16 +143,62 @@ public class AccountAccessResponse {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public AccountAccessResponse putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this AccountAccessResponse object is equal to o. */
@@ -163,12 +213,14 @@ public class AccountAccessResponse {
         AccountAccessResponse accountAccessResponse = (AccountAccessResponse) o;
         return Objects.equals(this.type, accountAccessResponse.type)
                 && Objects.equals(this.providerId, accountAccessResponse.providerId)
-                && Objects.equals(this.accountId, accountAccessResponse.accountId);
+                && Objects.equals(this.accountId, accountAccessResponse.accountId)
+                && Objects.equals(
+                        this.additionalProperties, accountAccessResponse.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, providerId, accountId);
+        return Objects.hash(type, providerId, accountId, additionalProperties);
     }
 
     @Override
@@ -178,6 +230,9 @@ public class AccountAccessResponse {
         sb.append("    type: ").append(toIndentedString(type)).append("\n");
         sb.append("    providerId: ").append(toIndentedString(providerId)).append("\n");
         sb.append("    accountId: ").append(toIndentedString(accountId)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -187,10 +242,7 @@ public class AccountAccessResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -229,6 +281,7 @@ public class AccountAccessResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -239,6 +292,7 @@ public class AccountAccessResponse {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -249,6 +303,7 @@ public class AccountAccessResponse {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,

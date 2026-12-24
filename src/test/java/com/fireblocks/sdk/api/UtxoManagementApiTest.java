@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AttachDetachUtxoLabelsRequest;
 import com.fireblocks.sdk.model.AttachDetachUtxoLabelsResponse;
@@ -22,11 +23,11 @@ import com.fireblocks.sdk.model.UtxoSelectionConfigResponse;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for UtxoManagementApi */
-@Ignore
+@Disabled
 public class UtxoManagementApiTest {
 
     private final UtxoManagementApi api = new UtxoManagementApi();
@@ -39,11 +40,15 @@ public class UtxoManagementApiTest {
      * (source &#x60;DEFAULT&#x60;), &#x60;effective&#x60; is &#x60;ADAPTIVE&#x60; if adaptive
      * selection is serving for this workspace, otherwise &#x60;ASC&#x60;. Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUtxoSelectionConfigTest() {
+    public void getUtxoSelectionConfigTest() throws ApiException {
         CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> response =
                 api.getUtxoSelectionConfig();
+
+        // TODO: test validations
     }
 
     /**
@@ -52,9 +57,11 @@ public class UtxoManagementApiTest {
      * <p>Returns a paginated list of unspent transaction outputs (UTXOs) for a UTXO-based asset in
      * a vault account, with optional filters for labels, statuses, amounts, and more. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUtxosTest() {
+    public void getUtxosTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String pageCursor = null;
@@ -87,6 +94,8 @@ public class UtxoManagementApiTest {
                         txId,
                         minAmount,
                         maxAmount);
+
+        // TODO: test validations
     }
 
     /**
@@ -98,13 +107,17 @@ public class UtxoManagementApiTest {
      * workspace (source &#x60;DEFAULT&#x60;), &#x60;effective&#x60; is &#x60;ADAPTIVE&#x60; if
      * adaptive selection is serving for this scope, otherwise &#x60;ASC&#x60;. Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAssetUtxoSelectionConfigTest() {
+    public void getVaultAssetUtxoSelectionConfigTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> response =
                 api.getVaultAssetUtxoSelectionConfig(vaultAccountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -122,9 +135,11 @@ public class UtxoManagementApiTest {
      * REMOVED&#x60;; if it does not reappear, it becomes &#x60;NOT_LABELLABLE&#x60; after about an
      * hour. A &#x60;400&#x60; without &#x60;failures&#x60; means the request itself is malformed.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateUtxoLabelsTest() {
+    public void updateUtxoLabelsTest() throws ApiException {
         AttachDetachUtxoLabelsRequest attachDetachUtxoLabelsRequest = null;
         String vaultAccountId = null;
         String assetId = null;
@@ -132,6 +147,8 @@ public class UtxoManagementApiTest {
         CompletableFuture<ApiResponse<AttachDetachUtxoLabelsResponse>> response =
                 api.updateUtxoLabels(
                         attachDetachUtxoLabelsRequest, vaultAccountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -139,13 +156,17 @@ public class UtxoManagementApiTest {
      *
      * <p>Creates or updates the workspace-level UTXO selection strategy. &#x60;ADAPTIVE&#x60; is
      * recommended. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void upsertUtxoSelectionConfigTest() {
+    public void upsertUtxoSelectionConfigTest() throws ApiException {
         UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> response =
                 api.upsertUtxoSelectionConfig(upsertUtxoSelectionConfigRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -153,9 +174,11 @@ public class UtxoManagementApiTest {
      *
      * <p>Creates or updates the UTXO selection strategy for this vault account and asset.
      * &#x60;ADAPTIVE&#x60; is recommended. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void upsertVaultAssetUtxoSelectionConfigTest() {
+    public void upsertVaultAssetUtxoSelectionConfigTest() throws ApiException {
         UpsertUtxoSelectionConfigRequest upsertUtxoSelectionConfigRequest = null;
         String vaultAccountId = null;
         String assetId = null;
@@ -163,5 +186,7 @@ public class UtxoManagementApiTest {
         CompletableFuture<ApiResponse<UtxoSelectionConfigResponse>> response =
                 api.upsertVaultAssetUtxoSelectionConfig(
                         upsertUtxoSelectionConfigRequest, vaultAccountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

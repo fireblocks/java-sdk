@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TriggerScreeningRequest {
     public static final String JSON_PROPERTY_WORKFLOW_ID = "workflowId";
     @jakarta.annotation.Nonnull private String workflowId;
@@ -40,8 +40,8 @@ public class TriggerScreeningRequest {
 
     @JsonCreator
     public TriggerScreeningRequest(
-            @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true) String workflowId,
-            @JsonProperty(value = JSON_PROPERTY_INPUT, required = true) ScreeningInput input) {
+            @JsonProperty(JSON_PROPERTY_WORKFLOW_ID) String workflowId,
+            @JsonProperty(JSON_PROPERTY_INPUT) ScreeningInput input) {
         this.workflowId = workflowId;
         this.input = input;
     }
@@ -57,13 +57,13 @@ public class TriggerScreeningRequest {
      * @return workflowId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWorkflowId() {
         return workflowId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWorkflowId(@jakarta.annotation.Nonnull String workflowId) {
         this.workflowId = workflowId;
@@ -80,13 +80,13 @@ public class TriggerScreeningRequest {
      * @return input
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningInput getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInput(@jakarta.annotation.Nonnull ScreeningInput input) {
         this.input = input;
@@ -126,10 +126,7 @@ public class TriggerScreeningRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class TriggerScreeningRequest {
         if (getWorkflowId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sworkflowId%s=%s",
                             prefix,
                             suffix,

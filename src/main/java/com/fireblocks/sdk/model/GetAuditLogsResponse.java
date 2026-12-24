@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** GetAuditLogsResponse */
 @JsonPropertyOrder({
@@ -30,16 +33,16 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetAuditLogsResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nullable private List<AuditLogData> data;
 
     public static final String JSON_PROPERTY_NEXT = "next";
-    @jakarta.annotation.Nullable private String next;
+    private JsonNullable<String> next = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CURSOR = "cursor";
-    @jakarta.annotation.Nullable private String cursor;
+    private JsonNullable<String> cursor = JsonNullable.<String>undefined();
 
     public GetAuditLogsResponse() {}
 
@@ -62,20 +65,20 @@ public class GetAuditLogsResponse {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AuditLogData> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setData(@jakarta.annotation.Nullable List<AuditLogData> data) {
         this.data = data;
     }
 
     public GetAuditLogsResponse next(@jakarta.annotation.Nullable String next) {
-        this.next = next;
+        this.next = JsonNullable.<String>of(next);
         return this;
     }
 
@@ -85,20 +88,28 @@ public class GetAuditLogsResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNext() {
+        return next.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNext_JsonNullable() {
         return next;
     }
 
     @JsonProperty(JSON_PROPERTY_NEXT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNext(@jakarta.annotation.Nullable String next) {
+    public void setNext_JsonNullable(JsonNullable<String> next) {
         this.next = next;
     }
 
+    public void setNext(@jakarta.annotation.Nullable String next) {
+        this.next = JsonNullable.<String>of(next);
+    }
+
     public GetAuditLogsResponse cursor(@jakarta.annotation.Nullable String cursor) {
-        this.cursor = cursor;
+        this.cursor = JsonNullable.<String>of(cursor);
         return this;
     }
 
@@ -110,16 +121,24 @@ public class GetAuditLogsResponse {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CURSOR)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getCursor() {
+        return cursor.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CURSOR, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getCursor_JsonNullable() {
         return cursor;
     }
 
     @JsonProperty(JSON_PROPERTY_CURSOR)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setCursor(@jakarta.annotation.Nullable String cursor) {
+    public void setCursor_JsonNullable(JsonNullable<String> cursor) {
         this.cursor = cursor;
+    }
+
+    public void setCursor(@jakarta.annotation.Nullable String cursor) {
+        this.cursor = JsonNullable.<String>of(cursor);
     }
 
     /** Return true if this GetAuditLogsResponse object is equal to o. */
@@ -133,13 +152,29 @@ public class GetAuditLogsResponse {
         }
         GetAuditLogsResponse getAuditLogsResponse = (GetAuditLogsResponse) o;
         return Objects.equals(this.data, getAuditLogsResponse.data)
-                && Objects.equals(this.next, getAuditLogsResponse.next)
-                && Objects.equals(this.cursor, getAuditLogsResponse.cursor);
+                && equalsNullable(this.next, getAuditLogsResponse.next)
+                && equalsNullable(this.cursor, getAuditLogsResponse.cursor);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(data, next, cursor);
+        return Objects.hash(data, hashCodeNullable(next), hashCodeNullable(cursor));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -158,10 +193,7 @@ public class GetAuditLogsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -205,12 +237,14 @@ public class GetAuditLogsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -223,6 +257,7 @@ public class GetAuditLogsResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,
@@ -233,6 +268,7 @@ public class GetAuditLogsResponse {
         if (getCursor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scursor%s=%s",
                             prefix,
                             suffix,

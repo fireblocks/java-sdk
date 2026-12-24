@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningConfigurationsRequest {
     public static final String JSON_PROPERTY_BYPASS_SCREENING_DURING_SERVICE_OUTAGES =
             "bypassScreeningDuringServiceOutages";
@@ -56,13 +56,13 @@ public class ScreeningConfigurationsRequest {
      * @return bypassScreeningDuringServiceOutages
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BYPASS_SCREENING_DURING_SERVICE_OUTAGES)
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_SCREENING_DURING_SERVICE_OUTAGES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getBypassScreeningDuringServiceOutages() {
         return bypassScreeningDuringServiceOutages;
     }
 
-    @JsonProperty(JSON_PROPERTY_BYPASS_SCREENING_DURING_SERVICE_OUTAGES)
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_SCREENING_DURING_SERVICE_OUTAGES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBypassScreeningDuringServiceOutages(
             @jakarta.annotation.Nullable Boolean bypassScreeningDuringServiceOutages) {
@@ -81,13 +81,13 @@ public class ScreeningConfigurationsRequest {
      * @return inboundTransactionDelay
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INBOUND_TRANSACTION_DELAY)
+    @JsonProperty(value = JSON_PROPERTY_INBOUND_TRANSACTION_DELAY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getInboundTransactionDelay() {
         return inboundTransactionDelay;
     }
 
-    @JsonProperty(JSON_PROPERTY_INBOUND_TRANSACTION_DELAY)
+    @JsonProperty(value = JSON_PROPERTY_INBOUND_TRANSACTION_DELAY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInboundTransactionDelay(
             @jakarta.annotation.Nullable BigDecimal inboundTransactionDelay) {
@@ -106,13 +106,13 @@ public class ScreeningConfigurationsRequest {
      * @return outboundTransactionDelay
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTBOUND_TRANSACTION_DELAY)
+    @JsonProperty(value = JSON_PROPERTY_OUTBOUND_TRANSACTION_DELAY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getOutboundTransactionDelay() {
         return outboundTransactionDelay;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTBOUND_TRANSACTION_DELAY)
+    @JsonProperty(value = JSON_PROPERTY_OUTBOUND_TRANSACTION_DELAY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutboundTransactionDelay(
             @jakarta.annotation.Nullable BigDecimal outboundTransactionDelay) {
@@ -171,10 +171,7 @@ public class ScreeningConfigurationsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +210,7 @@ public class ScreeningConfigurationsRequest {
         if (getBypassScreeningDuringServiceOutages() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbypassScreeningDuringServiceOutages%s=%s",
                             prefix,
                             suffix,
@@ -225,6 +223,7 @@ public class ScreeningConfigurationsRequest {
         if (getInboundTransactionDelay() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinboundTransactionDelay%s=%s",
                             prefix,
                             suffix,
@@ -236,6 +235,7 @@ public class ScreeningConfigurationsRequest {
         if (getOutboundTransactionDelay() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutboundTransactionDelay%s=%s",
                             prefix,
                             suffix,

@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EthereumBlockchainData {
     public static final String JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR = "isCompoundingValidator";
     @jakarta.annotation.Nonnull private Boolean isCompoundingValidator;
@@ -57,8 +57,7 @@ public class EthereumBlockchainData {
 
     @JsonCreator
     public EthereumBlockchainData(
-            @JsonProperty(value = JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR, required = true)
-                    Boolean isCompoundingValidator) {
+            @JsonProperty(JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR) Boolean isCompoundingValidator) {
         this.isCompoundingValidator = isCompoundingValidator;
     }
 
@@ -74,13 +73,13 @@ public class EthereumBlockchainData {
      * @return isCompoundingValidator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR)
+    @JsonProperty(value = JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsCompoundingValidator() {
         return isCompoundingValidator;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR)
+    @JsonProperty(value = JSON_PROPERTY_IS_COMPOUNDING_VALIDATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsCompoundingValidator(
             @jakarta.annotation.Nonnull Boolean isCompoundingValidator) {
@@ -100,13 +99,13 @@ public class EthereumBlockchainData {
      * @return estimatedActivationTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_ACTIVATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_ACTIVATION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEstimatedActivationTime() {
         return estimatedActivationTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_ACTIVATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_ACTIVATION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEstimatedActivationTime(
             @jakarta.annotation.Nullable String estimatedActivationTime) {
@@ -127,13 +126,13 @@ public class EthereumBlockchainData {
      * @return estimatedSourceExitTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_SOURCE_EXIT_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_SOURCE_EXIT_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getEstimatedSourceExitTime() {
         return estimatedSourceExitTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_SOURCE_EXIT_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_SOURCE_EXIT_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEstimatedSourceExitTime(
             @jakarta.annotation.Nullable OffsetDateTime estimatedSourceExitTime) {
@@ -154,13 +153,13 @@ public class EthereumBlockchainData {
      * @return estimatedConsolidationTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_CONSOLIDATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_CONSOLIDATION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getEstimatedConsolidationTime() {
         return estimatedConsolidationTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_CONSOLIDATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_CONSOLIDATION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEstimatedConsolidationTime(
             @jakarta.annotation.Nullable OffsetDateTime estimatedConsolidationTime) {
@@ -181,13 +180,13 @@ public class EthereumBlockchainData {
      * @return estimatedWithdrawalTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_WITHDRAWAL_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_WITHDRAWAL_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getEstimatedWithdrawalTime() {
         return estimatedWithdrawalTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_ESTIMATED_WITHDRAWAL_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ESTIMATED_WITHDRAWAL_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEstimatedWithdrawalTime(
             @jakarta.annotation.Nullable OffsetDateTime estimatedWithdrawalTime) {
@@ -258,10 +257,7 @@ public class EthereumBlockchainData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -300,6 +296,7 @@ public class EthereumBlockchainData {
         if (getIsCompoundingValidator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisCompoundingValidator%s=%s",
                             prefix,
                             suffix,
@@ -311,6 +308,7 @@ public class EthereumBlockchainData {
         if (getEstimatedActivationTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sestimatedActivationTime%s=%s",
                             prefix,
                             suffix,
@@ -322,6 +320,7 @@ public class EthereumBlockchainData {
         if (getEstimatedSourceExitTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sestimatedSourceExitTime%s=%s",
                             prefix,
                             suffix,
@@ -333,6 +332,7 @@ public class EthereumBlockchainData {
         if (getEstimatedConsolidationTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sestimatedConsolidationTime%s=%s",
                             prefix,
                             suffix,
@@ -344,6 +344,7 @@ public class EthereumBlockchainData {
         if (getEstimatedWithdrawalTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sestimatedWithdrawalTime%s=%s",
                             prefix,
                             suffix,

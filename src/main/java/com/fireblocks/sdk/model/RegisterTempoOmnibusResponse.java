@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RegisterTempoOmnibusResponse {
     public static final String JSON_PROPERTY_TX_ID = "txId";
     @jakarta.annotation.Nullable private String txId;
@@ -79,8 +79,7 @@ public class RegisterTempoOmnibusResponse {
     public RegisterTempoOmnibusResponse() {}
 
     @JsonCreator
-    public RegisterTempoOmnibusResponse(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+    public RegisterTempoOmnibusResponse(@JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.status = status;
     }
 
@@ -96,13 +95,13 @@ public class RegisterTempoOmnibusResponse {
      * @return txId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxId(@jakarta.annotation.Nullable String txId) {
         this.txId = txId;
@@ -121,13 +120,13 @@ public class RegisterTempoOmnibusResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -168,10 +167,7 @@ public class RegisterTempoOmnibusResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -210,6 +206,7 @@ public class RegisterTempoOmnibusResponse {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -220,6 +217,7 @@ public class RegisterTempoOmnibusResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

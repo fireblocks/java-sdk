@@ -43,7 +43,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PersonalIdentification {
     public static final String JSON_PROPERTY_EXTERNAL_REFERENCE_ID = "externalReferenceId";
     @jakarta.annotation.Nonnull private String externalReferenceId;
@@ -94,18 +94,13 @@ public class PersonalIdentification {
 
     @JsonCreator
     public PersonalIdentification(
-            @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REFERENCE_ID, required = true)
-                    String externalReferenceId,
-            @JsonProperty(value = JSON_PROPERTY_ENTITY_TYPE, required = true)
-                    PersonalEntityTypeEnum entityType,
-            @JsonProperty(value = JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE, required = true)
+            @JsonProperty(JSON_PROPERTY_EXTERNAL_REFERENCE_ID) String externalReferenceId,
+            @JsonProperty(JSON_PROPERTY_ENTITY_TYPE) PersonalEntityTypeEnum entityType,
+            @JsonProperty(JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE)
                     ParticipantRelationshipType participantRelationshipType,
-            @JsonProperty(value = JSON_PROPERTY_FULL_NAME, required = true)
-                    PersonalIdentificationFullName fullName,
-            @JsonProperty(value = JSON_PROPERTY_DATE_OF_BIRTH, required = true)
-                    LocalDate dateOfBirth,
-            @JsonProperty(value = JSON_PROPERTY_POSTAL_ADDRESS, required = true)
-                    PostalAddress postalAddress) {
+            @JsonProperty(JSON_PROPERTY_FULL_NAME) PersonalIdentificationFullName fullName,
+            @JsonProperty(JSON_PROPERTY_DATE_OF_BIRTH) LocalDate dateOfBirth,
+            @JsonProperty(JSON_PROPERTY_POSTAL_ADDRESS) PostalAddress postalAddress) {
         this.externalReferenceId = externalReferenceId;
         this.entityType = entityType;
         this.participantRelationshipType = participantRelationshipType;
@@ -126,13 +121,13 @@ public class PersonalIdentification {
      * @return externalReferenceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REFERENCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExternalReferenceId() {
         return externalReferenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REFERENCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExternalReferenceId(@jakarta.annotation.Nonnull String externalReferenceId) {
         this.externalReferenceId = externalReferenceId;
@@ -150,13 +145,13 @@ public class PersonalIdentification {
      * @return entityType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENTITY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PersonalEntityTypeEnum getEntityType() {
         return entityType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTITY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEntityType(@jakarta.annotation.Nonnull PersonalEntityTypeEnum entityType) {
         this.entityType = entityType;
@@ -174,13 +169,13 @@ public class PersonalIdentification {
      * @return participantRelationshipType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ParticipantRelationshipType getParticipantRelationshipType() {
         return participantRelationshipType;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setParticipantRelationshipType(
             @jakarta.annotation.Nonnull ParticipantRelationshipType participantRelationshipType) {
@@ -199,13 +194,13 @@ public class PersonalIdentification {
      * @return fullName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FULL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FULL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PersonalIdentificationFullName getFullName() {
         return fullName;
     }
 
-    @JsonProperty(JSON_PROPERTY_FULL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FULL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFullName(@jakarta.annotation.Nonnull PersonalIdentificationFullName fullName) {
         this.fullName = fullName;
@@ -222,13 +217,13 @@ public class PersonalIdentification {
      * @return dateOfBirth
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_BIRTH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public LocalDate getDateOfBirth() {
         return dateOfBirth;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_OF_BIRTH)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_BIRTH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateOfBirth(@jakarta.annotation.Nonnull LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
@@ -246,13 +241,13 @@ public class PersonalIdentification {
      * @return postalAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POSTAL_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PostalAddress getPostalAddress() {
         return postalAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSTAL_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPostalAddress(@jakarta.annotation.Nonnull PostalAddress postalAddress) {
         this.postalAddress = postalAddress;
@@ -269,13 +264,13 @@ public class PersonalIdentification {
      * @return email
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEmail(@jakarta.annotation.Nullable String email) {
         this.email = email;
@@ -292,13 +287,13 @@ public class PersonalIdentification {
      * @return phone
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPhone() {
         return phone;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPhone(@jakarta.annotation.Nullable String phone) {
         this.phone = phone;
@@ -317,13 +312,13 @@ public class PersonalIdentification {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ID_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIdNumber() {
         return idNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ID_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIdNumber(@jakarta.annotation.Nullable String idNumber) {
         this.idNumber = idNumber;
@@ -343,13 +338,13 @@ public class PersonalIdentification {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ID_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PersonalIdentificationType getIdType() {
         return idType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ID_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIdType(@jakarta.annotation.Nullable PersonalIdentificationType idType) {
         this.idType = idType;
@@ -369,13 +364,13 @@ public class PersonalIdentification {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_ID_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_ID_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAdditionalIdNumber() {
         return additionalIdNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_ID_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_ID_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAdditionalIdNumber(@jakarta.annotation.Nullable String additionalIdNumber) {
         this.additionalIdNumber = additionalIdNumber;
@@ -395,13 +390,13 @@ public class PersonalIdentification {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_ID_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_ID_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PersonalIdentificationType getAdditionalIdType() {
         return additionalIdType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_ID_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_ID_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAdditionalIdType(
             @jakarta.annotation.Nullable PersonalIdentificationType additionalIdType) {
@@ -419,13 +414,13 @@ public class PersonalIdentification {
      * @return nationality
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIONALITY)
+    @JsonProperty(value = JSON_PROPERTY_NATIONALITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNationality() {
         return nationality;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIONALITY)
+    @JsonProperty(value = JSON_PROPERTY_NATIONALITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNationality(@jakarta.annotation.Nullable String nationality) {
         this.nationality = nationality;
@@ -453,13 +448,13 @@ public class PersonalIdentification {
      * @return identificationDocuments
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IDENTIFICATION_DOCUMENTS)
+    @JsonProperty(value = JSON_PROPERTY_IDENTIFICATION_DOCUMENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<PersonalIdentificationDocument> getIdentificationDocuments() {
         return identificationDocuments;
     }
 
-    @JsonProperty(JSON_PROPERTY_IDENTIFICATION_DOCUMENTS)
+    @JsonProperty(value = JSON_PROPERTY_IDENTIFICATION_DOCUMENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIdentificationDocuments(
             @jakarta.annotation.Nullable
@@ -552,10 +547,7 @@ public class PersonalIdentification {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -594,6 +586,7 @@ public class PersonalIdentification {
         if (getExternalReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalReferenceId%s=%s",
                             prefix,
                             suffix,
@@ -605,6 +598,7 @@ public class PersonalIdentification {
         if (getEntityType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sentityType%s=%s",
                             prefix,
                             suffix,
@@ -615,6 +609,7 @@ public class PersonalIdentification {
         if (getParticipantRelationshipType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sparticipantRelationshipType%s=%s",
                             prefix,
                             suffix,
@@ -631,6 +626,7 @@ public class PersonalIdentification {
         if (getDateOfBirth() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateOfBirth%s=%s",
                             prefix,
                             suffix,
@@ -646,6 +642,7 @@ public class PersonalIdentification {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -656,6 +653,7 @@ public class PersonalIdentification {
         if (getPhone() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sphone%s=%s",
                             prefix,
                             suffix,
@@ -666,6 +664,7 @@ public class PersonalIdentification {
         if (getIdNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sidNumber%s=%s",
                             prefix,
                             suffix,
@@ -676,6 +675,7 @@ public class PersonalIdentification {
         if (getIdType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sidType%s=%s",
                             prefix,
                             suffix,
@@ -686,6 +686,7 @@ public class PersonalIdentification {
         if (getAdditionalIdNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadditionalIdNumber%s=%s",
                             prefix,
                             suffix,
@@ -696,6 +697,7 @@ public class PersonalIdentification {
         if (getAdditionalIdType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadditionalIdType%s=%s",
                             prefix,
                             suffix,
@@ -706,6 +708,7 @@ public class PersonalIdentification {
         if (getNationality() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snationality%s=%s",
                             prefix,
                             suffix,
@@ -721,12 +724,14 @@ public class PersonalIdentification {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sidentificationDocuments%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

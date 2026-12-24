@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TransactionReceiptResponse */
 @JsonPropertyOrder({
@@ -42,7 +45,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionReceiptResponse {
     public static final String JSON_PROPERTY_BLOCK_HASH = "blockHash";
     @jakarta.annotation.Nonnull private String blockHash;
@@ -51,7 +54,7 @@ public class TransactionReceiptResponse {
     @jakarta.annotation.Nonnull private Integer blockNumber;
 
     public static final String JSON_PROPERTY_CONTRACT_ADDRESS = "contractAddress";
-    @jakarta.annotation.Nullable private String contractAddress;
+    private JsonNullable<String> contractAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_CUMULATIVE_GAS_USED = "cumulativeGasUsed";
     @jakarta.annotation.Nonnull private Long cumulativeGasUsed;
@@ -75,7 +78,7 @@ public class TransactionReceiptResponse {
     @jakarta.annotation.Nonnull private Integer status;
 
     public static final String JSON_PROPERTY_TO = "to";
-    @jakarta.annotation.Nullable private String to;
+    private JsonNullable<String> to = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_TRANSACTION_HASH = "transactionHash";
     @jakarta.annotation.Nonnull private String transactionHash;
@@ -90,22 +93,18 @@ public class TransactionReceiptResponse {
 
     @JsonCreator
     public TransactionReceiptResponse(
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true) String blockHash,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true) Integer blockNumber,
-            @JsonProperty(value = JSON_PROPERTY_CUMULATIVE_GAS_USED, required = true)
-                    Long cumulativeGasUsed,
-            @JsonProperty(value = JSON_PROPERTY_EFFECTIVE_GAS_PRICE, required = true)
-                    Long effectiveGasPrice,
-            @JsonProperty(value = JSON_PROPERTY_FROM, required = true) String from,
-            @JsonProperty(value = JSON_PROPERTY_GAS_USED, required = true) Long gasUsed,
-            @JsonProperty(value = JSON_PROPERTY_LOGS, required = true) List<TxLog> logs,
-            @JsonProperty(value = JSON_PROPERTY_LOGS_BLOOM, required = true) String logsBloom,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) Integer status,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
-                    String transactionHash,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
-                    Integer transactionIndex,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type) {
+            @JsonProperty(JSON_PROPERTY_BLOCK_HASH) String blockHash,
+            @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER) Integer blockNumber,
+            @JsonProperty(JSON_PROPERTY_CUMULATIVE_GAS_USED) Long cumulativeGasUsed,
+            @JsonProperty(JSON_PROPERTY_EFFECTIVE_GAS_PRICE) Long effectiveGasPrice,
+            @JsonProperty(JSON_PROPERTY_FROM) String from,
+            @JsonProperty(JSON_PROPERTY_GAS_USED) Long gasUsed,
+            @JsonProperty(JSON_PROPERTY_LOGS) List<TxLog> logs,
+            @JsonProperty(JSON_PROPERTY_LOGS_BLOOM) String logsBloom,
+            @JsonProperty(JSON_PROPERTY_STATUS) Integer status,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH) String transactionHash,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX) Integer transactionIndex,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type) {
         this.blockHash = blockHash;
         this.blockNumber = blockNumber;
         this.cumulativeGasUsed = cumulativeGasUsed;
@@ -131,13 +130,13 @@ public class TransactionReceiptResponse {
      * @return blockHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockHash(@jakarta.annotation.Nonnull String blockHash) {
         this.blockHash = blockHash;
@@ -154,13 +153,13 @@ public class TransactionReceiptResponse {
      * @return blockNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getBlockNumber() {
         return blockNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockNumber(@jakarta.annotation.Nonnull Integer blockNumber) {
         this.blockNumber = blockNumber;
@@ -168,7 +167,7 @@ public class TransactionReceiptResponse {
 
     public TransactionReceiptResponse contractAddress(
             @jakarta.annotation.Nullable String contractAddress) {
-        this.contractAddress = contractAddress;
+        this.contractAddress = JsonNullable.<String>of(contractAddress);
         return this;
     }
 
@@ -178,16 +177,24 @@ public class TransactionReceiptResponse {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getContractAddress() {
+        return contractAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getContractAddress_JsonNullable() {
         return contractAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
+    public void setContractAddress_JsonNullable(JsonNullable<String> contractAddress) {
         this.contractAddress = contractAddress;
+    }
+
+    public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
+        this.contractAddress = JsonNullable.<String>of(contractAddress);
     }
 
     public TransactionReceiptResponse cumulativeGasUsed(
@@ -202,13 +209,13 @@ public class TransactionReceiptResponse {
      * @return cumulativeGasUsed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CUMULATIVE_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_CUMULATIVE_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCumulativeGasUsed() {
         return cumulativeGasUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUMULATIVE_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_CUMULATIVE_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCumulativeGasUsed(@jakarta.annotation.Nonnull Long cumulativeGasUsed) {
         this.cumulativeGasUsed = cumulativeGasUsed;
@@ -226,13 +233,13 @@ public class TransactionReceiptResponse {
      * @return effectiveGasPrice
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EFFECTIVE_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_EFFECTIVE_GAS_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getEffectiveGasPrice() {
         return effectiveGasPrice;
     }
 
-    @JsonProperty(JSON_PROPERTY_EFFECTIVE_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_EFFECTIVE_GAS_PRICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEffectiveGasPrice(@jakarta.annotation.Nonnull Long effectiveGasPrice) {
         this.effectiveGasPrice = effectiveGasPrice;
@@ -249,13 +256,13 @@ public class TransactionReceiptResponse {
      * @return from
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FROM)
+    @JsonProperty(value = JSON_PROPERTY_FROM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFrom() {
         return from;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROM)
+    @JsonProperty(value = JSON_PROPERTY_FROM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFrom(@jakarta.annotation.Nonnull String from) {
         this.from = from;
@@ -272,13 +279,13 @@ public class TransactionReceiptResponse {
      * @return gasUsed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getGasUsed() {
         return gasUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_USED)
+    @JsonProperty(value = JSON_PROPERTY_GAS_USED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setGasUsed(@jakarta.annotation.Nonnull Long gasUsed) {
         this.gasUsed = gasUsed;
@@ -303,13 +310,13 @@ public class TransactionReceiptResponse {
      * @return logs
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOGS)
+    @JsonProperty(value = JSON_PROPERTY_LOGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TxLog> getLogs() {
         return logs;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGS)
+    @JsonProperty(value = JSON_PROPERTY_LOGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLogs(@jakarta.annotation.Nonnull List<TxLog> logs) {
         this.logs = logs;
@@ -326,13 +333,13 @@ public class TransactionReceiptResponse {
      * @return logsBloom
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOGS_BLOOM)
+    @JsonProperty(value = JSON_PROPERTY_LOGS_BLOOM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLogsBloom() {
         return logsBloom;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGS_BLOOM)
+    @JsonProperty(value = JSON_PROPERTY_LOGS_BLOOM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLogsBloom(@jakarta.annotation.Nonnull String logsBloom) {
         this.logsBloom = logsBloom;
@@ -349,20 +356,20 @@ public class TransactionReceiptResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull Integer status) {
         this.status = status;
     }
 
     public TransactionReceiptResponse to(@jakarta.annotation.Nullable String to) {
-        this.to = to;
+        this.to = JsonNullable.<String>of(to);
         return this;
     }
 
@@ -372,16 +379,24 @@ public class TransactionReceiptResponse {
      * @return to
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TO)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTo() {
+        return to.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TO, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTo_JsonNullable() {
         return to;
     }
 
     @JsonProperty(JSON_PROPERTY_TO)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTo(@jakarta.annotation.Nullable String to) {
+    public void setTo_JsonNullable(JsonNullable<String> to) {
         this.to = to;
+    }
+
+    public void setTo(@jakarta.annotation.Nullable String to) {
+        this.to = JsonNullable.<String>of(to);
     }
 
     public TransactionReceiptResponse transactionHash(
@@ -396,13 +411,13 @@ public class TransactionReceiptResponse {
      * @return transactionHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionHash() {
         return transactionHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionHash(@jakarta.annotation.Nonnull String transactionHash) {
         this.transactionHash = transactionHash;
@@ -420,13 +435,13 @@ public class TransactionReceiptResponse {
      * @return transactionIndex
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getTransactionIndex() {
         return transactionIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionIndex(@jakarta.annotation.Nonnull Integer transactionIndex) {
         this.transactionIndex = transactionIndex;
@@ -443,13 +458,13 @@ public class TransactionReceiptResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -467,7 +482,7 @@ public class TransactionReceiptResponse {
         TransactionReceiptResponse transactionReceiptResponse = (TransactionReceiptResponse) o;
         return Objects.equals(this.blockHash, transactionReceiptResponse.blockHash)
                 && Objects.equals(this.blockNumber, transactionReceiptResponse.blockNumber)
-                && Objects.equals(this.contractAddress, transactionReceiptResponse.contractAddress)
+                && equalsNullable(this.contractAddress, transactionReceiptResponse.contractAddress)
                 && Objects.equals(
                         this.cumulativeGasUsed, transactionReceiptResponse.cumulativeGasUsed)
                 && Objects.equals(
@@ -477,11 +492,20 @@ public class TransactionReceiptResponse {
                 && Objects.equals(this.logs, transactionReceiptResponse.logs)
                 && Objects.equals(this.logsBloom, transactionReceiptResponse.logsBloom)
                 && Objects.equals(this.status, transactionReceiptResponse.status)
-                && Objects.equals(this.to, transactionReceiptResponse.to)
+                && equalsNullable(this.to, transactionReceiptResponse.to)
                 && Objects.equals(this.transactionHash, transactionReceiptResponse.transactionHash)
                 && Objects.equals(
                         this.transactionIndex, transactionReceiptResponse.transactionIndex)
                 && Objects.equals(this.type, transactionReceiptResponse.type);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -489,7 +513,7 @@ public class TransactionReceiptResponse {
         return Objects.hash(
                 blockHash,
                 blockNumber,
-                contractAddress,
+                hashCodeNullable(contractAddress),
                 cumulativeGasUsed,
                 effectiveGasPrice,
                 from,
@@ -497,10 +521,17 @@ public class TransactionReceiptResponse {
                 logs,
                 logsBloom,
                 status,
-                to,
+                hashCodeNullable(to),
                 transactionHash,
                 transactionIndex,
                 type);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -534,10 +565,7 @@ public class TransactionReceiptResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -576,6 +604,7 @@ public class TransactionReceiptResponse {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,
@@ -586,6 +615,7 @@ public class TransactionReceiptResponse {
         if (getBlockNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockNumber%s=%s",
                             prefix,
                             suffix,
@@ -596,6 +626,7 @@ public class TransactionReceiptResponse {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -606,6 +637,7 @@ public class TransactionReceiptResponse {
         if (getCumulativeGasUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scumulativeGasUsed%s=%s",
                             prefix,
                             suffix,
@@ -616,6 +648,7 @@ public class TransactionReceiptResponse {
         if (getEffectiveGasPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seffectiveGasPrice%s=%s",
                             prefix,
                             suffix,
@@ -626,6 +659,7 @@ public class TransactionReceiptResponse {
         if (getFrom() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfrom%s=%s",
                             prefix,
                             suffix,
@@ -636,6 +670,7 @@ public class TransactionReceiptResponse {
         if (getGasUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasUsed%s=%s",
                             prefix,
                             suffix,
@@ -651,12 +686,14 @@ public class TransactionReceiptResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%slogs%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -669,6 +706,7 @@ public class TransactionReceiptResponse {
         if (getLogsBloom() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogsBloom%s=%s",
                             prefix,
                             suffix,
@@ -679,6 +717,7 @@ public class TransactionReceiptResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -689,14 +728,18 @@ public class TransactionReceiptResponse {
         if (getTo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sto%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getTo()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getTo()))));
         }
 
         // add `transactionHash` to the URL query string
         if (getTransactionHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionHash%s=%s",
                             prefix,
                             suffix,
@@ -707,6 +750,7 @@ public class TransactionReceiptResponse {
         if (getTransactionIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionIndex%s=%s",
                             prefix,
                             suffix,
@@ -717,6 +761,7 @@ public class TransactionReceiptResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

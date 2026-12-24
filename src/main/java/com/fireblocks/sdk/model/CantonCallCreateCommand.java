@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonCallCreateCommand {
     public static final String JSON_PROPERTY_TEMPLATE_ID = "templateId";
     @jakarta.annotation.Nonnull private String templateId;
@@ -40,9 +40,8 @@ public class CantonCallCreateCommand {
 
     @JsonCreator
     public CantonCallCreateCommand(
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true) String templateId,
-            @JsonProperty(value = JSON_PROPERTY_CREATE_ARGUMENTS, required = true)
-                    Object createArguments) {
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_ID) String templateId,
+            @JsonProperty(JSON_PROPERTY_CREATE_ARGUMENTS) Object createArguments) {
         this.templateId = templateId;
         this.createArguments = createArguments;
     }
@@ -59,13 +58,13 @@ public class CantonCallCreateCommand {
      * @return templateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateId(@jakarta.annotation.Nonnull String templateId) {
         this.templateId = templateId;
@@ -83,13 +82,13 @@ public class CantonCallCreateCommand {
      * @return createArguments
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATE_ARGUMENTS)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_ARGUMENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Object getCreateArguments() {
         return createArguments;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_ARGUMENTS)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_ARGUMENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreateArguments(@jakarta.annotation.Nullable Object createArguments) {
         this.createArguments = createArguments;
@@ -129,10 +128,7 @@ public class CantonCallCreateCommand {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +167,7 @@ public class CantonCallCreateCommand {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +178,7 @@ public class CantonCallCreateCommand {
         if (getCreateArguments() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screateArguments%s=%s",
                             prefix,
                             suffix,

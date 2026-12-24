@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkAmount.JSON_PROPERTY_RANGE, TRLinkAmount.JSON_PROPERTY_CURRENCY})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkAmount {
     public static final String JSON_PROPERTY_RANGE = "range";
     @jakarta.annotation.Nullable private AmountRangeMinMax range;
@@ -83,13 +83,13 @@ public class TRLinkAmount {
      * @return range
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmountRangeMinMax getRange() {
         return range;
     }
 
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRange(@jakarta.annotation.Nullable AmountRangeMinMax range) {
         this.range = range;
@@ -106,13 +106,13 @@ public class TRLinkAmount {
      * @return currency
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CurrencyEnum getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCurrency(@jakarta.annotation.Nullable CurrencyEnum currency) {
         this.currency = currency;
@@ -152,10 +152,7 @@ public class TRLinkAmount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class TRLinkAmount {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,

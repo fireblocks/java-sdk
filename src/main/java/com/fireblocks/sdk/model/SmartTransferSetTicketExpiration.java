@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SmartTransferSetTicketExpiration.JSON_PROPERTY_EXPIRES_IN})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferSetTicketExpiration {
     public static final String JSON_PROPERTY_EXPIRES_IN = "expiresIn";
     @jakarta.annotation.Nonnull private BigDecimal expiresIn;
@@ -35,7 +35,7 @@ public class SmartTransferSetTicketExpiration {
 
     @JsonCreator
     public SmartTransferSetTicketExpiration(
-            @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = true) BigDecimal expiresIn) {
+            @JsonProperty(JSON_PROPERTY_EXPIRES_IN) BigDecimal expiresIn) {
         this.expiresIn = expiresIn;
     }
 
@@ -53,13 +53,13 @@ public class SmartTransferSetTicketExpiration {
      * @return expiresIn
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getExpiresIn() {
         return expiresIn;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExpiresIn(@jakarta.annotation.Nonnull BigDecimal expiresIn) {
         this.expiresIn = expiresIn;
@@ -98,10 +98,7 @@ public class SmartTransferSetTicketExpiration {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -140,6 +137,7 @@ public class SmartTransferSetTicketExpiration {
         if (getExpiresIn() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresIn%s=%s",
                             prefix,
                             suffix,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenOwnershipSpamUpdatePayload {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
     @jakarta.annotation.Nonnull private String assetId;
@@ -40,8 +40,8 @@ public class TokenOwnershipSpamUpdatePayload {
 
     @JsonCreator
     public TokenOwnershipSpamUpdatePayload(
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_SPAM, required = true) Boolean spam) {
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_SPAM) Boolean spam) {
         this.assetId = assetId;
         this.spam = spam;
     }
@@ -57,13 +57,13 @@ public class TokenOwnershipSpamUpdatePayload {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -80,13 +80,13 @@ public class TokenOwnershipSpamUpdatePayload {
      * @return spam
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SPAM)
+    @JsonProperty(value = JSON_PROPERTY_SPAM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSpam() {
         return spam;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPAM)
+    @JsonProperty(value = JSON_PROPERTY_SPAM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSpam(@jakarta.annotation.Nonnull Boolean spam) {
         this.spam = spam;
@@ -127,10 +127,7 @@ public class TokenOwnershipSpamUpdatePayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +166,7 @@ public class TokenOwnershipSpamUpdatePayload {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -179,6 +177,7 @@ public class TokenOwnershipSpamUpdatePayload {
         if (getSpam() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sspam%s=%s",
                             prefix,
                             suffix,

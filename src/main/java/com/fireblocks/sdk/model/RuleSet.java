@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RuleSet.JSON_PROPERTY_RULES})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RuleSet {
     public static final String JSON_PROPERTY_RULES = "rules";
     @jakarta.annotation.Nullable private List<Rule> rules;
@@ -53,13 +53,13 @@ public class RuleSet {
      * @return rules
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RULES)
+    @JsonProperty(value = JSON_PROPERTY_RULES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Rule> getRules() {
         return rules;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULES)
+    @JsonProperty(value = JSON_PROPERTY_RULES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRules(@jakarta.annotation.Nullable List<Rule> rules) {
         this.rules = rules;
@@ -97,10 +97,7 @@ public class RuleSet {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -144,12 +141,14 @@ public class RuleSet {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srules%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

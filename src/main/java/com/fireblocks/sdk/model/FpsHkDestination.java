@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({FpsHkDestination.JSON_PROPERTY_TYPE, FpsHkDestination.JSON_PROPERTY_ADDRESS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FpsHkDestination {
     /** The transfer rail type for the destination */
     public enum TypeEnum {
@@ -69,8 +69,8 @@ public class FpsHkDestination {
 
     @JsonCreator
     public FpsHkDestination(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) FpsHkAddress address) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) FpsHkAddress address) {
         this.type = type;
         this.address = address;
     }
@@ -86,13 +86,13 @@ public class FpsHkDestination {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -109,13 +109,13 @@ public class FpsHkDestination {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FpsHkAddress getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull FpsHkAddress address) {
         this.address = address;
@@ -155,10 +155,7 @@ public class FpsHkDestination {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -197,6 +194,7 @@ public class FpsHkDestination {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

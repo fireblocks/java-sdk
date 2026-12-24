@@ -14,18 +14,21 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** AllowlistEntry */
 @JsonPropertyOrder({
@@ -42,7 +45,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AllowlistEntry {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -57,10 +60,10 @@ public class AllowlistEntry {
     @jakarta.annotation.Nonnull private List<String> networks;
 
     public static final String JSON_PROPERTY_LABEL = "label";
-    @jakarta.annotation.Nullable private String label;
+    private JsonNullable<String> label = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ADDRESS_IDENTIFIER = "addressIdentifier";
-    @jakarta.annotation.Nullable private String addressIdentifier;
+    private JsonNullable<String> addressIdentifier = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private AllowlistEntryStatus status;
@@ -69,22 +72,22 @@ public class AllowlistEntry {
     @jakarta.annotation.Nonnull private OffsetDateTime addedAt;
 
     public static final String JSON_PROPERTY_PROVIDER_REFERENCE_ID = "providerReferenceId";
-    @jakarta.annotation.Nullable private String providerReferenceId;
+    private JsonNullable<String> providerReferenceId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_PROVIDER_METADATA = "providerMetadata";
-    @jakarta.annotation.Nullable private Map<String, Object> providerMetadata;
+    private JsonNullable<Map<String, Object>> providerMetadata =
+            JsonNullable.<Map<String, Object>>undefined();
 
     public AllowlistEntry() {}
 
     @JsonCreator
     public AllowlistEntry(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true) List<String> assets,
-            @JsonProperty(value = JSON_PROPERTY_NETWORKS, required = true) List<String> networks,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    AllowlistEntryStatus status,
-            @JsonProperty(value = JSON_PROPERTY_ADDED_AT, required = true) OffsetDateTime addedAt) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_ASSETS) List<String> assets,
+            @JsonProperty(JSON_PROPERTY_NETWORKS) List<String> networks,
+            @JsonProperty(JSON_PROPERTY_STATUS) AllowlistEntryStatus status,
+            @JsonProperty(JSON_PROPERTY_ADDED_AT) OffsetDateTime addedAt) {
         this.id = id;
         this.address = address;
         this.assets = assets;
@@ -104,13 +107,13 @@ public class AllowlistEntry {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -127,13 +130,13 @@ public class AllowlistEntry {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -163,13 +166,13 @@ public class AllowlistEntry {
      * @return assets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssets(@jakarta.annotation.Nonnull List<String> assets) {
         this.assets = assets;
@@ -200,20 +203,20 @@ public class AllowlistEntry {
      * @return networks
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NETWORKS)
+    @JsonProperty(value = JSON_PROPERTY_NETWORKS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getNetworks() {
         return networks;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORKS)
+    @JsonProperty(value = JSON_PROPERTY_NETWORKS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNetworks(@jakarta.annotation.Nonnull List<String> networks) {
         this.networks = networks;
     }
 
     public AllowlistEntry label(@jakarta.annotation.Nullable String label) {
-        this.label = label;
+        this.label = JsonNullable.<String>of(label);
         return this;
     }
 
@@ -223,20 +226,28 @@ public class AllowlistEntry {
      * @return label
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LABEL)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getLabel() {
+        return label.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getLabel_JsonNullable() {
         return label;
     }
 
     @JsonProperty(JSON_PROPERTY_LABEL)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setLabel(@jakarta.annotation.Nullable String label) {
+    public void setLabel_JsonNullable(JsonNullable<String> label) {
         this.label = label;
     }
 
+    public void setLabel(@jakarta.annotation.Nullable String label) {
+        this.label = JsonNullable.<String>of(label);
+    }
+
     public AllowlistEntry addressIdentifier(@jakarta.annotation.Nullable String addressIdentifier) {
-        this.addressIdentifier = addressIdentifier;
+        this.addressIdentifier = JsonNullable.<String>of(addressIdentifier);
         return this;
     }
 
@@ -246,16 +257,24 @@ public class AllowlistEntry {
      * @return addressIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_IDENTIFIER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAddressIdentifier() {
+        return addressIdentifier.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_IDENTIFIER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAddressIdentifier_JsonNullable() {
         return addressIdentifier;
     }
 
     @JsonProperty(JSON_PROPERTY_ADDRESS_IDENTIFIER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAddressIdentifier(@jakarta.annotation.Nullable String addressIdentifier) {
+    public void setAddressIdentifier_JsonNullable(JsonNullable<String> addressIdentifier) {
         this.addressIdentifier = addressIdentifier;
+    }
+
+    public void setAddressIdentifier(@jakarta.annotation.Nullable String addressIdentifier) {
+        this.addressIdentifier = JsonNullable.<String>of(addressIdentifier);
     }
 
     public AllowlistEntry status(@jakarta.annotation.Nonnull AllowlistEntryStatus status) {
@@ -269,13 +288,13 @@ public class AllowlistEntry {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AllowlistEntryStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull AllowlistEntryStatus status) {
         this.status = status;
@@ -292,13 +311,13 @@ public class AllowlistEntry {
      * @return addedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDED_AT)
+    @JsonProperty(value = JSON_PROPERTY_ADDED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getAddedAt() {
         return addedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDED_AT)
+    @JsonProperty(value = JSON_PROPERTY_ADDED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddedAt(@jakarta.annotation.Nonnull OffsetDateTime addedAt) {
         this.addedAt = addedAt;
@@ -306,7 +325,7 @@ public class AllowlistEntry {
 
     public AllowlistEntry providerReferenceId(
             @jakarta.annotation.Nullable String providerReferenceId) {
-        this.providerReferenceId = providerReferenceId;
+        this.providerReferenceId = JsonNullable.<String>of(providerReferenceId);
         return this;
     }
 
@@ -316,29 +335,43 @@ public class AllowlistEntry {
      * @return providerReferenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_REFERENCE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getProviderReferenceId() {
+        return providerReferenceId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_REFERENCE_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getProviderReferenceId_JsonNullable() {
         return providerReferenceId;
     }
 
     @JsonProperty(JSON_PROPERTY_PROVIDER_REFERENCE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setProviderReferenceId(@jakarta.annotation.Nullable String providerReferenceId) {
+    public void setProviderReferenceId_JsonNullable(JsonNullable<String> providerReferenceId) {
         this.providerReferenceId = providerReferenceId;
+    }
+
+    public void setProviderReferenceId(@jakarta.annotation.Nullable String providerReferenceId) {
+        this.providerReferenceId = JsonNullable.<String>of(providerReferenceId);
     }
 
     public AllowlistEntry providerMetadata(
             @jakarta.annotation.Nullable Map<String, Object> providerMetadata) {
-        this.providerMetadata = providerMetadata;
+        this.providerMetadata = JsonNullable.<Map<String, Object>>of(providerMetadata);
         return this;
     }
 
     public AllowlistEntry putProviderMetadataItem(String key, Object providerMetadataItem) {
-        if (this.providerMetadata == null) {
-            this.providerMetadata = new HashMap<>();
+        if (this.providerMetadata == null
+                || !this.providerMetadata.isPresent()
+                || this.providerMetadata.get() == null) {
+            this.providerMetadata = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.providerMetadata.put(key, providerMetadataItem);
+        try {
+            this.providerMetadata.get().put(key, providerMetadataItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -352,17 +385,26 @@ public class AllowlistEntry {
      * @return providerMetadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_METADATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getProviderMetadata() {
+        return providerMetadata.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_METADATA, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getProviderMetadata_JsonNullable() {
         return providerMetadata;
     }
 
     @JsonProperty(JSON_PROPERTY_PROVIDER_METADATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public void setProviderMetadata_JsonNullable(
+            JsonNullable<Map<String, Object>> providerMetadata) {
+        this.providerMetadata = providerMetadata;
+    }
+
     public void setProviderMetadata(
             @jakarta.annotation.Nullable Map<String, Object> providerMetadata) {
-        this.providerMetadata = providerMetadata;
+        this.providerMetadata = JsonNullable.<Map<String, Object>>of(providerMetadata);
     }
 
     /** Return true if this AllowlistEntry object is equal to o. */
@@ -379,12 +421,21 @@ public class AllowlistEntry {
                 && Objects.equals(this.address, allowlistEntry.address)
                 && Objects.equals(this.assets, allowlistEntry.assets)
                 && Objects.equals(this.networks, allowlistEntry.networks)
-                && Objects.equals(this.label, allowlistEntry.label)
-                && Objects.equals(this.addressIdentifier, allowlistEntry.addressIdentifier)
+                && equalsNullable(this.label, allowlistEntry.label)
+                && equalsNullable(this.addressIdentifier, allowlistEntry.addressIdentifier)
                 && Objects.equals(this.status, allowlistEntry.status)
                 && Objects.equals(this.addedAt, allowlistEntry.addedAt)
-                && Objects.equals(this.providerReferenceId, allowlistEntry.providerReferenceId)
-                && Objects.equals(this.providerMetadata, allowlistEntry.providerMetadata);
+                && equalsNullable(this.providerReferenceId, allowlistEntry.providerReferenceId)
+                && equalsNullable(this.providerMetadata, allowlistEntry.providerMetadata);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -394,12 +445,19 @@ public class AllowlistEntry {
                 address,
                 assets,
                 networks,
-                label,
-                addressIdentifier,
+                hashCodeNullable(label),
+                hashCodeNullable(addressIdentifier),
                 status,
                 addedAt,
-                providerReferenceId,
-                providerMetadata);
+                hashCodeNullable(providerReferenceId),
+                hashCodeNullable(providerMetadata));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -429,10 +487,7 @@ public class AllowlistEntry {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -471,14 +526,18 @@ public class AllowlistEntry {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `address` to the URL query string
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -490,13 +549,18 @@ public class AllowlistEntry {
             for (int i = 0; i < getAssets().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sassets%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getAssets().get(i)))));
             }
         }
@@ -506,13 +570,18 @@ public class AllowlistEntry {
             for (int i = 0; i < getNetworks().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%snetworks%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getNetworks().get(i)))));
             }
@@ -522,6 +591,7 @@ public class AllowlistEntry {
         if (getLabel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slabel%s=%s",
                             prefix,
                             suffix,
@@ -532,6 +602,7 @@ public class AllowlistEntry {
         if (getAddressIdentifier() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressIdentifier%s=%s",
                             prefix,
                             suffix,
@@ -542,6 +613,7 @@ public class AllowlistEntry {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -552,6 +624,7 @@ public class AllowlistEntry {
         if (getAddedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddedAt%s=%s",
                             prefix,
                             suffix,
@@ -562,6 +635,7 @@ public class AllowlistEntry {
         if (getProviderReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderReferenceId%s=%s",
                             prefix,
                             suffix,
@@ -574,13 +648,18 @@ public class AllowlistEntry {
             for (String _key : getProviderMetadata().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sproviderMetadata%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getProviderMetadata().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getProviderMetadata().get(_key)))));

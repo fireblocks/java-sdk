@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SolanaSimpleCreateParams {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -44,9 +44,9 @@ public class SolanaSimpleCreateParams {
 
     @JsonCreator
     public SolanaSimpleCreateParams(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true) String symbol,
-            @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true) Integer decimals) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_SYMBOL) String symbol,
+            @JsonProperty(JSON_PROPERTY_DECIMALS) Integer decimals) {
         this.name = name;
         this.symbol = symbol;
         this.decimals = decimals;
@@ -63,13 +63,13 @@ public class SolanaSimpleCreateParams {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -86,13 +86,13 @@ public class SolanaSimpleCreateParams {
      * @return symbol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSymbol(@jakarta.annotation.Nonnull String symbol) {
         this.symbol = symbol;
@@ -109,13 +109,13 @@ public class SolanaSimpleCreateParams {
      * @return decimals
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDecimals(@jakarta.annotation.Nonnull Integer decimals) {
         this.decimals = decimals;
@@ -157,10 +157,7 @@ public class SolanaSimpleCreateParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class SolanaSimpleCreateParams {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +207,7 @@ public class SolanaSimpleCreateParams {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -219,6 +218,7 @@ public class SolanaSimpleCreateParams {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,

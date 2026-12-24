@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreatePayoutRequest;
 import com.fireblocks.sdk.model.DispatchPayoutResponse;
 import com.fireblocks.sdk.model.PayoutResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for PaymentsPayoutApi */
-@Ignore
+@Disabled
 public class PaymentsPayoutApiTest {
 
     private final PaymentsPayoutApi api = new PaymentsPayoutApi();
@@ -42,13 +43,17 @@ public class PaymentsPayoutApiTest {
      * about Fireblocks Payments - Payouts in the following
      * [guide](https://developers.fireblocks.com/docs/create-payouts). Endpoint Permission: Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createPayoutTest() {
+    public void createPayoutTest() throws ApiException {
         CreatePayoutRequest createPayoutRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<PayoutResponse>> response =
                 api.createPayout(createPayoutRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -62,13 +67,17 @@ public class PaymentsPayoutApiTest {
      * locking** If you are executing a payout instruction set from a payment account with an
      * already active payout the active payout will complete before the new payout instruction set
      * can be executed. You cannot execute the same payout instruction set more than once.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void executePayoutActionTest() {
+    public void executePayoutActionTest() throws ApiException {
         String payoutId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<DispatchPayoutResponse>> response =
                 api.executePayoutAction(payoutId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -79,10 +88,14 @@ public class PaymentsPayoutApiTest {
      * enabled on their accounts. If you want to learn more about Fireblocks Payments Engine, please
      * contact your Fireblocks Customer Success Manager or email CSM@fireblocks.com. Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPayoutTest() {
+    public void getPayoutTest() throws ApiException {
         String payoutId = null;
         CompletableFuture<ApiResponse<PayoutResponse>> response = api.getPayout(payoutId);
+
+        // TODO: test validations
     }
 }

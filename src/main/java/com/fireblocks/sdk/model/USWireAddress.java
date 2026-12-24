@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class USWireAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -52,12 +52,9 @@ public class USWireAddress {
 
     @JsonCreator
     public USWireAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_NUMBER, required = true)
-                    String bankAccountNumber,
-            @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
-                    String routingNumber) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_NUMBER) String bankAccountNumber,
+            @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER) String routingNumber) {
         this.accountHolder = accountHolder;
         this.bankAccountNumber = bankAccountNumber;
         this.routingNumber = routingNumber;
@@ -75,13 +72,13 @@ public class USWireAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -98,13 +95,13 @@ public class USWireAddress {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -121,13 +118,13 @@ public class USWireAddress {
      * @return bankAccountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAccountNumber() {
         return bankAccountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAccountNumber(@jakarta.annotation.Nonnull String bankAccountNumber) {
         this.bankAccountNumber = bankAccountNumber;
@@ -144,13 +141,13 @@ public class USWireAddress {
      * @return routingNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRoutingNumber() {
         return routingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoutingNumber(@jakarta.annotation.Nonnull String routingNumber) {
         this.routingNumber = routingNumber;
@@ -167,13 +164,13 @@ public class USWireAddress {
      * @return bankAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BankAddress getBankAddress() {
         return bankAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankAddress(@jakarta.annotation.Nullable BankAddress bankAddress) {
         this.bankAddress = bankAddress;
@@ -221,10 +218,7 @@ public class USWireAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -268,6 +262,7 @@ public class USWireAddress {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +273,7 @@ public class USWireAddress {
         if (getBankAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +284,7 @@ public class USWireAddress {
         if (getRoutingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sroutingNumber%s=%s",
                             prefix,
                             suffix,

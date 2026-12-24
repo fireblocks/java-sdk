@@ -11,7 +11,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getAmlScreeningConfiguration
 
-> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> getAmlScreeningConfiguration getAmlScreeningConfiguration()
+> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> getAmlScreeningConfiguration()
 
 Get AML Screening Policy Configuration
 
@@ -83,7 +83,7 @@ No authorization required
 
 ## getScreeningConfiguration
 
-> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> getScreeningConfiguration getScreeningConfiguration()
+> CompletableFuture<ApiResponse<ScreeningConfigurationsRequest>> getScreeningConfiguration()
 
 Get Travel Rule Screening Policy Configuration
 

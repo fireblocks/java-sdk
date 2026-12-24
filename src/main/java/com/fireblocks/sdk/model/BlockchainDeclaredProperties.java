@@ -53,7 +53,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainDeclaredProperties {
     public static final String JSON_PROPERTY_CHAIN_NAME = "chainName";
     @jakarta.annotation.Nonnull private String chainName;
@@ -193,12 +193,11 @@ public class BlockchainDeclaredProperties {
 
     @JsonCreator
     public BlockchainDeclaredProperties(
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_NAME, required = true) String chainName,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true) BigDecimal chainId,
-            @JsonProperty(value = JSON_PROPERTY_SYMBOL_NAME, required = true) String symbolName,
-            @JsonProperty(value = JSON_PROPERTY_RPC_URLS, required = true) List<String> rpcUrls,
-            @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_TYPE, required = true)
-                    EnvironmentTypeEnum environmentType) {
+            @JsonProperty(JSON_PROPERTY_CHAIN_NAME) String chainName,
+            @JsonProperty(JSON_PROPERTY_CHAIN_ID) BigDecimal chainId,
+            @JsonProperty(JSON_PROPERTY_SYMBOL_NAME) String symbolName,
+            @JsonProperty(JSON_PROPERTY_RPC_URLS) List<String> rpcUrls,
+            @JsonProperty(JSON_PROPERTY_ENVIRONMENT_TYPE) EnvironmentTypeEnum environmentType) {
         this.chainName = chainName;
         this.chainId = chainId;
         this.symbolName = symbolName;
@@ -217,13 +216,13 @@ public class BlockchainDeclaredProperties {
      * @return chainName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainName() {
         return chainName;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainName(@jakarta.annotation.Nonnull String chainName) {
         this.chainName = chainName;
@@ -240,13 +239,13 @@ public class BlockchainDeclaredProperties {
      * @return chainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getChainId() {
         return chainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainId(@jakarta.annotation.Nonnull BigDecimal chainId) {
         this.chainId = chainId;
@@ -263,13 +262,13 @@ public class BlockchainDeclaredProperties {
      * @return symbolName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SYMBOL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSymbolName() {
         return symbolName;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSymbolName(@jakarta.annotation.Nonnull String symbolName) {
         this.symbolName = symbolName;
@@ -286,13 +285,13 @@ public class BlockchainDeclaredProperties {
      * @return decimals
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDecimals(@jakarta.annotation.Nullable BigDecimal decimals) {
         this.decimals = decimals;
@@ -317,13 +316,13 @@ public class BlockchainDeclaredProperties {
      * @return rpcUrls
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RPC_URLS)
+    @JsonProperty(value = JSON_PROPERTY_RPC_URLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getRpcUrls() {
         return rpcUrls;
     }
 
-    @JsonProperty(JSON_PROPERTY_RPC_URLS)
+    @JsonProperty(value = JSON_PROPERTY_RPC_URLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRpcUrls(@jakarta.annotation.Nonnull List<String> rpcUrls) {
         this.rpcUrls = rpcUrls;
@@ -341,13 +340,13 @@ public class BlockchainDeclaredProperties {
      * @return environmentType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENVIRONMENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public EnvironmentTypeEnum getEnvironmentType() {
         return environmentType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENVIRONMENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ENVIRONMENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnvironmentType(
             @jakarta.annotation.Nonnull EnvironmentTypeEnum environmentType) {
@@ -366,13 +365,13 @@ public class BlockchainDeclaredProperties {
      * @return blockExplorerUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_EXPLORER_URL)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_EXPLORER_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockExplorerUrl() {
         return blockExplorerUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_EXPLORER_URL)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_EXPLORER_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockExplorerUrl(@jakarta.annotation.Nullable String blockExplorerUrl) {
         this.blockExplorerUrl = blockExplorerUrl;
@@ -390,13 +389,13 @@ public class BlockchainDeclaredProperties {
      * @return blockExplorerTransactionPath
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_EXPLORER_TRANSACTION_PATH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_EXPLORER_TRANSACTION_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockExplorerTransactionPath() {
         return blockExplorerTransactionPath;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_EXPLORER_TRANSACTION_PATH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_EXPLORER_TRANSACTION_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockExplorerTransactionPath(
             @jakarta.annotation.Nullable String blockExplorerTransactionPath) {
@@ -415,13 +414,13 @@ public class BlockchainDeclaredProperties {
      * @return blockExplorerAddressPath
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_EXPLORER_ADDRESS_PATH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_EXPLORER_ADDRESS_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockExplorerAddressPath() {
         return blockExplorerAddressPath;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_EXPLORER_ADDRESS_PATH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_EXPLORER_ADDRESS_PATH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockExplorerAddressPath(
             @jakarta.annotation.Nullable String blockExplorerAddressPath) {
@@ -440,13 +439,13 @@ public class BlockchainDeclaredProperties {
      * @return networkId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getNetworkId() {
         return networkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkId(@jakarta.annotation.Nullable BigDecimal networkId) {
         this.networkId = networkId;
@@ -463,13 +462,13 @@ public class BlockchainDeclaredProperties {
      * @return hasFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HAS_FEE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getHasFee() {
         return hasFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_HAS_FEE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHasFee(@jakarta.annotation.Nullable Boolean hasFee) {
         this.hasFee = hasFee;
@@ -486,13 +485,13 @@ public class BlockchainDeclaredProperties {
      * @return isPoa
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_POA)
+    @JsonProperty(value = JSON_PROPERTY_IS_POA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsPoa() {
         return isPoa;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_POA)
+    @JsonProperty(value = JSON_PROPERTY_IS_POA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsPoa(@jakarta.annotation.Nullable Boolean isPoa) {
         this.isPoa = isPoa;
@@ -510,13 +509,13 @@ public class BlockchainDeclaredProperties {
      * @return hasLayeredFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HAS_LAYERED_FEE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_LAYERED_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getHasLayeredFee() {
         return hasLayeredFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_HAS_LAYERED_FEE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_LAYERED_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHasLayeredFee(@jakarta.annotation.Nullable Boolean hasLayeredFee) {
         this.hasLayeredFee = hasLayeredFee;
@@ -534,13 +533,13 @@ public class BlockchainDeclaredProperties {
      * @return nodeType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NODE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_NODE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public NodeTypeEnum getNodeType() {
         return nodeType;
     }
 
-    @JsonProperty(JSON_PROPERTY_NODE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_NODE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNodeType(@jakarta.annotation.Nullable NodeTypeEnum nodeType) {
         this.nodeType = nodeType;
@@ -558,13 +557,13 @@ public class BlockchainDeclaredProperties {
      * @return transactionFormat
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_FORMAT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTransactionFormat() {
         return transactionFormat;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_FORMAT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransactionFormat(@jakarta.annotation.Nullable BigDecimal transactionFormat) {
         this.transactionFormat = transactionFormat;
@@ -590,13 +589,13 @@ public class BlockchainDeclaredProperties {
      * @return baseAssetTenantIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_TENANT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_TENANT_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getBaseAssetTenantIds() {
         return baseAssetTenantIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_TENANT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_TENANT_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetTenantIds(
             @jakarta.annotation.Nullable List<String> baseAssetTenantIds) {
@@ -615,13 +614,13 @@ public class BlockchainDeclaredProperties {
      * @return explorerApiUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPLORER_API_URL)
+    @JsonProperty(value = JSON_PROPERTY_EXPLORER_API_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExplorerApiUrl() {
         return explorerApiUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPLORER_API_URL)
+    @JsonProperty(value = JSON_PROPERTY_EXPLORER_API_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExplorerApiUrl(@jakarta.annotation.Nullable String explorerApiUrl) {
         this.explorerApiUrl = explorerApiUrl;
@@ -639,13 +638,13 @@ public class BlockchainDeclaredProperties {
      * @return explorerApiKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPLORER_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_EXPLORER_API_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExplorerApiKey() {
         return explorerApiKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPLORER_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_EXPLORER_API_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExplorerApiKey(@jakarta.annotation.Nullable String explorerApiKey) {
         this.explorerApiKey = explorerApiKey;
@@ -663,13 +662,13 @@ public class BlockchainDeclaredProperties {
      * @return isTraceEnabled
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_TRACE_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TRACE_ENABLED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsTraceEnabled() {
         return isTraceEnabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_TRACE_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TRACE_ENABLED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsTraceEnabled(@jakarta.annotation.Nullable Boolean isTraceEnabled) {
         this.isTraceEnabled = isTraceEnabled;
@@ -687,13 +686,13 @@ public class BlockchainDeclaredProperties {
      * @return rpcAuth
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RPC_AUTH)
+    @JsonProperty(value = JSON_PROPERTY_RPC_AUTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BlockchainRpcAuth getRpcAuth() {
         return rpcAuth;
     }
 
-    @JsonProperty(JSON_PROPERTY_RPC_AUTH)
+    @JsonProperty(value = JSON_PROPERTY_RPC_AUTH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRpcAuth(@jakarta.annotation.Nullable BlockchainRpcAuth rpcAuth) {
         this.rpcAuth = rpcAuth;
@@ -806,10 +805,7 @@ public class BlockchainDeclaredProperties {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -848,6 +844,7 @@ public class BlockchainDeclaredProperties {
         if (getChainName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainName%s=%s",
                             prefix,
                             suffix,
@@ -858,6 +855,7 @@ public class BlockchainDeclaredProperties {
         if (getChainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainId%s=%s",
                             prefix,
                             suffix,
@@ -868,6 +866,7 @@ public class BlockchainDeclaredProperties {
         if (getSymbolName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbolName%s=%s",
                             prefix,
                             suffix,
@@ -878,6 +877,7 @@ public class BlockchainDeclaredProperties {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,
@@ -889,13 +889,18 @@ public class BlockchainDeclaredProperties {
             for (int i = 0; i < getRpcUrls().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%srpcUrls%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getRpcUrls().get(i)))));
             }
         }
@@ -904,6 +909,7 @@ public class BlockchainDeclaredProperties {
         if (getEnvironmentType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senvironmentType%s=%s",
                             prefix,
                             suffix,
@@ -914,6 +920,7 @@ public class BlockchainDeclaredProperties {
         if (getBlockExplorerUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockExplorerUrl%s=%s",
                             prefix,
                             suffix,
@@ -924,6 +931,7 @@ public class BlockchainDeclaredProperties {
         if (getBlockExplorerTransactionPath() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockExplorerTransactionPath%s=%s",
                             prefix,
                             suffix,
@@ -935,6 +943,7 @@ public class BlockchainDeclaredProperties {
         if (getBlockExplorerAddressPath() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockExplorerAddressPath%s=%s",
                             prefix,
                             suffix,
@@ -946,6 +955,7 @@ public class BlockchainDeclaredProperties {
         if (getNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkId%s=%s",
                             prefix,
                             suffix,
@@ -956,6 +966,7 @@ public class BlockchainDeclaredProperties {
         if (getHasFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shasFee%s=%s",
                             prefix,
                             suffix,
@@ -966,6 +977,7 @@ public class BlockchainDeclaredProperties {
         if (getIsPoa() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisPoa%s=%s",
                             prefix,
                             suffix,
@@ -976,6 +988,7 @@ public class BlockchainDeclaredProperties {
         if (getHasLayeredFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shasLayeredFee%s=%s",
                             prefix,
                             suffix,
@@ -986,6 +999,7 @@ public class BlockchainDeclaredProperties {
         if (getNodeType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snodeType%s=%s",
                             prefix,
                             suffix,
@@ -996,6 +1010,7 @@ public class BlockchainDeclaredProperties {
         if (getTransactionFormat() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionFormat%s=%s",
                             prefix,
                             suffix,
@@ -1007,13 +1022,18 @@ public class BlockchainDeclaredProperties {
             for (int i = 0; i < getBaseAssetTenantIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sbaseAssetTenantIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getBaseAssetTenantIds().get(i)))));
             }
@@ -1023,6 +1043,7 @@ public class BlockchainDeclaredProperties {
         if (getExplorerApiUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexplorerApiUrl%s=%s",
                             prefix,
                             suffix,
@@ -1033,6 +1054,7 @@ public class BlockchainDeclaredProperties {
         if (getExplorerApiKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexplorerApiKey%s=%s",
                             prefix,
                             suffix,
@@ -1043,6 +1065,7 @@ public class BlockchainDeclaredProperties {
         if (getIsTraceEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisTraceEnabled%s=%s",
                             prefix,
                             suffix,

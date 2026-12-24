@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetOwnershipTokensResponse {
     public static final String JSON_PROPERTY_PAGING = "paging";
     @jakarta.annotation.Nullable private Paging paging;
@@ -49,13 +49,13 @@ public class GetOwnershipTokensResponse {
      * @return paging
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Paging getPaging() {
         return paging;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAGING)
+    @JsonProperty(value = JSON_PROPERTY_PAGING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaging(@jakarta.annotation.Nullable Paging paging) {
         this.paging = paging;
@@ -81,13 +81,13 @@ public class GetOwnershipTokensResponse {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TokenOwnershipResponse> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setData(@jakarta.annotation.Nullable List<TokenOwnershipResponse> data) {
         this.data = data;
@@ -127,10 +127,7 @@ public class GetOwnershipTokensResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -179,12 +176,14 @@ public class GetOwnershipTokensResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConversionOperationConfigParams {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -52,8 +52,7 @@ public class ConversionOperationConfigParams {
 
     @JsonCreator
     public ConversionOperationConfigParams(
-            @JsonProperty(value = JSON_PROPERTY_DEST_ASSET_ID, required = true)
-                    String destAssetId) {
+            @JsonProperty(JSON_PROPERTY_DEST_ASSET_ID) String destAssetId) {
         this.destAssetId = destAssetId;
     }
 
@@ -68,13 +67,13 @@ public class ConversionOperationConfigParams {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -92,13 +91,13 @@ public class ConversionOperationConfigParams {
      * @return accountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountId(@jakarta.annotation.Nullable String accountId) {
         this.accountId = accountId;
@@ -116,13 +115,13 @@ public class ConversionOperationConfigParams {
      * @return srcAssetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SRC_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSrcAssetId() {
         return srcAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSrcAssetId(@jakarta.annotation.Nullable String srcAssetId) {
         this.srcAssetId = srcAssetId;
@@ -140,13 +139,13 @@ public class ConversionOperationConfigParams {
      * @return destAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEST_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDestAssetId() {
         return destAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestAssetId(@jakarta.annotation.Nonnull String destAssetId) {
         this.destAssetId = destAssetId;
@@ -164,13 +163,13 @@ public class ConversionOperationConfigParams {
      * @return slippageBasisPoints
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BASIS_POINTS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BASIS_POINTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getSlippageBasisPoints() {
         return slippageBasisPoints;
     }
 
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BASIS_POINTS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BASIS_POINTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSlippageBasisPoints(@jakarta.annotation.Nullable Integer slippageBasisPoints) {
         this.slippageBasisPoints = slippageBasisPoints;
@@ -221,10 +220,7 @@ public class ConversionOperationConfigParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -263,6 +259,7 @@ public class ConversionOperationConfigParams {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -273,6 +270,7 @@ public class ConversionOperationConfigParams {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -283,6 +281,7 @@ public class ConversionOperationConfigParams {
         if (getSrcAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcAssetId%s=%s",
                             prefix,
                             suffix,
@@ -293,6 +292,7 @@ public class ConversionOperationConfigParams {
         if (getDestAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAssetId%s=%s",
                             prefix,
                             suffix,
@@ -303,6 +303,7 @@ public class ConversionOperationConfigParams {
         if (getSlippageBasisPoints() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sslippageBasisPoints%s=%s",
                             prefix,
                             suffix,

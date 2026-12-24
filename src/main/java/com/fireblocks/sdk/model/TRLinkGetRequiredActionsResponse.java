@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkGetRequiredActionsResponse.JSON_PROPERTY_ACTIONS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkGetRequiredActionsResponse {
     public static final String JSON_PROPERTY_ACTIONS = "actions";
     @jakarta.annotation.Nonnull private List<TRLinkRequiredAction> actions;
@@ -35,8 +35,7 @@ public class TRLinkGetRequiredActionsResponse {
 
     @JsonCreator
     public TRLinkGetRequiredActionsResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACTIONS, required = true)
-                    List<TRLinkRequiredAction> actions) {
+            @JsonProperty(JSON_PROPERTY_ACTIONS) List<TRLinkRequiredAction> actions) {
         this.actions = actions;
     }
 
@@ -60,13 +59,13 @@ public class TRLinkGetRequiredActionsResponse {
      * @return actions
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TRLinkRequiredAction> getActions() {
         return actions;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActions(@jakarta.annotation.Nonnull List<TRLinkRequiredAction> actions) {
         this.actions = actions;
@@ -105,10 +104,7 @@ public class TRLinkGetRequiredActionsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -152,12 +148,14 @@ public class TRLinkGetRequiredActionsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sactions%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

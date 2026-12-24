@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoBoostErrorResponseOneOf {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nonnull private String message;
@@ -40,8 +40,7 @@ public class UtxoBoostErrorResponseOneOf {
     public UtxoBoostErrorResponseOneOf() {}
 
     @JsonCreator
-    public UtxoBoostErrorResponseOneOf(
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message) {
+    public UtxoBoostErrorResponseOneOf(@JsonProperty(JSON_PROPERTY_MESSAGE) String message) {
         this.message = message;
     }
 
@@ -56,13 +55,13 @@ public class UtxoBoostErrorResponseOneOf {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -80,13 +79,13 @@ public class UtxoBoostErrorResponseOneOf {
      * @return statusCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS_CODE)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getStatusCode() {
         return statusCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS_CODE)
+    @JsonProperty(value = JSON_PROPERTY_STATUS_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatusCode(@jakarta.annotation.Nullable BigDecimal statusCode) {
         this.statusCode = statusCode;
@@ -126,10 +125,7 @@ public class UtxoBoostErrorResponseOneOf {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +164,7 @@ public class UtxoBoostErrorResponseOneOf {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +175,7 @@ public class UtxoBoostErrorResponseOneOf {
         if (getStatusCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatusCode%s=%s",
                             prefix,
                             suffix,

@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionFee {
     public static final String JSON_PROPERTY_FEE_PER_BYTE = "feePerByte";
     @jakarta.annotation.Nullable private String feePerByte;
@@ -72,13 +72,13 @@ public class TransactionFee {
      * @return feePerByte
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_PER_BYTE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PER_BYTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeePerByte() {
         return feePerByte;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_PER_BYTE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_PER_BYTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeePerByte(@jakarta.annotation.Nullable String feePerByte) {
         this.feePerByte = feePerByte;
@@ -95,13 +95,13 @@ public class TransactionFee {
      * @return gasPrice
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasPrice() {
         return gasPrice;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasPrice(@jakarta.annotation.Nullable String gasPrice) {
         this.gasPrice = gasPrice;
@@ -118,13 +118,13 @@ public class TransactionFee {
      * @return gasLimit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_GAS_LIMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasLimit() {
         return gasLimit;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_GAS_LIMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasLimit(@jakarta.annotation.Nullable String gasLimit) {
         this.gasLimit = gasLimit;
@@ -141,13 +141,13 @@ public class TransactionFee {
      * @return networkFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkFee() {
         return networkFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkFee(@jakarta.annotation.Nullable String networkFee) {
         this.networkFee = networkFee;
@@ -164,13 +164,13 @@ public class TransactionFee {
      * @return baseFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_BASE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseFee() {
         return baseFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_BASE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseFee(@jakarta.annotation.Nullable String baseFee) {
         this.baseFee = baseFee;
@@ -187,13 +187,13 @@ public class TransactionFee {
      * @return priorityFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRIORITY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PRIORITY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPriorityFee() {
         return priorityFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRIORITY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PRIORITY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPriorityFee(@jakarta.annotation.Nullable String priorityFee) {
         this.priorityFee = priorityFee;
@@ -210,13 +210,13 @@ public class TransactionFee {
      * @return maxFeePerGasDelta
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_FEE_PER_GAS_DELTA)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE_PER_GAS_DELTA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxFeePerGasDelta() {
         return maxFeePerGasDelta;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_FEE_PER_GAS_DELTA)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE_PER_GAS_DELTA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxFeePerGasDelta(@jakarta.annotation.Nullable String maxFeePerGasDelta) {
         this.maxFeePerGasDelta = maxFeePerGasDelta;
@@ -233,13 +233,13 @@ public class TransactionFee {
      * @return l1Fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_L1_FEE)
+    @JsonProperty(value = JSON_PROPERTY_L1_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getL1Fee() {
         return l1Fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_L1_FEE)
+    @JsonProperty(value = JSON_PROPERTY_L1_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setL1Fee(@jakarta.annotation.Nullable String l1Fee) {
         this.l1Fee = l1Fee;
@@ -301,10 +301,7 @@ public class TransactionFee {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -343,6 +340,7 @@ public class TransactionFee {
         if (getFeePerByte() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeePerByte%s=%s",
                             prefix,
                             suffix,
@@ -353,6 +351,7 @@ public class TransactionFee {
         if (getGasPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasPrice%s=%s",
                             prefix,
                             suffix,
@@ -363,6 +362,7 @@ public class TransactionFee {
         if (getGasLimit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasLimit%s=%s",
                             prefix,
                             suffix,
@@ -373,6 +373,7 @@ public class TransactionFee {
         if (getNetworkFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkFee%s=%s",
                             prefix,
                             suffix,
@@ -383,6 +384,7 @@ public class TransactionFee {
         if (getBaseFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseFee%s=%s",
                             prefix,
                             suffix,
@@ -393,6 +395,7 @@ public class TransactionFee {
         if (getPriorityFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spriorityFee%s=%s",
                             prefix,
                             suffix,
@@ -403,6 +406,7 @@ public class TransactionFee {
         if (getMaxFeePerGasDelta() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxFeePerGasDelta%s=%s",
                             prefix,
                             suffix,
@@ -413,6 +417,7 @@ public class TransactionFee {
         if (getL1Fee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sl1Fee%s=%s",
                             prefix,
                             suffix,

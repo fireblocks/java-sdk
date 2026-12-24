@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GasStationConfiguration {
     public static final String JSON_PROPERTY_GAS_THRESHOLD = "gasThreshold";
     @jakarta.annotation.Nullable private String gasThreshold;
@@ -52,13 +52,13 @@ public class GasStationConfiguration {
      * @return gasThreshold
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_GAS_THRESHOLD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasThreshold() {
         return gasThreshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_GAS_THRESHOLD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasThreshold(@jakarta.annotation.Nullable String gasThreshold) {
         this.gasThreshold = gasThreshold;
@@ -75,13 +75,13 @@ public class GasStationConfiguration {
      * @return gasCap
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_CAP)
+    @JsonProperty(value = JSON_PROPERTY_GAS_CAP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasCap() {
         return gasCap;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_CAP)
+    @JsonProperty(value = JSON_PROPERTY_GAS_CAP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasCap(@jakarta.annotation.Nullable String gasCap) {
         this.gasCap = gasCap;
@@ -98,13 +98,13 @@ public class GasStationConfiguration {
      * @return maxGasPrice
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxGasPrice() {
         return maxGasPrice;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxGasPrice(@jakarta.annotation.Nullable String maxGasPrice) {
         this.maxGasPrice = maxGasPrice;
@@ -146,10 +146,7 @@ public class GasStationConfiguration {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,6 +185,7 @@ public class GasStationConfiguration {
         if (getGasThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasThreshold%s=%s",
                             prefix,
                             suffix,
@@ -198,6 +196,7 @@ public class GasStationConfiguration {
         if (getGasCap() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasCap%s=%s",
                             prefix,
                             suffix,
@@ -208,6 +207,7 @@ public class GasStationConfiguration {
         if (getMaxGasPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxGasPrice%s=%s",
                             prefix,
                             suffix,

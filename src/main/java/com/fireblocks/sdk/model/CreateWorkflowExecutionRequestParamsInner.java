@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -30,13 +32,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(
         using =
                 CreateWorkflowExecutionRequestParamsInner
@@ -84,7 +87,7 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
         public CreateWorkflowExecutionRequestParamsInner deserialize(
                 JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
 
             Object deserialized = null;
             // deserialize ConversionOperationExecutionParams
@@ -92,23 +95,6 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
                 deserialized =
                         tree.traverse(jp.getCodec())
                                 .readValueAs(ConversionOperationExecutionParams.class);
-                CreateWorkflowExecutionRequestParamsInner ret =
-                        new CreateWorkflowExecutionRequestParamsInner();
-                ret.setActualInstance(deserialized);
-                return ret;
-            } catch (Exception e) {
-                // deserialization failed, continue, log to help debugging
-                log.log(
-                        Level.FINER,
-                        "Input data does not match 'CreateWorkflowExecutionRequestParamsInner'",
-                        e);
-            }
-
-            // deserialize DisbursementOperationExecutionParams
-            try {
-                deserialized =
-                        tree.traverse(jp.getCodec())
-                                .readValueAs(DisbursementOperationExecutionParams.class);
                 CreateWorkflowExecutionRequestParamsInner ret =
                         new CreateWorkflowExecutionRequestParamsInner();
                 ret.setActualInstance(deserialized);
@@ -138,10 +124,26 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
                         e);
             }
 
+            // deserialize DisbursementOperationExecutionParams
+            try {
+                deserialized =
+                        tree.traverse(jp.getCodec())
+                                .readValueAs(DisbursementOperationExecutionParams.class);
+                CreateWorkflowExecutionRequestParamsInner ret =
+                        new CreateWorkflowExecutionRequestParamsInner();
+                ret.setActualInstance(deserialized);
+                return ret;
+            } catch (Exception e) {
+                // deserialization failed, continue, log to help debugging
+                log.log(
+                        Level.FINER,
+                        "Input data does not match 'CreateWorkflowExecutionRequestParamsInner'",
+                        e);
+            }
+
             throw new IOException(
-                    String.format(
-                            "Failed deserialization for CreateWorkflowExecutionRequestParamsInner:"
-                                    + " no match found"));
+                    "Failed deserialization for CreateWorkflowExecutionRequestParamsInner: no match"
+                            + " found");
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -159,27 +161,88 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
     public CreateWorkflowExecutionRequestParamsInner() {
         super("anyOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public CreateWorkflowExecutionRequestParamsInner(ConversionOperationExecutionParams o) {
-        super("anyOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public CreateWorkflowExecutionRequestParamsInner putAdditionalProperty(
+            String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
     }
 
-    public CreateWorkflowExecutionRequestParamsInner(DisbursementOperationExecutionParams o) {
-        super("anyOf", Boolean.FALSE);
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
+    }
+
+    /** Return true if this CreateWorkflowExecutionRequest_params_inner object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(
+                        this.additionalProperties,
+                        ((CreateWorkflowExecutionRequestParamsInner) o).additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
+    }
+
+    public CreateWorkflowExecutionRequestParamsInner(ConversionOperationExecutionParams o) {
+        this();
         setActualInstance(o);
     }
 
     public CreateWorkflowExecutionRequestParamsInner(TransferOperationExecutionParams o) {
-        super("anyOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public CreateWorkflowExecutionRequestParamsInner(DisbursementOperationExecutionParams o) {
+        this();
         setActualInstance(o);
     }
 
     static {
         schemas.put("ConversionOperationExecutionParams", ConversionOperationExecutionParams.class);
+        schemas.put("TransferOperationExecutionParams", TransferOperationExecutionParams.class);
         schemas.put(
                 "DisbursementOperationExecutionParams", DisbursementOperationExecutionParams.class);
-        schemas.put("TransferOperationExecutionParams", TransferOperationExecutionParams.class);
         JSON.registerDescendants(
                 CreateWorkflowExecutionRequestParamsInner.class,
                 Collections.unmodifiableMap(schemas));
@@ -207,13 +270,13 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
         }
 
         if (JSON.isInstanceOf(
-                DisbursementOperationExecutionParams.class, instance, new HashSet<Class<?>>())) {
+                TransferOperationExecutionParams.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
         if (JSON.isInstanceOf(
-                TransferOperationExecutionParams.class, instance, new HashSet<Class<?>>())) {
+                DisbursementOperationExecutionParams.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -248,18 +311,6 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
     }
 
     /**
-     * Get the actual instance of `DisbursementOperationExecutionParams`. If the actual instance is
-     * not `DisbursementOperationExecutionParams`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `DisbursementOperationExecutionParams`
-     * @throws ClassCastException if the instance is not `DisbursementOperationExecutionParams`
-     */
-    public DisbursementOperationExecutionParams getDisbursementOperationExecutionParams()
-            throws ClassCastException {
-        return (DisbursementOperationExecutionParams) super.getActualInstance();
-    }
-
-    /**
      * Get the actual instance of `TransferOperationExecutionParams`. If the actual instance is not
      * `TransferOperationExecutionParams`, the ClassCastException will be thrown.
      *
@@ -269,6 +320,18 @@ public class CreateWorkflowExecutionRequestParamsInner extends AbstractOpenApiSc
     public TransferOperationExecutionParams getTransferOperationExecutionParams()
             throws ClassCastException {
         return (TransferOperationExecutionParams) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `DisbursementOperationExecutionParams`. If the actual instance is
+     * not `DisbursementOperationExecutionParams`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `DisbursementOperationExecutionParams`
+     * @throws ClassCastException if the instance is not `DisbursementOperationExecutionParams`
+     */
+    public DisbursementOperationExecutionParams getDisbursementOperationExecutionParams()
+            throws ClassCastException {
+        return (DisbursementOperationExecutionParams) super.getActualInstance();
     }
 
     /**

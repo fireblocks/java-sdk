@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonDetails {
     public static final String JSON_PROPERTY_OFFER_RESPONSE = "offerResponse";
     @jakarta.annotation.Nullable private CantonOfferResponseDetails offerResponse;
@@ -70,13 +70,13 @@ public class CantonDetails {
      * @return offerResponse
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OFFER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_OFFER_RESPONSE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonOfferResponseDetails getOfferResponse() {
         return offerResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_OFFER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_OFFER_RESPONSE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOfferResponse(
             @jakarta.annotation.Nullable CantonOfferResponseDetails offerResponse) {
@@ -94,13 +94,13 @@ public class CantonDetails {
      * @return call
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CALL)
+    @JsonProperty(value = JSON_PROPERTY_CALL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonCallDetails getCall() {
         return call;
     }
 
-    @JsonProperty(JSON_PROPERTY_CALL)
+    @JsonProperty(value = JSON_PROPERTY_CALL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCall(@jakarta.annotation.Nullable CantonCallDetails call) {
         this.call = call;
@@ -118,13 +118,13 @@ public class CantonDetails {
      * @return settlement
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonSettlementDetails getSettlement() {
         return settlement;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSettlement(@jakarta.annotation.Nullable CantonSettlementDetails settlement) {
         this.settlement = settlement;
@@ -142,13 +142,13 @@ public class CantonDetails {
      * @return genericCall
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GENERIC_CALL)
+    @JsonProperty(value = JSON_PROPERTY_GENERIC_CALL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonGenericCallDetails getGenericCall() {
         return genericCall;
     }
 
-    @JsonProperty(JSON_PROPERTY_GENERIC_CALL)
+    @JsonProperty(value = JSON_PROPERTY_GENERIC_CALL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGenericCall(@jakarta.annotation.Nullable CantonGenericCallDetails genericCall) {
         this.genericCall = genericCall;
@@ -192,10 +192,7 @@ public class CantonDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

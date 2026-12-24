@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PayoutInstruction {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -44,9 +44,8 @@ public class PayoutInstruction {
 
     @JsonCreator
     public PayoutInstruction(
-            @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
-                    PayeeAccount payeeAccount,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) InstructionAmount amount) {
+            @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT) PayeeAccount payeeAccount,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) InstructionAmount amount) {
         this.payeeAccount = payeeAccount;
         this.amount = amount;
     }
@@ -62,13 +61,13 @@ public class PayoutInstruction {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -85,13 +84,13 @@ public class PayoutInstruction {
      * @return payeeAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PayeeAccount getPayeeAccount() {
         return payeeAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayeeAccount(@jakarta.annotation.Nonnull PayeeAccount payeeAccount) {
         this.payeeAccount = payeeAccount;
@@ -108,13 +107,13 @@ public class PayoutInstruction {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public InstructionAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull InstructionAmount amount) {
         this.amount = amount;
@@ -156,10 +155,7 @@ public class PayoutInstruction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -198,8 +194,11 @@ public class PayoutInstruction {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `payeeAccount` to the URL query string

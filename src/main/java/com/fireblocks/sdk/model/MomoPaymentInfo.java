@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MomoPaymentInfo {
     /** The payment rail type for mobile money transfers */
     public enum RailEnum {
@@ -176,18 +176,14 @@ public class MomoPaymentInfo {
 
     @JsonCreator
     public MomoPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country,
-            @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
-                    String mobilePhoneNumber,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true) ProviderEnum provider,
-            @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true) String email) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country,
+            @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER) String mobilePhoneNumber,
+            @JsonProperty(JSON_PROPERTY_PROVIDER) ProviderEnum provider,
+            @JsonProperty(JSON_PROPERTY_EMAIL) String email) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -209,13 +205,13 @@ public class MomoPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -233,13 +229,13 @@ public class MomoPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -258,13 +254,13 @@ public class MomoPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -283,13 +279,13 @@ public class MomoPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -306,13 +302,13 @@ public class MomoPaymentInfo {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -329,13 +325,13 @@ public class MomoPaymentInfo {
      * @return mobilePhoneNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMobilePhoneNumber() {
         return mobilePhoneNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_MOBILE_PHONE_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_MOBILE_PHONE_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMobilePhoneNumber(@jakarta.annotation.Nonnull String mobilePhoneNumber) {
         this.mobilePhoneNumber = mobilePhoneNumber;
@@ -352,13 +348,13 @@ public class MomoPaymentInfo {
      * @return provider
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ProviderEnum getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProvider(@jakarta.annotation.Nonnull ProviderEnum provider) {
         this.provider = provider;
@@ -375,13 +371,13 @@ public class MomoPaymentInfo {
      * @return email
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEmail(@jakarta.annotation.Nonnull String email) {
         this.email = email;
@@ -399,13 +395,13 @@ public class MomoPaymentInfo {
      * @return beneficiaryDocumentId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryDocumentId() {
         return beneficiaryDocumentId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_DOCUMENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryDocumentId(
             @jakarta.annotation.Nullable String beneficiaryDocumentId) {
@@ -424,13 +420,13 @@ public class MomoPaymentInfo {
      * @return beneficiaryRelationship
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_RELATIONSHIP)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_RELATIONSHIP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryRelationship() {
         return beneficiaryRelationship;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_RELATIONSHIP)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_RELATIONSHIP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryRelationship(
             @jakarta.annotation.Nullable String beneficiaryRelationship) {
@@ -509,10 +505,7 @@ public class MomoPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -551,6 +544,7 @@ public class MomoPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -561,6 +555,7 @@ public class MomoPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -571,6 +566,7 @@ public class MomoPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -582,6 +578,7 @@ public class MomoPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -593,6 +590,7 @@ public class MomoPaymentInfo {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -603,6 +601,7 @@ public class MomoPaymentInfo {
         if (getMobilePhoneNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smobilePhoneNumber%s=%s",
                             prefix,
                             suffix,
@@ -613,6 +612,7 @@ public class MomoPaymentInfo {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -623,6 +623,7 @@ public class MomoPaymentInfo {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -633,6 +634,7 @@ public class MomoPaymentInfo {
         if (getBeneficiaryDocumentId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryDocumentId%s=%s",
                             prefix,
                             suffix,
@@ -644,6 +646,7 @@ public class MomoPaymentInfo {
         if (getBeneficiaryRelationship() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryRelationship%s=%s",
                             prefix,
                             suffix,

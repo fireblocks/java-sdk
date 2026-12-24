@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TotalSupplyItemDto {
     public static final String JSON_PROPERTY_TIMESTAMP = "timestamp";
     @jakarta.annotation.Nonnull private OffsetDateTime timestamp;
@@ -41,9 +41,8 @@ public class TotalSupplyItemDto {
 
     @JsonCreator
     public TotalSupplyItemDto(
-            @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
-                    OffsetDateTime timestamp,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = true) String totalSupply) {
+            @JsonProperty(JSON_PROPERTY_TIMESTAMP) OffsetDateTime timestamp,
+            @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY) String totalSupply) {
         this.timestamp = timestamp;
         this.totalSupply = totalSupply;
     }
@@ -59,13 +58,13 @@ public class TotalSupplyItemDto {
      * @return timestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimestamp(@jakarta.annotation.Nonnull OffsetDateTime timestamp) {
         this.timestamp = timestamp;
@@ -82,13 +81,13 @@ public class TotalSupplyItemDto {
      * @return totalSupply
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotalSupply() {
         return totalSupply;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalSupply(@jakarta.annotation.Nonnull String totalSupply) {
         this.totalSupply = totalSupply;
@@ -128,10 +127,7 @@ public class TotalSupplyItemDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class TotalSupplyItemDto {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +177,7 @@ public class TotalSupplyItemDto {
         if (getTotalSupply() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalSupply%s=%s",
                             prefix,
                             suffix,

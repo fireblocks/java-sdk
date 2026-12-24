@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddConnectedAccountResponse.JSON_PROPERTY_ACCOUNTS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddConnectedAccountResponse {
     public static final String JSON_PROPERTY_ACCOUNTS = "accounts";
     @jakarta.annotation.Nonnull private List<AddedConnectedAccountItem> accounts;
@@ -35,8 +35,7 @@ public class AddConnectedAccountResponse {
 
     @JsonCreator
     public AddConnectedAccountResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
-                    List<AddedConnectedAccountItem> accounts) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNTS) List<AddedConnectedAccountItem> accounts) {
         this.accounts = accounts;
     }
 
@@ -60,13 +59,13 @@ public class AddConnectedAccountResponse {
      * @return accounts
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AddedConnectedAccountItem> getAccounts() {
         return accounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccounts(@jakarta.annotation.Nonnull List<AddedConnectedAccountItem> accounts) {
         this.accounts = accounts;
@@ -104,10 +103,7 @@ public class AddConnectedAccountResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -151,12 +147,14 @@ public class AddConnectedAccountResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

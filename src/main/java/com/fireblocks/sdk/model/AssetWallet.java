@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetWallet {
     public static final String JSON_PROPERTY_VAULT_ID = "vaultId";
     @jakarta.annotation.Nullable private String vaultId;
@@ -87,13 +87,13 @@ public class AssetWallet {
      * @return vaultId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getVaultId() {
         return vaultId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultId(@jakarta.annotation.Nullable String vaultId) {
         this.vaultId = vaultId;
@@ -111,13 +111,13 @@ public class AssetWallet {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -134,13 +134,13 @@ public class AssetWallet {
      * @return available
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAvailable() {
         return available;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAvailable(@jakarta.annotation.Nullable String available) {
         this.available = available;
@@ -158,13 +158,13 @@ public class AssetWallet {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable String total) {
         this.total = total;
@@ -181,13 +181,13 @@ public class AssetWallet {
      * @return pending
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPending() {
         return pending;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPending(@jakarta.annotation.Nullable String pending) {
         this.pending = pending;
@@ -204,13 +204,13 @@ public class AssetWallet {
      * @return staked
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STAKED)
+    @JsonProperty(value = JSON_PROPERTY_STAKED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStaked() {
         return staked;
     }
 
-    @JsonProperty(JSON_PROPERTY_STAKED)
+    @JsonProperty(value = JSON_PROPERTY_STAKED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStaked(@jakarta.annotation.Nullable String staked) {
         this.staked = staked;
@@ -227,13 +227,13 @@ public class AssetWallet {
      * @return frozen
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFrozen() {
         return frozen;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFrozen(@jakarta.annotation.Nullable String frozen) {
         this.frozen = frozen;
@@ -250,13 +250,13 @@ public class AssetWallet {
      * @return lockedAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLockedAmount() {
         return lockedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLockedAmount(@jakarta.annotation.Nullable String lockedAmount) {
         this.lockedAmount = lockedAmount;
@@ -273,13 +273,13 @@ public class AssetWallet {
      * @return blockHeight
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHeight() {
         return blockHeight;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHeight(@jakarta.annotation.Nullable String blockHeight) {
         this.blockHeight = blockHeight;
@@ -296,13 +296,13 @@ public class AssetWallet {
      * @return blockHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockHash(@jakarta.annotation.Nullable String blockHash) {
         this.blockHash = blockHash;
@@ -319,13 +319,13 @@ public class AssetWallet {
      * @return creationTimestamp
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATION_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_CREATION_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCreationTimestamp() {
         return creationTimestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATION_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_CREATION_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreationTimestamp(@jakarta.annotation.Nullable String creationTimestamp) {
         this.creationTimestamp = creationTimestamp;
@@ -396,10 +396,7 @@ public class AssetWallet {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -438,6 +435,7 @@ public class AssetWallet {
         if (getVaultId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultId%s=%s",
                             prefix,
                             suffix,
@@ -448,6 +446,7 @@ public class AssetWallet {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -458,6 +457,7 @@ public class AssetWallet {
         if (getAvailable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%savailable%s=%s",
                             prefix,
                             suffix,
@@ -468,6 +468,7 @@ public class AssetWallet {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -478,6 +479,7 @@ public class AssetWallet {
         if (getPending() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spending%s=%s",
                             prefix,
                             suffix,
@@ -488,6 +490,7 @@ public class AssetWallet {
         if (getStaked() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstaked%s=%s",
                             prefix,
                             suffix,
@@ -498,6 +501,7 @@ public class AssetWallet {
         if (getFrozen() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfrozen%s=%s",
                             prefix,
                             suffix,
@@ -508,6 +512,7 @@ public class AssetWallet {
         if (getLockedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockedAmount%s=%s",
                             prefix,
                             suffix,
@@ -518,6 +523,7 @@ public class AssetWallet {
         if (getBlockHeight() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHeight%s=%s",
                             prefix,
                             suffix,
@@ -528,6 +534,7 @@ public class AssetWallet {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,
@@ -538,6 +545,7 @@ public class AssetWallet {
         if (getCreationTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screationTimestamp%s=%s",
                             prefix,
                             suffix,

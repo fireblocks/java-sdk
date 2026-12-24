@@ -33,7 +33,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetDeployableAddressRequest {
     public static final String JSON_PROPERTY_CHAIN_DESCRIPTOR = "chainDescriptor";
     @jakarta.annotation.Nonnull private String chainDescriptor;
@@ -51,12 +51,10 @@ public class GetDeployableAddressRequest {
 
     @JsonCreator
     public GetDeployableAddressRequest(
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
-                    String chainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true) UUID templateId,
-            @JsonProperty(value = JSON_PROPERTY_INIT_PARAMS, required = true)
-                    List<ParameterWithValue> initParams,
-            @JsonProperty(value = JSON_PROPERTY_SALT, required = true) String salt) {
+            @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR) String chainDescriptor,
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_ID) UUID templateId,
+            @JsonProperty(JSON_PROPERTY_INIT_PARAMS) List<ParameterWithValue> initParams,
+            @JsonProperty(JSON_PROPERTY_SALT) String salt) {
         this.chainDescriptor = chainDescriptor;
         this.templateId = templateId;
         this.initParams = initParams;
@@ -75,13 +73,13 @@ public class GetDeployableAddressRequest {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainDescriptor(@jakarta.annotation.Nonnull String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -98,13 +96,13 @@ public class GetDeployableAddressRequest {
      * @return templateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateId(@jakarta.annotation.Nonnull UUID templateId) {
         this.templateId = templateId;
@@ -130,13 +128,13 @@ public class GetDeployableAddressRequest {
      * @return initParams
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INIT_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_INIT_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ParameterWithValue> getInitParams() {
         return initParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_INIT_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_INIT_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInitParams(@jakarta.annotation.Nonnull List<ParameterWithValue> initParams) {
         this.initParams = initParams;
@@ -154,13 +152,13 @@ public class GetDeployableAddressRequest {
      * @return salt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SALT)
+    @JsonProperty(value = JSON_PROPERTY_SALT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSalt() {
         return salt;
     }
 
-    @JsonProperty(JSON_PROPERTY_SALT)
+    @JsonProperty(value = JSON_PROPERTY_SALT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSalt(@jakarta.annotation.Nonnull String salt) {
         this.salt = salt;
@@ -204,10 +202,7 @@ public class GetDeployableAddressRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -246,6 +241,7 @@ public class GetDeployableAddressRequest {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -256,6 +252,7 @@ public class GetDeployableAddressRequest {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -271,12 +268,14 @@ public class GetDeployableAddressRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinitParams%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -289,6 +288,7 @@ public class GetDeployableAddressRequest {
         if (getSalt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssalt%s=%s",
                             prefix,
                             suffix,

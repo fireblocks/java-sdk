@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateValidationKeyDto {
     public static final String JSON_PROPERTY_PUBLIC_KEY_PEM = "publicKeyPem";
     @jakarta.annotation.Nonnull private String publicKeyPem;
@@ -41,10 +41,8 @@ public class CreateValidationKeyDto {
 
     @JsonCreator
     public CreateValidationKeyDto(
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
-                    String publicKeyPem,
-            @JsonProperty(value = JSON_PROPERTY_DAYS_TILL_EXPIRED, required = true)
-                    BigDecimal daysTillExpired) {
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM) String publicKeyPem,
+            @JsonProperty(JSON_PROPERTY_DAYS_TILL_EXPIRED) BigDecimal daysTillExpired) {
         this.publicKeyPem = publicKeyPem;
         this.daysTillExpired = daysTillExpired;
     }
@@ -60,13 +58,13 @@ public class CreateValidationKeyDto {
      * @return publicKeyPem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPublicKeyPem() {
         return publicKeyPem;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKeyPem(@jakarta.annotation.Nonnull String publicKeyPem) {
         this.publicKeyPem = publicKeyPem;
@@ -84,13 +82,13 @@ public class CreateValidationKeyDto {
      * @return daysTillExpired
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DAYS_TILL_EXPIRED)
+    @JsonProperty(value = JSON_PROPERTY_DAYS_TILL_EXPIRED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getDaysTillExpired() {
         return daysTillExpired;
     }
 
-    @JsonProperty(JSON_PROPERTY_DAYS_TILL_EXPIRED)
+    @JsonProperty(value = JSON_PROPERTY_DAYS_TILL_EXPIRED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDaysTillExpired(@jakarta.annotation.Nonnull BigDecimal daysTillExpired) {
         this.daysTillExpired = daysTillExpired;
@@ -130,10 +128,7 @@ public class CreateValidationKeyDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -172,6 +167,7 @@ public class CreateValidationKeyDto {
         if (getPublicKeyPem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKeyPem%s=%s",
                             prefix,
                             suffix,
@@ -182,6 +178,7 @@ public class CreateValidationKeyDto {
         if (getDaysTillExpired() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdaysTillExpired%s=%s",
                             prefix,
                             suffix,

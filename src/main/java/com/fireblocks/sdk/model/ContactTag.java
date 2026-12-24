@@ -34,7 +34,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContactTag {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -61,12 +61,12 @@ public class ContactTag {
 
     @JsonCreator
     public ContactTag(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_LABEL, required = true) String label,
-            @JsonProperty(value = JSON_PROPERTY_IS_PROTECTED, required = true) Boolean isProtected,
-            @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_LABEL) String label,
+            @JsonProperty(JSON_PROPERTY_IS_PROTECTED) Boolean isProtected,
+            @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
                     ContactApprovalRequest pendingApprovalRequest,
-            @JsonProperty(value = JSON_PROPERTY_PENDING_ATTACHMENT, required = true)
+            @JsonProperty(JSON_PROPERTY_PENDING_ATTACHMENT)
                     ContactTagAttachmentPending pendingAttachment) {
         this.id = id;
         this.label = label;
@@ -86,13 +86,13 @@ public class ContactTag {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -109,13 +109,13 @@ public class ContactTag {
      * @return label
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LABEL)
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLabel() {
         return label;
     }
 
-    @JsonProperty(JSON_PROPERTY_LABEL)
+    @JsonProperty(value = JSON_PROPERTY_LABEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLabel(@jakarta.annotation.Nonnull String label) {
         this.label = label;
@@ -132,13 +132,13 @@ public class ContactTag {
      * @return color
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COLOR)
+    @JsonProperty(value = JSON_PROPERTY_COLOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getColor() {
         return color;
     }
 
-    @JsonProperty(JSON_PROPERTY_COLOR)
+    @JsonProperty(value = JSON_PROPERTY_COLOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setColor(@jakarta.annotation.Nullable String color) {
         this.color = color;
@@ -155,13 +155,13 @@ public class ContactTag {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -179,13 +179,13 @@ public class ContactTag {
      * @return isProtected
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_PROTECTED)
+    @JsonProperty(value = JSON_PROPERTY_IS_PROTECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsProtected() {
         return isProtected;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_PROTECTED)
+    @JsonProperty(value = JSON_PROPERTY_IS_PROTECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsProtected(@jakarta.annotation.Nonnull Boolean isProtected) {
         this.isProtected = isProtected;
@@ -203,13 +203,13 @@ public class ContactTag {
      * @return pendingApprovalRequest
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContactApprovalRequest getPendingApprovalRequest() {
         return pendingApprovalRequest;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPendingApprovalRequest(
             @jakarta.annotation.Nullable ContactApprovalRequest pendingApprovalRequest) {
@@ -228,13 +228,13 @@ public class ContactTag {
      * @return pendingAttachment
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_ATTACHMENT)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_ATTACHMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContactTagAttachmentPending getPendingAttachment() {
         return pendingAttachment;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_ATTACHMENT)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_ATTACHMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPendingAttachment(
             @jakarta.annotation.Nullable ContactTagAttachmentPending pendingAttachment) {
@@ -296,10 +296,7 @@ public class ContactTag {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -338,14 +335,18 @@ public class ContactTag {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `label` to the URL query string
         if (getLabel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slabel%s=%s",
                             prefix,
                             suffix,
@@ -356,6 +357,7 @@ public class ContactTag {
         if (getColor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scolor%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +368,7 @@ public class ContactTag {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -376,6 +379,7 @@ public class ContactTag {
         if (getIsProtected() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisProtected%s=%s",
                             prefix,
                             suffix,

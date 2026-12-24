@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyRuleQuotaResponse {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -65,13 +65,13 @@ public class PolicyRuleQuotaResponse {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -89,13 +89,13 @@ public class PolicyRuleQuotaResponse {
      * @return quotaConfig
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTA_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_QUOTA_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmountOverTimeConfig getQuotaConfig() {
         return quotaConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTA_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_QUOTA_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuotaConfig(@jakarta.annotation.Nullable AmountOverTimeConfig quotaConfig) {
         this.quotaConfig = quotaConfig;
@@ -112,13 +112,13 @@ public class PolicyRuleQuotaResponse {
      * @return currency
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCurrency(@jakarta.annotation.Nullable String currency) {
         this.currency = currency;
@@ -136,13 +136,13 @@ public class PolicyRuleQuotaResponse {
      * @return windowStart
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WINDOW_START)
+    @JsonProperty(value = JSON_PROPERTY_WINDOW_START, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getWindowStart() {
         return windowStart;
     }
 
-    @JsonProperty(JSON_PROPERTY_WINDOW_START)
+    @JsonProperty(value = JSON_PROPERTY_WINDOW_START, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWindowStart(@jakarta.annotation.Nullable BigDecimal windowStart) {
         this.windowStart = windowStart;
@@ -160,13 +160,13 @@ public class PolicyRuleQuotaResponse {
      * @return windowEnd
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WINDOW_END)
+    @JsonProperty(value = JSON_PROPERTY_WINDOW_END, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getWindowEnd() {
         return windowEnd;
     }
 
-    @JsonProperty(JSON_PROPERTY_WINDOW_END)
+    @JsonProperty(value = JSON_PROPERTY_WINDOW_END, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWindowEnd(@jakarta.annotation.Nullable BigDecimal windowEnd) {
         this.windowEnd = windowEnd;
@@ -184,13 +184,13 @@ public class PolicyRuleQuotaResponse {
      * @return transactionCount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTransactionCount() {
         return transactionCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransactionCount(@jakarta.annotation.Nullable BigDecimal transactionCount) {
         this.transactionCount = transactionCount;
@@ -239,10 +239,7 @@ public class PolicyRuleQuotaResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -281,6 +278,7 @@ public class PolicyRuleQuotaResponse {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -296,6 +294,7 @@ public class PolicyRuleQuotaResponse {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,
@@ -306,6 +305,7 @@ public class PolicyRuleQuotaResponse {
         if (getWindowStart() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swindowStart%s=%s",
                             prefix,
                             suffix,
@@ -316,6 +316,7 @@ public class PolicyRuleQuotaResponse {
         if (getWindowEnd() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swindowEnd%s=%s",
                             prefix,
                             suffix,
@@ -326,6 +327,7 @@ public class PolicyRuleQuotaResponse {
         if (getTransactionCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionCount%s=%s",
                             prefix,
                             suffix,

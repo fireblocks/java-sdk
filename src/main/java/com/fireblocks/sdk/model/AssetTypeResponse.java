@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetTypeResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -57,9 +57,9 @@ public class AssetTypeResponse {
 
     @JsonCreator
     public AssetTypeResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type) {
         this.id = id;
         this.name = name;
         this.type = type;
@@ -76,13 +76,13 @@ public class AssetTypeResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -99,13 +99,13 @@ public class AssetTypeResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -122,13 +122,13 @@ public class AssetTypeResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -145,13 +145,13 @@ public class AssetTypeResponse {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
         this.contractAddress = contractAddress;
@@ -168,13 +168,13 @@ public class AssetTypeResponse {
      * @return nativeAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNativeAsset() {
         return nativeAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNativeAsset(@jakarta.annotation.Nullable String nativeAsset) {
         this.nativeAsset = nativeAsset;
@@ -191,13 +191,13 @@ public class AssetTypeResponse {
      * @return decimals
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDecimals(@jakarta.annotation.Nullable BigDecimal decimals) {
         this.decimals = decimals;
@@ -245,10 +245,7 @@ public class AssetTypeResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -287,14 +284,18 @@ public class AssetTypeResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -305,6 +306,7 @@ public class AssetTypeResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -315,6 +317,7 @@ public class AssetTypeResponse {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -325,6 +328,7 @@ public class AssetTypeResponse {
         if (getNativeAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snativeAsset%s=%s",
                             prefix,
                             suffix,
@@ -335,6 +339,7 @@ public class AssetTypeResponse {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,

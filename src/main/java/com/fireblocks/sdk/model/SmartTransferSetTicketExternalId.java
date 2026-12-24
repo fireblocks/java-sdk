@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SmartTransferSetTicketExternalId.JSON_PROPERTY_EXTERNAL_REF_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferSetTicketExternalId {
     public static final String JSON_PROPERTY_EXTERNAL_REF_ID = "externalRefId";
     @jakarta.annotation.Nonnull private String externalRefId;
@@ -34,8 +34,7 @@ public class SmartTransferSetTicketExternalId {
 
     @JsonCreator
     public SmartTransferSetTicketExternalId(
-            @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = true)
-                    String externalRefId) {
+            @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID) String externalRefId) {
         this.externalRefId = externalRefId;
     }
 
@@ -51,13 +50,13 @@ public class SmartTransferSetTicketExternalId {
      * @return externalRefId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExternalRefId() {
         return externalRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExternalRefId(@jakarta.annotation.Nonnull String externalRefId) {
         this.externalRefId = externalRefId;
@@ -96,10 +95,7 @@ public class SmartTransferSetTicketExternalId {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -138,6 +134,7 @@ public class SmartTransferSetTicketExternalId {
         if (getExternalRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalRefId%s=%s",
                             prefix,
                             suffix,

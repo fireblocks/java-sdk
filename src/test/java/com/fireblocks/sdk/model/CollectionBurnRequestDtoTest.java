@@ -43,6 +43,12 @@ class CollectionBurnRequestDtoTest {
         // TODO: test amount
     }
 
+    /** Test the property 'externalTxId' */
+    @Test
+    void externalTxIdTest() {
+        // TODO: test externalTxId
+    }
+
     /** Test the property 'externalId' */
     @Test
     void externalIdTest() {

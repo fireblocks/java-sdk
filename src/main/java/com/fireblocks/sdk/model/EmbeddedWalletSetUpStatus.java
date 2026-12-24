@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({EmbeddedWalletSetUpStatus.JSON_PROPERTY_STATUS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletSetUpStatus {
     /** status */
     public enum StatusEnum {
@@ -67,8 +67,7 @@ public class EmbeddedWalletSetUpStatus {
     public EmbeddedWalletSetUpStatus() {}
 
     @JsonCreator
-    public EmbeddedWalletSetUpStatus(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+    public EmbeddedWalletSetUpStatus(@JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.status = status;
     }
 
@@ -83,13 +82,13 @@ public class EmbeddedWalletSetUpStatus {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -127,10 +126,7 @@ public class EmbeddedWalletSetUpStatus {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +165,7 @@ public class EmbeddedWalletSetUpStatus {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

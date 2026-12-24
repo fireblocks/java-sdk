@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ByorkConfigResponse {
     public static final String JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS = "incomingTimeoutSeconds";
     @jakarta.annotation.Nullable private Integer incomingTimeoutSeconds;
@@ -73,13 +73,13 @@ public class ByorkConfigResponse {
      * @return incomingTimeoutSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getIncomingTimeoutSeconds() {
         return incomingTimeoutSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_INCOMING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncomingTimeoutSeconds(
             @jakarta.annotation.Nullable Integer incomingTimeoutSeconds) {
@@ -98,13 +98,13 @@ public class ByorkConfigResponse {
      * @return outgoingTimeoutSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getOutgoingTimeoutSeconds() {
         return outgoingTimeoutSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_OUTGOING_TIMEOUT_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutgoingTimeoutSeconds(
             @jakarta.annotation.Nullable Integer outgoingTimeoutSeconds) {
@@ -122,13 +122,13 @@ public class ByorkConfigResponse {
      * @return active
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getActive() {
         return active;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setActive(@jakarta.annotation.Nullable Boolean active) {
         this.active = active;
@@ -145,13 +145,13 @@ public class ByorkConfigResponse {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProvider(@jakarta.annotation.Nullable String provider) {
         this.provider = provider;
@@ -168,13 +168,13 @@ public class ByorkConfigResponse {
      * @return lastUpdate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastUpdate() {
         return lastUpdate;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastUpdate(@jakarta.annotation.Nullable OffsetDateTime lastUpdate) {
         this.lastUpdate = lastUpdate;
@@ -192,13 +192,13 @@ public class ByorkConfigResponse {
      * @return timeoutRangeIncoming
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TIMEOUT_RANGE_INCOMING)
+    @JsonProperty(value = JSON_PROPERTY_TIMEOUT_RANGE_INCOMING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ByorkTimeoutRange getTimeoutRangeIncoming() {
         return timeoutRangeIncoming;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMEOUT_RANGE_INCOMING)
+    @JsonProperty(value = JSON_PROPERTY_TIMEOUT_RANGE_INCOMING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTimeoutRangeIncoming(
             @jakarta.annotation.Nullable ByorkTimeoutRange timeoutRangeIncoming) {
@@ -217,13 +217,13 @@ public class ByorkConfigResponse {
      * @return timeoutRangeOutgoing
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TIMEOUT_RANGE_OUTGOING)
+    @JsonProperty(value = JSON_PROPERTY_TIMEOUT_RANGE_OUTGOING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ByorkTimeoutRange getTimeoutRangeOutgoing() {
         return timeoutRangeOutgoing;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMEOUT_RANGE_OUTGOING)
+    @JsonProperty(value = JSON_PROPERTY_TIMEOUT_RANGE_OUTGOING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTimeoutRangeOutgoing(
             @jakarta.annotation.Nullable ByorkTimeoutRange timeoutRangeOutgoing) {
@@ -293,10 +293,7 @@ public class ByorkConfigResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -335,6 +332,7 @@ public class ByorkConfigResponse {
         if (getIncomingTimeoutSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sincomingTimeoutSeconds%s=%s",
                             prefix,
                             suffix,
@@ -346,6 +344,7 @@ public class ByorkConfigResponse {
         if (getOutgoingTimeoutSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutgoingTimeoutSeconds%s=%s",
                             prefix,
                             suffix,
@@ -357,6 +356,7 @@ public class ByorkConfigResponse {
         if (getActive() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactive%s=%s",
                             prefix,
                             suffix,
@@ -367,6 +367,7 @@ public class ByorkConfigResponse {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -377,6 +378,7 @@ public class ByorkConfigResponse {
         if (getLastUpdate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdate%s=%s",
                             prefix,
                             suffix,

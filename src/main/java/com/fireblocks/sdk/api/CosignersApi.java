@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -34,6 +35,8 @@ import com.fireblocks.sdk.model.RenameCosigner;
 import com.fireblocks.sdk.model.Status;
 import com.fireblocks.sdk.model.UpdateCallbackHandlerRequest;
 import com.fireblocks.sdk.model.UpdateCallbackHandlerResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -44,6 +47,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -55,19 +59,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CosignersApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public CosignersApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public CosignersApi(ApiClient apiClient) {
@@ -90,11 +115,22 @@ public class CosignersApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -130,6 +166,61 @@ public class CosignersApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Add cosigner Add a new cosigner. The cosigner will be pending pairing until the API user is
      * manually paired (see &#x60;pairCosignerApiUser&#x60;). Endpoint Permission: Admin and
      * Non-Signing Admin.
@@ -142,17 +233,39 @@ public class CosignersApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddCosignerResponse>> addCosigner(
-            AddCosignerRequest addCosignerRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull AddCosignerRequest addCosignerRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return addCosigner(addCosignerRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Add cosigner Add a new cosigner. The cosigner will be pending pairing until the API user is
+     * manually paired (see &#x60;pairCosignerApiUser&#x60;). Endpoint Permission: Admin and
+     * Non-Signing Admin.
+     *
+     * @param addCosignerRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddCosignerResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddCosignerResponse>> addCosigner(
+            @jakarta.annotation.Nonnull AddCosignerRequest addCosignerRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    addCosignerRequestBuilder(addCosignerRequest, idempotencyKey))
+                                    addCosignerRequestBuilder(
+                                            addCosignerRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return addCosignerRequestBuilder(
-                                                    addCosignerRequest, idempotencyKey);
+                                                    addCosignerRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -163,7 +276,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -181,17 +299,39 @@ public class CosignersApi {
                                             getApiException("addCosigner", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddCosignerResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddCosignerResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AddCosignerResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddCosignerResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddCosignerResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AddCosignerResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -210,7 +350,10 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder addCosignerRequestBuilder(
-            AddCosignerRequest addCosignerRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull AddCosignerRequest addCosignerRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("addCosigner", "addCosignerRequest", addCosignerRequest);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -235,11 +378,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get cosigner Get a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
      *
@@ -247,16 +394,30 @@ public class CosignersApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Cosigner&gt;&gt;, which completes exceptionally
      *     with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Cosigner>> getCosigner(UUID cosignerId) {
+    public CompletableFuture<ApiResponse<Cosigner>> getCosigner(
+            @jakarta.annotation.Nonnull UUID cosignerId) {
+        return getCosigner(cosignerId, null);
+    }
+
+    /**
+     * Get cosigner Get a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Cosigner&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Cosigner>> getCosigner(
+            @jakarta.annotation.Nonnull UUID cosignerId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getCosignerRequestBuilder(cosignerId))
+                                    getCosignerRequestBuilder(cosignerId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getCosignerRequestBuilder(cosignerId);
+                                            return getCosignerRequestBuilder(cosignerId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -267,7 +428,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -285,17 +451,38 @@ public class CosignersApi {
                                             getApiException("getCosigner", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Cosigner>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Cosigner>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Cosigner>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Cosigner responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Cosigner>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Cosigner>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -312,7 +499,9 @@ public class CosignersApi {
         }
     }
 
-    private HttpRequest.Builder getCosignerRequestBuilder(UUID cosignerId) throws ApiException {
+    private HttpRequest.Builder getCosignerRequestBuilder(
+            @jakarta.annotation.Nonnull UUID cosignerId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCosigner", "cosignerId", cosignerId.toString());
 
@@ -330,11 +519,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get API user Get an API user by ID. Endpoint Permission: Admin and Non-Signing Admin.
      *
@@ -344,17 +537,35 @@ public class CosignersApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CosignerApiUser>> getCosignerApiUser(
-            UUID cosignerId, String apiUserId) {
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId) {
+        return getCosignerApiUser(cosignerId, apiUserId, null);
+    }
+
+    /**
+     * Get API user Get an API user by ID. Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param apiUserId The unique identifier of the API user (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CosignerApiUser&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CosignerApiUser>> getCosignerApiUser(
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getCosignerApiUserRequestBuilder(cosignerId, apiUserId))
+                                    getCosignerApiUserRequestBuilder(
+                                            cosignerId, apiUserId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCosignerApiUserRequestBuilder(
-                                                    cosignerId, apiUserId);
+                                                    cosignerId, apiUserId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -365,7 +576,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -384,17 +600,39 @@ public class CosignersApi {
                                                     "getCosignerApiUser", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CosignerApiUser>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CosignerApiUser>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CosignerApiUser>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CosignerApiUser responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CosignerApiUser>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CosignerApiUser>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -412,7 +650,10 @@ public class CosignersApi {
         }
     }
 
-    private HttpRequest.Builder getCosignerApiUserRequestBuilder(UUID cosignerId, String apiUserId)
+    private HttpRequest.Builder getCosignerApiUserRequestBuilder(
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCosignerApiUser", "cosignerId", cosignerId.toString());
@@ -433,11 +674,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get API user request status Get the status of an asynchronous request Endpoint Permission:
      * Admin and Non-Signing Admin.
@@ -449,18 +694,39 @@ public class CosignersApi {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Status>> getCosignerApiUserRequestStatus(
-            UUID cosignerId, String apiUserId, String requestId) {
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            @jakarta.annotation.Nonnull String requestId) {
+        return getCosignerApiUserRequestStatus(cosignerId, apiUserId, requestId, null);
+    }
+
+    /**
+     * Get API user request status Get the status of an asynchronous request Endpoint Permission:
+     * Admin and Non-Signing Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param apiUserId The unique identifier of the API user (required)
+     * @param requestId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Status&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Status>> getCosignerApiUserRequestStatus(
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            @jakarta.annotation.Nonnull String requestId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getCosignerApiUserRequestStatusRequestBuilder(
-                                            cosignerId, apiUserId, requestId))
+                                            cosignerId, apiUserId, requestId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCosignerApiUserRequestStatusRequestBuilder(
-                                                    cosignerId, apiUserId, requestId);
+                                                    cosignerId, apiUserId, requestId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -471,7 +737,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -491,17 +762,38 @@ public class CosignersApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Status>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Status>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Status>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Status responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Status>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Status>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -519,7 +811,11 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder getCosignerApiUserRequestStatusRequestBuilder(
-            UUID cosignerId, String apiUserId, String requestId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            @jakarta.annotation.Nonnull String requestId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCosignerApiUserRequestStatus", "cosignerId", cosignerId.toString());
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -543,11 +839,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all API users Get all cosigner paired API users (paginated). Endpoint Permission: Admin
      * and Non-Signing Admin.
@@ -560,18 +860,46 @@ public class CosignersApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ApiUsersPaginatedResponse>> getCosignerApiUsers(
-            UUID cosignerId, String order, String pageCursor, BigDecimal pageSize) {
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize) {
+        return getCosignerApiUsers(cosignerId, order, pageCursor, pageSize, null);
+    }
+
+    /**
+     * Get all API users Get all cosigner paired API users (paginated). Endpoint Permission: Admin
+     * and Non-Signing Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param pageCursor Cursor of the required page (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 10)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ApiUsersPaginatedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ApiUsersPaginatedResponse>> getCosignerApiUsers(
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getCosignerApiUsersRequestBuilder(
-                                            cosignerId, order, pageCursor, pageSize))
+                                            cosignerId, order, pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCosignerApiUsersRequestBuilder(
-                                                    cosignerId, order, pageCursor, pageSize);
+                                                    cosignerId,
+                                                    order,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -582,7 +910,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -601,17 +934,39 @@ public class CosignersApi {
                                                     "getCosignerApiUsers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ApiUsersPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ApiUsersPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ApiUsersPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ApiUsersPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ApiUsersPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ApiUsersPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -632,7 +987,11 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder getCosignerApiUsersRequestBuilder(
-            UUID cosignerId, String order, String pageCursor, BigDecimal pageSize)
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCosignerApiUsers", "cosignerId", cosignerId.toString());
@@ -671,11 +1030,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all cosigners Get all workspace cosigners (paginated). Endpoint Permission: Admin and
      * Non-Signing Admin.
@@ -687,17 +1050,39 @@ public class CosignersApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CosignersPaginatedResponse>> getCosigners(
-            String order, String pageCursor, BigDecimal pageSize) {
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize) {
+        return getCosigners(order, pageCursor, pageSize, null);
+    }
+
+    /**
+     * Get all cosigners Get all workspace cosigners (paginated). Endpoint Permission: Admin and
+     * Non-Signing Admin.
+     *
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param pageCursor Cursor of the required page (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 10)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CosignersPaginatedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CosignersPaginatedResponse>> getCosigners(
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getCosignersRequestBuilder(order, pageCursor, pageSize))
+                                    getCosignersRequestBuilder(
+                                            order, pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCosignersRequestBuilder(
-                                                    order, pageCursor, pageSize);
+                                                    order, pageCursor, pageSize, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -708,7 +1093,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -726,17 +1116,39 @@ public class CosignersApi {
                                             getApiException("getCosigners", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CosignersPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CosignersPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CosignersPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CosignersPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CosignersPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CosignersPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -757,7 +1169,11 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder getCosignersRequestBuilder(
-            String order, String pageCursor, BigDecimal pageSize) throws ApiException {
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -791,11 +1207,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Pair API user Pair an API user to a cosigner Endpoint Permission: Admin and Non-Signing
      * Admin.
@@ -810,10 +1230,33 @@ public class CosignersApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PairApiUserResponse>> pairCosignerApiUser(
-            PairApiUserRequest pairApiUserRequest,
-            UUID cosignerId,
-            String apiUserId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull PairApiUserRequest pairApiUserRequest,
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return pairCosignerApiUser(pairApiUserRequest, cosignerId, apiUserId, idempotencyKey, null);
+    }
+
+    /**
+     * Pair API user Pair an API user to a cosigner Endpoint Permission: Admin and Non-Signing
+     * Admin.
+     *
+     * @param pairApiUserRequest (required)
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param apiUserId The unique identifier of the API user (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PairApiUserResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PairApiUserResponse>> pairCosignerApiUser(
+            @jakarta.annotation.Nonnull PairApiUserRequest pairApiUserRequest,
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -822,7 +1265,8 @@ public class CosignersApi {
                                             pairApiUserRequest,
                                             cosignerId,
                                             apiUserId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -830,7 +1274,8 @@ public class CosignersApi {
                                                     pairApiUserRequest,
                                                     cosignerId,
                                                     apiUserId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -841,7 +1286,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -860,17 +1310,39 @@ public class CosignersApi {
                                                     "pairCosignerApiUser", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PairApiUserResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PairApiUserResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PairApiUserResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PairApiUserResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PairApiUserResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PairApiUserResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -889,10 +1361,11 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder pairCosignerApiUserRequestBuilder(
-            PairApiUserRequest pairApiUserRequest,
-            UUID cosignerId,
-            String apiUserId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull PairApiUserRequest pairApiUserRequest,
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "pairCosignerApiUser", "pairApiUserRequest", pairApiUserRequest);
@@ -925,11 +1398,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Rename cosigner Rename a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
      *
@@ -939,17 +1416,35 @@ public class CosignersApi {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Cosigner>> renameCosigner(
-            RenameCosigner renameCosigner, UUID cosignerId) {
+            @jakarta.annotation.Nonnull RenameCosigner renameCosigner,
+            @jakarta.annotation.Nonnull UUID cosignerId) {
+        return renameCosigner(renameCosigner, cosignerId, null);
+    }
+
+    /**
+     * Rename cosigner Rename a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @param renameCosigner (required)
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Cosigner&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Cosigner>> renameCosigner(
+            @jakarta.annotation.Nonnull RenameCosigner renameCosigner,
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    renameCosignerRequestBuilder(renameCosigner, cosignerId))
+                                    renameCosignerRequestBuilder(
+                                            renameCosigner, cosignerId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return renameCosignerRequestBuilder(
-                                                    renameCosigner, cosignerId);
+                                                    renameCosigner, cosignerId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -960,7 +1455,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -978,17 +1478,38 @@ public class CosignersApi {
                                             getApiException("renameCosigner", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Cosigner>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Cosigner>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Cosigner>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Cosigner responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Cosigner>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Cosigner>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1006,7 +1527,10 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder renameCosignerRequestBuilder(
-            RenameCosigner renameCosigner, UUID cosignerId) throws ApiException {
+            @jakarta.annotation.Nonnull RenameCosigner renameCosigner,
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("renameCosigner", "renameCosigner", renameCosigner);
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "renameCosigner", "cosignerId", cosignerId.toString());
@@ -1032,11 +1556,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Unpair API user Unpair an API user from a cosigner Endpoint Permission: Admin and Non-Signing
      * Admin.
@@ -1047,17 +1575,36 @@ public class CosignersApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CosignerApiUser>> unpairCosignerApiUser(
-            UUID cosignerId, String apiUserId) {
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId) {
+        return unpairCosignerApiUser(cosignerId, apiUserId, null);
+    }
+
+    /**
+     * Unpair API user Unpair an API user from a cosigner Endpoint Permission: Admin and Non-Signing
+     * Admin.
+     *
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param apiUserId The unique identifier of the API user (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CosignerApiUser&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CosignerApiUser>> unpairCosignerApiUser(
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    unpairCosignerApiUserRequestBuilder(cosignerId, apiUserId))
+                                    unpairCosignerApiUserRequestBuilder(
+                                            cosignerId, apiUserId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return unpairCosignerApiUserRequestBuilder(
-                                                    cosignerId, apiUserId);
+                                                    cosignerId, apiUserId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1068,7 +1615,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1087,17 +1639,39 @@ public class CosignersApi {
                                                     "unpairCosignerApiUser", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CosignerApiUser>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CosignerApiUser>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CosignerApiUser>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CosignerApiUser responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CosignerApiUser>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CosignerApiUser>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1116,7 +1690,10 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder unpairCosignerApiUserRequestBuilder(
-            UUID cosignerId, String apiUserId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "unpairCosignerApiUser", "cosignerId", cosignerId.toString());
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -1137,11 +1714,15 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update API user callback handler Update the callback handler of an API user Endpoint
      * Permission: Admin and Non-Signing Admin.
@@ -1154,22 +1735,49 @@ public class CosignersApi {
      */
     public CompletableFuture<ApiResponse<UpdateCallbackHandlerResponse>>
             updateCosignerApiUserCallbackHandler(
-                    UpdateCallbackHandlerRequest updateCallbackHandlerRequest,
-                    UUID cosignerId,
-                    String apiUserId) {
+                    @jakarta.annotation.Nonnull
+                            UpdateCallbackHandlerRequest updateCallbackHandlerRequest,
+                    @jakarta.annotation.Nonnull UUID cosignerId,
+                    @jakarta.annotation.Nonnull String apiUserId) {
+        return updateCosignerApiUserCallbackHandler(
+                updateCallbackHandlerRequest, cosignerId, apiUserId, null);
+    }
+
+    /**
+     * Update API user callback handler Update the callback handler of an API user Endpoint
+     * Permission: Admin and Non-Signing Admin.
+     *
+     * @param updateCallbackHandlerRequest (required)
+     * @param cosignerId The unique identifier of the cosigner (required)
+     * @param apiUserId The unique identifier of the API user (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UpdateCallbackHandlerResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UpdateCallbackHandlerResponse>>
+            updateCosignerApiUserCallbackHandler(
+                    @jakarta.annotation.Nonnull
+                            UpdateCallbackHandlerRequest updateCallbackHandlerRequest,
+                    @jakarta.annotation.Nonnull UUID cosignerId,
+                    @jakarta.annotation.Nonnull String apiUserId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateCosignerApiUserCallbackHandlerRequestBuilder(
-                                            updateCallbackHandlerRequest, cosignerId, apiUserId))
+                                            updateCallbackHandlerRequest,
+                                            cosignerId,
+                                            apiUserId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateCosignerApiUserCallbackHandlerRequestBuilder(
                                                     updateCallbackHandlerRequest,
                                                     cosignerId,
-                                                    apiUserId);
+                                                    apiUserId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1180,7 +1788,12 @@ public class CosignersApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1200,17 +1813,39 @@ public class CosignersApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UpdateCallbackHandlerResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UpdateCallbackHandlerResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UpdateCallbackHandlerResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UpdateCallbackHandlerResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UpdateCallbackHandlerResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UpdateCallbackHandlerResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1231,9 +1866,10 @@ public class CosignersApi {
     }
 
     private HttpRequest.Builder updateCosignerApiUserCallbackHandlerRequestBuilder(
-            UpdateCallbackHandlerRequest updateCallbackHandlerRequest,
-            UUID cosignerId,
-            String apiUserId)
+            @jakarta.annotation.Nonnull UpdateCallbackHandlerRequest updateCallbackHandlerRequest,
+            @jakarta.annotation.Nonnull UUID cosignerId,
+            @jakarta.annotation.Nonnull String apiUserId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateCosignerApiUserCallbackHandler",
@@ -1267,6 +1903,9 @@ public class CosignersApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

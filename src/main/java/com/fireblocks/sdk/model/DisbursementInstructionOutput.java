@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementInstructionOutput {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nonnull private AssetAmount amount;
@@ -43,10 +43,9 @@ public class DisbursementInstructionOutput {
 
     @JsonCreator
     public DisbursementInstructionOutput(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) AssetAmount amount,
-            @JsonProperty(value = JSON_PROPERTY_FEE, required = true) AssetAmount fee,
-            @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
-                    Destination payeeAccount) {
+            @JsonProperty(JSON_PROPERTY_AMOUNT) AssetAmount amount,
+            @JsonProperty(JSON_PROPERTY_FEE) AssetAmount fee,
+            @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT) Destination payeeAccount) {
         this.amount = amount;
         this.fee = fee;
         this.payeeAccount = payeeAccount;
@@ -63,13 +62,13 @@ public class DisbursementInstructionOutput {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull AssetAmount amount) {
         this.amount = amount;
@@ -86,13 +85,13 @@ public class DisbursementInstructionOutput {
      * @return fee
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetAmount getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFee(@jakarta.annotation.Nonnull AssetAmount fee) {
         this.fee = fee;
@@ -110,13 +109,13 @@ public class DisbursementInstructionOutput {
      * @return payeeAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Destination getPayeeAccount() {
         return payeeAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayeeAccount(@jakarta.annotation.Nonnull Destination payeeAccount) {
         this.payeeAccount = payeeAccount;
@@ -159,10 +158,7 @@ public class DisbursementInstructionOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

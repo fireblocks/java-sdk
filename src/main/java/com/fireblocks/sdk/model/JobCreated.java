@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({JobCreated.JSON_PROPERTY_JOB_ID, JobCreated.JSON_PROPERTY_APPROVAL_REQUEST_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class JobCreated {
     public static final String JSON_PROPERTY_JOB_ID = "jobId";
     @jakarta.annotation.Nullable private String jobId;
@@ -45,13 +45,13 @@ public class JobCreated {
      * @return jobId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getJobId() {
         return jobId;
     }
 
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setJobId(@jakarta.annotation.Nullable String jobId) {
         this.jobId = jobId;
@@ -68,13 +68,13 @@ public class JobCreated {
      * @return approvalRequestId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVAL_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_REQUEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getApprovalRequestId() {
         return approvalRequestId;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_REQUEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApprovalRequestId(@jakarta.annotation.Nullable String approvalRequestId) {
         this.approvalRequestId = approvalRequestId;
@@ -116,10 +116,7 @@ public class JobCreated {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -158,6 +155,7 @@ public class JobCreated {
         if (getJobId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjobId%s=%s",
                             prefix,
                             suffix,
@@ -168,6 +166,7 @@ public class JobCreated {
         if (getApprovalRequestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapprovalRequestId%s=%s",
                             prefix,
                             suffix,

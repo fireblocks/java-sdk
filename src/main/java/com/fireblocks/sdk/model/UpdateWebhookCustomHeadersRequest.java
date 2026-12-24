@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateWebhookCustomHeadersRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private String name;
@@ -53,13 +53,13 @@ public class UpdateWebhookCustomHeadersRequest {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -98,13 +98,13 @@ public class UpdateWebhookCustomHeadersRequest {
      * @return headers
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HEADERS)
+    @JsonProperty(value = JSON_PROPERTY_HEADERS, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Object> getHeaders() {
         return headers;
     }
 
-    @JsonProperty(JSON_PROPERTY_HEADERS)
+    @JsonProperty(value = JSON_PROPERTY_HEADERS, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public void setHeaders(@jakarta.annotation.Nullable Map<String, Object> headers) {
         this.headers = headers;
@@ -145,10 +145,7 @@ public class UpdateWebhookCustomHeadersRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -187,6 +184,7 @@ public class UpdateWebhookCustomHeadersRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -198,13 +196,18 @@ public class UpdateWebhookCustomHeadersRequest {
             for (String _key : getHeaders().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sheaders%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getHeaders().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getHeaders().get(_key)))));

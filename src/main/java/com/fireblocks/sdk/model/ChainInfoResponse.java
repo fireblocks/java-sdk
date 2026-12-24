@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ChainInfoResponse {
     public static final String JSON_PROPERTY_CHAIN_DESCRIPTOR = "chainDescriptor";
     @jakarta.annotation.Nonnull private String chainDescriptor;
@@ -57,18 +57,12 @@ public class ChainInfoResponse {
 
     @JsonCreator
     public ChainInfoResponse(
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
-                    String chainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_CURRENT_EPOCH, required = true)
-                    BigDecimal currentEpoch,
-            @JsonProperty(value = JSON_PROPERTY_EPOCH_ELAPSED, required = true)
-                    BigDecimal epochElapsed,
-            @JsonProperty(value = JSON_PROPERTY_EPOCH_DURATION, required = true)
-                    BigDecimal epochDuration,
-            @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = true)
-                    AdditionalInfo additionalInfo,
-            @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED, required = true)
-                    BigDecimal lastUpdated) {
+            @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR) String chainDescriptor,
+            @JsonProperty(JSON_PROPERTY_CURRENT_EPOCH) BigDecimal currentEpoch,
+            @JsonProperty(JSON_PROPERTY_EPOCH_ELAPSED) BigDecimal epochElapsed,
+            @JsonProperty(JSON_PROPERTY_EPOCH_DURATION) BigDecimal epochDuration,
+            @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO) AdditionalInfo additionalInfo,
+            @JsonProperty(JSON_PROPERTY_LAST_UPDATED) BigDecimal lastUpdated) {
         this.chainDescriptor = chainDescriptor;
         this.currentEpoch = currentEpoch;
         this.epochElapsed = epochElapsed;
@@ -88,13 +82,13 @@ public class ChainInfoResponse {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainDescriptor(@jakarta.annotation.Nonnull String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -111,13 +105,13 @@ public class ChainInfoResponse {
      * @return currentEpoch
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENT_EPOCH)
+    @JsonProperty(value = JSON_PROPERTY_CURRENT_EPOCH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCurrentEpoch() {
         return currentEpoch;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENT_EPOCH)
+    @JsonProperty(value = JSON_PROPERTY_CURRENT_EPOCH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrentEpoch(@jakarta.annotation.Nonnull BigDecimal currentEpoch) {
         this.currentEpoch = currentEpoch;
@@ -135,13 +129,13 @@ public class ChainInfoResponse {
      * @return epochElapsed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EPOCH_ELAPSED)
+    @JsonProperty(value = JSON_PROPERTY_EPOCH_ELAPSED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getEpochElapsed() {
         return epochElapsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_EPOCH_ELAPSED)
+    @JsonProperty(value = JSON_PROPERTY_EPOCH_ELAPSED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEpochElapsed(@jakarta.annotation.Nonnull BigDecimal epochElapsed) {
         this.epochElapsed = epochElapsed;
@@ -158,13 +152,13 @@ public class ChainInfoResponse {
      * @return epochDuration
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EPOCH_DURATION)
+    @JsonProperty(value = JSON_PROPERTY_EPOCH_DURATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getEpochDuration() {
         return epochDuration;
     }
 
-    @JsonProperty(JSON_PROPERTY_EPOCH_DURATION)
+    @JsonProperty(value = JSON_PROPERTY_EPOCH_DURATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEpochDuration(@jakarta.annotation.Nonnull BigDecimal epochDuration) {
         this.epochDuration = epochDuration;
@@ -182,13 +176,13 @@ public class ChainInfoResponse {
      * @return additionalInfo
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AdditionalInfo getAdditionalInfo() {
         return additionalInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdditionalInfo(@jakarta.annotation.Nonnull AdditionalInfo additionalInfo) {
         this.additionalInfo = additionalInfo;
@@ -205,13 +199,13 @@ public class ChainInfoResponse {
      * @return lastUpdated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getLastUpdated() {
         return lastUpdated;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastUpdated(@jakarta.annotation.Nonnull BigDecimal lastUpdated) {
         this.lastUpdated = lastUpdated;
@@ -265,10 +259,7 @@ public class ChainInfoResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -307,6 +298,7 @@ public class ChainInfoResponse {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -317,6 +309,7 @@ public class ChainInfoResponse {
         if (getCurrentEpoch() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrentEpoch%s=%s",
                             prefix,
                             suffix,
@@ -327,6 +320,7 @@ public class ChainInfoResponse {
         if (getEpochElapsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sepochElapsed%s=%s",
                             prefix,
                             suffix,
@@ -337,6 +331,7 @@ public class ChainInfoResponse {
         if (getEpochDuration() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sepochDuration%s=%s",
                             prefix,
                             suffix,
@@ -352,6 +347,7 @@ public class ChainInfoResponse {
         if (getLastUpdated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdated%s=%s",
                             prefix,
                             suffix,

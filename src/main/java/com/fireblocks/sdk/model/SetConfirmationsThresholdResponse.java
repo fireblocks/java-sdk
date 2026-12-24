@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetConfirmationsThresholdResponse {
     public static final String JSON_PROPERTY_SUCCESS = "success";
     @jakarta.annotation.Nullable private Boolean success;
@@ -50,13 +50,13 @@ public class SetConfirmationsThresholdResponse {
      * @return success
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccess(@jakarta.annotation.Nullable Boolean success) {
         this.success = success;
@@ -82,13 +82,13 @@ public class SetConfirmationsThresholdResponse {
      * @return transactions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getTransactions() {
         return transactions;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransactions(@jakarta.annotation.Nullable List<String> transactions) {
         this.transactions = transactions;
@@ -130,10 +130,7 @@ public class SetConfirmationsThresholdResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -172,6 +169,7 @@ public class SetConfirmationsThresholdResponse {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -183,13 +181,18 @@ public class SetConfirmationsThresholdResponse {
             for (int i = 0; i < getTransactions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%stransactions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getTransactions().get(i)))));
             }

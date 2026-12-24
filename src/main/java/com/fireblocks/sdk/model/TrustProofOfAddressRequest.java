@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TrustProofOfAddressRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -53,11 +53,10 @@ public class TrustProofOfAddressRequest {
 
     @JsonCreator
     public TrustProofOfAddressRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_ASSET, required = true) String asset,
-            @JsonProperty(value = JSON_PROPERTY_PREFIX, required = true) String prefix,
-            @JsonProperty(value = JSON_PROPERTY_TRUST_UUID, required = true) UUID trustUuid) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_ASSET) String asset,
+            @JsonProperty(JSON_PROPERTY_PREFIX) String prefix,
+            @JsonProperty(JSON_PROPERTY_TRUST_UUID) UUID trustUuid) {
         this.vaultAccountId = vaultAccountId;
         this.asset = asset;
         this.prefix = prefix;
@@ -76,13 +75,13 @@ public class TrustProofOfAddressRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -99,13 +98,13 @@ public class TrustProofOfAddressRequest {
      * @return asset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAsset(@jakarta.annotation.Nonnull String asset) {
         this.asset = asset;
@@ -122,13 +121,13 @@ public class TrustProofOfAddressRequest {
      * @return prefix
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PREFIX)
+    @JsonProperty(value = JSON_PROPERTY_PREFIX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPrefix() {
         return prefix;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREFIX)
+    @JsonProperty(value = JSON_PROPERTY_PREFIX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPrefix(@jakarta.annotation.Nonnull String prefix) {
         this.prefix = prefix;
@@ -145,13 +144,13 @@ public class TrustProofOfAddressRequest {
      * @return trustUuid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRUST_UUID)
+    @JsonProperty(value = JSON_PROPERTY_TRUST_UUID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTrustUuid() {
         return trustUuid;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRUST_UUID)
+    @JsonProperty(value = JSON_PROPERTY_TRUST_UUID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTrustUuid(@jakarta.annotation.Nonnull UUID trustUuid) {
         this.trustUuid = trustUuid;
@@ -171,13 +170,13 @@ public class TrustProofOfAddressRequest {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -223,10 +222,7 @@ public class TrustProofOfAddressRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -265,6 +261,7 @@ public class TrustProofOfAddressRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -275,6 +272,7 @@ public class TrustProofOfAddressRequest {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -285,6 +283,7 @@ public class TrustProofOfAddressRequest {
         if (getPrefix() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprefix%s=%s",
                             prefix,
                             suffix,
@@ -295,6 +294,7 @@ public class TrustProofOfAddressRequest {
         if (getTrustUuid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%strustUuid%s=%s",
                             prefix,
                             suffix,
@@ -305,6 +305,7 @@ public class TrustProofOfAddressRequest {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,

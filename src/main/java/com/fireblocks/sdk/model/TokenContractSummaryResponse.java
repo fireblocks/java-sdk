@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenContractSummaryResponse {
     public static final String JSON_PROPERTY_BASE_ASSET_ID = "baseAssetId";
     @jakarta.annotation.Nonnull private String baseAssetId;
@@ -49,12 +49,10 @@ public class TokenContractSummaryResponse {
 
     @JsonCreator
     public TokenContractSummaryResponse(
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_ADDRESSES, required = true)
-                    BigDecimal totalAddresses,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = true) String totalSupply) {
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_TOTAL_ADDRESSES) BigDecimal totalAddresses,
+            @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY) String totalSupply) {
         this.baseAssetId = baseAssetId;
         this.contractAddress = contractAddress;
         this.totalAddresses = totalAddresses;
@@ -73,13 +71,13 @@ public class TokenContractSummaryResponse {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -97,13 +95,13 @@ public class TokenContractSummaryResponse {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -121,13 +119,13 @@ public class TokenContractSummaryResponse {
      * @return totalAddresses
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ADDRESSES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTotalAddresses() {
         return totalAddresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ADDRESSES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalAddresses(@jakarta.annotation.Nonnull BigDecimal totalAddresses) {
         this.totalAddresses = totalAddresses;
@@ -145,13 +143,13 @@ public class TokenContractSummaryResponse {
      * @return totalSupply
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotalSupply() {
         return totalSupply;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalSupply(@jakarta.annotation.Nonnull String totalSupply) {
         this.totalSupply = totalSupply;
@@ -197,10 +195,7 @@ public class TokenContractSummaryResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -239,6 +234,7 @@ public class TokenContractSummaryResponse {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -249,6 +245,7 @@ public class TokenContractSummaryResponse {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -259,6 +256,7 @@ public class TokenContractSummaryResponse {
         if (getTotalAddresses() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalAddresses%s=%s",
                             prefix,
                             suffix,
@@ -269,6 +267,7 @@ public class TokenContractSummaryResponse {
         if (getTotalSupply() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalSupply%s=%s",
                             prefix,
                             suffix,

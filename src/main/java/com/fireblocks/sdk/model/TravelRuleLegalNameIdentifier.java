@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleLegalNameIdentifier {
     public static final String JSON_PROPERTY_LEGAL_PERSON_NAME = "legalPersonName";
     @jakarta.annotation.Nonnull private String legalPersonName;
@@ -41,9 +41,8 @@ public class TravelRuleLegalNameIdentifier {
 
     @JsonCreator
     public TravelRuleLegalNameIdentifier(
-            @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON_NAME, required = true)
-                    String legalPersonName,
-            @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON_NAME_IDENTIFIER_TYPE, required = true)
+            @JsonProperty(JSON_PROPERTY_LEGAL_PERSON_NAME) String legalPersonName,
+            @JsonProperty(JSON_PROPERTY_LEGAL_PERSON_NAME_IDENTIFIER_TYPE)
                     String legalPersonNameIdentifierType) {
         this.legalPersonName = legalPersonName;
         this.legalPersonNameIdentifierType = legalPersonNameIdentifierType;
@@ -61,13 +60,13 @@ public class TravelRuleLegalNameIdentifier {
      * @return legalPersonName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGAL_PERSON_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegalPersonName() {
         return legalPersonName;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_PERSON_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegalPersonName(@jakarta.annotation.Nonnull String legalPersonName) {
         this.legalPersonName = legalPersonName;
@@ -88,13 +87,13 @@ public class TravelRuleLegalNameIdentifier {
      * @return legalPersonNameIdentifierType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGAL_PERSON_NAME_IDENTIFIER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON_NAME_IDENTIFIER_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegalPersonNameIdentifierType() {
         return legalPersonNameIdentifierType;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_PERSON_NAME_IDENTIFIER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON_NAME_IDENTIFIER_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegalPersonNameIdentifierType(
             @jakarta.annotation.Nonnull String legalPersonNameIdentifierType) {
@@ -140,10 +139,7 @@ public class TravelRuleLegalNameIdentifier {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -182,6 +178,7 @@ public class TravelRuleLegalNameIdentifier {
         if (getLegalPersonName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalPersonName%s=%s",
                             prefix,
                             suffix,
@@ -192,6 +189,7 @@ public class TravelRuleLegalNameIdentifier {
         if (getLegalPersonNameIdentifierType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalPersonNameIdentifierType%s=%s",
                             prefix,
                             suffix,

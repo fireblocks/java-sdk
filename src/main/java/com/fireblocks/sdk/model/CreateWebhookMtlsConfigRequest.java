@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateWebhookMtlsConfigRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private String name;
@@ -40,7 +40,7 @@ public class CreateWebhookMtlsConfigRequest {
 
     @JsonCreator
     public CreateWebhookMtlsConfigRequest(
-            @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT, required = true) String signedCert) {
+            @JsonProperty(JSON_PROPERTY_SIGNED_CERT) String signedCert) {
         this.signedCert = signedCert;
     }
 
@@ -56,13 +56,13 @@ public class CreateWebhookMtlsConfigRequest {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -82,13 +82,13 @@ public class CreateWebhookMtlsConfigRequest {
      * @return signedCert
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNED_CERT)
+    @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSignedCert() {
         return signedCert;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNED_CERT)
+    @JsonProperty(value = JSON_PROPERTY_SIGNED_CERT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSignedCert(@jakarta.annotation.Nonnull String signedCert) {
         this.signedCert = signedCert;
@@ -129,10 +129,7 @@ public class CreateWebhookMtlsConfigRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +168,7 @@ public class CreateWebhookMtlsConfigRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +179,7 @@ public class CreateWebhookMtlsConfigRequest {
         if (getSignedCert() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssignedCert%s=%s",
                             prefix,
                             suffix,

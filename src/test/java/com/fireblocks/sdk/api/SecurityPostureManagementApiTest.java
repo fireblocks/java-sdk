@@ -13,17 +13,18 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetFindingsExternalResponse;
 import com.fireblocks.sdk.model.SecurityFindingDetailed;
 import com.fireblocks.sdk.model.UpdateFindingExternalRequest;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for SecurityPostureManagementApi */
-@Ignore
+@Disabled
 public class SecurityPostureManagementApiTest {
 
     private final SecurityPostureManagementApi api = new SecurityPostureManagementApi();
@@ -34,12 +35,16 @@ public class SecurityPostureManagementApiTest {
      * <p>Returns a single FSPM security finding for the workspace, redacted to the public field
      * set. Endpoint Roles: Security Admin, Security Auditor. **Note:** This endpoint is available
      * only for the FSPM Pro package. It is not available for FSPM Basic.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSecurityFindingByIdTest() {
+    public void getSecurityFindingByIdTest() throws ApiException {
         UUID id = null;
         CompletableFuture<ApiResponse<SecurityFindingDetailed>> response =
                 api.getSecurityFindingById(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -48,9 +53,11 @@ public class SecurityPostureManagementApiTest {
      * <p>Returns a paginated list of FSPM security findings for the workspace. Endpoint Roles:
      * Security Admin, Security Auditor. **Note:** This endpoint is available only for the FSPM Pro
      * package. It is not available for FSPM Basic.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSecurityFindingsTest() {
+    public void getSecurityFindingsTest() throws ApiException {
         String pageCursor = null;
         Integer pageSize = null;
         String severity = null;
@@ -58,6 +65,8 @@ public class SecurityPostureManagementApiTest {
         String status = null;
         CompletableFuture<ApiResponse<GetFindingsExternalResponse>> response =
                 api.getSecurityFindings(pageCursor, pageSize, severity, category, status);
+
+        // TODO: test validations
     }
 
     /**
@@ -67,13 +76,17 @@ public class SecurityPostureManagementApiTest {
      * \&quot;ACCEPTED\&quot;&#x60;), &#x60;statusUpdatedReason&#x60; is required. Endpoint Roles:
      * Security Admin. **Note:** This endpoint is available only for the FSPM Pro package. It is not
      * available for FSPM Basic.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateSecurityFindingByIdTest() {
+    public void updateSecurityFindingByIdTest() throws ApiException {
         UpdateFindingExternalRequest updateFindingExternalRequest = null;
         UUID id = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SecurityFindingDetailed>> response =
                 api.updateSecurityFindingById(updateFindingExternalRequest, id, idempotencyKey);
+
+        // TODO: test validations
     }
 }

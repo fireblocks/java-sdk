@@ -16,7 +16,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## approveTermsOfService
 
-> CompletableFuture<ApiResponse<Void>> approveTermsOfService approveTermsOfService(idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> approveTermsOfService(idempotencyKey)
 
 Approve earn provider terms of service
 
@@ -97,7 +97,7 @@ No authorization required
 
 ## createEarnAction
 
-> CompletableFuture<ApiResponse<CreateEarnActionResponse>> createEarnAction createEarnAction(createEarnActionRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateEarnActionResponse>> createEarnAction(createEarnActionRequest, idempotencyKey)
 
 Create and execute a lending action (deposit or withdraw)
 
@@ -181,7 +181,7 @@ No authorization required
 
 ## getEarnAction
 
-> CompletableFuture<ApiResponse<GetActionResponse>> getEarnAction getEarnAction(id)
+> CompletableFuture<ApiResponse<GetActionResponse>> getEarnAction(id)
 
 Get a single earn lending action
 
@@ -262,7 +262,7 @@ No authorization required
 
 ## getEarnActions
 
-> CompletableFuture<ApiResponse<GetActionsResponse>> getEarnActions getEarnActions(pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<GetActionsResponse>> getEarnActions(pageCursor, pageSize, sortBy, order)
 
 List earn lending actions
 
@@ -349,7 +349,7 @@ No authorization required
 
 ## getEarnOpportunities
 
-> CompletableFuture<ApiResponse<GetOpportunitiesResponse>> getEarnOpportunities getEarnOpportunities(pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<GetOpportunitiesResponse>> getEarnOpportunities(pageCursor, pageSize, sortBy, order)
 
 Get list of earn opportunities
 
@@ -436,7 +436,7 @@ No authorization required
 
 ## getEarnPositions
 
-> CompletableFuture<ApiResponse<GetPositionsResponse>> getEarnPositions getEarnPositions(chainId, providerId, pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<GetPositionsResponse>> getEarnPositions(chainId, providerId, pageCursor, pageSize, sortBy, order)
 
 Get list of earn positions
 
@@ -527,7 +527,7 @@ No authorization required
 
 ## getEarnProviders
 
-> CompletableFuture<ApiResponse<GetProvidersResponse>> getEarnProviders getEarnProviders(pageCursor, pageSize, sortBy, order)
+> CompletableFuture<ApiResponse<GetProvidersResponse>> getEarnProviders(pageCursor, pageSize, sortBy, order)
 
 Get list of earn providers
 

@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** StakingPositionsPaginatedResponse */
 @JsonPropertyOrder({
@@ -30,19 +33,19 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StakingPositionsPaginatedResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<Position> data;
 
     public static final String JSON_PROPERTY_NEXT = "next";
-    @jakarta.annotation.Nullable private String next;
+    private JsonNullable<String> next = JsonNullable.<String>undefined();
 
     public StakingPositionsPaginatedResponse() {}
 
     @JsonCreator
     public StakingPositionsPaginatedResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) List<Position> data) {
+            @JsonProperty(JSON_PROPERTY_DATA) List<Position> data) {
         this.data = data;
     }
 
@@ -65,20 +68,20 @@ public class StakingPositionsPaginatedResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<Position> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<Position> data) {
         this.data = data;
     }
 
     public StakingPositionsPaginatedResponse next(@jakarta.annotation.Nullable String next) {
-        this.next = next;
+        this.next = JsonNullable.<String>of(next);
         return this;
     }
 
@@ -88,16 +91,24 @@ public class StakingPositionsPaginatedResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNext() {
+        return next.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNext_JsonNullable() {
         return next;
     }
 
     @JsonProperty(JSON_PROPERTY_NEXT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNext(@jakarta.annotation.Nullable String next) {
+    public void setNext_JsonNullable(JsonNullable<String> next) {
         this.next = next;
+    }
+
+    public void setNext(@jakarta.annotation.Nullable String next) {
+        this.next = JsonNullable.<String>of(next);
     }
 
     /** Return true if this StakingPositionsPaginatedResponse object is equal to o. */
@@ -112,12 +123,28 @@ public class StakingPositionsPaginatedResponse {
         StakingPositionsPaginatedResponse stakingPositionsPaginatedResponse =
                 (StakingPositionsPaginatedResponse) o;
         return Objects.equals(this.data, stakingPositionsPaginatedResponse.data)
-                && Objects.equals(this.next, stakingPositionsPaginatedResponse.next);
+                && equalsNullable(this.next, stakingPositionsPaginatedResponse.next);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(data, next);
+        return Objects.hash(data, hashCodeNullable(next));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -135,10 +162,7 @@ public class StakingPositionsPaginatedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -182,12 +206,14 @@ public class StakingPositionsPaginatedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -200,6 +226,7 @@ public class StakingPositionsPaginatedResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,

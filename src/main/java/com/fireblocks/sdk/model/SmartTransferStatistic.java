@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferStatistic {
     public static final String JSON_PROPERTY_INFLOW = "inflow";
     @jakarta.annotation.Nonnull private SmartTransferStatisticInflow inflow;
@@ -48,14 +48,10 @@ public class SmartTransferStatistic {
 
     @JsonCreator
     public SmartTransferStatistic(
-            @JsonProperty(value = JSON_PROPERTY_INFLOW, required = true)
-                    SmartTransferStatisticInflow inflow,
-            @JsonProperty(value = JSON_PROPERTY_OUTFLOW, required = true)
-                    SmartTransferStatisticOutflow outflow,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_ACTIVE_TICKETS, required = true)
-                    Integer totalActiveTickets,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_INACTIVE_TICKETS, required = true)
-                    Integer totalInactiveTickets) {
+            @JsonProperty(JSON_PROPERTY_INFLOW) SmartTransferStatisticInflow inflow,
+            @JsonProperty(JSON_PROPERTY_OUTFLOW) SmartTransferStatisticOutflow outflow,
+            @JsonProperty(JSON_PROPERTY_TOTAL_ACTIVE_TICKETS) Integer totalActiveTickets,
+            @JsonProperty(JSON_PROPERTY_TOTAL_INACTIVE_TICKETS) Integer totalInactiveTickets) {
         this.inflow = inflow;
         this.outflow = outflow;
         this.totalActiveTickets = totalActiveTickets;
@@ -74,13 +70,13 @@ public class SmartTransferStatistic {
      * @return inflow
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INFLOW)
+    @JsonProperty(value = JSON_PROPERTY_INFLOW, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SmartTransferStatisticInflow getInflow() {
         return inflow;
     }
 
-    @JsonProperty(JSON_PROPERTY_INFLOW)
+    @JsonProperty(value = JSON_PROPERTY_INFLOW, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInflow(@jakarta.annotation.Nonnull SmartTransferStatisticInflow inflow) {
         this.inflow = inflow;
@@ -98,13 +94,13 @@ public class SmartTransferStatistic {
      * @return outflow
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OUTFLOW)
+    @JsonProperty(value = JSON_PROPERTY_OUTFLOW, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SmartTransferStatisticOutflow getOutflow() {
         return outflow;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTFLOW)
+    @JsonProperty(value = JSON_PROPERTY_OUTFLOW, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOutflow(@jakarta.annotation.Nonnull SmartTransferStatisticOutflow outflow) {
         this.outflow = outflow;
@@ -122,13 +118,13 @@ public class SmartTransferStatistic {
      * @return totalActiveTickets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_ACTIVE_TICKETS)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ACTIVE_TICKETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getTotalActiveTickets() {
         return totalActiveTickets;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_ACTIVE_TICKETS)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ACTIVE_TICKETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalActiveTickets(@jakarta.annotation.Nonnull Integer totalActiveTickets) {
         this.totalActiveTickets = totalActiveTickets;
@@ -146,13 +142,13 @@ public class SmartTransferStatistic {
      * @return totalInactiveTickets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_INACTIVE_TICKETS)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_INACTIVE_TICKETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getTotalInactiveTickets() {
         return totalInactiveTickets;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_INACTIVE_TICKETS)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_INACTIVE_TICKETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalInactiveTickets(@jakarta.annotation.Nonnull Integer totalInactiveTickets) {
         this.totalInactiveTickets = totalInactiveTickets;
@@ -202,10 +198,7 @@ public class SmartTransferStatistic {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -254,6 +247,7 @@ public class SmartTransferStatistic {
         if (getTotalActiveTickets() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalActiveTickets%s=%s",
                             prefix,
                             suffix,
@@ -264,6 +258,7 @@ public class SmartTransferStatistic {
         if (getTotalInactiveTickets() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalInactiveTickets%s=%s",
                             prefix,
                             suffix,

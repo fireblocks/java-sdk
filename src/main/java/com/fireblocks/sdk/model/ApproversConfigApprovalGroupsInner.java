@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApproversConfigApprovalGroupsInner {
     public static final String JSON_PROPERTY_THRESHOLD = "threshold";
     @jakarta.annotation.Nonnull private BigDecimal threshold;
@@ -47,7 +47,7 @@ public class ApproversConfigApprovalGroupsInner {
 
     @JsonCreator
     public ApproversConfigApprovalGroupsInner(
-            @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true) BigDecimal threshold) {
+            @JsonProperty(JSON_PROPERTY_THRESHOLD) BigDecimal threshold) {
         this.threshold = threshold;
     }
 
@@ -63,13 +63,13 @@ public class ApproversConfigApprovalGroupsInner {
      * @return threshold
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getThreshold() {
         return threshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setThreshold(@jakarta.annotation.Nonnull BigDecimal threshold) {
         this.threshold = threshold;
@@ -95,13 +95,13 @@ public class ApproversConfigApprovalGroupsInner {
      * @return users
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getUsers() {
         return users;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUsers(@jakarta.annotation.Nullable List<String> users) {
         this.users = users;
@@ -127,13 +127,13 @@ public class ApproversConfigApprovalGroupsInner {
      * @return groups
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getGroups() {
         return groups;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGroups(@jakarta.annotation.Nullable List<String> groups) {
         this.groups = groups;
@@ -176,10 +176,7 @@ public class ApproversConfigApprovalGroupsInner {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +215,7 @@ public class ApproversConfigApprovalGroupsInner {
         if (getThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sthreshold%s=%s",
                             prefix,
                             suffix,
@@ -229,13 +227,18 @@ public class ApproversConfigApprovalGroupsInner {
             for (int i = 0; i < getUsers().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%susers%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getUsers().get(i)))));
             }
         }
@@ -245,13 +248,18 @@ public class ApproversConfigApprovalGroupsInner {
             for (int i = 0; i < getGroups().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sgroups%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getGroups().get(i)))));
             }
         }

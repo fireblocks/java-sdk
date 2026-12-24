@@ -13,7 +13,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getGasStationByAssetId
 
-> CompletableFuture<ApiResponse<GasStationPropertiesResponse>> getGasStationByAssetId getGasStationByAssetId(assetId)
+> CompletableFuture<ApiResponse<GasStationPropertiesResponse>> getGasStationByAssetId(assetId)
 
 Get gas station settings by asset
 
@@ -90,7 +90,7 @@ No authorization required
 
 ## getGasStationInfo
 
-> CompletableFuture<ApiResponse<GasStationPropertiesResponse>> getGasStationInfo getGasStationInfo()
+> CompletableFuture<ApiResponse<GasStationPropertiesResponse>> getGasStationInfo()
 
 Get gas station settings
 
@@ -163,7 +163,7 @@ No authorization required
 
 ## updateGasStationConfiguration
 
-> CompletableFuture<ApiResponse<EditGasStationConfigurationResponse>> updateGasStationConfiguration updateGasStationConfiguration(gasStationConfiguration, idempotencyKey)
+> CompletableFuture<ApiResponse<EditGasStationConfigurationResponse>> updateGasStationConfiguration(gasStationConfiguration, idempotencyKey)
 
 Edit gas station settings
 
@@ -242,7 +242,7 @@ No authorization required
 
 ## updateGasStationConfigurationByAssetId
 
-> CompletableFuture<ApiResponse<EditGasStationConfigurationResponse>> updateGasStationConfigurationByAssetId updateGasStationConfigurationByAssetId(gasStationConfiguration, assetId, idempotencyKey)
+> CompletableFuture<ApiResponse<EditGasStationConfigurationResponse>> updateGasStationConfigurationByAssetId(gasStationConfiguration, assetId, idempotencyKey)
 
 Edit gas station settings for an asset
 

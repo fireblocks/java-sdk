@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetDetailsMetadata {
     public static final String JSON_PROPERTY_SCOPE = "scope";
     @jakarta.annotation.Nonnull private AssetScope scope;
@@ -66,9 +66,9 @@ public class AssetDetailsMetadata {
 
     @JsonCreator
     public AssetDetailsMetadata(
-            @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true) AssetScope scope,
-            @JsonProperty(value = JSON_PROPERTY_VERIFIED, required = true) Boolean verified,
-            @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true) Boolean deprecated) {
+            @JsonProperty(JSON_PROPERTY_SCOPE) AssetScope scope,
+            @JsonProperty(JSON_PROPERTY_VERIFIED) Boolean verified,
+            @JsonProperty(JSON_PROPERTY_DEPRECATED) Boolean deprecated) {
         this.scope = scope;
         this.verified = verified;
         this.deprecated = deprecated;
@@ -85,13 +85,13 @@ public class AssetDetailsMetadata {
      * @return scope
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetScope getScope() {
         return scope;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCOPE)
+    @JsonProperty(value = JSON_PROPERTY_SCOPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScope(@jakarta.annotation.Nonnull AssetScope scope) {
         this.scope = scope;
@@ -108,13 +108,13 @@ public class AssetDetailsMetadata {
      * @return verified
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERIFIED)
+    @JsonProperty(value = JSON_PROPERTY_VERIFIED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getVerified() {
         return verified;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERIFIED)
+    @JsonProperty(value = JSON_PROPERTY_VERIFIED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerified(@jakarta.annotation.Nonnull Boolean verified) {
         this.verified = verified;
@@ -131,13 +131,13 @@ public class AssetDetailsMetadata {
      * @return deprecated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getDeprecated() {
         return deprecated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPRECATED)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeprecated(@jakarta.annotation.Nonnull Boolean deprecated) {
         this.deprecated = deprecated;
@@ -155,13 +155,13 @@ public class AssetDetailsMetadata {
      * @return deprecationReferralId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEPRECATION_REFERRAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATION_REFERRAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDeprecationReferralId() {
         return deprecationReferralId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPRECATION_REFERRAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEPRECATION_REFERRAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDeprecationReferralId(
             @jakarta.annotation.Nullable String deprecationReferralId) {
@@ -179,13 +179,13 @@ public class AssetDetailsMetadata {
      * @return website
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WEBSITE)
+    @JsonProperty(value = JSON_PROPERTY_WEBSITE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getWebsite() {
         return website;
     }
 
-    @JsonProperty(JSON_PROPERTY_WEBSITE)
+    @JsonProperty(value = JSON_PROPERTY_WEBSITE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWebsite(@jakarta.annotation.Nullable String website) {
         this.website = website;
@@ -210,13 +210,13 @@ public class AssetDetailsMetadata {
      * @return media
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AssetMedia> getMedia() {
         return media;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMedia(@jakarta.annotation.Nullable List<AssetMedia> media) {
         this.media = media;
@@ -233,13 +233,13 @@ public class AssetDetailsMetadata {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AssetNote getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable AssetNote note) {
         this.note = note;
@@ -264,13 +264,13 @@ public class AssetDetailsMetadata {
      * @return features
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEATURES)
+    @JsonProperty(value = JSON_PROPERTY_FEATURES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AssetFeature> getFeatures() {
         return features;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEATURES)
+    @JsonProperty(value = JSON_PROPERTY_FEATURES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeatures(@jakarta.annotation.Nullable List<AssetFeature> features) {
         this.features = features;
@@ -326,10 +326,7 @@ public class AssetDetailsMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -368,6 +365,7 @@ public class AssetDetailsMetadata {
         if (getScope() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscope%s=%s",
                             prefix,
                             suffix,
@@ -378,6 +376,7 @@ public class AssetDetailsMetadata {
         if (getVerified() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverified%s=%s",
                             prefix,
                             suffix,
@@ -388,6 +387,7 @@ public class AssetDetailsMetadata {
         if (getDeprecated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeprecated%s=%s",
                             prefix,
                             suffix,
@@ -398,6 +398,7 @@ public class AssetDetailsMetadata {
         if (getDeprecationReferralId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeprecationReferralId%s=%s",
                             prefix,
                             suffix,
@@ -409,6 +410,7 @@ public class AssetDetailsMetadata {
         if (getWebsite() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swebsite%s=%s",
                             prefix,
                             suffix,
@@ -424,12 +426,14 @@ public class AssetDetailsMetadata {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smedia%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -449,13 +453,18 @@ public class AssetDetailsMetadata {
                 if (getFeatures().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sfeatures%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getFeatures().get(i)))));
                 }

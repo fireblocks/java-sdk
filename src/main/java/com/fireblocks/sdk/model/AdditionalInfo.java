@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AdditionalInfo {
     public static final String JSON_PROPERTY_LOCKUP_PERIOD = "lockupPeriod";
     @jakarta.annotation.Nonnull private BigDecimal lockupPeriod;
@@ -44,10 +44,8 @@ public class AdditionalInfo {
 
     @JsonCreator
     public AdditionalInfo(
-            @JsonProperty(value = JSON_PROPERTY_LOCKUP_PERIOD, required = true)
-                    BigDecimal lockupPeriod,
-            @JsonProperty(value = JSON_PROPERTY_ACTIVATION_PERIOD, required = true)
-                    BigDecimal activationPeriod) {
+            @JsonProperty(JSON_PROPERTY_LOCKUP_PERIOD) BigDecimal lockupPeriod,
+            @JsonProperty(JSON_PROPERTY_ACTIVATION_PERIOD) BigDecimal activationPeriod) {
         this.lockupPeriod = lockupPeriod;
         this.activationPeriod = activationPeriod;
     }
@@ -64,13 +62,13 @@ public class AdditionalInfo {
      * @return lockupPeriod
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOCKUP_PERIOD)
+    @JsonProperty(value = JSON_PROPERTY_LOCKUP_PERIOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getLockupPeriod() {
         return lockupPeriod;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKUP_PERIOD)
+    @JsonProperty(value = JSON_PROPERTY_LOCKUP_PERIOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLockupPeriod(@jakarta.annotation.Nonnull BigDecimal lockupPeriod) {
         this.lockupPeriod = lockupPeriod;
@@ -89,13 +87,13 @@ public class AdditionalInfo {
      * @return activationPeriod
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVATION_PERIOD)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATION_PERIOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getActivationPeriod() {
         return activationPeriod;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVATION_PERIOD)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATION_PERIOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActivationPeriod(@jakarta.annotation.Nonnull BigDecimal activationPeriod) {
         this.activationPeriod = activationPeriod;
@@ -135,10 +133,7 @@ public class AdditionalInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -177,6 +172,7 @@ public class AdditionalInfo {
         if (getLockupPeriod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockupPeriod%s=%s",
                             prefix,
                             suffix,
@@ -187,6 +183,7 @@ public class AdditionalInfo {
         if (getActivationPeriod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactivationPeriod%s=%s",
                             prefix,
                             suffix,

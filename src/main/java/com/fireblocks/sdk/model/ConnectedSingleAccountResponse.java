@@ -13,13 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -41,7 +45,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedSingleAccountResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -86,17 +90,13 @@ public class ConnectedSingleAccountResponse {
 
     @JsonCreator
     public ConnectedSingleAccountResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true) String providerId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ConnectedAccountApprovalStatus status,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE, required = true)
-                    ConnectedAccountTotalBalance totalBalance,
-            @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
-                    ConnectedAccountManifest manifest,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
-                    ConnectedAccountType accountType) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) String providerId,
+            @JsonProperty(JSON_PROPERTY_STATUS) ConnectedAccountApprovalStatus status,
+            @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE) ConnectedAccountTotalBalance totalBalance,
+            @JsonProperty(JSON_PROPERTY_MANIFEST) ConnectedAccountManifest manifest,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE) ConnectedAccountType accountType) {
         this.id = id;
         this.name = name;
         this.providerId = providerId;
@@ -117,13 +117,13 @@ public class ConnectedSingleAccountResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -140,13 +140,13 @@ public class ConnectedSingleAccountResponse {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -164,13 +164,13 @@ public class ConnectedSingleAccountResponse {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull String providerId) {
         this.providerId = providerId;
@@ -188,13 +188,13 @@ public class ConnectedSingleAccountResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectedAccountApprovalStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ConnectedAccountApprovalStatus status) {
         this.status = status;
@@ -212,13 +212,13 @@ public class ConnectedSingleAccountResponse {
      * @return totalBalance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectedAccountTotalBalance getTotalBalance() {
         return totalBalance;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalBalance(
             @jakarta.annotation.Nonnull ConnectedAccountTotalBalance totalBalance) {
@@ -237,13 +237,13 @@ public class ConnectedSingleAccountResponse {
      * @return manifest
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectedAccountManifest getManifest() {
         return manifest;
     }
 
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setManifest(@jakarta.annotation.Nonnull ConnectedAccountManifest manifest) {
         this.manifest = manifest;
@@ -260,13 +260,13 @@ public class ConnectedSingleAccountResponse {
      * @return parentId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PARENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getParentId() {
         return parentId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PARENT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParentId(@jakarta.annotation.Nullable String parentId) {
         this.parentId = parentId;
@@ -283,13 +283,13 @@ public class ConnectedSingleAccountResponse {
      * @return apiKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getApiKey() {
         return apiKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_API_KEY)
+    @JsonProperty(value = JSON_PROPERTY_API_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApiKey(@jakarta.annotation.Nullable String apiKey) {
         this.apiKey = apiKey;
@@ -307,13 +307,13 @@ public class ConnectedSingleAccountResponse {
      * @return providerAccountName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ACCOUNT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProviderAccountName() {
         return providerAccountName;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ACCOUNT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderAccountName(@jakarta.annotation.Nullable String providerAccountName) {
         this.providerAccountName = providerAccountName;
@@ -331,13 +331,13 @@ public class ConnectedSingleAccountResponse {
      * @return accountType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectedAccountType getAccountType() {
         return accountType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountType(@jakarta.annotation.Nonnull ConnectedAccountType accountType) {
         this.accountType = accountType;
@@ -363,13 +363,13 @@ public class ConnectedSingleAccountResponse {
      * @return subAccountsIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_ACCOUNTS_IDS)
+    @JsonProperty(value = JSON_PROPERTY_SUB_ACCOUNTS_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getSubAccountsIds() {
         return subAccountsIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_ACCOUNTS_IDS)
+    @JsonProperty(value = JSON_PROPERTY_SUB_ACCOUNTS_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubAccountsIds(@jakarta.annotation.Nullable List<String> subAccountsIds) {
         this.subAccountsIds = subAccountsIds;
@@ -390,13 +390,13 @@ public class ConnectedSingleAccountResponse {
      * @return totalCredit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConnectedAccountCredit getTotalCredit() {
         return totalCredit;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalCredit(@jakarta.annotation.Nullable ConnectedAccountCredit totalCredit) {
         this.totalCredit = totalCredit;
@@ -417,17 +417,63 @@ public class ConnectedSingleAccountResponse {
      * @return availableCredit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConnectedAccountCredit getAvailableCredit() {
         return availableCredit;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_CREDIT)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_CREDIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAvailableCredit(
             @jakarta.annotation.Nullable ConnectedAccountCredit availableCredit) {
         this.availableCredit = availableCredit;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public ConnectedSingleAccountResponse putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this ConnectedSingleAccountResponse object is equal to o. */
@@ -457,7 +503,10 @@ public class ConnectedSingleAccountResponse {
                         this.subAccountsIds, connectedSingleAccountResponse.subAccountsIds)
                 && Objects.equals(this.totalCredit, connectedSingleAccountResponse.totalCredit)
                 && Objects.equals(
-                        this.availableCredit, connectedSingleAccountResponse.availableCredit);
+                        this.availableCredit, connectedSingleAccountResponse.availableCredit)
+                && Objects.equals(
+                        this.additionalProperties,
+                        connectedSingleAccountResponse.additionalProperties);
     }
 
     @Override
@@ -475,7 +524,8 @@ public class ConnectedSingleAccountResponse {
                 accountType,
                 subAccountsIds,
                 totalCredit,
-                availableCredit);
+                availableCredit,
+                additionalProperties);
     }
 
     @Override
@@ -497,6 +547,9 @@ public class ConnectedSingleAccountResponse {
         sb.append("    subAccountsIds: ").append(toIndentedString(subAccountsIds)).append("\n");
         sb.append("    totalCredit: ").append(toIndentedString(totalCredit)).append("\n");
         sb.append("    availableCredit: ").append(toIndentedString(availableCredit)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -506,10 +559,7 @@ public class ConnectedSingleAccountResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -548,14 +598,18 @@ public class ConnectedSingleAccountResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -566,6 +620,7 @@ public class ConnectedSingleAccountResponse {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -576,6 +631,7 @@ public class ConnectedSingleAccountResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -596,6 +652,7 @@ public class ConnectedSingleAccountResponse {
         if (getParentId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sparentId%s=%s",
                             prefix,
                             suffix,
@@ -606,6 +663,7 @@ public class ConnectedSingleAccountResponse {
         if (getApiKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapiKey%s=%s",
                             prefix,
                             suffix,
@@ -616,6 +674,7 @@ public class ConnectedSingleAccountResponse {
         if (getProviderAccountName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderAccountName%s=%s",
                             prefix,
                             suffix,
@@ -627,6 +686,7 @@ public class ConnectedSingleAccountResponse {
         if (getAccountType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountType%s=%s",
                             prefix,
                             suffix,
@@ -638,13 +698,18 @@ public class ConnectedSingleAccountResponse {
             for (int i = 0; i < getSubAccountsIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%ssubAccountsIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getSubAccountsIds().get(i)))));
             }

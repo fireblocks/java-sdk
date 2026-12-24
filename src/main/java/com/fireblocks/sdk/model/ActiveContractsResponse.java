@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsResponse.JSON_PROPERTY_ACTIVE_CONTRACTS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsResponse {
     public static final String JSON_PROPERTY_ACTIVE_CONTRACTS = "activeContracts";
     @jakarta.annotation.Nonnull private List<ActiveContractEntry> activeContracts;
@@ -35,7 +35,7 @@ public class ActiveContractsResponse {
 
     @JsonCreator
     public ActiveContractsResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACTIVE_CONTRACTS, required = true)
+            @JsonProperty(JSON_PROPERTY_ACTIVE_CONTRACTS)
                     List<ActiveContractEntry> activeContracts) {
         this.activeContracts = activeContracts;
     }
@@ -61,13 +61,13 @@ public class ActiveContractsResponse {
      * @return activeContracts
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVE_CONTRACTS)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE_CONTRACTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ActiveContractEntry> getActiveContracts() {
         return activeContracts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVE_CONTRACTS)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE_CONTRACTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActiveContracts(
             @jakarta.annotation.Nonnull List<ActiveContractEntry> activeContracts) {
@@ -106,10 +106,7 @@ public class ActiveContractsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -153,12 +150,14 @@ public class ActiveContractsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sactiveContracts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

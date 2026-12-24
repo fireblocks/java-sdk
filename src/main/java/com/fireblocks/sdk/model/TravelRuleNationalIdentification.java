@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleNationalIdentification {
     public static final String JSON_PROPERTY_COUNTRY_OF_ISSUE = "countryOfIssue";
     @jakarta.annotation.Nullable private String countryOfIssue;
@@ -58,13 +58,13 @@ public class TravelRuleNationalIdentification {
      * @return countryOfIssue
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_ISSUE)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_ISSUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCountryOfIssue() {
         return countryOfIssue;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_ISSUE)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_ISSUE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCountryOfIssue(@jakarta.annotation.Nullable String countryOfIssue) {
         this.countryOfIssue = countryOfIssue;
@@ -82,13 +82,13 @@ public class TravelRuleNationalIdentification {
      * @return nationalIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNationalIdentifier() {
         return nationalIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNationalIdentifier(@jakarta.annotation.Nullable String nationalIdentifier) {
         this.nationalIdentifier = nationalIdentifier;
@@ -109,13 +109,13 @@ public class TravelRuleNationalIdentification {
      * @return nationalIdentifierType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFIER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFIER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNationalIdentifierType() {
         return nationalIdentifierType;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIONAL_IDENTIFIER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_NATIONAL_IDENTIFIER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNationalIdentifierType(
             @jakarta.annotation.Nullable String nationalIdentifierType) {
@@ -134,13 +134,13 @@ public class TravelRuleNationalIdentification {
      * @return registrationAuthority
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REGISTRATION_AUTHORITY)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRATION_AUTHORITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRegistrationAuthority() {
         return registrationAuthority;
     }
 
-    @JsonProperty(JSON_PROPERTY_REGISTRATION_AUTHORITY)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRATION_AUTHORITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRegistrationAuthority(
             @jakarta.annotation.Nullable String registrationAuthority) {
@@ -199,10 +199,7 @@ public class TravelRuleNationalIdentification {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -241,6 +238,7 @@ public class TravelRuleNationalIdentification {
         if (getCountryOfIssue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountryOfIssue%s=%s",
                             prefix,
                             suffix,
@@ -251,6 +249,7 @@ public class TravelRuleNationalIdentification {
         if (getNationalIdentifier() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snationalIdentifier%s=%s",
                             prefix,
                             suffix,
@@ -261,6 +260,7 @@ public class TravelRuleNationalIdentification {
         if (getNationalIdentifierType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snationalIdentifierType%s=%s",
                             prefix,
                             suffix,
@@ -272,6 +272,7 @@ public class TravelRuleNationalIdentification {
         if (getRegistrationAuthority() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sregistrationAuthority%s=%s",
                             prefix,
                             suffix,

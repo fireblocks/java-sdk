@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OneTimeAddressAccount {
     public static final String JSON_PROPERTY_ONE_TIME_ADDRESS = "oneTimeAddress";
     @jakarta.annotation.Nonnull private String oneTimeAddress;
@@ -40,8 +40,7 @@ public class OneTimeAddressAccount {
 
     @JsonCreator
     public OneTimeAddressAccount(
-            @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = true)
-                    String oneTimeAddress) {
+            @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS) String oneTimeAddress) {
         this.oneTimeAddress = oneTimeAddress;
     }
 
@@ -56,13 +55,13 @@ public class OneTimeAddressAccount {
      * @return oneTimeAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOneTimeAddress() {
         return oneTimeAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOneTimeAddress(@jakarta.annotation.Nonnull String oneTimeAddress) {
         this.oneTimeAddress = oneTimeAddress;
@@ -79,13 +78,13 @@ public class OneTimeAddressAccount {
      * @return tag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTag() {
         return tag;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTag(@jakarta.annotation.Nullable String tag) {
         this.tag = tag;
@@ -125,10 +124,7 @@ public class OneTimeAddressAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -167,6 +163,7 @@ public class OneTimeAddressAccount {
         if (getOneTimeAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soneTimeAddress%s=%s",
                             prefix,
                             suffix,
@@ -177,6 +174,7 @@ public class OneTimeAddressAccount {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletLatestBackupKey {
     public static final String JSON_PROPERTY_DEVICE_ID = "deviceId";
     @jakarta.annotation.Nonnull private String deviceId;
@@ -84,11 +84,10 @@ public class EmbeddedWalletLatestBackupKey {
 
     @JsonCreator
     public EmbeddedWalletLatestBackupKey(
-            @JsonProperty(value = JSON_PROPERTY_DEVICE_ID, required = true) String deviceId,
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true) String publicKey,
-            @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true) String keyId,
-            @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
-                    AlgorithmEnum algorithm) {
+            @JsonProperty(JSON_PROPERTY_DEVICE_ID) String deviceId,
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY) String publicKey,
+            @JsonProperty(JSON_PROPERTY_KEY_ID) String keyId,
+            @JsonProperty(JSON_PROPERTY_ALGORITHM) AlgorithmEnum algorithm) {
         this.deviceId = deviceId;
         this.publicKey = publicKey;
         this.keyId = keyId;
@@ -106,13 +105,13 @@ public class EmbeddedWalletLatestBackupKey {
      * @return deviceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEVICE_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEVICE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDeviceId() {
         return deviceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEVICE_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEVICE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeviceId(@jakarta.annotation.Nonnull String deviceId) {
         this.deviceId = deviceId;
@@ -129,13 +128,13 @@ public class EmbeddedWalletLatestBackupKey {
      * @return publicKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPublicKey() {
         return publicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKey(@jakarta.annotation.Nonnull String publicKey) {
         this.publicKey = publicKey;
@@ -152,13 +151,13 @@ public class EmbeddedWalletLatestBackupKey {
      * @return keyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKeyId() {
         return keyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyId(@jakarta.annotation.Nonnull String keyId) {
         this.keyId = keyId;
@@ -176,13 +175,13 @@ public class EmbeddedWalletLatestBackupKey {
      * @return algorithm
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AlgorithmEnum getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlgorithm(@jakarta.annotation.Nonnull AlgorithmEnum algorithm) {
         this.algorithm = algorithm;
@@ -227,10 +226,7 @@ public class EmbeddedWalletLatestBackupKey {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -269,6 +265,7 @@ public class EmbeddedWalletLatestBackupKey {
         if (getDeviceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeviceId%s=%s",
                             prefix,
                             suffix,
@@ -279,6 +276,7 @@ public class EmbeddedWalletLatestBackupKey {
         if (getPublicKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKey%s=%s",
                             prefix,
                             suffix,
@@ -289,6 +287,7 @@ public class EmbeddedWalletLatestBackupKey {
         if (getKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyId%s=%s",
                             prefix,
                             suffix,
@@ -299,6 +298,7 @@ public class EmbeddedWalletLatestBackupKey {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,

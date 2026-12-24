@@ -36,7 +36,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateMultipleVaultAccountsJobStatus {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private String status;
@@ -56,8 +56,7 @@ public class CreateMultipleVaultAccountsJobStatus {
     public CreateMultipleVaultAccountsJobStatus() {}
 
     @JsonCreator
-    public CreateMultipleVaultAccountsJobStatus(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status) {
+    public CreateMultipleVaultAccountsJobStatus(@JsonProperty(JSON_PROPERTY_STATUS) String status) {
         this.status = status;
     }
 
@@ -72,13 +71,13 @@ public class CreateMultipleVaultAccountsJobStatus {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -105,13 +104,13 @@ public class CreateMultipleVaultAccountsJobStatus {
      * @return vaultAccounts
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Map<String, String>> getVaultAccounts() {
         return vaultAccounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccounts(
             @jakarta.annotation.Nullable Map<String, Map<String, String>> vaultAccounts) {
@@ -138,13 +137,13 @@ public class CreateMultipleVaultAccountsJobStatus {
      * @return tagIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG_IDS)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UUID> getTagIds() {
         return tagIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG_IDS)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTagIds(@jakarta.annotation.Nullable List<UUID> tagIds) {
         this.tagIds = tagIds;
@@ -162,13 +161,13 @@ public class CreateMultipleVaultAccountsJobStatus {
      * @return errorMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getErrorMessage() {
         return errorMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setErrorMessage(@jakarta.annotation.Nullable String errorMessage) {
         this.errorMessage = errorMessage;
@@ -186,13 +185,13 @@ public class CreateMultipleVaultAccountsJobStatus {
      * @return approvalRequestId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVAL_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_REQUEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getApprovalRequestId() {
         return approvalRequestId;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_REQUEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApprovalRequestId(@jakarta.annotation.Nullable String approvalRequestId) {
         this.approvalRequestId = approvalRequestId;
@@ -245,10 +244,7 @@ public class CreateMultipleVaultAccountsJobStatus {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -287,6 +283,7 @@ public class CreateMultipleVaultAccountsJobStatus {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -298,13 +295,18 @@ public class CreateMultipleVaultAccountsJobStatus {
             for (String _key : getVaultAccounts().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%svaultAccounts%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getVaultAccounts().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getVaultAccounts().get(_key)))));
@@ -317,13 +319,18 @@ public class CreateMultipleVaultAccountsJobStatus {
                 if (getTagIds().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stagIds%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getTagIds().get(i)))));
                 }
@@ -334,6 +341,7 @@ public class CreateMultipleVaultAccountsJobStatus {
         if (getErrorMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorMessage%s=%s",
                             prefix,
                             suffix,
@@ -344,6 +352,7 @@ public class CreateMultipleVaultAccountsJobStatus {
         if (getApprovalRequestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapprovalRequestId%s=%s",
                             prefix,
                             suffix,

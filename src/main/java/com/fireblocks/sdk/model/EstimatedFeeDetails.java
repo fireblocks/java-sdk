@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EstimatedFeeDetails {
     public static final String JSON_PROPERTY_LOW = "low";
     @jakarta.annotation.Nullable private FeeBreakdown low;
@@ -51,13 +51,13 @@ public class EstimatedFeeDetails {
      * @return low
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOW)
+    @JsonProperty(value = JSON_PROPERTY_LOW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeBreakdown getLow() {
         return low;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOW)
+    @JsonProperty(value = JSON_PROPERTY_LOW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLow(@jakarta.annotation.Nullable FeeBreakdown low) {
         this.low = low;
@@ -74,13 +74,13 @@ public class EstimatedFeeDetails {
      * @return medium
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEDIUM)
+    @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeBreakdown getMedium() {
         return medium;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEDIUM)
+    @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMedium(@jakarta.annotation.Nullable FeeBreakdown medium) {
         this.medium = medium;
@@ -97,13 +97,13 @@ public class EstimatedFeeDetails {
      * @return high
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HIGH)
+    @JsonProperty(value = JSON_PROPERTY_HIGH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeBreakdown getHigh() {
         return high;
     }
 
-    @JsonProperty(JSON_PROPERTY_HIGH)
+    @JsonProperty(value = JSON_PROPERTY_HIGH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHigh(@jakarta.annotation.Nullable FeeBreakdown high) {
         this.high = high;
@@ -145,10 +145,7 @@ public class EstimatedFeeDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

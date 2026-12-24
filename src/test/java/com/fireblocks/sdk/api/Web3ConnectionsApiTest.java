@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateConnectionRequest;
 import com.fireblocks.sdk.model.CreateConnectionResponse;
@@ -22,11 +23,11 @@ import com.fireblocks.sdk.model.RespondToConnectionRequest;
 import java.math.BigDecimal;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for Web3ConnectionsApi */
-@Ignore
+@Disabled
 public class Web3ConnectionsApiTest {
 
     private final Web3ConnectionsApi api = new Web3ConnectionsApi();
@@ -36,23 +37,29 @@ public class Web3ConnectionsApiTest {
      *
      * <p>Initiate a new Web3 connection. * Note: After this succeeds, make a request to &#x60;PUT
      * /v1/connections/wc/{id}&#x60; (below) to approve or reject the new Web3 connection.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createTest() {
+    public void createTest() throws ApiException {
         CreateConnectionRequest createConnectionRequest = null;
         String idempotencyKey = null;
         UUID xEndUserWalletId = null;
         CompletableFuture<ApiResponse<CreateConnectionResponse>> response =
                 api.create(createConnectionRequest, idempotencyKey, xEndUserWalletId);
+
+        // TODO: test validations
     }
 
     /**
      * List all open Web3 connections.
      *
      * <p>Get open Web3 connections.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTest() {
+    public void getTest() throws ApiException {
         UUID xEndUserWalletId = null;
         String order = null;
         GetFilterParameter filter = null;
@@ -61,19 +68,25 @@ public class Web3ConnectionsApiTest {
         String next = null;
         CompletableFuture<ApiResponse<GetConnectionsResponse>> response =
                 api.get(xEndUserWalletId, order, filter, sort, pageSize, next);
+
+        // TODO: test validations
     }
 
     /**
      * Remove an existing Web3 connection.
      *
      * <p>Remove a Web3 connection
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeTest() {
+    public void removeTest() throws ApiException {
         String id = null;
         UUID xEndUserWalletId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.remove(id, xEndUserWalletId);
+
+        // TODO: test validations
     }
 
     /**
@@ -82,9 +95,11 @@ public class Web3ConnectionsApiTest {
      * <p>Submit a response to *approve* or *reject* an initiated Web3 connection. * Note: This call
      * is used to complete your &#x60;POST /v1/connections/wc/&#x60; request. After this succeeds,
      * your new Web3 connection is created and functioning.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void submitTest() {
+    public void submitTest() throws ApiException {
         RespondToConnectionRequest respondToConnectionRequest = null;
         String id = null;
         String idempotencyKey = null;
@@ -92,5 +107,7 @@ public class Web3ConnectionsApiTest {
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.submit(respondToConnectionRequest, id, idempotencyKey, xEndUserWalletId);
+
+        // TODO: test validations
     }
 }

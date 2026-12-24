@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationExecution {
     public static final String JSON_PROPERTY_INPUT = "input";
     @jakarta.annotation.Nonnull private DisbursementOperationInput input;
@@ -57,9 +57,8 @@ public class DisbursementOperationExecution {
 
     @JsonCreator
     public DisbursementOperationExecution(
-            @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
-                    DisbursementOperationInput input,
-            @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true) BigDecimal startedAt) {
+            @JsonProperty(JSON_PROPERTY_INPUT) DisbursementOperationInput input,
+            @JsonProperty(JSON_PROPERTY_STARTED_AT) BigDecimal startedAt) {
         this.input = input;
         this.startedAt = startedAt;
     }
@@ -76,13 +75,13 @@ public class DisbursementOperationExecution {
      * @return input
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DisbursementOperationInput getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInput(@jakarta.annotation.Nonnull DisbursementOperationInput input) {
         this.input = input;
@@ -100,13 +99,13 @@ public class DisbursementOperationExecution {
      * @return output
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DisbursementOperationExecutionOutput getOutput() {
         return output;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTPUT)
+    @JsonProperty(value = JSON_PROPERTY_OUTPUT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOutput(
             @jakarta.annotation.Nullable DisbursementOperationExecutionOutput output) {
@@ -124,13 +123,13 @@ public class DisbursementOperationExecution {
      * @return payoutId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYOUT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPayoutId() {
         return payoutId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYOUT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPayoutId(@jakarta.annotation.Nullable String payoutId) {
         this.payoutId = payoutId;
@@ -148,13 +147,13 @@ public class DisbursementOperationExecution {
      * @return startedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STARTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getStartedAt() {
         return startedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_STARTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_STARTED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStartedAt(@jakarta.annotation.Nonnull BigDecimal startedAt) {
         this.startedAt = startedAt;
@@ -172,13 +171,13 @@ public class DisbursementOperationExecution {
      * @return finishedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FINISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FINISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getFinishedAt() {
         return finishedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_FINISHED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FINISHED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFinishedAt(@jakarta.annotation.Nullable BigDecimal finishedAt) {
         this.finishedAt = finishedAt;
@@ -196,13 +195,13 @@ public class DisbursementOperationExecution {
      * @return failure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OperationExecutionFailure getFailure() {
         return failure;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailure(@jakarta.annotation.Nullable OperationExecutionFailure failure) {
         this.failure = failure;
@@ -251,10 +250,7 @@ public class DisbursementOperationExecution {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -303,6 +299,7 @@ public class DisbursementOperationExecution {
         if (getPayoutId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spayoutId%s=%s",
                             prefix,
                             suffix,
@@ -313,6 +310,7 @@ public class DisbursementOperationExecution {
         if (getStartedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstartedAt%s=%s",
                             prefix,
                             suffix,
@@ -323,6 +321,7 @@ public class DisbursementOperationExecution {
         if (getFinishedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfinishedAt%s=%s",
                             prefix,
                             suffix,

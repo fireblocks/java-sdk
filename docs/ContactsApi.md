@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getContacts
 
-> CompletableFuture<ApiResponse<ContactsPagedResponse>> getContacts getContacts(pageCursor, pageSize, includeTotal, name, types, containerId, archived, accessControl, includeTagIds, excludeTagIds, sortBy, order)
+> CompletableFuture<ApiResponse<ContactsPagedResponse>> getContacts(pageCursor, pageSize, includeTotal, name, types, containerId, archived, accessControl, includeTagIds, excludeTagIds, sortBy, order)
 
 List contacts
 

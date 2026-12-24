@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountOverTimeConfig {
     public static final String JSON_PROPERTY_RANGE = "range";
     @jakarta.annotation.Nonnull private AmountRangeMinMax2 range;
@@ -44,10 +44,9 @@ public class AmountOverTimeConfig {
 
     @JsonCreator
     public AmountOverTimeConfig(
-            @JsonProperty(value = JSON_PROPERTY_RANGE, required = true) AmountRangeMinMax2 range,
-            @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true) PolicyCurrency currency,
-            @JsonProperty(value = JSON_PROPERTY_TIME_PERIOD, required = true)
-                    TimePeriodConfig timePeriod) {
+            @JsonProperty(JSON_PROPERTY_RANGE) AmountRangeMinMax2 range,
+            @JsonProperty(JSON_PROPERTY_CURRENCY) PolicyCurrency currency,
+            @JsonProperty(JSON_PROPERTY_TIME_PERIOD) TimePeriodConfig timePeriod) {
         this.range = range;
         this.currency = currency;
         this.timePeriod = timePeriod;
@@ -64,13 +63,13 @@ public class AmountOverTimeConfig {
      * @return range
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AmountRangeMinMax2 getRange() {
         return range;
     }
 
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRange(@jakarta.annotation.Nonnull AmountRangeMinMax2 range) {
         this.range = range;
@@ -87,13 +86,13 @@ public class AmountOverTimeConfig {
      * @return currency
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyCurrency getCurrency() {
         return currency;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_CURRENCY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCurrency(@jakarta.annotation.Nonnull PolicyCurrency currency) {
         this.currency = currency;
@@ -111,13 +110,13 @@ public class AmountOverTimeConfig {
      * @return timePeriod
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_PERIOD)
+    @JsonProperty(value = JSON_PROPERTY_TIME_PERIOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimePeriodConfig getTimePeriod() {
         return timePeriod;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_PERIOD)
+    @JsonProperty(value = JSON_PROPERTY_TIME_PERIOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimePeriod(@jakarta.annotation.Nonnull TimePeriodConfig timePeriod) {
         this.timePeriod = timePeriod;
@@ -159,10 +158,7 @@ public class AmountOverTimeConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -206,6 +202,7 @@ public class AmountOverTimeConfig {
         if (getCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scurrency%s=%s",
                             prefix,
                             suffix,

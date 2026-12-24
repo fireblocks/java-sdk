@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CallbackHandlerRequest {
     public static final String JSON_PROPERTY_URL = "url";
     @jakarta.annotation.Nonnull private String url;
@@ -43,8 +43,7 @@ public class CallbackHandlerRequest {
     public CallbackHandlerRequest() {}
 
     @JsonCreator
-    public CallbackHandlerRequest(
-            @JsonProperty(value = JSON_PROPERTY_URL, required = true) String url) {
+    public CallbackHandlerRequest(@JsonProperty(JSON_PROPERTY_URL) String url) {
         this.url = url;
     }
 
@@ -59,13 +58,13 @@ public class CallbackHandlerRequest {
      * @return url
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUrl() {
         return url;
     }
 
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUrl(@jakarta.annotation.Nonnull String url) {
         this.url = url;
@@ -82,13 +81,13 @@ public class CallbackHandlerRequest {
      * @return publicKey
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPublicKey() {
         return publicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPublicKey(@jakarta.annotation.Nullable String publicKey) {
         this.publicKey = publicKey;
@@ -105,13 +104,13 @@ public class CallbackHandlerRequest {
      * @return cert
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CERT)
+    @JsonProperty(value = JSON_PROPERTY_CERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCert() {
         return cert;
     }
 
-    @JsonProperty(JSON_PROPERTY_CERT)
+    @JsonProperty(value = JSON_PROPERTY_CERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCert(@jakarta.annotation.Nullable String cert) {
         this.cert = cert;
@@ -153,10 +152,7 @@ public class CallbackHandlerRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -195,6 +191,7 @@ public class CallbackHandlerRequest {
         if (getUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%surl%s=%s",
                             prefix,
                             suffix,
@@ -205,6 +202,7 @@ public class CallbackHandlerRequest {
         if (getPublicKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKey%s=%s",
                             prefix,
                             suffix,
@@ -215,6 +213,7 @@ public class CallbackHandlerRequest {
         if (getCert() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scert%s=%s",
                             prefix,
                             suffix,

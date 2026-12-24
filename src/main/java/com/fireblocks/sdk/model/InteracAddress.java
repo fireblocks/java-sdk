@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class InteracAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -59,12 +59,9 @@ public class InteracAddress {
 
     @JsonCreator
     public InteracAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE, required = true)
-                    RecipientHandle recipientHandle,
-            @JsonProperty(value = JSON_PROPERTY_AUTO_DEPOSIT, required = true)
-                    Boolean autoDeposit) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE) RecipientHandle recipientHandle,
+            @JsonProperty(JSON_PROPERTY_AUTO_DEPOSIT) Boolean autoDeposit) {
         this.accountHolder = accountHolder;
         this.recipientHandle = recipientHandle;
         this.autoDeposit = autoDeposit;
@@ -82,13 +79,13 @@ public class InteracAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -106,13 +103,13 @@ public class InteracAddress {
      * @return recipientHandle
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RecipientHandle getRecipientHandle() {
         return recipientHandle;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_HANDLE)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_HANDLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRecipientHandle(@jakarta.annotation.Nonnull RecipientHandle recipientHandle) {
         this.recipientHandle = recipientHandle;
@@ -129,13 +126,13 @@ public class InteracAddress {
      * @return message
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMessage(@jakarta.annotation.Nullable String message) {
         this.message = message;
@@ -152,13 +149,13 @@ public class InteracAddress {
      * @return autoDeposit
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUTO_DEPOSIT)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_DEPOSIT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getAutoDeposit() {
         return autoDeposit;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_DEPOSIT)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_DEPOSIT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAutoDeposit(@jakarta.annotation.Nonnull Boolean autoDeposit) {
         this.autoDeposit = autoDeposit;
@@ -175,13 +172,13 @@ public class InteracAddress {
      * @return securityQuestion
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SECURITY_QUESTION)
+    @JsonProperty(value = JSON_PROPERTY_SECURITY_QUESTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSecurityQuestion() {
         return securityQuestion;
     }
 
-    @JsonProperty(JSON_PROPERTY_SECURITY_QUESTION)
+    @JsonProperty(value = JSON_PROPERTY_SECURITY_QUESTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSecurityQuestion(@jakarta.annotation.Nullable String securityQuestion) {
         this.securityQuestion = securityQuestion;
@@ -198,13 +195,13 @@ public class InteracAddress {
      * @return securityAnswer
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SECURITY_ANSWER)
+    @JsonProperty(value = JSON_PROPERTY_SECURITY_ANSWER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSecurityAnswer() {
         return securityAnswer;
     }
 
-    @JsonProperty(JSON_PROPERTY_SECURITY_ANSWER)
+    @JsonProperty(value = JSON_PROPERTY_SECURITY_ANSWER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSecurityAnswer(@jakarta.annotation.Nullable String securityAnswer) {
         this.securityAnswer = securityAnswer;
@@ -258,10 +255,7 @@ public class InteracAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -310,6 +304,7 @@ public class InteracAddress {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -320,6 +315,7 @@ public class InteracAddress {
         if (getAutoDeposit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoDeposit%s=%s",
                             prefix,
                             suffix,
@@ -330,6 +326,7 @@ public class InteracAddress {
         if (getSecurityQuestion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssecurityQuestion%s=%s",
                             prefix,
                             suffix,
@@ -340,6 +337,7 @@ public class InteracAddress {
         if (getSecurityAnswer() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssecurityAnswer%s=%s",
                             prefix,
                             suffix,

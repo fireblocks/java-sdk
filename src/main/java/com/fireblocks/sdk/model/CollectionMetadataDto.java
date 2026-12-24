@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionMetadataDto {
     public static final String JSON_PROPERTY_FB_COLLECTION_ID = "fbCollectionId";
     @jakarta.annotation.Nonnull private String fbCollectionId;
@@ -56,10 +56,8 @@ public class CollectionMetadataDto {
 
     @JsonCreator
     public CollectionMetadataDto(
-            @JsonProperty(value = JSON_PROPERTY_FB_COLLECTION_ID, required = true)
-                    String fbCollectionId,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
-                    String blockchainDescriptor) {
+            @JsonProperty(JSON_PROPERTY_FB_COLLECTION_ID) String fbCollectionId,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR) String blockchainDescriptor) {
         this.fbCollectionId = fbCollectionId;
         this.blockchainDescriptor = blockchainDescriptor;
     }
@@ -75,13 +73,13 @@ public class CollectionMetadataDto {
      * @return fbCollectionId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FB_COLLECTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_FB_COLLECTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFbCollectionId() {
         return fbCollectionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FB_COLLECTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_FB_COLLECTION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFbCollectionId(@jakarta.annotation.Nonnull String fbCollectionId) {
         this.fbCollectionId = fbCollectionId;
@@ -98,13 +96,13 @@ public class CollectionMetadataDto {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -121,13 +119,13 @@ public class CollectionMetadataDto {
      * @return symbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -144,13 +142,13 @@ public class CollectionMetadataDto {
      * @return standard
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStandard() {
         return standard;
     }
 
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStandard(@jakarta.annotation.Nullable String standard) {
         this.standard = standard;
@@ -168,13 +166,13 @@ public class CollectionMetadataDto {
      * @return blockchainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockchainDescriptor() {
         return blockchainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainDescriptor(@jakarta.annotation.Nonnull String blockchainDescriptor) {
         this.blockchainDescriptor = blockchainDescriptor;
@@ -192,13 +190,13 @@ public class CollectionMetadataDto {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
         this.contractAddress = contractAddress;
@@ -250,10 +248,7 @@ public class CollectionMetadataDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -292,6 +287,7 @@ public class CollectionMetadataDto {
         if (getFbCollectionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfbCollectionId%s=%s",
                             prefix,
                             suffix,
@@ -302,6 +298,7 @@ public class CollectionMetadataDto {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -312,6 +309,7 @@ public class CollectionMetadataDto {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -322,6 +320,7 @@ public class CollectionMetadataDto {
         if (getStandard() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstandard%s=%s",
                             prefix,
                             suffix,
@@ -332,6 +331,7 @@ public class CollectionMetadataDto {
         if (getBlockchainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -343,6 +343,7 @@ public class CollectionMetadataDto {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,

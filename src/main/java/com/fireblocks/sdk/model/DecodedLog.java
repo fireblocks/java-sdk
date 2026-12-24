@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DecodedLog {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nonnull private String address;
@@ -55,12 +55,11 @@ public class DecodedLog {
 
     @JsonCreator
     public DecodedLog(
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true) String blockHash,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true) String blockNumber,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
-                    String transactionHash,
-            @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true) String logIndex) {
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_BLOCK_HASH) String blockHash,
+            @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER) String blockNumber,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH) String transactionHash,
+            @JsonProperty(JSON_PROPERTY_LOG_INDEX) String logIndex) {
         this.address = address;
         this.blockHash = blockHash;
         this.blockNumber = blockNumber;
@@ -79,13 +78,13 @@ public class DecodedLog {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -102,13 +101,13 @@ public class DecodedLog {
      * @return blockHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockHash() {
         return blockHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_HASH)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockHash(@jakarta.annotation.Nonnull String blockHash) {
         this.blockHash = blockHash;
@@ -125,13 +124,13 @@ public class DecodedLog {
      * @return blockNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockNumber() {
         return blockNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockNumber(@jakarta.annotation.Nonnull String blockNumber) {
         this.blockNumber = blockNumber;
@@ -148,13 +147,13 @@ public class DecodedLog {
      * @return transactionHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionHash() {
         return transactionHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionHash(@jakarta.annotation.Nonnull String transactionHash) {
         this.transactionHash = transactionHash;
@@ -171,13 +170,13 @@ public class DecodedLog {
      * @return logIndex
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOG_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLogIndex() {
         return logIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOG_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLogIndex(@jakarta.annotation.Nonnull String logIndex) {
         this.logIndex = logIndex;
@@ -223,10 +222,7 @@ public class DecodedLog {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -265,6 +261,7 @@ public class DecodedLog {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -275,6 +272,7 @@ public class DecodedLog {
         if (getBlockHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockHash%s=%s",
                             prefix,
                             suffix,
@@ -285,6 +283,7 @@ public class DecodedLog {
         if (getBlockNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockNumber%s=%s",
                             prefix,
                             suffix,
@@ -295,6 +294,7 @@ public class DecodedLog {
         if (getTransactionHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionHash%s=%s",
                             prefix,
                             suffix,
@@ -305,6 +305,7 @@ public class DecodedLog {
         if (getLogIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogIndex%s=%s",
                             prefix,
                             suffix,

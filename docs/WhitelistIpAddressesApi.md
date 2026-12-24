@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getWhitelistIpAddresses
 
-> CompletableFuture<ApiResponse<GetWhitelistIpAddressesResponse>> getWhitelistIpAddresses getWhitelistIpAddresses(userId)
+> CompletableFuture<ApiResponse<GetWhitelistIpAddressesResponse>> getWhitelistIpAddresses(userId)
 
 Get whitelisted ip addresses for an API Key
 

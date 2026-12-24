@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Minimum and maximum amount range specification */
 @JsonPropertyOrder({
@@ -27,18 +30,18 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningPolicyAmountRange {
     public static final String JSON_PROPERTY_MIN = "min";
-    @jakarta.annotation.Nullable private String min;
+    private JsonNullable<String> min = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_MAX = "max";
-    @jakarta.annotation.Nullable private String max;
+    private JsonNullable<String> max = JsonNullable.<String>undefined();
 
     public ScreeningPolicyAmountRange() {}
 
     public ScreeningPolicyAmountRange min(@jakarta.annotation.Nullable String min) {
-        this.min = min;
+        this.min = JsonNullable.<String>of(min);
         return this;
     }
 
@@ -48,20 +51,28 @@ public class ScreeningPolicyAmountRange {
      * @return min
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MIN)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getMin() {
+        return min.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getMin_JsonNullable() {
         return min;
     }
 
     @JsonProperty(JSON_PROPERTY_MIN)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMin(@jakarta.annotation.Nullable String min) {
+    public void setMin_JsonNullable(JsonNullable<String> min) {
         this.min = min;
     }
 
+    public void setMin(@jakarta.annotation.Nullable String min) {
+        this.min = JsonNullable.<String>of(min);
+    }
+
     public ScreeningPolicyAmountRange max(@jakarta.annotation.Nullable String max) {
-        this.max = max;
+        this.max = JsonNullable.<String>of(max);
         return this;
     }
 
@@ -71,16 +82,24 @@ public class ScreeningPolicyAmountRange {
      * @return max
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getMax() {
+        return max.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getMax_JsonNullable() {
         return max;
     }
 
     @JsonProperty(JSON_PROPERTY_MAX)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMax(@jakarta.annotation.Nullable String max) {
+    public void setMax_JsonNullable(JsonNullable<String> max) {
         this.max = max;
+    }
+
+    public void setMax(@jakarta.annotation.Nullable String max) {
+        this.max = JsonNullable.<String>of(max);
     }
 
     /** Return true if this ScreeningPolicyAmountRange object is equal to o. */
@@ -93,13 +112,29 @@ public class ScreeningPolicyAmountRange {
             return false;
         }
         ScreeningPolicyAmountRange screeningPolicyAmountRange = (ScreeningPolicyAmountRange) o;
-        return Objects.equals(this.min, screeningPolicyAmountRange.min)
-                && Objects.equals(this.max, screeningPolicyAmountRange.max);
+        return equalsNullable(this.min, screeningPolicyAmountRange.min)
+                && equalsNullable(this.max, screeningPolicyAmountRange.max);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(min, max);
+        return Objects.hash(hashCodeNullable(min), hashCodeNullable(max));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -117,10 +152,7 @@ public class ScreeningPolicyAmountRange {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -159,6 +191,7 @@ public class ScreeningPolicyAmountRange {
         if (getMin() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smin%s=%s",
                             prefix,
                             suffix,
@@ -169,6 +202,7 @@ public class ScreeningPolicyAmountRange {
         if (getMax() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smax%s=%s",
                             prefix,
                             suffix,

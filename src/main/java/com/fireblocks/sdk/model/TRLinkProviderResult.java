@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkProviderResult.JSON_PROPERTY_PROVIDER_RESPONSE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkProviderResult {
     public static final String JSON_PROPERTY_PROVIDER_RESPONSE = "providerResponse";
     @jakarta.annotation.Nullable private Object providerResponse;
@@ -43,13 +43,13 @@ public class TRLinkProviderResult {
      * @return providerResponse
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getProviderResponse() {
         return providerResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderResponse(@jakarta.annotation.Nullable Object providerResponse) {
         this.providerResponse = providerResponse;
@@ -87,10 +87,7 @@ public class TRLinkProviderResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -129,6 +126,7 @@ public class TRLinkProviderResult {
         if (getProviderResponse() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderResponse%s=%s",
                             prefix,
                             suffix,

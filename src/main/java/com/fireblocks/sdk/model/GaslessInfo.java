@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GaslessInfo {
     public static final String JSON_PROPERTY_IS_META_TX = "isMetaTx";
     @jakarta.annotation.Nullable private Boolean isMetaTx;
@@ -60,13 +60,13 @@ public class GaslessInfo {
      * @return isMetaTx
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_META_TX)
+    @JsonProperty(value = JSON_PROPERTY_IS_META_TX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsMetaTx() {
         return isMetaTx;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_META_TX)
+    @JsonProperty(value = JSON_PROPERTY_IS_META_TX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsMetaTx(@jakarta.annotation.Nullable Boolean isMetaTx) {
         this.isMetaTx = isMetaTx;
@@ -83,13 +83,13 @@ public class GaslessInfo {
      * @return relayTenantId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELAY_TENANT_ID)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_TENANT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRelayTenantId() {
         return relayTenantId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELAY_TENANT_ID)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_TENANT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelayTenantId(@jakarta.annotation.Nullable String relayTenantId) {
         this.relayTenantId = relayTenantId;
@@ -106,13 +106,13 @@ public class GaslessInfo {
      * @return relayTenantName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELAY_TENANT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_TENANT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRelayTenantName() {
         return relayTenantName;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELAY_TENANT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_TENANT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelayTenantName(@jakarta.annotation.Nullable String relayTenantName) {
         this.relayTenantName = relayTenantName;
@@ -130,13 +130,13 @@ public class GaslessInfo {
      * @return relayVaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELAY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRelayVaultAccountId() {
         return relayVaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELAY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_RELAY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelayVaultAccountId(@jakarta.annotation.Nullable String relayVaultAccountId) {
         this.relayVaultAccountId = relayVaultAccountId;
@@ -182,10 +182,7 @@ public class GaslessInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -224,6 +221,7 @@ public class GaslessInfo {
         if (getIsMetaTx() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisMetaTx%s=%s",
                             prefix,
                             suffix,
@@ -234,6 +232,7 @@ public class GaslessInfo {
         if (getRelayTenantId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srelayTenantId%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +243,7 @@ public class GaslessInfo {
         if (getRelayTenantName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srelayTenantName%s=%s",
                             prefix,
                             suffix,
@@ -254,6 +254,7 @@ public class GaslessInfo {
         if (getRelayVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srelayVaultAccountId%s=%s",
                             prefix,
                             suffix,

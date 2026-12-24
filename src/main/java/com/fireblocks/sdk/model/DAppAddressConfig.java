@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DAppAddressConfig {
     public static final String JSON_PROPERTY_GLOBAL_WHITELISTED = "globalWhitelisted";
     @jakarta.annotation.Nonnull private List<String> globalWhitelisted;
@@ -50,13 +50,10 @@ public class DAppAddressConfig {
 
     @JsonCreator
     public DAppAddressConfig(
-            @JsonProperty(value = JSON_PROPERTY_GLOBAL_WHITELISTED, required = true)
-                    List<String> globalWhitelisted,
-            @JsonProperty(value = JSON_PROPERTY_TENANT_WHITELISTED, required = true)
-                    List<String> tenantWhitelisted,
-            @JsonProperty(value = JSON_PROPERTY_URLS, required = true) List<String> urls,
-            @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
-                    PolicyOperator operator) {
+            @JsonProperty(JSON_PROPERTY_GLOBAL_WHITELISTED) List<String> globalWhitelisted,
+            @JsonProperty(JSON_PROPERTY_TENANT_WHITELISTED) List<String> tenantWhitelisted,
+            @JsonProperty(JSON_PROPERTY_URLS) List<String> urls,
+            @JsonProperty(JSON_PROPERTY_OPERATOR) PolicyOperator operator) {
         this.globalWhitelisted = globalWhitelisted;
         this.tenantWhitelisted = tenantWhitelisted;
         this.urls = urls;
@@ -83,13 +80,13 @@ public class DAppAddressConfig {
      * @return globalWhitelisted
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_GLOBAL_WHITELISTED)
+    @JsonProperty(value = JSON_PROPERTY_GLOBAL_WHITELISTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getGlobalWhitelisted() {
         return globalWhitelisted;
     }
 
-    @JsonProperty(JSON_PROPERTY_GLOBAL_WHITELISTED)
+    @JsonProperty(value = JSON_PROPERTY_GLOBAL_WHITELISTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setGlobalWhitelisted(@jakarta.annotation.Nonnull List<String> globalWhitelisted) {
         this.globalWhitelisted = globalWhitelisted;
@@ -115,13 +112,13 @@ public class DAppAddressConfig {
      * @return tenantWhitelisted
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TENANT_WHITELISTED)
+    @JsonProperty(value = JSON_PROPERTY_TENANT_WHITELISTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getTenantWhitelisted() {
         return tenantWhitelisted;
     }
 
-    @JsonProperty(JSON_PROPERTY_TENANT_WHITELISTED)
+    @JsonProperty(value = JSON_PROPERTY_TENANT_WHITELISTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTenantWhitelisted(@jakarta.annotation.Nonnull List<String> tenantWhitelisted) {
         this.tenantWhitelisted = tenantWhitelisted;
@@ -146,13 +143,13 @@ public class DAppAddressConfig {
      * @return urls
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_URLS)
+    @JsonProperty(value = JSON_PROPERTY_URLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getUrls() {
         return urls;
     }
 
-    @JsonProperty(JSON_PROPERTY_URLS)
+    @JsonProperty(value = JSON_PROPERTY_URLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUrls(@jakarta.annotation.Nonnull List<String> urls) {
         this.urls = urls;
@@ -169,13 +166,13 @@ public class DAppAddressConfig {
      * @return operator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyOperator getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperator(@jakarta.annotation.Nonnull PolicyOperator operator) {
         this.operator = operator;
@@ -223,10 +220,7 @@ public class DAppAddressConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -266,13 +260,18 @@ public class DAppAddressConfig {
             for (int i = 0; i < getGlobalWhitelisted().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sglobalWhitelisted%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getGlobalWhitelisted().get(i)))));
             }
@@ -283,13 +282,18 @@ public class DAppAddressConfig {
             for (int i = 0; i < getTenantWhitelisted().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%stenantWhitelisted%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getTenantWhitelisted().get(i)))));
             }
@@ -300,13 +304,18 @@ public class DAppAddressConfig {
             for (int i = 0; i < getUrls().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%surls%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getUrls().get(i)))));
             }
         }
@@ -315,6 +324,7 @@ public class DAppAddressConfig {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,

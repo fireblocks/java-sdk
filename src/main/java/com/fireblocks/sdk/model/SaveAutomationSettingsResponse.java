@@ -26,7 +26,7 @@ import java.util.UUID;
 @JsonPropertyOrder({SaveAutomationSettingsResponse.JSON_PROPERTY_AUTOMATION_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SaveAutomationSettingsResponse {
     public static final String JSON_PROPERTY_AUTOMATION_ID = "automationId";
     @jakarta.annotation.Nonnull private UUID automationId;
@@ -35,7 +35,7 @@ public class SaveAutomationSettingsResponse {
 
     @JsonCreator
     public SaveAutomationSettingsResponse(
-            @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ID, required = true) UUID automationId) {
+            @JsonProperty(JSON_PROPERTY_AUTOMATION_ID) UUID automationId) {
         this.automationId = automationId;
     }
 
@@ -51,13 +51,13 @@ public class SaveAutomationSettingsResponse {
      * @return automationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getAutomationId() {
         return automationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAutomationId(@jakarta.annotation.Nonnull UUID automationId) {
         this.automationId = automationId;
@@ -96,10 +96,7 @@ public class SaveAutomationSettingsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -138,6 +135,7 @@ public class SaveAutomationSettingsResponse {
         if (getAutomationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautomationId%s=%s",
                             prefix,
                             suffix,

@@ -34,7 +34,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MultichainDeploymentMetadata {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private UUID id;
@@ -67,13 +67,13 @@ public class MultichainDeploymentMetadata {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable UUID id) {
         this.id = id;
@@ -90,13 +90,13 @@ public class MultichainDeploymentMetadata {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -113,13 +113,13 @@ public class MultichainDeploymentMetadata {
      * @return templateId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTemplateId(@jakarta.annotation.Nullable UUID templateId) {
         this.templateId = templateId;
@@ -137,13 +137,13 @@ public class MultichainDeploymentMetadata {
      * @return deploymentSalt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEPLOYMENT_SALT)
+    @JsonProperty(value = JSON_PROPERTY_DEPLOYMENT_SALT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDeploymentSalt() {
         return deploymentSalt;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPLOYMENT_SALT)
+    @JsonProperty(value = JSON_PROPERTY_DEPLOYMENT_SALT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDeploymentSalt(@jakarta.annotation.Nullable String deploymentSalt) {
         this.deploymentSalt = deploymentSalt;
@@ -169,13 +169,13 @@ public class MultichainDeploymentMetadata {
      * @return initParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INIT_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_INIT_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ParameterWithValue> getInitParams() {
         return initParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_INIT_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_INIT_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInitParams(@jakarta.annotation.Nullable List<ParameterWithValue> initParams) {
         this.initParams = initParams;
@@ -193,13 +193,13 @@ public class MultichainDeploymentMetadata {
      * @return encodedInitParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENCODED_INIT_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_ENCODED_INIT_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEncodedInitParams() {
         return encodedInitParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENCODED_INIT_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_ENCODED_INIT_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEncodedInitParams(@jakarta.annotation.Nullable String encodedInitParams) {
         this.encodedInitParams = encodedInitParams;
@@ -251,10 +251,7 @@ public class MultichainDeploymentMetadata {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -293,14 +290,18 @@ public class MultichainDeploymentMetadata {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `address` to the URL query string
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -311,6 +312,7 @@ public class MultichainDeploymentMetadata {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -321,6 +323,7 @@ public class MultichainDeploymentMetadata {
         if (getDeploymentSalt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdeploymentSalt%s=%s",
                             prefix,
                             suffix,
@@ -336,12 +339,14 @@ public class MultichainDeploymentMetadata {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinitParams%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -354,6 +359,7 @@ public class MultichainDeploymentMetadata {
         if (getEncodedInitParams() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sencodedInitParams%s=%s",
                             prefix,
                             suffix,

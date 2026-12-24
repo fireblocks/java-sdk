@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ResendWebhooksResponse.JSON_PROPERTY_MESSAGES_COUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendWebhooksResponse {
     public static final String JSON_PROPERTY_MESSAGES_COUNT = "messagesCount";
     @jakarta.annotation.Nullable private BigDecimal messagesCount;
@@ -44,13 +44,13 @@ public class ResendWebhooksResponse {
      * @return messagesCount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGES_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGES_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getMessagesCount() {
         return messagesCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGES_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGES_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMessagesCount(@jakarta.annotation.Nullable BigDecimal messagesCount) {
         this.messagesCount = messagesCount;
@@ -88,10 +88,7 @@ public class ResendWebhooksResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -130,6 +127,7 @@ public class ResendWebhooksResponse {
         if (getMessagesCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessagesCount%s=%s",
                             prefix,
                             suffix,

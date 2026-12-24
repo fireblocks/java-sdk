@@ -44,7 +44,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OnchainEvent {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -98,26 +98,22 @@ public class OnchainEvent {
 
     @JsonCreator
     public OnchainEvent(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
-                    String transactionHash,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true) Long chainId,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true) Long blockNumber,
-            @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true) Integer logIndex,
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) String data,
-            @JsonProperty(value = JSON_PROPERTY_TOPICS0, required = true) String topics0,
-            @JsonProperty(value = JSON_PROPERTY_TOPICS1, required = true) String topics1,
-            @JsonProperty(value = JSON_PROPERTY_TOPICS2, required = true) String topics2,
-            @JsonProperty(value = JSON_PROPERTY_TOPICS3, required = true) String topics3,
-            @JsonProperty(value = JSON_PROPERTY_EVENT_NAME, required = true) String eventName,
-            @JsonProperty(value = JSON_PROPERTY_DECODED_LOG, required = true) DecodedLog decodedLog,
-            @JsonProperty(value = JSON_PROPERTY_BLOCK_TIMESTAMP, required = true)
-                    OffsetDateTime blockTimestamp,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH) String transactionHash,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_CHAIN_ID) Long chainId,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER) Long blockNumber,
+            @JsonProperty(JSON_PROPERTY_LOG_INDEX) Integer logIndex,
+            @JsonProperty(JSON_PROPERTY_DATA) String data,
+            @JsonProperty(JSON_PROPERTY_TOPICS0) String topics0,
+            @JsonProperty(JSON_PROPERTY_TOPICS1) String topics1,
+            @JsonProperty(JSON_PROPERTY_TOPICS2) String topics2,
+            @JsonProperty(JSON_PROPERTY_TOPICS3) String topics3,
+            @JsonProperty(JSON_PROPERTY_EVENT_NAME) String eventName,
+            @JsonProperty(JSON_PROPERTY_DECODED_LOG) DecodedLog decodedLog,
+            @JsonProperty(JSON_PROPERTY_BLOCK_TIMESTAMP) OffsetDateTime blockTimestamp,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt) {
         this.id = id;
         this.transactionHash = transactionHash;
         this.contractAddress = contractAddress;
@@ -147,13 +143,13 @@ public class OnchainEvent {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -170,13 +166,13 @@ public class OnchainEvent {
      * @return transactionHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionHash() {
         return transactionHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionHash(@jakarta.annotation.Nonnull String transactionHash) {
         this.transactionHash = transactionHash;
@@ -193,13 +189,13 @@ public class OnchainEvent {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -216,13 +212,13 @@ public class OnchainEvent {
      * @return chainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getChainId() {
         return chainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainId(@jakarta.annotation.Nonnull Long chainId) {
         this.chainId = chainId;
@@ -239,13 +235,13 @@ public class OnchainEvent {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -262,13 +258,13 @@ public class OnchainEvent {
      * @return blockNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getBlockNumber() {
         return blockNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockNumber(@jakarta.annotation.Nonnull Long blockNumber) {
         this.blockNumber = blockNumber;
@@ -285,13 +281,13 @@ public class OnchainEvent {
      * @return logIndex
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOG_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getLogIndex() {
         return logIndex;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOG_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_LOG_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLogIndex(@jakarta.annotation.Nonnull Integer logIndex) {
         this.logIndex = logIndex;
@@ -308,13 +304,13 @@ public class OnchainEvent {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull String data) {
         this.data = data;
@@ -331,13 +327,13 @@ public class OnchainEvent {
      * @return topics0
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOPICS0)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS0, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTopics0() {
         return topics0;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOPICS0)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS0, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTopics0(@jakarta.annotation.Nullable String topics0) {
         this.topics0 = topics0;
@@ -354,13 +350,13 @@ public class OnchainEvent {
      * @return topics1
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOPICS1)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS1, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTopics1() {
         return topics1;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOPICS1)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS1, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTopics1(@jakarta.annotation.Nullable String topics1) {
         this.topics1 = topics1;
@@ -377,13 +373,13 @@ public class OnchainEvent {
      * @return topics2
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOPICS2)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS2, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTopics2() {
         return topics2;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOPICS2)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS2, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTopics2(@jakarta.annotation.Nullable String topics2) {
         this.topics2 = topics2;
@@ -400,13 +396,13 @@ public class OnchainEvent {
      * @return topics3
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOPICS3)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS3, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTopics3() {
         return topics3;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOPICS3)
+    @JsonProperty(value = JSON_PROPERTY_TOPICS3, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTopics3(@jakarta.annotation.Nullable String topics3) {
         this.topics3 = topics3;
@@ -424,13 +420,13 @@ public class OnchainEvent {
      * @return eventName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EVENT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getEventName() {
         return eventName;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEventName(@jakarta.annotation.Nullable String eventName) {
         this.eventName = eventName;
@@ -447,13 +443,13 @@ public class OnchainEvent {
      * @return decodedLog
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECODED_LOG)
+    @JsonProperty(value = JSON_PROPERTY_DECODED_LOG, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DecodedLog getDecodedLog() {
         return decodedLog;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECODED_LOG)
+    @JsonProperty(value = JSON_PROPERTY_DECODED_LOG, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDecodedLog(@jakarta.annotation.Nullable DecodedLog decodedLog) {
         this.decodedLog = decodedLog;
@@ -470,13 +466,13 @@ public class OnchainEvent {
      * @return blockTimestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCK_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getBlockTimestamp() {
         return blockTimestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCK_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_BLOCK_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockTimestamp(@jakarta.annotation.Nonnull OffsetDateTime blockTimestamp) {
         this.blockTimestamp = blockTimestamp;
@@ -493,13 +489,13 @@ public class OnchainEvent {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -583,10 +579,7 @@ public class OnchainEvent {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -625,14 +618,18 @@ public class OnchainEvent {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `transactionHash` to the URL query string
         if (getTransactionHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionHash%s=%s",
                             prefix,
                             suffix,
@@ -643,6 +640,7 @@ public class OnchainEvent {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -653,6 +651,7 @@ public class OnchainEvent {
         if (getChainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainId%s=%s",
                             prefix,
                             suffix,
@@ -663,6 +662,7 @@ public class OnchainEvent {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -673,6 +673,7 @@ public class OnchainEvent {
         if (getBlockNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockNumber%s=%s",
                             prefix,
                             suffix,
@@ -683,6 +684,7 @@ public class OnchainEvent {
         if (getLogIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogIndex%s=%s",
                             prefix,
                             suffix,
@@ -693,6 +695,7 @@ public class OnchainEvent {
         if (getData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdata%s=%s",
                             prefix,
                             suffix,
@@ -703,6 +706,7 @@ public class OnchainEvent {
         if (getTopics0() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stopics0%s=%s",
                             prefix,
                             suffix,
@@ -713,6 +717,7 @@ public class OnchainEvent {
         if (getTopics1() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stopics1%s=%s",
                             prefix,
                             suffix,
@@ -723,6 +728,7 @@ public class OnchainEvent {
         if (getTopics2() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stopics2%s=%s",
                             prefix,
                             suffix,
@@ -733,6 +739,7 @@ public class OnchainEvent {
         if (getTopics3() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stopics3%s=%s",
                             prefix,
                             suffix,
@@ -743,6 +750,7 @@ public class OnchainEvent {
         if (getEventName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seventName%s=%s",
                             prefix,
                             suffix,
@@ -758,6 +766,7 @@ public class OnchainEvent {
         if (getBlockTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockTimestamp%s=%s",
                             prefix,
                             suffix,
@@ -768,6 +777,7 @@ public class OnchainEvent {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SpamOwnershipResponse {
     public static final String JSON_PROPERTY_RESULT = "result";
     @jakarta.annotation.Nonnull private Boolean result;
@@ -74,8 +74,8 @@ public class SpamOwnershipResponse {
 
     @JsonCreator
     public SpamOwnershipResponse(
-            @JsonProperty(value = JSON_PROPERTY_RESULT, required = true) Boolean result,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true) SourceEnum source) {
+            @JsonProperty(JSON_PROPERTY_RESULT) Boolean result,
+            @JsonProperty(JSON_PROPERTY_SOURCE) SourceEnum source) {
         this.result = result;
         this.source = source;
     }
@@ -91,13 +91,13 @@ public class SpamOwnershipResponse {
      * @return result
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getResult() {
         return result;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResult(@jakarta.annotation.Nonnull Boolean result) {
         this.result = result;
@@ -114,13 +114,13 @@ public class SpamOwnershipResponse {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SourceEnum getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull SourceEnum source) {
         this.source = source;
@@ -160,10 +160,7 @@ public class SpamOwnershipResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -202,6 +199,7 @@ public class SpamOwnershipResponse {
         if (getResult() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresult%s=%s",
                             prefix,
                             suffix,
@@ -212,6 +210,7 @@ public class SpamOwnershipResponse {
         if (getSource() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssource%s=%s",
                             prefix,
                             suffix,

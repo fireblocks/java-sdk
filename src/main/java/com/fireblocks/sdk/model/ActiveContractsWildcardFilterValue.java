@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsWildcardFilterValue.JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsWildcardFilterValue {
     public static final String JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB = "includeCreatedEventBlob";
     @jakarta.annotation.Nullable private Boolean includeCreatedEventBlob = false;
@@ -43,13 +43,13 @@ public class ActiveContractsWildcardFilterValue {
      * @return includeCreatedEventBlob
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIncludeCreatedEventBlob() {
         return includeCreatedEventBlob;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_CREATED_EVENT_BLOB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncludeCreatedEventBlob(
             @jakarta.annotation.Nullable Boolean includeCreatedEventBlob) {
@@ -93,10 +93,7 @@ public class ActiveContractsWildcardFilterValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +132,7 @@ public class ActiveContractsWildcardFilterValue {
         if (getIncludeCreatedEventBlob() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sincludeCreatedEventBlob%s=%s",
                             prefix,
                             suffix,

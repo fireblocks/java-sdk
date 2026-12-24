@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetOtaStatusResponseOneOf.JSON_PROPERTY_MESSAGE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetOtaStatusResponseOneOf {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nullable private String message;
@@ -42,13 +42,13 @@ public class SetOtaStatusResponseOneOf {
      * @return message
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMessage(@jakarta.annotation.Nullable String message) {
         this.message = message;
@@ -86,10 +86,7 @@ public class SetOtaStatusResponseOneOf {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -128,6 +125,7 @@ public class SetOtaStatusResponseOneOf {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,

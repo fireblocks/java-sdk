@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -38,6 +39,8 @@ import com.fireblocks.sdk.model.SmartTransferTicketResponse;
 import com.fireblocks.sdk.model.SmartTransferTicketTermResponse;
 import com.fireblocks.sdk.model.SmartTransferUpdateTicketTerm;
 import com.fireblocks.sdk.model.SmartTransferUserGroupsResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -49,6 +52,7 @@ import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -59,19 +63,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public SmartTransferApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public SmartTransferApi(ApiClient apiClient) {
@@ -94,11 +119,22 @@ public class SmartTransferApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -134,6 +170,61 @@ public class SmartTransferApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Set funding source and approval Set funding source for ticket term and creating approving
      * transaction for contract to transfer asset
      *
@@ -147,10 +238,34 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> approveDvPTicketTerm(
-            SmartTransferApproveTerm smartTransferApproveTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferApproveTerm smartTransferApproveTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return approveDvPTicketTerm(
+                smartTransferApproveTerm, ticketId, termId, idempotencyKey, null);
+    }
+
+    /**
+     * Set funding source and approval Set funding source for ticket term and creating approving
+     * transaction for contract to transfer asset
+     *
+     * @param smartTransferApproveTerm (required)
+     * @param ticketId (required)
+     * @param termId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketTermResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> approveDvPTicketTerm(
+            @jakarta.annotation.Nonnull SmartTransferApproveTerm smartTransferApproveTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -159,7 +274,8 @@ public class SmartTransferApi {
                                             smartTransferApproveTerm,
                                             ticketId,
                                             termId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -167,7 +283,8 @@ public class SmartTransferApi {
                                                     smartTransferApproveTerm,
                                                     ticketId,
                                                     termId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -178,7 +295,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -197,17 +319,40 @@ public class SmartTransferApi {
                                                     "approveDvPTicketTerm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketTermResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketTermResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketTermResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketTermResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketTermResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketTermResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -228,10 +373,11 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder approveDvPTicketTermRequestBuilder(
-            SmartTransferApproveTerm smartTransferApproveTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferApproveTerm smartTransferApproveTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "approveDvPTicketTerm", "smartTransferApproveTerm", smartTransferApproveTerm);
@@ -264,11 +410,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Cancel Ticket Cancel Smart Transfer ticket. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
@@ -281,17 +431,37 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> cancelTicket(
-            String ticketId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return cancelTicket(ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Cancel Ticket Cancel Smart Transfer ticket. Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor.
+     *
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> cancelTicket(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    cancelTicketRequestBuilder(ticketId, idempotencyKey))
+                                    cancelTicketRequestBuilder(ticketId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return cancelTicketRequestBuilder(
-                                                    ticketId, idempotencyKey);
+                                                    ticketId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -302,7 +472,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -320,17 +495,39 @@ public class SmartTransferApi {
                                             getApiException("cancelTicket", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -350,7 +547,10 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder cancelTicketRequestBuilder(String ticketId, String idempotencyKey)
+    private HttpRequest.Builder cancelTicketRequestBuilder(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("cancelTicket", "ticketId", ticketId);
 
@@ -371,11 +571,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create Ticket Creates a new Smart Transfer ticket. Learn more about Fireblocks Smart
      * Transfers [here](https://developers.fireblocks.com/docs/execute-smart-transfers). **Note:**
@@ -391,18 +595,43 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> createTicket(
-            SmartTransferCreateTicket smartTransferCreateTicket, String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferCreateTicket smartTransferCreateTicket,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTicket(smartTransferCreateTicket, idempotencyKey, null);
+    }
+
+    /**
+     * Create Ticket Creates a new Smart Transfer ticket. Learn more about Fireblocks Smart
+     * Transfers [here](https://developers.fireblocks.com/docs/execute-smart-transfers). **Note:**
+     * The &#x60;DVP&#x60; value is in Early Access and should only be used if Fireblocks has
+     * enabled it in your workspace. Contact your Customer Success Manager for more information.
+     * **Endpoint Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferCreateTicket (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> createTicket(
+            @jakarta.annotation.Nonnull SmartTransferCreateTicket smartTransferCreateTicket,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createTicketRequestBuilder(
-                                            smartTransferCreateTicket, idempotencyKey))
+                                            smartTransferCreateTicket, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTicketRequestBuilder(
-                                                    smartTransferCreateTicket, idempotencyKey);
+                                                    smartTransferCreateTicket,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -413,7 +642,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -431,17 +665,39 @@ public class SmartTransferApi {
                                             getApiException("createTicket", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -462,7 +718,9 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder createTicketRequestBuilder(
-            SmartTransferCreateTicket smartTransferCreateTicket, String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferCreateTicket smartTransferCreateTicket,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTicket", "smartTransferCreateTicket", smartTransferCreateTicket);
@@ -490,11 +748,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create leg (term) Creates new smart transfer ticket term (when the ticket status is DRAFT).
      * Learn more about Fireblocks Smart Transfers in the following
@@ -510,9 +772,32 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> createTicketTerm(
-            SmartTransferCreateTicketTerm smartTransferCreateTicketTerm,
-            String ticketId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferCreateTicketTerm smartTransferCreateTicketTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTicketTerm(smartTransferCreateTicketTerm, ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Create leg (term) Creates new smart transfer ticket term (when the ticket status is DRAFT).
+     * Learn more about Fireblocks Smart Transfers in the following
+     * [guide](https://developers.fireblocks.com/docs/execute-smart-transfers). Endpoint Permission:
+     * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferCreateTicketTerm (required)
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketTermResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> createTicketTerm(
+            @jakarta.annotation.Nonnull SmartTransferCreateTicketTerm smartTransferCreateTicketTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -520,14 +805,16 @@ public class SmartTransferApi {
                                     createTicketTermRequestBuilder(
                                             smartTransferCreateTicketTerm,
                                             ticketId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTicketTermRequestBuilder(
                                                     smartTransferCreateTicketTerm,
                                                     ticketId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -538,7 +825,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -556,17 +848,40 @@ public class SmartTransferApi {
                                             getApiException("createTicketTerm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketTermResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketTermResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketTermResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketTermResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketTermResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketTermResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -587,9 +902,10 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder createTicketTermRequestBuilder(
-            SmartTransferCreateTicketTerm smartTransferCreateTicketTerm,
-            String ticketId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferCreateTicketTerm smartTransferCreateTicketTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTicketTerm", "smartTransferCreateTicketTerm", smartTransferCreateTicketTerm);
@@ -620,11 +936,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Search Ticket by ID Find Smart Transfer ticket by id. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor, Viewer.
@@ -634,16 +954,30 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> findTicketById(
-            String ticketId) {
+            @jakarta.annotation.Nonnull String ticketId) {
+        return findTicketById(ticketId, null);
+    }
+
+    /**
+     * Search Ticket by ID Find Smart Transfer ticket by id. Endpoint Permission: Admin, Non-Signing
+     * Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param ticketId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> findTicketById(
+            @jakarta.annotation.Nonnull String ticketId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    findTicketByIdRequestBuilder(ticketId))
+                                    findTicketByIdRequestBuilder(ticketId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return findTicketByIdRequestBuilder(ticketId);
+                                            return findTicketByIdRequestBuilder(ticketId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -654,7 +988,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -672,17 +1011,39 @@ public class SmartTransferApi {
                                             getApiException("findTicketById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -702,7 +1063,9 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder findTicketByIdRequestBuilder(String ticketId) throws ApiException {
+    private HttpRequest.Builder findTicketByIdRequestBuilder(
+            @jakarta.annotation.Nonnull String ticketId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("findTicketById", "ticketId", ticketId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -719,11 +1082,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get Smart Transfer ticket term Find a specific term of a specific Smart Transfer ticket.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -734,17 +1101,35 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> findTicketTermById(
-            String ticketId, String termId) {
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId) {
+        return findTicketTermById(ticketId, termId, null);
+    }
+
+    /**
+     * Get Smart Transfer ticket term Find a specific term of a specific Smart Transfer ticket.
+     * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param ticketId (required)
+     * @param termId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketTermResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> findTicketTermById(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    findTicketTermByIdRequestBuilder(ticketId, termId))
+                                    findTicketTermByIdRequestBuilder(ticketId, termId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return findTicketTermByIdRequestBuilder(
-                                                    ticketId, termId);
+                                                    ticketId, termId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -755,7 +1140,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -774,17 +1164,40 @@ public class SmartTransferApi {
                                                     "findTicketTermById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketTermResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketTermResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketTermResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketTermResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketTermResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketTermResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -804,7 +1217,10 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder findTicketTermByIdRequestBuilder(String ticketId, String termId)
+    private HttpRequest.Builder findTicketTermByIdRequestBuilder(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("findTicketTermById", "ticketId", ticketId);
         ValidationUtils.assertParamExistsAndNotEmpty("findTicketTermById", "termId", termId);
@@ -824,11 +1240,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Fund ticket manually Manually fulfill ticket, in case when all terms (legs) are funded
      * manually. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -841,17 +1261,37 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fulfillTicket(
-            String ticketId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return fulfillTicket(ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Fund ticket manually Manually fulfill ticket, in case when all terms (legs) are funded
+     * manually. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fulfillTicket(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    fulfillTicketRequestBuilder(ticketId, idempotencyKey))
+                                    fulfillTicketRequestBuilder(ticketId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return fulfillTicketRequestBuilder(
-                                                    ticketId, idempotencyKey);
+                                                    ticketId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -862,7 +1302,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -880,17 +1325,39 @@ public class SmartTransferApi {
                                             getApiException("fulfillTicket", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -910,7 +1377,10 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder fulfillTicketRequestBuilder(String ticketId, String idempotencyKey)
+    private HttpRequest.Builder fulfillTicketRequestBuilder(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("fulfillTicket", "ticketId", ticketId);
 
@@ -931,11 +1401,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Fund dvp ticket Create or fulfill dvp ticket order
      *
@@ -948,22 +1422,46 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fundDvpTicket(
-            SmartTransferFundDvpTicket smartTransferFundDvpTicket,
-            String ticketId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferFundDvpTicket smartTransferFundDvpTicket,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return fundDvpTicket(smartTransferFundDvpTicket, ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Fund dvp ticket Create or fulfill dvp ticket order
+     *
+     * @param smartTransferFundDvpTicket (required)
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> fundDvpTicket(
+            @jakarta.annotation.Nonnull SmartTransferFundDvpTicket smartTransferFundDvpTicket,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     fundDvpTicketRequestBuilder(
-                                            smartTransferFundDvpTicket, ticketId, idempotencyKey))
+                                            smartTransferFundDvpTicket,
+                                            ticketId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return fundDvpTicketRequestBuilder(
                                                     smartTransferFundDvpTicket,
                                                     ticketId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -974,7 +1472,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -992,17 +1495,39 @@ public class SmartTransferApi {
                                             getApiException("fundDvpTicket", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1023,9 +1548,10 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder fundDvpTicketRequestBuilder(
-            SmartTransferFundDvpTicket smartTransferFundDvpTicket,
-            String ticketId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferFundDvpTicket smartTransferFundDvpTicket,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "fundDvpTicket", "smartTransferFundDvpTicket", smartTransferFundDvpTicket);
@@ -1056,11 +1582,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Define funding source Set funding source for ticket term (in case of ASYNC tickets, this will
      * execute transfer immediately). Endpoint Permission: Admin, Non-Signing Admin, Signer,
@@ -1076,10 +1606,34 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> fundTicketTerm(
-            SmartTransferFundTerm smartTransferFundTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferFundTerm smartTransferFundTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return fundTicketTerm(smartTransferFundTerm, ticketId, termId, idempotencyKey, null);
+    }
+
+    /**
+     * Define funding source Set funding source for ticket term (in case of ASYNC tickets, this will
+     * execute transfer immediately). Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     *
+     * @param smartTransferFundTerm (required)
+     * @param ticketId (required)
+     * @param termId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketTermResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> fundTicketTerm(
+            @jakarta.annotation.Nonnull SmartTransferFundTerm smartTransferFundTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1088,7 +1642,8 @@ public class SmartTransferApi {
                                             smartTransferFundTerm,
                                             ticketId,
                                             termId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1096,7 +1651,8 @@ public class SmartTransferApi {
                                                     smartTransferFundTerm,
                                                     ticketId,
                                                     termId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1107,7 +1663,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1125,17 +1686,40 @@ public class SmartTransferApi {
                                             getApiException("fundTicketTerm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketTermResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketTermResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketTermResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketTermResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketTermResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketTermResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1156,10 +1740,11 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder fundTicketTermRequestBuilder(
-            SmartTransferFundTerm smartTransferFundTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferFundTerm smartTransferFundTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "fundTicketTerm", "smartTransferFundTerm", smartTransferFundTerm);
@@ -1192,11 +1777,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get smart transfers statistic Get smart transfer statistic
      *
@@ -1204,15 +1793,27 @@ public class SmartTransferApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferStatistic>> getSmartTransferStatistic() {
+        return getSmartTransferStatistic(null);
+    }
+
+    /**
+     * Get smart transfers statistic Get smart transfer statistic
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferStatistic&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferStatistic>> getSmartTransferStatistic(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getSmartTransferStatisticRequestBuilder())
+                                    getSmartTransferStatisticRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getSmartTransferStatisticRequestBuilder();
+                                            return getSmartTransferStatisticRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1223,7 +1824,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1242,17 +1848,39 @@ public class SmartTransferApi {
                                                     "getSmartTransferStatistic", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferStatistic>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferStatistic>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferStatistic>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferStatistic responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferStatistic>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferStatistic>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1272,7 +1900,8 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder getSmartTransferStatisticRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getSmartTransferStatisticRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1286,11 +1915,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get user group Get Smart Transfer user groups. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor, Viewer.
@@ -1300,15 +1933,29 @@ public class SmartTransferApi {
      */
     public CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>>
             getSmartTransferUserGroups() {
+        return getSmartTransferUserGroups(null);
+    }
+
+    /**
+     * Get user group Get Smart Transfer user groups. Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor, Viewer.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferUserGroupsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>>
+            getSmartTransferUserGroups(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getSmartTransferUserGroupsRequestBuilder())
+                                    getSmartTransferUserGroupsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getSmartTransferUserGroupsRequestBuilder();
+                                            return getSmartTransferUserGroupsRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1319,7 +1966,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1339,17 +1991,40 @@ public class SmartTransferApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferUserGroupsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferUserGroupsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferUserGroupsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferUserGroupsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferUserGroupsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferUserGroupsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1369,7 +2044,8 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder getSmartTransferUserGroupsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getSmartTransferUserGroupsRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1383,11 +2059,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Manually add term transaction Manually set ticket term transaction. Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -1402,10 +2082,34 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> manuallyFundTicketTerm(
-            SmartTransferManuallyFundTerm smartTransferManuallyFundTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferManuallyFundTerm smartTransferManuallyFundTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return manuallyFundTicketTerm(
+                smartTransferManuallyFundTerm, ticketId, termId, idempotencyKey, null);
+    }
+
+    /**
+     * Manually add term transaction Manually set ticket term transaction. Endpoint Permission:
+     * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferManuallyFundTerm (required)
+     * @param ticketId (required)
+     * @param termId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketTermResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> manuallyFundTicketTerm(
+            @jakarta.annotation.Nonnull SmartTransferManuallyFundTerm smartTransferManuallyFundTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1414,7 +2118,8 @@ public class SmartTransferApi {
                                             smartTransferManuallyFundTerm,
                                             ticketId,
                                             termId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1422,7 +2127,8 @@ public class SmartTransferApi {
                                                     smartTransferManuallyFundTerm,
                                                     ticketId,
                                                     termId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1433,7 +2139,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1452,17 +2163,40 @@ public class SmartTransferApi {
                                                     "manuallyFundTicketTerm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketTermResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketTermResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketTermResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketTermResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketTermResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketTermResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1483,10 +2217,11 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder manuallyFundTicketTermRequestBuilder(
-            SmartTransferManuallyFundTerm smartTransferManuallyFundTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferManuallyFundTerm smartTransferManuallyFundTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "manuallyFundTicketTerm",
@@ -1522,11 +2257,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete ticket leg (term) Delete ticket term when ticket is in DRAFT status
      *
@@ -1535,16 +2274,35 @@ public class SmartTransferApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> removeTicketTerm(String ticketId, String termId) {
+    public CompletableFuture<ApiResponse<Void>> removeTicketTerm(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId) {
+        return removeTicketTerm(ticketId, termId, null);
+    }
+
+    /**
+     * Delete ticket leg (term) Delete ticket term when ticket is in DRAFT status
+     *
+     * @param ticketId (required)
+     * @param termId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> removeTicketTerm(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    removeTicketTermRequestBuilder(ticketId, termId))
+                                    removeTicketTermRequestBuilder(ticketId, termId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return removeTicketTermRequestBuilder(ticketId, termId);
+                                            return removeTicketTermRequestBuilder(
+                                                    ticketId, termId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1555,7 +2313,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1572,11 +2335,26 @@ public class SmartTransferApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("removeTicketTerm", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1590,7 +2368,10 @@ public class SmartTransferApi {
         }
     }
 
-    private HttpRequest.Builder removeTicketTermRequestBuilder(String ticketId, String termId)
+    private HttpRequest.Builder removeTicketTermRequestBuilder(
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("removeTicketTerm", "ticketId", ticketId);
         ValidationUtils.assertParamExistsAndNotEmpty("removeTicketTerm", "termId", termId);
@@ -1610,18 +2391,22 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Find Ticket Find tickets by their title or ticker. You can also query all tickets without
      * filters by not providing any input parameters. **Endpoint Permissions:** Admin, Non-Signing
      * Admin, Signer, Approver, Editor, Viewer.
      *
      * @param q Search string - counterparty name or asset or ticketId. Optional (optional)
-     * @param statuses Ticket statuses for Smart Transfer tickets. Optional (optional
+     * @param statuses Ticket statuses for Smart Transfer tickets. Optional (optional)
      * @param networkId NetworkId that is used in the ticket . Optional (optional)
      * @param createdByMe Filter created tickets by created by self or by others. Optional
      *     (optional)
@@ -1639,18 +2424,72 @@ public class SmartTransferApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketFilteredResponse>> searchTickets(
-            String q,
-            List<String> statuses,
-            String networkId,
-            Boolean createdByMe,
-            OffsetDateTime expiresAfter,
-            OffsetDateTime expiresBefore,
-            String type,
-            String externalRefId,
-            String after,
-            BigDecimal limit,
-            String sortBy,
-            String order) {
+            @jakarta.annotation.Nullable String q,
+            @jakarta.annotation.Nullable List<String> statuses,
+            @jakarta.annotation.Nullable String networkId,
+            @jakarta.annotation.Nullable Boolean createdByMe,
+            @jakarta.annotation.Nullable OffsetDateTime expiresAfter,
+            @jakarta.annotation.Nullable OffsetDateTime expiresBefore,
+            @jakarta.annotation.Nullable String type,
+            @jakarta.annotation.Nullable String externalRefId,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return searchTickets(
+                q,
+                statuses,
+                networkId,
+                createdByMe,
+                expiresAfter,
+                expiresBefore,
+                type,
+                externalRefId,
+                after,
+                limit,
+                sortBy,
+                order,
+                null);
+    }
+
+    /**
+     * Find Ticket Find tickets by their title or ticker. You can also query all tickets without
+     * filters by not providing any input parameters. **Endpoint Permissions:** Admin, Non-Signing
+     * Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param q Search string - counterparty name or asset or ticketId. Optional (optional)
+     * @param statuses Ticket statuses for Smart Transfer tickets. Optional (optional)
+     * @param networkId NetworkId that is used in the ticket . Optional (optional)
+     * @param createdByMe Filter created tickets by created by self or by others. Optional
+     *     (optional)
+     * @param expiresAfter Lower bound of search range. Optional (optional)
+     * @param expiresBefore Upper bound of search range. Optional (optional)
+     * @param type Type of transfer. ASYNC executes transfers as they are funded, DVP executes all
+     *     terms (legs) as one dvp transfer (optional)
+     * @param externalRefId External ref. ID that workspace can use to identify ticket outside of
+     *     Fireblocks system. (optional)
+     * @param after ID of the record after which to fetch $limit records (optional)
+     * @param limit Number of records to fetch. By default, it is 100 (optional)
+     * @param sortBy Sort by field (optional, default to createdAt)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketFilteredResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketFilteredResponse>> searchTickets(
+            @jakarta.annotation.Nullable String q,
+            @jakarta.annotation.Nullable List<String> statuses,
+            @jakarta.annotation.Nullable String networkId,
+            @jakarta.annotation.Nullable Boolean createdByMe,
+            @jakarta.annotation.Nullable OffsetDateTime expiresAfter,
+            @jakarta.annotation.Nullable OffsetDateTime expiresBefore,
+            @jakarta.annotation.Nullable String type,
+            @jakarta.annotation.Nullable String externalRefId,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1667,7 +2506,8 @@ public class SmartTransferApi {
                                             after,
                                             limit,
                                             sortBy,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1683,7 +2523,8 @@ public class SmartTransferApi {
                                                     after,
                                                     limit,
                                                     sortBy,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1694,7 +2535,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1712,17 +2558,41 @@ public class SmartTransferApi {
                                             getApiException("searchTickets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketFilteredResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketFilteredResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketFilteredResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketFilteredResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketFilteredResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        SmartTransferTicketFilteredResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1744,18 +2614,19 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder searchTicketsRequestBuilder(
-            String q,
-            List<String> statuses,
-            String networkId,
-            Boolean createdByMe,
-            OffsetDateTime expiresAfter,
-            OffsetDateTime expiresBefore,
-            String type,
-            String externalRefId,
-            String after,
-            BigDecimal limit,
-            String sortBy,
-            String order)
+            @jakarta.annotation.Nullable String q,
+            @jakarta.annotation.Nullable List<String> statuses,
+            @jakarta.annotation.Nullable String networkId,
+            @jakarta.annotation.Nullable Boolean createdByMe,
+            @jakarta.annotation.Nullable OffsetDateTime expiresAfter,
+            @jakarta.annotation.Nullable OffsetDateTime expiresBefore,
+            @jakarta.annotation.Nullable String type,
+            @jakarta.annotation.Nullable String externalRefId,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1808,11 +2679,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Add external ref. ID Set external id Smart Transfer ticket. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
@@ -1826,9 +2701,32 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setExternalRefId(
-            SmartTransferSetTicketExternalId smartTransferSetTicketExternalId,
-            String ticketId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    SmartTransferSetTicketExternalId smartTransferSetTicketExternalId,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setExternalRefId(smartTransferSetTicketExternalId, ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Add external ref. ID Set external id Smart Transfer ticket. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferSetTicketExternalId (required)
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setExternalRefId(
+            @jakarta.annotation.Nonnull
+                    SmartTransferSetTicketExternalId smartTransferSetTicketExternalId,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1836,14 +2734,16 @@ public class SmartTransferApi {
                                     setExternalRefIdRequestBuilder(
                                             smartTransferSetTicketExternalId,
                                             ticketId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setExternalRefIdRequestBuilder(
                                                     smartTransferSetTicketExternalId,
                                                     ticketId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1854,7 +2754,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1872,17 +2777,39 @@ public class SmartTransferApi {
                                             getApiException("setExternalRefId", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1903,9 +2830,11 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder setExternalRefIdRequestBuilder(
-            SmartTransferSetTicketExternalId smartTransferSetTicketExternalId,
-            String ticketId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    SmartTransferSetTicketExternalId smartTransferSetTicketExternalId,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setExternalRefId",
@@ -1938,11 +2867,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set expiration Set expiration date on Smart Transfer ticket. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
@@ -1956,9 +2889,33 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setTicketExpiration(
-            SmartTransferSetTicketExpiration smartTransferSetTicketExpiration,
-            String ticketId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    SmartTransferSetTicketExpiration smartTransferSetTicketExpiration,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setTicketExpiration(
+                smartTransferSetTicketExpiration, ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Set expiration Set expiration date on Smart Transfer ticket. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferSetTicketExpiration (required)
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> setTicketExpiration(
+            @jakarta.annotation.Nonnull
+                    SmartTransferSetTicketExpiration smartTransferSetTicketExpiration,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1966,14 +2923,16 @@ public class SmartTransferApi {
                                     setTicketExpirationRequestBuilder(
                                             smartTransferSetTicketExpiration,
                                             ticketId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setTicketExpirationRequestBuilder(
                                                     smartTransferSetTicketExpiration,
                                                     ticketId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1984,7 +2943,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2003,17 +2967,39 @@ public class SmartTransferApi {
                                                     "setTicketExpiration", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2034,9 +3020,11 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder setTicketExpirationRequestBuilder(
-            SmartTransferSetTicketExpiration smartTransferSetTicketExpiration,
-            String ticketId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    SmartTransferSetTicketExpiration smartTransferSetTicketExpiration,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setTicketExpiration",
@@ -2069,11 +3057,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set user group Set Smart Transfers user group to receive email notifications for Smart
      * Transfers. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -2086,18 +3078,40 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> setUserGroups(
-            SmartTransferSetUserGroups smartTransferSetUserGroups, String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferSetUserGroups smartTransferSetUserGroups,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setUserGroups(smartTransferSetUserGroups, idempotencyKey, null);
+    }
+
+    /**
+     * Set user group Set Smart Transfers user group to receive email notifications for Smart
+     * Transfers. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferSetUserGroups (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferUserGroupsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferUserGroupsResponse>> setUserGroups(
+            @jakarta.annotation.Nonnull SmartTransferSetUserGroups smartTransferSetUserGroups,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setUserGroupsRequestBuilder(
-                                            smartTransferSetUserGroups, idempotencyKey))
+                                            smartTransferSetUserGroups, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setUserGroupsRequestBuilder(
-                                                    smartTransferSetUserGroups, idempotencyKey);
+                                                    smartTransferSetUserGroups,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2108,7 +3122,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2126,17 +3145,40 @@ public class SmartTransferApi {
                                             getApiException("setUserGroups", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferUserGroupsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferUserGroupsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferUserGroupsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferUserGroupsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferUserGroupsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferUserGroupsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2157,7 +3199,9 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder setUserGroupsRequestBuilder(
-            SmartTransferSetUserGroups smartTransferSetUserGroups, String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferSetUserGroups smartTransferSetUserGroups,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setUserGroups", "smartTransferSetUserGroups", smartTransferSetUserGroups);
@@ -2185,11 +3229,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Submit ticket Submit Smart Transfer ticket - change status into ready for approval if auto
      * approval is not turned on, or OPEN if auto approval is on. Endpoint Permission: Admin,
@@ -2204,22 +3252,48 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> submitTicket(
-            SmartTransferSubmitTicket smartTransferSubmitTicket,
-            String ticketId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferSubmitTicket smartTransferSubmitTicket,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return submitTicket(smartTransferSubmitTicket, ticketId, idempotencyKey, null);
+    }
+
+    /**
+     * Submit ticket Submit Smart Transfer ticket - change status into ready for approval if auto
+     * approval is not turned on, or OPEN if auto approval is on. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param smartTransferSubmitTicket (required)
+     * @param ticketId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketResponse>> submitTicket(
+            @jakarta.annotation.Nonnull SmartTransferSubmitTicket smartTransferSubmitTicket,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     submitTicketRequestBuilder(
-                                            smartTransferSubmitTicket, ticketId, idempotencyKey))
+                                            smartTransferSubmitTicket,
+                                            ticketId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return submitTicketRequestBuilder(
                                                     smartTransferSubmitTicket,
                                                     ticketId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2230,7 +3304,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2248,17 +3327,39 @@ public class SmartTransferApi {
                                             getApiException("submitTicket", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SmartTransferTicketResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2279,9 +3380,10 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder submitTicketRequestBuilder(
-            SmartTransferSubmitTicket smartTransferSubmitTicket,
-            String ticketId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferSubmitTicket smartTransferSubmitTicket,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "submitTicket", "smartTransferSubmitTicket", smartTransferSubmitTicket);
@@ -2312,11 +3414,15 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update ticket leg (term) Update ticket term (when ticket status is DRAFT)
      *
@@ -2330,10 +3436,33 @@ public class SmartTransferApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> updateTicketTerm(
-            SmartTransferUpdateTicketTerm smartTransferUpdateTicketTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SmartTransferUpdateTicketTerm smartTransferUpdateTicketTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTicketTerm(
+                smartTransferUpdateTicketTerm, ticketId, termId, idempotencyKey, null);
+    }
+
+    /**
+     * Update ticket leg (term) Update ticket term (when ticket status is DRAFT)
+     *
+     * @param smartTransferUpdateTicketTerm (required)
+     * @param ticketId (required)
+     * @param termId (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SmartTransferTicketTermResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SmartTransferTicketTermResponse>> updateTicketTerm(
+            @jakarta.annotation.Nonnull SmartTransferUpdateTicketTerm smartTransferUpdateTicketTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2342,7 +3471,8 @@ public class SmartTransferApi {
                                             smartTransferUpdateTicketTerm,
                                             ticketId,
                                             termId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2350,7 +3480,8 @@ public class SmartTransferApi {
                                                     smartTransferUpdateTicketTerm,
                                                     ticketId,
                                                     termId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2361,7 +3492,12 @@ public class SmartTransferApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2379,17 +3515,40 @@ public class SmartTransferApi {
                                             getApiException("updateTicketTerm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SmartTransferTicketTermResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SmartTransferTicketTermResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SmartTransferTicketTermResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SmartTransferTicketTermResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SmartTransferTicketTermResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SmartTransferTicketTermResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2410,10 +3569,11 @@ public class SmartTransferApi {
     }
 
     private HttpRequest.Builder updateTicketTermRequestBuilder(
-            SmartTransferUpdateTicketTerm smartTransferUpdateTicketTerm,
-            String ticketId,
-            String termId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SmartTransferUpdateTicketTerm smartTransferUpdateTicketTerm,
+            @jakarta.annotation.Nonnull String ticketId,
+            @jakarta.annotation.Nonnull String termId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateTicketTerm", "smartTransferUpdateTicketTerm", smartTransferUpdateTicketTerm);
@@ -2446,6 +3606,9 @@ public class SmartTransferApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

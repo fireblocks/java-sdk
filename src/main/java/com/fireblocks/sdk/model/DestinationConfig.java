@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DestinationConfig {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nullable private List<AccountType2> type;
@@ -134,9 +134,8 @@ public class DestinationConfig {
 
     @JsonCreator
     public DestinationConfig(
-            @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true) PolicyOperator operator,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = true)
-                    AddressTypeEnum addressType) {
+            @JsonProperty(JSON_PROPERTY_OPERATOR) PolicyOperator operator,
+            @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE) AddressTypeEnum addressType) {
         this.operator = operator;
         this.addressType = addressType;
     }
@@ -160,13 +159,13 @@ public class DestinationConfig {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AccountType2> getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable List<AccountType2> type) {
         this.type = type;
@@ -191,13 +190,13 @@ public class DestinationConfig {
      * @return subType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AccountIdentifier> getSubType() {
         return subType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubType(@jakarta.annotation.Nullable List<AccountIdentifier> subType) {
         this.subType = subType;
@@ -222,13 +221,13 @@ public class DestinationConfig {
      * @return ids
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IDS)
+    @JsonProperty(value = JSON_PROPERTY_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AccountIdentifier> getIds() {
         return ids;
     }
 
-    @JsonProperty(JSON_PROPERTY_IDS)
+    @JsonProperty(value = JSON_PROPERTY_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIds(@jakarta.annotation.Nullable List<AccountIdentifier> ids) {
         this.ids = ids;
@@ -253,13 +252,13 @@ public class DestinationConfig {
      * @return tags
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<PolicyTag> getTags() {
         return tags;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTags(@jakarta.annotation.Nullable List<PolicyTag> tags) {
         this.tags = tags;
@@ -276,13 +275,13 @@ public class DestinationConfig {
      * @return operator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PolicyOperator getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperator(@jakarta.annotation.Nonnull PolicyOperator operator) {
         this.operator = operator;
@@ -300,13 +299,13 @@ public class DestinationConfig {
      * @return matchFrom
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCH_FROM)
+    @JsonProperty(value = JSON_PROPERTY_MATCH_FROM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public MatchFromEnum getMatchFrom() {
         return matchFrom;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCH_FROM)
+    @JsonProperty(value = JSON_PROPERTY_MATCH_FROM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchFrom(@jakarta.annotation.Nullable MatchFromEnum matchFrom) {
         this.matchFrom = matchFrom;
@@ -323,13 +322,13 @@ public class DestinationConfig {
      * @return addressType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressTypeEnum getAddressType() {
         return addressType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressType(@jakarta.annotation.Nonnull AddressTypeEnum addressType) {
         this.addressType = addressType;
@@ -379,10 +378,7 @@ public class DestinationConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -423,13 +419,18 @@ public class DestinationConfig {
                 if (getType().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stype%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getType().get(i)))));
                 }
@@ -445,12 +446,14 @@ public class DestinationConfig {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%ssubType%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -467,12 +470,14 @@ public class DestinationConfig {
                             getIds().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sids%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -490,12 +495,14 @@ public class DestinationConfig {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stags%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -508,6 +515,7 @@ public class DestinationConfig {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,
@@ -518,6 +526,7 @@ public class DestinationConfig {
         if (getMatchFrom() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smatchFrom%s=%s",
                             prefix,
                             suffix,
@@ -528,6 +537,7 @@ public class DestinationConfig {
         if (getAddressType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressType%s=%s",
                             prefix,
                             suffix,

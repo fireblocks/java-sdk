@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PesonetPaymentInfo {
     /** The payment rail type for PesoNet transfers */
     public enum RailEnum {
@@ -119,16 +119,12 @@ public class PesonetPaymentInfo {
 
     @JsonCreator
     public PesonetPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber,
-            @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true) String bankName) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber,
+            @JsonProperty(JSON_PROPERTY_BANK_NAME) String bankName) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -148,13 +144,13 @@ public class PesonetPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -172,13 +168,13 @@ public class PesonetPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -197,13 +193,13 @@ public class PesonetPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -222,13 +218,13 @@ public class PesonetPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -245,13 +241,13 @@ public class PesonetPaymentInfo {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -268,13 +264,13 @@ public class PesonetPaymentInfo {
      * @return bankName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankName(@jakarta.annotation.Nonnull String bankName) {
         this.bankName = bankName;
@@ -334,10 +330,7 @@ public class PesonetPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -376,6 +369,7 @@ public class PesonetPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -386,6 +380,7 @@ public class PesonetPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -396,6 +391,7 @@ public class PesonetPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -407,6 +403,7 @@ public class PesonetPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -418,6 +415,7 @@ public class PesonetPaymentInfo {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -428,6 +426,7 @@ public class PesonetPaymentInfo {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,

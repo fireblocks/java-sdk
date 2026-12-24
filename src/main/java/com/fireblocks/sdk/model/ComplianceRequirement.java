@@ -31,7 +31,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ComplianceRequirement {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -49,9 +49,9 @@ public class ComplianceRequirement {
 
     @JsonCreator
     public ComplianceRequirement(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true) String standard,
-            @JsonProperty(value = JSON_PROPERTY_CRITERIA, required = true) String criteria) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_STANDARD) String standard,
+            @JsonProperty(JSON_PROPERTY_CRITERIA) String criteria) {
         this.id = id;
         this.standard = standard;
         this.criteria = criteria;
@@ -68,13 +68,13 @@ public class ComplianceRequirement {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -91,13 +91,13 @@ public class ComplianceRequirement {
      * @return standard
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStandard() {
         return standard;
     }
 
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStandard(@jakarta.annotation.Nonnull String standard) {
         this.standard = standard;
@@ -114,13 +114,13 @@ public class ComplianceRequirement {
      * @return criteria
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CRITERIA)
+    @JsonProperty(value = JSON_PROPERTY_CRITERIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCriteria() {
         return criteria;
     }
 
-    @JsonProperty(JSON_PROPERTY_CRITERIA)
+    @JsonProperty(value = JSON_PROPERTY_CRITERIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCriteria(@jakarta.annotation.Nonnull String criteria) {
         this.criteria = criteria;
@@ -137,13 +137,13 @@ public class ComplianceRequirement {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -187,10 +187,7 @@ public class ComplianceRequirement {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -229,14 +226,18 @@ public class ComplianceRequirement {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `standard` to the URL query string
         if (getStandard() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstandard%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +248,7 @@ public class ComplianceRequirement {
         if (getCriteria() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scriteria%s=%s",
                             prefix,
                             suffix,
@@ -257,6 +259,7 @@ public class ComplianceRequirement {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,

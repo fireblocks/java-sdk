@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkPolicyResponse {
     public static final String JSON_PROPERTY_PRE_SCREENING_RULES = "preScreeningRules";
     @jakarta.annotation.Nonnull private List<TRLinkPreScreeningRule2> preScreeningRules;
@@ -45,11 +45,11 @@ public class TRLinkPolicyResponse {
 
     @JsonCreator
     public TRLinkPolicyResponse(
-            @JsonProperty(value = JSON_PROPERTY_PRE_SCREENING_RULES, required = true)
+            @JsonProperty(JSON_PROPERTY_PRE_SCREENING_RULES)
                     List<TRLinkPreScreeningRule2> preScreeningRules,
-            @JsonProperty(value = JSON_PROPERTY_POST_SCREENING_RULES, required = true)
+            @JsonProperty(JSON_PROPERTY_POST_SCREENING_RULES)
                     List<TRLinkPostScreeningRule2> postScreeningRules,
-            @JsonProperty(value = JSON_PROPERTY_MISSING_TRM_RULES, required = true)
+            @JsonProperty(JSON_PROPERTY_MISSING_TRM_RULES)
                     List<TRLinkMissingTrmRule2> missingTrmRules) {
         this.preScreeningRules = preScreeningRules;
         this.postScreeningRules = postScreeningRules;
@@ -77,13 +77,13 @@ public class TRLinkPolicyResponse {
      * @return preScreeningRules
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PRE_SCREENING_RULES)
+    @JsonProperty(value = JSON_PROPERTY_PRE_SCREENING_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TRLinkPreScreeningRule2> getPreScreeningRules() {
         return preScreeningRules;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRE_SCREENING_RULES)
+    @JsonProperty(value = JSON_PROPERTY_PRE_SCREENING_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPreScreeningRules(
             @jakarta.annotation.Nonnull List<TRLinkPreScreeningRule2> preScreeningRules) {
@@ -111,13 +111,13 @@ public class TRLinkPolicyResponse {
      * @return postScreeningRules
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POST_SCREENING_RULES)
+    @JsonProperty(value = JSON_PROPERTY_POST_SCREENING_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TRLinkPostScreeningRule2> getPostScreeningRules() {
         return postScreeningRules;
     }
 
-    @JsonProperty(JSON_PROPERTY_POST_SCREENING_RULES)
+    @JsonProperty(value = JSON_PROPERTY_POST_SCREENING_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPostScreeningRules(
             @jakarta.annotation.Nonnull List<TRLinkPostScreeningRule2> postScreeningRules) {
@@ -144,13 +144,13 @@ public class TRLinkPolicyResponse {
      * @return missingTrmRules
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MISSING_TRM_RULES)
+    @JsonProperty(value = JSON_PROPERTY_MISSING_TRM_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TRLinkMissingTrmRule2> getMissingTrmRules() {
         return missingTrmRules;
     }
 
-    @JsonProperty(JSON_PROPERTY_MISSING_TRM_RULES)
+    @JsonProperty(value = JSON_PROPERTY_MISSING_TRM_RULES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMissingTrmRules(
             @jakarta.annotation.Nonnull List<TRLinkMissingTrmRule2> missingTrmRules) {
@@ -197,10 +197,7 @@ public class TRLinkPolicyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -244,12 +241,14 @@ public class TRLinkPolicyResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%spreScreeningRules%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -267,12 +266,14 @@ public class TRLinkPolicyResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%spostScreeningRules%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -290,12 +291,14 @@ public class TRLinkPolicyResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smissingTrmRules%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

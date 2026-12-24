@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * An entity record for the VASP as resolved from an external registry, together with the
@@ -34,19 +37,19 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleVASPExternalEntityConfig {
     public static final String JSON_PROPERTY_PROVIDER = "provider";
     @jakarta.annotation.Nullable private String provider;
 
     public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
-    @jakarta.annotation.Nullable private String externalId;
+    private JsonNullable<String> externalId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_UPDATED_AT = "updatedAt";
-    @jakarta.annotation.Nullable private String updatedAt;
+    private JsonNullable<String> updatedAt = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_RESOLVED_AT = "resolvedAt";
-    @jakarta.annotation.Nullable private String resolvedAt;
+    private JsonNullable<String> resolvedAt = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ENTITY = "entity";
     @jakarta.annotation.Nullable private TravelRuleVASPExternalEntity entity;
@@ -69,13 +72,13 @@ public class TravelRuleVASPExternalEntityConfig {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProvider(@jakarta.annotation.Nullable String provider) {
         this.provider = provider;
@@ -83,7 +86,7 @@ public class TravelRuleVASPExternalEntityConfig {
 
     public TravelRuleVASPExternalEntityConfig externalId(
             @jakarta.annotation.Nullable String externalId) {
-        this.externalId = externalId;
+        this.externalId = JsonNullable.<String>of(externalId);
         return this;
     }
 
@@ -94,21 +97,29 @@ public class TravelRuleVASPExternalEntityConfig {
      * @return externalId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getExternalId() {
+        return externalId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getExternalId_JsonNullable() {
         return externalId;
     }
 
     @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setExternalId(@jakarta.annotation.Nullable String externalId) {
+    public void setExternalId_JsonNullable(JsonNullable<String> externalId) {
         this.externalId = externalId;
+    }
+
+    public void setExternalId(@jakarta.annotation.Nullable String externalId) {
+        this.externalId = JsonNullable.<String>of(externalId);
     }
 
     public TravelRuleVASPExternalEntityConfig updatedAt(
             @jakarta.annotation.Nullable String updatedAt) {
-        this.updatedAt = updatedAt;
+        this.updatedAt = JsonNullable.<String>of(updatedAt);
         return this;
     }
 
@@ -118,21 +129,29 @@ public class TravelRuleVASPExternalEntityConfig {
      * @return updatedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getUpdatedAt() {
+        return updatedAt.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getUpdatedAt_JsonNullable() {
         return updatedAt;
     }
 
     @JsonProperty(JSON_PROPERTY_UPDATED_AT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setUpdatedAt(@jakarta.annotation.Nullable String updatedAt) {
+    public void setUpdatedAt_JsonNullable(JsonNullable<String> updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public void setUpdatedAt(@jakarta.annotation.Nullable String updatedAt) {
+        this.updatedAt = JsonNullable.<String>of(updatedAt);
     }
 
     public TravelRuleVASPExternalEntityConfig resolvedAt(
             @jakarta.annotation.Nullable String resolvedAt) {
-        this.resolvedAt = resolvedAt;
+        this.resolvedAt = JsonNullable.<String>of(resolvedAt);
         return this;
     }
 
@@ -142,16 +161,24 @@ public class TravelRuleVASPExternalEntityConfig {
      * @return resolvedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESOLVED_AT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getResolvedAt() {
+        return resolvedAt.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_RESOLVED_AT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getResolvedAt_JsonNullable() {
         return resolvedAt;
     }
 
     @JsonProperty(JSON_PROPERTY_RESOLVED_AT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setResolvedAt(@jakarta.annotation.Nullable String resolvedAt) {
+    public void setResolvedAt_JsonNullable(JsonNullable<String> resolvedAt) {
         this.resolvedAt = resolvedAt;
+    }
+
+    public void setResolvedAt(@jakarta.annotation.Nullable String resolvedAt) {
+        this.resolvedAt = JsonNullable.<String>of(resolvedAt);
     }
 
     public TravelRuleVASPExternalEntityConfig entity(
@@ -166,13 +193,13 @@ public class TravelRuleVASPExternalEntityConfig {
      * @return entity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENTITY)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleVASPExternalEntity getEntity() {
         return entity;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTITY)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEntity(@jakarta.annotation.Nullable TravelRuleVASPExternalEntity entity) {
         this.entity = entity;
@@ -190,13 +217,13 @@ public class TravelRuleVASPExternalEntityConfig {
      * @return registration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleVASPExternalEntityRegistration getRegistration() {
         return registration;
     }
 
-    @JsonProperty(JSON_PROPERTY_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRegistration(
             @jakarta.annotation.Nullable TravelRuleVASPExternalEntityRegistration registration) {
@@ -215,17 +242,39 @@ public class TravelRuleVASPExternalEntityConfig {
         TravelRuleVASPExternalEntityConfig travelRuleVASPExternalEntityConfig =
                 (TravelRuleVASPExternalEntityConfig) o;
         return Objects.equals(this.provider, travelRuleVASPExternalEntityConfig.provider)
-                && Objects.equals(this.externalId, travelRuleVASPExternalEntityConfig.externalId)
-                && Objects.equals(this.updatedAt, travelRuleVASPExternalEntityConfig.updatedAt)
-                && Objects.equals(this.resolvedAt, travelRuleVASPExternalEntityConfig.resolvedAt)
+                && equalsNullable(this.externalId, travelRuleVASPExternalEntityConfig.externalId)
+                && equalsNullable(this.updatedAt, travelRuleVASPExternalEntityConfig.updatedAt)
+                && equalsNullable(this.resolvedAt, travelRuleVASPExternalEntityConfig.resolvedAt)
                 && Objects.equals(this.entity, travelRuleVASPExternalEntityConfig.entity)
                 && Objects.equals(
                         this.registration, travelRuleVASPExternalEntityConfig.registration);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(provider, externalId, updatedAt, resolvedAt, entity, registration);
+        return Objects.hash(
+                provider,
+                hashCodeNullable(externalId),
+                hashCodeNullable(updatedAt),
+                hashCodeNullable(resolvedAt),
+                entity,
+                registration);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -247,10 +296,7 @@ public class TravelRuleVASPExternalEntityConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -289,6 +335,7 @@ public class TravelRuleVASPExternalEntityConfig {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -299,6 +346,7 @@ public class TravelRuleVASPExternalEntityConfig {
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,
@@ -309,6 +357,7 @@ public class TravelRuleVASPExternalEntityConfig {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -319,6 +368,7 @@ public class TravelRuleVASPExternalEntityConfig {
         if (getResolvedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresolvedAt%s=%s",
                             prefix,
                             suffix,

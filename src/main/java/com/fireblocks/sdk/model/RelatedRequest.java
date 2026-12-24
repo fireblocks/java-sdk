@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RelatedRequest {
     /** The status of the request */
     public enum StatusEnum {
@@ -80,10 +80,10 @@ public class RelatedRequest {
 
     @JsonCreator
     public RelatedRequest(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true) Boolean inProgress,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId) {
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_IN_PROGRESS) Boolean inProgress,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_TX_ID) String txId) {
         this.status = status;
         this.inProgress = inProgress;
         this.amount = amount;
@@ -101,13 +101,13 @@ public class RelatedRequest {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -124,13 +124,13 @@ public class RelatedRequest {
      * @return inProgress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getInProgress() {
         return inProgress;
     }
 
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInProgress(@jakarta.annotation.Nonnull Boolean inProgress) {
         this.inProgress = inProgress;
@@ -147,13 +147,13 @@ public class RelatedRequest {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -170,13 +170,13 @@ public class RelatedRequest {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -220,10 +220,7 @@ public class RelatedRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -262,6 +259,7 @@ public class RelatedRequest {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -272,6 +270,7 @@ public class RelatedRequest {
         if (getInProgress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinProgress%s=%s",
                             prefix,
                             suffix,
@@ -282,6 +281,7 @@ public class RelatedRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -292,6 +292,7 @@ public class RelatedRequest {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,

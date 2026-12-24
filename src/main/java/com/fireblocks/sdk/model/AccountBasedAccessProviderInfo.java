@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AccountBasedAccessProviderInfo {
     public static final String JSON_PROPERTY_CONNECTED = "connected";
     @jakarta.annotation.Nonnull private Boolean connected;
@@ -42,9 +42,8 @@ public class AccountBasedAccessProviderInfo {
 
     @JsonCreator
     public AccountBasedAccessProviderInfo(
-            @JsonProperty(value = JSON_PROPERTY_CONNECTED, required = true) Boolean connected,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
-                    List<AccountBase> accounts) {
+            @JsonProperty(JSON_PROPERTY_CONNECTED) Boolean connected,
+            @JsonProperty(JSON_PROPERTY_ACCOUNTS) List<AccountBase> accounts) {
         this.connected = connected;
         this.accounts = accounts;
     }
@@ -60,13 +59,13 @@ public class AccountBasedAccessProviderInfo {
      * @return connected
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONNECTED)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getConnected() {
         return connected;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTED)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConnected(@jakarta.annotation.Nonnull Boolean connected) {
         this.connected = connected;
@@ -92,13 +91,13 @@ public class AccountBasedAccessProviderInfo {
      * @return accounts
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AccountBase> getAccounts() {
         return accounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccounts(@jakarta.annotation.Nonnull List<AccountBase> accounts) {
         this.accounts = accounts;
@@ -139,10 +138,7 @@ public class AccountBasedAccessProviderInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -181,6 +177,7 @@ public class AccountBasedAccessProviderInfo {
         if (getConnected() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnected%s=%s",
                             prefix,
                             suffix,
@@ -196,12 +193,14 @@ public class AccountBasedAccessProviderInfo {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

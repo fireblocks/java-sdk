@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateValidationKeyResponseDto {
     public static final String JSON_PROPERTY_VALIDATION_KEY = "validationKey";
     @jakarta.annotation.Nonnull private ValidationKeyDto validationKey;
@@ -51,12 +51,10 @@ public class CreateValidationKeyResponseDto {
 
     @JsonCreator
     public CreateValidationKeyResponseDto(
-            @JsonProperty(value = JSON_PROPERTY_VALIDATION_KEY, required = true)
-                    ValidationKeyDto validationKey,
-            @JsonProperty(value = JSON_PROPERTY_ADMINS, required = true) List<String> admins,
-            @JsonProperty(value = JSON_PROPERTY_APPROVAL_THRESHOLD, required = true)
-                    BigDecimal approvalThreshold,
-            @JsonProperty(value = JSON_PROPERTY_REQUEST_ID, required = true) BigDecimal requestId) {
+            @JsonProperty(JSON_PROPERTY_VALIDATION_KEY) ValidationKeyDto validationKey,
+            @JsonProperty(JSON_PROPERTY_ADMINS) List<String> admins,
+            @JsonProperty(JSON_PROPERTY_APPROVAL_THRESHOLD) BigDecimal approvalThreshold,
+            @JsonProperty(JSON_PROPERTY_REQUEST_ID) BigDecimal requestId) {
         this.validationKey = validationKey;
         this.admins = admins;
         this.approvalThreshold = approvalThreshold;
@@ -75,13 +73,13 @@ public class CreateValidationKeyResponseDto {
      * @return validationKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATION_KEY)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ValidationKeyDto getValidationKey() {
         return validationKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_KEY)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidationKey(@jakarta.annotation.Nonnull ValidationKeyDto validationKey) {
         this.validationKey = validationKey;
@@ -106,13 +104,13 @@ public class CreateValidationKeyResponseDto {
      * @return admins
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADMINS)
+    @JsonProperty(value = JSON_PROPERTY_ADMINS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getAdmins() {
         return admins;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADMINS)
+    @JsonProperty(value = JSON_PROPERTY_ADMINS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdmins(@jakarta.annotation.Nonnull List<String> admins) {
         this.admins = admins;
@@ -130,13 +128,13 @@ public class CreateValidationKeyResponseDto {
      * @return approvalThreshold
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_APPROVAL_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getApprovalThreshold() {
         return approvalThreshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApprovalThreshold(@jakarta.annotation.Nonnull BigDecimal approvalThreshold) {
         this.approvalThreshold = approvalThreshold;
@@ -154,13 +152,13 @@ public class CreateValidationKeyResponseDto {
      * @return requestId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getRequestId() {
         return requestId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_REQUEST_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequestId(@jakarta.annotation.Nonnull BigDecimal requestId) {
         this.requestId = requestId;
@@ -208,10 +206,7 @@ public class CreateValidationKeyResponseDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -256,13 +251,18 @@ public class CreateValidationKeyResponseDto {
             for (int i = 0; i < getAdmins().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sadmins%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getAdmins().get(i)))));
             }
         }
@@ -271,6 +271,7 @@ public class CreateValidationKeyResponseDto {
         if (getApprovalThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapprovalThreshold%s=%s",
                             prefix,
                             suffix,
@@ -281,6 +282,7 @@ public class CreateValidationKeyResponseDto {
         if (getRequestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequestId%s=%s",
                             prefix,
                             suffix,

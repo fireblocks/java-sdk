@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** GasStationConfigurationResponse */
 @JsonPropertyOrder({
@@ -28,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GasStationConfigurationResponse {
     public static final String JSON_PROPERTY_GAS_THRESHOLD = "gasThreshold";
     @jakarta.annotation.Nullable private String gasThreshold;
@@ -37,7 +40,7 @@ public class GasStationConfigurationResponse {
     @jakarta.annotation.Nullable private String gasCap;
 
     public static final String JSON_PROPERTY_MAX_GAS_PRICE = "maxGasPrice";
-    @jakarta.annotation.Nullable private String maxGasPrice;
+    private JsonNullable<String> maxGasPrice = JsonNullable.<String>undefined();
 
     public GasStationConfigurationResponse() {}
 
@@ -53,13 +56,13 @@ public class GasStationConfigurationResponse {
      * @return gasThreshold
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_GAS_THRESHOLD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasThreshold() {
         return gasThreshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_GAS_THRESHOLD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasThreshold(@jakarta.annotation.Nullable String gasThreshold) {
         this.gasThreshold = gasThreshold;
@@ -76,13 +79,13 @@ public class GasStationConfigurationResponse {
      * @return gasCap
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_CAP)
+    @JsonProperty(value = JSON_PROPERTY_GAS_CAP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getGasCap() {
         return gasCap;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_CAP)
+    @JsonProperty(value = JSON_PROPERTY_GAS_CAP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasCap(@jakarta.annotation.Nullable String gasCap) {
         this.gasCap = gasCap;
@@ -90,7 +93,7 @@ public class GasStationConfigurationResponse {
 
     public GasStationConfigurationResponse maxGasPrice(
             @jakarta.annotation.Nullable String maxGasPrice) {
-        this.maxGasPrice = maxGasPrice;
+        this.maxGasPrice = JsonNullable.<String>of(maxGasPrice);
         return this;
     }
 
@@ -100,16 +103,24 @@ public class GasStationConfigurationResponse {
      * @return maxGasPrice
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_GAS_PRICE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getMaxGasPrice() {
+        return maxGasPrice.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MAX_GAS_PRICE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getMaxGasPrice_JsonNullable() {
         return maxGasPrice;
     }
 
     @JsonProperty(JSON_PROPERTY_MAX_GAS_PRICE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMaxGasPrice(@jakarta.annotation.Nullable String maxGasPrice) {
+    public void setMaxGasPrice_JsonNullable(JsonNullable<String> maxGasPrice) {
         this.maxGasPrice = maxGasPrice;
+    }
+
+    public void setMaxGasPrice(@jakarta.annotation.Nullable String maxGasPrice) {
+        this.maxGasPrice = JsonNullable.<String>of(maxGasPrice);
     }
 
     /** Return true if this GasStationConfigurationResponse object is equal to o. */
@@ -125,12 +136,28 @@ public class GasStationConfigurationResponse {
                 (GasStationConfigurationResponse) o;
         return Objects.equals(this.gasThreshold, gasStationConfigurationResponse.gasThreshold)
                 && Objects.equals(this.gasCap, gasStationConfigurationResponse.gasCap)
-                && Objects.equals(this.maxGasPrice, gasStationConfigurationResponse.maxGasPrice);
+                && equalsNullable(this.maxGasPrice, gasStationConfigurationResponse.maxGasPrice);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(gasThreshold, gasCap, maxGasPrice);
+        return Objects.hash(gasThreshold, gasCap, hashCodeNullable(maxGasPrice));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -149,10 +176,7 @@ public class GasStationConfigurationResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -191,6 +215,7 @@ public class GasStationConfigurationResponse {
         if (getGasThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasThreshold%s=%s",
                             prefix,
                             suffix,
@@ -201,6 +226,7 @@ public class GasStationConfigurationResponse {
         if (getGasCap() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgasCap%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +237,7 @@ public class GasStationConfigurationResponse {
         if (getMaxGasPrice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxGasPrice%s=%s",
                             prefix,
                             suffix,

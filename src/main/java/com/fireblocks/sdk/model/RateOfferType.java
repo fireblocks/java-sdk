@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RateOfferType.JSON_PROPERTY_OFFER_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RateOfferType {
     /** The type of offer — RATE for indicative pricing. */
     public enum OfferTypeEnum {
@@ -65,9 +65,7 @@ public class RateOfferType {
     public RateOfferType() {}
 
     @JsonCreator
-    public RateOfferType(
-            @JsonProperty(value = JSON_PROPERTY_OFFER_TYPE, required = true)
-                    OfferTypeEnum offerType) {
+    public RateOfferType(@JsonProperty(JSON_PROPERTY_OFFER_TYPE) OfferTypeEnum offerType) {
         this.offerType = offerType;
     }
 
@@ -82,13 +80,13 @@ public class RateOfferType {
      * @return offerType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OFFER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_OFFER_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OfferTypeEnum getOfferType() {
         return offerType;
     }
 
-    @JsonProperty(JSON_PROPERTY_OFFER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_OFFER_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOfferType(@jakarta.annotation.Nonnull OfferTypeEnum offerType) {
         this.offerType = offerType;
@@ -126,10 +124,7 @@ public class RateOfferType {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +163,7 @@ public class RateOfferType {
         if (getOfferType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sofferType%s=%s",
                             prefix,
                             suffix,

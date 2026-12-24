@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetNetworkIdNameRequest.JSON_PROPERTY_NAME})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetNetworkIdNameRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -33,8 +33,7 @@ public class SetNetworkIdNameRequest {
     public SetNetworkIdNameRequest() {}
 
     @JsonCreator
-    public SetNetworkIdNameRequest(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name) {
+    public SetNetworkIdNameRequest(@JsonProperty(JSON_PROPERTY_NAME) String name) {
         this.name = name;
     }
 
@@ -49,13 +48,13 @@ public class SetNetworkIdNameRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -93,10 +92,7 @@ public class SetNetworkIdNameRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class SetNetworkIdNameRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,

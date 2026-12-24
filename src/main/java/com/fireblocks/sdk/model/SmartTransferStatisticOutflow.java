@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferStatisticOutflow {
     public static final String JSON_PROPERTY_COINS = "coins";
     @jakarta.annotation.Nullable private List<SmartTransferCoinStatistic> coins;
@@ -59,13 +59,13 @@ public class SmartTransferStatisticOutflow {
      * @return coins
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COINS)
+    @JsonProperty(value = JSON_PROPERTY_COINS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<SmartTransferCoinStatistic> getCoins() {
         return coins;
     }
 
-    @JsonProperty(JSON_PROPERTY_COINS)
+    @JsonProperty(value = JSON_PROPERTY_COINS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCoins(@jakarta.annotation.Nullable List<SmartTransferCoinStatistic> coins) {
         this.coins = coins;
@@ -83,13 +83,13 @@ public class SmartTransferStatisticOutflow {
      * @return ticketCount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TICKET_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_TICKET_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getTicketCount() {
         return ticketCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TICKET_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_TICKET_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTicketCount(@jakarta.annotation.Nullable Integer ticketCount) {
         this.ticketCount = ticketCount;
@@ -130,10 +130,7 @@ public class SmartTransferStatisticOutflow {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -177,12 +174,14 @@ public class SmartTransferStatisticOutflow {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%scoins%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -195,6 +194,7 @@ public class SmartTransferStatisticOutflow {
         if (getTicketCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sticketCount%s=%s",
                             prefix,
                             suffix,

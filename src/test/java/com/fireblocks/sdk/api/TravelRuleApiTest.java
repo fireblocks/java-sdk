@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.TravelRuleGetAllVASPsResponse;
 import com.fireblocks.sdk.model.TravelRuleUpdateVASPDetails;
@@ -28,11 +29,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for TravelRuleApi */
-@Ignore
+@Disabled
 public class TravelRuleApiTest {
 
     private final TravelRuleApi api = new TravelRuleApi();
@@ -41,13 +42,17 @@ public class TravelRuleApiTest {
      * Create Trust Network Proof of Address
      *
      * <p>Creates a cryptographic proof of address ownership for TRUST network.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createTrustProofOfAddressTest() {
+    public void createTrustProofOfAddressTest() throws ApiException {
         TrustProofOfAddressRequest trustProofOfAddressRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TrustProofOfAddressCreateResponse>> response =
                 api.createTrustProofOfAddress(trustProofOfAddressRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -55,12 +60,16 @@ public class TravelRuleApiTest {
      *
      * <p>Retrieves the TRUST-compatible encoded signature for a proof of address transaction. Send
      * this signature directly to TRUST for verification.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTrustProofOfAddressTest() {
+    public void getTrustProofOfAddressTest() throws ApiException {
         UUID transactionId = null;
         CompletableFuture<ApiResponse<TrustProofOfAddressResponse>> response =
                 api.getTrustProofOfAddress(transactionId);
+
+        // TODO: test validations
     }
 
     /**
@@ -69,12 +78,16 @@ public class TravelRuleApiTest {
      * <p>Get VASP Details. Returns information about a VASP that has the specified DID. The
      * response may contain fields that are not documented in the schema below. Clients must ignore
      * unrecognised fields rather than failing to deserialize.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVASPByDIDTest() {
+    public void getVASPByDIDTest() throws ApiException {
         String did = null;
         List<String> fields = null;
         CompletableFuture<ApiResponse<TravelRuleVASP>> response = api.getVASPByDID(did, fields);
+
+        // TODO: test validations
     }
 
     /**
@@ -83,9 +96,11 @@ public class TravelRuleApiTest {
      * <p>Get All VASPs. Returns a list of VASPs. VASPs can be searched and sorted. Each VASP in the
      * response may contain fields that are not documented in the schema below. Clients must ignore
      * unrecognised fields rather than failing to deserialize.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVASPsTest() {
+    public void getVASPsTest() throws ApiException {
         String order = null;
         BigDecimal pageSize = null;
         List<String> fields = null;
@@ -94,6 +109,8 @@ public class TravelRuleApiTest {
         String pageCursor = null;
         CompletableFuture<ApiResponse<TravelRuleGetAllVASPsResponse>> response =
                 api.getVASPs(order, pageSize, fields, search, reviewValue, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -101,26 +118,34 @@ public class TravelRuleApiTest {
      *
      * <p>Get assigned VASP Did for a specific vault. Returns empty string vaspDid value in response
      * if none assigned.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaspForVaultTest() {
+    public void getVaspForVaultTest() throws ApiException {
         String vaultAccountId = null;
         CompletableFuture<ApiResponse<TravelRuleVaspForVault>> response =
                 api.getVaspForVault(vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
      * Assign VASP to vault
      *
      * <p>Sets the VASP Did for a specific vault. Pass empty string to remove existing one.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setVaspForVaultTest() {
+    public void setVaspForVaultTest() throws ApiException {
         TravelRuleVaspForVault travelRuleVaspForVault = null;
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TravelRuleVaspForVault>> response =
                 api.setVaspForVault(travelRuleVaspForVault, vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -128,13 +153,17 @@ public class TravelRuleApiTest {
      *
      * <p>Update VASP Details. Updates a VASP with the provided parameters. Use this endpoint to add
      * your public jsonDIDkey generated by Notabene.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateVaspTest() {
+    public void updateVaspTest() throws ApiException {
         TravelRuleUpdateVASPDetails travelRuleUpdateVASPDetails = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TravelRuleUpdateVASPDetails>> response =
                 api.updateVasp(travelRuleUpdateVASPDetails, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -142,15 +171,19 @@ public class TravelRuleApiTest {
      *
      * <p>Validate Full Travel Rule transactions. Checks for all required information on the
      * originator and beneficiary VASPs.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void validateFullTravelRuleTransactionTest() {
+    public void validateFullTravelRuleTransactionTest() throws ApiException {
         TravelRuleValidateFullTransactionRequest travelRuleValidateFullTransactionRequest = null;
         List<String> notation = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>> response =
                 api.validateFullTravelRuleTransaction(
                         travelRuleValidateFullTransactionRequest, notation, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -167,14 +200,18 @@ public class TravelRuleApiTest {
      * Fireblocks Travel Rule management in the following
      * [guide](https://developers.fireblocks.com/docs/define-travel-rule-policies). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void validateTravelRuleTransactionTest() {
+    public void validateTravelRuleTransactionTest() throws ApiException {
         TravelRuleValidateTransactionRequest travelRuleValidateTransactionRequest = null;
         List<String> notation = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TravelRuleValidateTransactionResponse>> response =
                 api.validateTravelRuleTransaction(
                         travelRuleValidateTransactionRequest, notation, idempotencyKey);
+
+        // TODO: test validations
     }
 }

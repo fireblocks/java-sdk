@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AccessRegistryCurrentStateResponse2;
 import com.fireblocks.sdk.model.AccessRegistrySummaryResponse;
@@ -25,11 +26,11 @@ import com.fireblocks.sdk.model.TotalSupplyPagedResponse2;
 import java.time.OffsetDateTime;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for OnchainDataApi */
-@Ignore
+@Disabled
 public class OnchainDataApiTest {
 
     private final OnchainDataApi api = new OnchainDataApi();
@@ -43,9 +44,11 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns the current state of addresses in the specified access registry. Only addresses that
      * are currently active (added but not removed) are included.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAccessRegistryCurrentStateTest() {
+    public void getAccessRegistryCurrentStateTest() throws ApiException {
         String baseAssetId = null;
         String accessRegistryAddress = null;
         String pageCursor = null;
@@ -55,6 +58,8 @@ public class OnchainDataApiTest {
         CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse2>> response =
                 api.getAccessRegistryCurrentState(
                         baseAssetId, accessRegistryAddress, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -66,13 +71,17 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns a summary of the current state of the access registry for the specified baseAssetId
      * and accessRegistryAddress.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAccessRegistrySummaryTest() {
+    public void getAccessRegistrySummaryTest() throws ApiException {
         String baseAssetId = null;
         String accessRegistryAddress = null;
         CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> response =
                 api.getAccessRegistrySummary(baseAssetId, accessRegistryAddress);
+
+        // TODO: test validations
     }
 
     /**
@@ -83,13 +92,17 @@ public class OnchainDataApiTest {
      * the token link ID for a
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns a list of currently active roles for the specified baseAssetId and contractAddress.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getActiveRolesForContractTest() {
+    public void getActiveRolesForContractTest() throws ApiException {
         String baseAssetId = null;
         String contractAddress = null;
         CompletableFuture<ApiResponse<Map<String, RoleDetails2>>> response =
                 api.getActiveRolesForContract(baseAssetId, contractAddress);
+
+        // TODO: test validations
     }
 
     /**
@@ -102,9 +115,11 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns the paginated balance history of the specified account in a contract with optional
      * date range and interval filtering.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractBalanceHistoryTest() {
+    public void getContractBalanceHistoryTest() throws ApiException {
         String baseAssetId = null;
         String contractAddress = null;
         String accountAddress = null;
@@ -127,6 +142,8 @@ public class OnchainDataApiTest {
                         pageSize,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 
     /**
@@ -138,13 +155,17 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns the total number of unique addresses holding balances and the total supply for the
      * specified contract.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractBalancesSummaryTest() {
+    public void getContractBalancesSummaryTest() throws ApiException {
         String baseAssetId = null;
         String contractAddress = null;
         CompletableFuture<ApiResponse<TokenContractSummaryResponse>> response =
                 api.getContractBalancesSummary(baseAssetId, contractAddress);
+
+        // TODO: test validations
     }
 
     /**
@@ -156,9 +177,11 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns the paginated total supply history of the specified contract with optional date range
      * and interval filtering.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractTotalSupplyTest() {
+    public void getContractTotalSupplyTest() throws ApiException {
         String baseAssetId = null;
         String contractAddress = null;
         OffsetDateTime startDate = null;
@@ -179,6 +202,8 @@ public class OnchainDataApiTest {
                         pageSize,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 
     /**
@@ -192,9 +217,11 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns the latest balance for each unique address with support for numeric balance sorting.
      * The &#x60;prev&#x60; cursor is reserved for future support.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLatestBalancesForContractTest() {
+    public void getLatestBalancesForContractTest() throws ApiException {
         String baseAssetId = null;
         String contractAddress = null;
         String accountAddress = null;
@@ -211,6 +238,8 @@ public class OnchainDataApiTest {
                         pageSize,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 
     /**
@@ -222,9 +251,11 @@ public class OnchainDataApiTest {
      * contract](https://developers.fireblocks.com/api-reference/tokenization/list-all-linked-tokens).
      * Returns a paginated list of onchain transactions for the specified contract address and base
      * asset ID, optionally filtered by date range.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOnchainTransactionsTest() {
+    public void getOnchainTransactionsTest() throws ApiException {
         String baseAssetId = null;
         String contractAddress = null;
         OffsetDateTime startDate = null;
@@ -243,5 +274,7 @@ public class OnchainDataApiTest {
                         pageSize,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 }

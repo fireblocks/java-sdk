@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyCheckResult {
     public static final String JSON_PROPERTY_ERRORS = "errors";
     @jakarta.annotation.Nonnull private BigDecimal errors;
@@ -43,9 +43,8 @@ public class PolicyCheckResult {
 
     @JsonCreator
     public PolicyCheckResult(
-            @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true) BigDecimal errors,
-            @JsonProperty(value = JSON_PROPERTY_RESULTS, required = true)
-                    List<PolicyRuleCheckResult> results) {
+            @JsonProperty(JSON_PROPERTY_ERRORS) BigDecimal errors,
+            @JsonProperty(JSON_PROPERTY_RESULTS) List<PolicyRuleCheckResult> results) {
         this.errors = errors;
         this.results = results;
     }
@@ -61,13 +60,13 @@ public class PolicyCheckResult {
      * @return errors
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getErrors() {
         return errors;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrors(@jakarta.annotation.Nonnull BigDecimal errors) {
         this.errors = errors;
@@ -93,13 +92,13 @@ public class PolicyCheckResult {
      * @return results
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESULTS)
+    @JsonProperty(value = JSON_PROPERTY_RESULTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PolicyRuleCheckResult> getResults() {
         return results;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESULTS)
+    @JsonProperty(value = JSON_PROPERTY_RESULTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResults(@jakarta.annotation.Nonnull List<PolicyRuleCheckResult> results) {
         this.results = results;
@@ -139,10 +138,7 @@ public class PolicyCheckResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -181,6 +177,7 @@ public class PolicyCheckResult {
         if (getErrors() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrors%s=%s",
                             prefix,
                             suffix,
@@ -196,12 +193,14 @@ public class PolicyCheckResult {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sresults%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

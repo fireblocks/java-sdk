@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SigningKeyDto {
     public static final String JSON_PROPERTY_KEY_ID = "keyId";
     @jakarta.annotation.Nonnull private String keyId;
@@ -65,17 +65,14 @@ public class SigningKeyDto {
 
     @JsonCreator
     public SigningKeyDto(
-            @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true) String keyId,
-            @JsonProperty(value = JSON_PROPERTY_SIGNING_DEVICE_KEY_ID, required = true)
-                    String signingDeviceKeyId,
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
-                    String publicKeyPem,
-            @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true) String algorithm,
-            @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true) Boolean enabled,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    BigDecimal vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true) String agentUserId,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) BigDecimal createdAt) {
+            @JsonProperty(JSON_PROPERTY_KEY_ID) String keyId,
+            @JsonProperty(JSON_PROPERTY_SIGNING_DEVICE_KEY_ID) String signingDeviceKeyId,
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM) String publicKeyPem,
+            @JsonProperty(JSON_PROPERTY_ALGORITHM) String algorithm,
+            @JsonProperty(JSON_PROPERTY_ENABLED) Boolean enabled,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) BigDecimal vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_AGENT_USER_ID) String agentUserId,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) BigDecimal createdAt) {
         this.keyId = keyId;
         this.signingDeviceKeyId = signingDeviceKeyId;
         this.publicKeyPem = publicKeyPem;
@@ -97,13 +94,13 @@ public class SigningKeyDto {
      * @return keyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKeyId() {
         return keyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyId(@jakarta.annotation.Nonnull String keyId) {
         this.keyId = keyId;
@@ -120,13 +117,13 @@ public class SigningKeyDto {
      * @return signingDeviceKeyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNING_DEVICE_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_DEVICE_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSigningDeviceKeyId() {
         return signingDeviceKeyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNING_DEVICE_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_DEVICE_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSigningDeviceKeyId(@jakarta.annotation.Nonnull String signingDeviceKeyId) {
         this.signingDeviceKeyId = signingDeviceKeyId;
@@ -143,13 +140,13 @@ public class SigningKeyDto {
      * @return publicKeyPem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPublicKeyPem() {
         return publicKeyPem;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY_PEM)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY_PEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKeyPem(@jakarta.annotation.Nonnull String publicKeyPem) {
         this.publicKeyPem = publicKeyPem;
@@ -166,13 +163,13 @@ public class SigningKeyDto {
      * @return algorithm
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlgorithm(@jakarta.annotation.Nonnull String algorithm) {
         this.algorithm = algorithm;
@@ -189,13 +186,13 @@ public class SigningKeyDto {
      * @return enabled
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnabled(@jakarta.annotation.Nonnull Boolean enabled) {
         this.enabled = enabled;
@@ -212,13 +209,13 @@ public class SigningKeyDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nullable BigDecimal vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -235,13 +232,13 @@ public class SigningKeyDto {
      * @return agentUserId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AGENT_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAgentUserId() {
         return agentUserId;
     }
 
-    @JsonProperty(JSON_PROPERTY_AGENT_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_AGENT_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAgentUserId(@jakarta.annotation.Nonnull String agentUserId) {
         this.agentUserId = agentUserId;
@@ -258,13 +255,13 @@ public class SigningKeyDto {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull BigDecimal createdAt) {
         this.createdAt = createdAt;
@@ -326,10 +323,7 @@ public class SigningKeyDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -368,6 +362,7 @@ public class SigningKeyDto {
         if (getKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyId%s=%s",
                             prefix,
                             suffix,
@@ -378,6 +373,7 @@ public class SigningKeyDto {
         if (getSigningDeviceKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssigningDeviceKeyId%s=%s",
                             prefix,
                             suffix,
@@ -388,6 +384,7 @@ public class SigningKeyDto {
         if (getPublicKeyPem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKeyPem%s=%s",
                             prefix,
                             suffix,
@@ -398,6 +395,7 @@ public class SigningKeyDto {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +406,7 @@ public class SigningKeyDto {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,
@@ -418,6 +417,7 @@ public class SigningKeyDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -428,6 +428,7 @@ public class SigningKeyDto {
         if (getAgentUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sagentUserId%s=%s",
                             prefix,
                             suffix,
@@ -438,6 +439,7 @@ public class SigningKeyDto {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,

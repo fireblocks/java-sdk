@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -68,6 +69,8 @@ import com.fireblocks.sdk.model.VaultAccountsTagAttachmentOperationsResponse;
 import com.fireblocks.sdk.model.VaultActionStatus;
 import com.fireblocks.sdk.model.VaultAsset;
 import com.fireblocks.sdk.model.VaultWalletAddress;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -78,6 +81,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -89,19 +93,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public VaultsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public VaultsApi(ApiClient apiClient) {
@@ -124,11 +149,22 @@ public class VaultsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -164,6 +200,61 @@ public class VaultsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Activate a wallet in a vault account Initiates activation for a wallet in a vault account.
      * Activation is required for tokens that need an on-chain transaction for creation. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -180,10 +271,37 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateVaultAssetResponse>> activateAssetForVaultAccount(
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey,
-            String blockchainWalletType) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable String blockchainWalletType) {
+        return activateAssetForVaultAccount(
+                vaultAccountId, assetId, idempotencyKey, blockchainWalletType, null);
+    }
+
+    /**
+     * Activate a wallet in a vault account Initiates activation for a wallet in a vault account.
+     * Activation is required for tokens that need an on-chain transaction for creation. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param vaultAccountId The ID of the vault account to return, or &#39;default&#39; for the
+     *     default vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param blockchainWalletType Optional immutable blockchain wallet type to store per
+     *     tenant+vault (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateVaultAssetResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateVaultAssetResponse>> activateAssetForVaultAccount(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable String blockchainWalletType,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -192,7 +310,8 @@ public class VaultsApi {
                                             vaultAccountId,
                                             assetId,
                                             idempotencyKey,
-                                            blockchainWalletType))
+                                            blockchainWalletType,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -200,7 +319,8 @@ public class VaultsApi {
                                                     vaultAccountId,
                                                     assetId,
                                                     idempotencyKey,
-                                                    blockchainWalletType);
+                                                    blockchainWalletType,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -211,7 +331,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -231,17 +356,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateVaultAssetResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateVaultAssetResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateVaultAssetResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateVaultAssetResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateVaultAssetResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateVaultAssetResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -262,10 +409,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder activateAssetForVaultAccountRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey,
-            String blockchainWalletType)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable String blockchainWalletType,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "activateAssetForVaultAccount", "vaultAccountId", vaultAccountId);
@@ -307,11 +455,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Activate a USDC Gateway wallet Activates the USDC Gateway wallet associated with the given
      * vault account. If the wallet does not yet exist it is created in an activated state. Endpoint
@@ -325,18 +477,41 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>>
-            activateUsdcGatewayWalletBeta(String vaultAccountId, String idempotencyKey) {
+            activateUsdcGatewayWallet(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return activateUsdcGatewayWallet(vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Activate a USDC Gateway wallet Activates the USDC Gateway wallet associated with the given
+     * vault account. If the wallet does not yet exist it is created in an activated state. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UsdcGatewayWalletStatusResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>>
+            activateUsdcGatewayWallet(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    activateUsdcGatewayWalletBetaRequestBuilder(
-                                            vaultAccountId, idempotencyKey))
+                                    activateUsdcGatewayWalletRequestBuilder(
+                                            vaultAccountId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return activateUsdcGatewayWalletBetaRequestBuilder(
-                                                    vaultAccountId, idempotencyKey);
+                                            return activateUsdcGatewayWalletRequestBuilder(
+                                                    vaultAccountId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -347,7 +522,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -358,26 +538,48 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "activateUsdcGatewayWalletBeta",
+                                        "activateUsdcGatewayWallet",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "activateUsdcGatewayWalletBeta",
-                                                    localVarResponse));
+                                                    "activateUsdcGatewayWallet", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UsdcGatewayWalletStatusResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UsdcGatewayWalletStatusResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            UsdcGatewayWalletStatusResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UsdcGatewayWalletStatusResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UsdcGatewayWalletStatusResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UsdcGatewayWalletStatusResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -397,10 +599,13 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder activateUsdcGatewayWalletBetaRequestBuilder(
-            String vaultAccountId, String idempotencyKey) throws ApiException {
+    private HttpRequest.Builder activateUsdcGatewayWalletRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "activateUsdcGatewayWalletBeta", "vaultAccountId", vaultAccountId);
+                "activateUsdcGatewayWallet", "vaultAccountId", vaultAccountId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -420,11 +625,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Attach or detach tags from vault accounts Attach or detach one or more tags from the
      * requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing
@@ -441,22 +650,51 @@ public class VaultsApi {
      */
     public CompletableFuture<ApiResponse<VaultAccountsTagAttachmentOperationsResponse>>
             attachOrDetachTagsFromVaultAccounts(
-                    VaultAccountsTagAttachmentOperationsRequest
-                            vaultAccountsTagAttachmentOperationsRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            VaultAccountsTagAttachmentOperationsRequest
+                                    vaultAccountsTagAttachmentOperationsRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return attachOrDetachTagsFromVaultAccounts(
+                vaultAccountsTagAttachmentOperationsRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Attach or detach tags from vault accounts Attach or detach one or more tags from the
+     * requested vault accounts. Endpoint Permission: For protected tags: Owner, Admin, Non-Signing
+     * Admin, Editor. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor,
+     * Approver.
+     *
+     * @param vaultAccountsTagAttachmentOperationsRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;VaultAccountsTagAttachmentOperationsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAccountsTagAttachmentOperationsResponse>>
+            attachOrDetachTagsFromVaultAccounts(
+                    @jakarta.annotation.Nonnull
+                            VaultAccountsTagAttachmentOperationsRequest
+                                    vaultAccountsTagAttachmentOperationsRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     attachOrDetachTagsFromVaultAccountsRequestBuilder(
                                             vaultAccountsTagAttachmentOperationsRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return attachOrDetachTagsFromVaultAccountsRequestBuilder(
                                                     vaultAccountsTagAttachmentOperationsRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -467,7 +705,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -487,18 +730,41 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    VaultAccountsTagAttachmentOperationsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAccountsTagAttachmentOperationsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            VaultAccountsTagAttachmentOperationsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAccountsTagAttachmentOperationsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultAccountsTagAttachmentOperationsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        VaultAccountsTagAttachmentOperationsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -520,8 +786,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder attachOrDetachTagsFromVaultAccountsRequestBuilder(
-            VaultAccountsTagAttachmentOperationsRequest vaultAccountsTagAttachmentOperationsRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    VaultAccountsTagAttachmentOperationsRequest
+                            vaultAccountsTagAttachmentOperationsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "attachOrDetachTagsFromVaultAccounts",
@@ -552,11 +821,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Convert a segwit address to legacy format Converts an existing segwit address to the legacy
      * format. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -571,13 +844,43 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateAddressResponse>> createLegacyAddress(
-            String vaultAccountId, String assetId, String addressId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createLegacyAddress(vaultAccountId, assetId, addressId, idempotencyKey, null);
+    }
+
+    /**
+     * Convert a segwit address to legacy format Converts an existing segwit address to the legacy
+     * format. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param addressId The segwit address to translate (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateAddressResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateAddressResponse>> createLegacyAddress(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createLegacyAddressRequestBuilder(
-                                            vaultAccountId, assetId, addressId, idempotencyKey))
+                                            vaultAccountId,
+                                            assetId,
+                                            addressId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -585,7 +888,8 @@ public class VaultsApi {
                                                     vaultAccountId,
                                                     assetId,
                                                     addressId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -596,7 +900,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -615,17 +924,39 @@ public class VaultsApi {
                                                     "createLegacyAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -646,7 +977,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createLegacyAddressRequestBuilder(
-            String vaultAccountId, String assetId, String addressId, String idempotencyKey)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "createLegacyAddress", "vaultAccountId", vaultAccountId);
@@ -672,11 +1007,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Bulk creation of new vault accounts Create multiple vault accounts by running an async job. -
      * The HBAR, TON, SUI, TERRA, ALGO, and DOT blockchains are not supported. - Limited to a
@@ -693,18 +1032,44 @@ public class VaultsApi {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<JobCreated>> createMultipleAccounts(
-            CreateMultipleAccountsRequest createMultipleAccountsRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateMultipleAccountsRequest createMultipleAccountsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createMultipleAccounts(createMultipleAccountsRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Bulk creation of new vault accounts Create multiple vault accounts by running an async job. -
+     * The HBAR, TON, SUI, TERRA, ALGO, and DOT blockchains are not supported. - Limited to a
+     * maximum of 10,000 accounts per operation. - With &#x60;vaultType: KEY_LINK&#x60;, creates Key
+     * Link vault accounts; set &#x60;autoAssign: true&#x60; to bind them to the workspace&#39;s
+     * signing keys (see &#x60;vaultType&#x60; and &#x60;autoAssign&#x60;). **Endpoint
+     * Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param createMultipleAccountsRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;JobCreated&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<JobCreated>> createMultipleAccounts(
+            @jakarta.annotation.Nonnull CreateMultipleAccountsRequest createMultipleAccountsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createMultipleAccountsRequestBuilder(
-                                            createMultipleAccountsRequest, idempotencyKey))
+                                            createMultipleAccountsRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createMultipleAccountsRequestBuilder(
-                                                    createMultipleAccountsRequest, idempotencyKey);
+                                                    createMultipleAccountsRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -715,7 +1080,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -734,17 +1104,38 @@ public class VaultsApi {
                                                     "createMultipleAccounts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<JobCreated>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            JobCreated>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<JobCreated>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        JobCreated responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<JobCreated>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<JobCreated>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -763,7 +1154,9 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createMultipleAccountsRequestBuilder(
-            CreateMultipleAccountsRequest createMultipleAccountsRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateMultipleAccountsRequest createMultipleAccountsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createMultipleAccounts",
@@ -793,11 +1186,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Bulk creation of new deposit addresses **For UTXO blockchains only.** Create multiple deposit
      * addresses by running an async job. - The target Vault account should already have a UTXO
@@ -813,20 +1210,48 @@ public class VaultsApi {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<JobCreated>> createMultipleDepositAddresses(
-            CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createMultipleDepositAddresses(
+                createMultipleDepositAddressesRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Bulk creation of new deposit addresses **For UTXO blockchains only.** Create multiple deposit
+     * addresses by running an async job. - The target Vault account should already have a UTXO
+     * asset wallet with a permanent address. - Limited to a maximum of 10,000 addresses per
+     * operation. Use multiple operations for the same Vault account/permanent address if needed.
+     * **Endpoint Permissions:** Admin, Non-Signing Admin.
+     *
+     * @param createMultipleDepositAddressesRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;JobCreated&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<JobCreated>> createMultipleDepositAddresses(
+            @jakarta.annotation.Nonnull
+                    CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createMultipleDepositAddressesRequestBuilder(
-                                            createMultipleDepositAddressesRequest, idempotencyKey))
+                                            createMultipleDepositAddressesRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createMultipleDepositAddressesRequestBuilder(
                                                     createMultipleDepositAddressesRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -837,7 +1262,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -857,17 +1287,38 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<JobCreated>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            JobCreated>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<JobCreated>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        JobCreated responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<JobCreated>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<JobCreated>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -886,8 +1337,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createMultipleDepositAddressesRequestBuilder(
-            CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createMultipleDepositAddresses",
@@ -917,11 +1370,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create omnibus deposit addresses Creates a batch of deposit addresses for the omnibus account
      * of the given vault account, protocol and asset. **Note:** This endpoint is currently in early
@@ -939,11 +1396,44 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateOmnibusAddressesResponse>> createOmnibusAddresses(
-            CreateOmnibusAddressesRequest createOmnibusAddressesRequest,
-            String vaultAccountId,
-            String protocol,
-            String assetId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateOmnibusAddressesRequest createOmnibusAddressesRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createOmnibusAddresses(
+                createOmnibusAddressesRequest,
+                vaultAccountId,
+                protocol,
+                assetId,
+                idempotencyKey,
+                null);
+    }
+
+    /**
+     * Create omnibus deposit addresses Creates a batch of deposit addresses for the omnibus account
+     * of the given vault account, protocol and asset. **Note:** This endpoint is currently in early
+     * availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor.
+     *
+     * @param createOmnibusAddressesRequest (required)
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param protocol The omnibus protocol (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateOmnibusAddressesResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateOmnibusAddressesResponse>> createOmnibusAddresses(
+            @jakarta.annotation.Nonnull CreateOmnibusAddressesRequest createOmnibusAddressesRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -953,7 +1443,8 @@ public class VaultsApi {
                                             vaultAccountId,
                                             protocol,
                                             assetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -962,7 +1453,8 @@ public class VaultsApi {
                                                     vaultAccountId,
                                                     protocol,
                                                     assetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -973,7 +1465,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -992,17 +1489,39 @@ public class VaultsApi {
                                                     "createOmnibusAddresses", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateOmnibusAddressesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateOmnibusAddressesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateOmnibusAddressesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateOmnibusAddressesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateOmnibusAddressesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateOmnibusAddressesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1023,11 +1542,12 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createOmnibusAddressesRequestBuilder(
-            CreateOmnibusAddressesRequest createOmnibusAddressesRequest,
-            String vaultAccountId,
-            String protocol,
-            String assetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateOmnibusAddressesRequest createOmnibusAddressesRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createOmnibusAddresses",
@@ -1066,11 +1586,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a new vault account Creates a new vault account with the requested name. **Note: **
      * Vault account names should consist of ASCII characters only. Learn more about Fireblocks
@@ -1086,18 +1610,43 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultAccount>> createVaultAccount(
-            CreateVaultAccountRequest createVaultAccountRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateVaultAccountRequest createVaultAccountRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createVaultAccount(createVaultAccountRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new vault account Creates a new vault account with the requested name. **Note: **
+     * Vault account names should consist of ASCII characters only. Learn more about Fireblocks
+     * Vault Accounts in the following
+     * [guide](https://developers.fireblocks.com/reference/create-vault-account). Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param createVaultAccountRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultAccount&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAccount>> createVaultAccount(
+            @jakarta.annotation.Nonnull CreateVaultAccountRequest createVaultAccountRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createVaultAccountRequestBuilder(
-                                            createVaultAccountRequest, idempotencyKey))
+                                            createVaultAccountRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createVaultAccountRequestBuilder(
-                                                    createVaultAccountRequest, idempotencyKey);
+                                                    createVaultAccountRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1108,7 +1657,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1127,17 +1681,39 @@ public class VaultsApi {
                                                     "createVaultAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultAccount>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAccount>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultAccount>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAccount responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultAccount>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultAccount>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1156,7 +1732,9 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createVaultAccountRequestBuilder(
-            CreateVaultAccountRequest createVaultAccountRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateVaultAccountRequest createVaultAccountRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createVaultAccount", "createVaultAccountRequest", createVaultAccountRequest);
@@ -1184,11 +1762,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a new vault wallet Creates a wallet for a specific asset in a vault account. Learn
      * more about Fireblocks Vault Wallets in the following
@@ -1208,11 +1790,46 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateVaultAssetResponse>> createVaultAccountAsset(
-            String vaultAccountId,
-            String assetId,
-            CreateAssetsRequest createAssetsRequest,
-            String idempotencyKey,
-            String blockchainWalletType) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable CreateAssetsRequest createAssetsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable String blockchainWalletType) {
+        return createVaultAccountAsset(
+                vaultAccountId,
+                assetId,
+                createAssetsRequest,
+                idempotencyKey,
+                blockchainWalletType,
+                null);
+    }
+
+    /**
+     * Create a new vault wallet Creates a wallet for a specific asset in a vault account. Learn
+     * more about Fireblocks Vault Wallets in the following
+     * [guide](https://developers.fireblocks.com/reference/create-vault-wallet). Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param vaultAccountId The ID of the vault account to return, or &#39;default&#39; for the
+     *     default vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param createAssetsRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param blockchainWalletType Optional immutable blockchain wallet type to store per
+     *     tenant+vault (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateVaultAssetResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateVaultAssetResponse>> createVaultAccountAsset(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable CreateAssetsRequest createAssetsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable String blockchainWalletType,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1222,7 +1839,8 @@ public class VaultsApi {
                                             assetId,
                                             createAssetsRequest,
                                             idempotencyKey,
-                                            blockchainWalletType))
+                                            blockchainWalletType,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1231,7 +1849,8 @@ public class VaultsApi {
                                                     assetId,
                                                     createAssetsRequest,
                                                     idempotencyKey,
-                                                    blockchainWalletType);
+                                                    blockchainWalletType,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1242,7 +1861,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1261,17 +1885,39 @@ public class VaultsApi {
                                                     "createVaultAccountAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateVaultAssetResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateVaultAssetResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateVaultAssetResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateVaultAssetResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateVaultAssetResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateVaultAssetResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1292,11 +1938,12 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createVaultAccountAssetRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            CreateAssetsRequest createAssetsRequest,
-            String idempotencyKey,
-            String blockchainWalletType)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable CreateAssetsRequest createAssetsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            @jakarta.annotation.Nullable String blockchainWalletType,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "createVaultAccountAsset", "vaultAccountId", vaultAccountId);
@@ -1344,11 +1991,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create new asset deposit address Creates a new deposit address for an asset of a vault
      * account. Should be used for UTXO or Tag/Memo based assets ONLY. Requests with account based
@@ -1364,10 +2015,35 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateAddressResponse>> createVaultAccountAssetAddress(
-            String vaultAccountId,
-            String assetId,
-            CreateAddressRequest createAddressRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable CreateAddressRequest createAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createVaultAccountAssetAddress(
+                vaultAccountId, assetId, createAddressRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create new asset deposit address Creates a new deposit address for an asset of a vault
+     * account. Should be used for UTXO or Tag/Memo based assets ONLY. Requests with account based
+     * assets will fail. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param vaultAccountId The ID of the vault account to return (required)
+     * @param assetId The ID of the asset (required)
+     * @param createAddressRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateAddressResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateAddressResponse>> createVaultAccountAssetAddress(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable CreateAddressRequest createAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1376,7 +2052,8 @@ public class VaultsApi {
                                             vaultAccountId,
                                             assetId,
                                             createAddressRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1384,7 +2061,8 @@ public class VaultsApi {
                                                     vaultAccountId,
                                                     assetId,
                                                     createAddressRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1395,7 +2073,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1415,17 +2098,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1446,10 +2151,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder createVaultAccountAssetAddressRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            CreateAddressRequest createAddressRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable CreateAddressRequest createAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "createVaultAccountAssetAddress", "vaultAccountId", vaultAccountId);
@@ -1481,11 +2187,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Deactivate a USDC Gateway wallet Deactivates the USDC Gateway wallet associated with the
      * given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
@@ -1498,18 +2208,40 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>>
-            deactivateUsdcGatewayWalletBeta(String vaultAccountId, String idempotencyKey) {
+            deactivateUsdcGatewayWallet(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return deactivateUsdcGatewayWallet(vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Deactivate a USDC Gateway wallet Deactivates the USDC Gateway wallet associated with the
+     * given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UsdcGatewayWalletStatusResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>>
+            deactivateUsdcGatewayWallet(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deactivateUsdcGatewayWalletBetaRequestBuilder(
-                                            vaultAccountId, idempotencyKey))
+                                    deactivateUsdcGatewayWalletRequestBuilder(
+                                            vaultAccountId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deactivateUsdcGatewayWalletBetaRequestBuilder(
-                                                    vaultAccountId, idempotencyKey);
+                                            return deactivateUsdcGatewayWalletRequestBuilder(
+                                                    vaultAccountId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1520,7 +2252,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1531,26 +2268,49 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "deactivateUsdcGatewayWalletBeta",
+                                        "deactivateUsdcGatewayWallet",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "deactivateUsdcGatewayWalletBeta",
+                                                    "deactivateUsdcGatewayWallet",
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UsdcGatewayWalletStatusResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UsdcGatewayWalletStatusResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            UsdcGatewayWalletStatusResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UsdcGatewayWalletStatusResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UsdcGatewayWalletStatusResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UsdcGatewayWalletStatusResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1570,10 +2330,13 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder deactivateUsdcGatewayWalletBetaRequestBuilder(
-            String vaultAccountId, String idempotencyKey) throws ApiException {
+    private HttpRequest.Builder deactivateUsdcGatewayWalletRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "deactivateUsdcGatewayWalletBeta", "vaultAccountId", vaultAccountId);
+                "deactivateUsdcGatewayWallet", "vaultAccountId", vaultAccountId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1593,11 +2356,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Stop a USDC Gateway deposit automation&#39;s schedule Stops the schedule for an existing
      * deposit automation. The automation itself stays configured, only its schedule stops. Turn it
@@ -1610,19 +2377,40 @@ public class VaultsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> disableUsdcGatewayDepositAutomationScheduleBeta(
-            String vaultAccountId, UUID automationId) {
+    public CompletableFuture<ApiResponse<Void>> disableUsdcGatewayDepositAutomationSchedule(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull UUID automationId) {
+        return disableUsdcGatewayDepositAutomationSchedule(vaultAccountId, automationId, null);
+    }
+
+    /**
+     * Stop a USDC Gateway deposit automation&#39;s schedule Stops the schedule for an existing
+     * deposit automation. The automation itself stays configured, only its schedule stops. Turn it
+     * back on later with PATCH, without setting up the automation again from scratch. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param automationId The ID of the deposit automation, returned when it was created or read
+     *     (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> disableUsdcGatewayDepositAutomationSchedule(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull UUID automationId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    disableUsdcGatewayDepositAutomationScheduleBetaRequestBuilder(
-                                            vaultAccountId, automationId))
+                                    disableUsdcGatewayDepositAutomationScheduleRequestBuilder(
+                                            vaultAccountId, automationId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return disableUsdcGatewayDepositAutomationScheduleBetaRequestBuilder(
-                                                    vaultAccountId, automationId);
+                                            return disableUsdcGatewayDepositAutomationScheduleRequestBuilder(
+                                                    vaultAccountId, automationId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1633,7 +2421,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1644,19 +2437,34 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "disableUsdcGatewayDepositAutomationScheduleBeta",
+                                        "disableUsdcGatewayDepositAutomationSchedule",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "disableUsdcGatewayDepositAutomationScheduleBeta",
+                                                    "disableUsdcGatewayDepositAutomationSchedule",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1670,14 +2478,15 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder disableUsdcGatewayDepositAutomationScheduleBetaRequestBuilder(
-            String vaultAccountId, UUID automationId) throws ApiException {
+    private HttpRequest.Builder disableUsdcGatewayDepositAutomationScheduleRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull UUID automationId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "disableUsdcGatewayDepositAutomationScheduleBeta",
-                "vaultAccountId",
-                vaultAccountId);
+                "disableUsdcGatewayDepositAutomationSchedule", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "disableUsdcGatewayDepositAutomationScheduleBeta",
+                "disableUsdcGatewayDepositAutomationSchedule",
                 "automationId",
                 automationId.toString());
 
@@ -1696,11 +2505,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get vault wallets (Paginated) Get all vault wallets of the vault accounts in your workspace.
      * A vault wallet is an asset in a vault account. This method allows fast traversal of all
@@ -1722,12 +2535,44 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PaginatedAssetWalletResponse>> getAssetWallets(
-            BigDecimal totalAmountLargerThan,
-            String assetId,
-            String orderBy,
-            String before,
-            String after,
-            BigDecimal limit) {
+            @jakarta.annotation.Nullable BigDecimal totalAmountLargerThan,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit) {
+        return getAssetWallets(totalAmountLargerThan, assetId, orderBy, before, after, limit, null);
+    }
+
+    /**
+     * Get vault wallets (Paginated) Get all vault wallets of the vault accounts in your workspace.
+     * A vault wallet is an asset in a vault account. This method allows fast traversal of all
+     * account balances. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param totalAmountLargerThan When specified, only vault wallets with total balance greater
+     *     than this amount are returned. (optional)
+     * @param assetId When specified, only vault wallets with the specified ID are returned.
+     *     (optional)
+     * @param orderBy (optional, default to DESC)
+     * @param before Fetches the next paginated response before this element. This element is a
+     *     cursor and is returned at the response of the previous page. (optional)
+     * @param after Fetches the next paginated response after this element. This element is a cursor
+     *     and is returned at the response of the previous page. (optional)
+     * @param limit The maximum number of vault wallets in a single response. The default is 200 and
+     *     the maximum is 1000. (optional, default to 200)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PaginatedAssetWalletResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PaginatedAssetWalletResponse>> getAssetWallets(
+            @jakarta.annotation.Nullable BigDecimal totalAmountLargerThan,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1738,7 +2583,8 @@ public class VaultsApi {
                                             orderBy,
                                             before,
                                             after,
-                                            limit))
+                                            limit,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1748,7 +2594,8 @@ public class VaultsApi {
                                                     orderBy,
                                                     before,
                                                     after,
-                                                    limit);
+                                                    limit,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1759,7 +2606,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1777,17 +2629,39 @@ public class VaultsApi {
                                             getApiException("getAssetWallets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PaginatedAssetWalletResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PaginatedAssetWalletResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PaginatedAssetWalletResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PaginatedAssetWalletResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PaginatedAssetWalletResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PaginatedAssetWalletResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1808,12 +2682,13 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getAssetWalletsRequestBuilder(
-            BigDecimal totalAmountLargerThan,
-            String assetId,
-            String orderBy,
-            String before,
-            String after,
-            BigDecimal limit)
+            @jakarta.annotation.Nullable BigDecimal totalAmountLargerThan,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1855,11 +2730,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the job status of the bulk deposit address creation Returns the current status of (or an
      * error for) the specified deposit addresss bulk creation job. **Endpoint Permissions:** Admin,
@@ -1870,17 +2749,34 @@ public class VaultsApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateMultipleDepositAddressesJobStatus>>
-            getCreateMultipleDepositAddressesJobStatus(String jobId) {
+            getCreateMultipleDepositAddressesJobStatus(@jakarta.annotation.Nonnull String jobId) {
+        return getCreateMultipleDepositAddressesJobStatus(jobId, null);
+    }
+
+    /**
+     * Get the job status of the bulk deposit address creation Returns the current status of (or an
+     * error for) the specified deposit addresss bulk creation job. **Endpoint Permissions:** Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, and Viewer.
+     *
+     * @param jobId The ID of the job to create addresses (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateMultipleDepositAddressesJobStatus&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateMultipleDepositAddressesJobStatus>>
+            getCreateMultipleDepositAddressesJobStatus(
+                    @jakarta.annotation.Nonnull String jobId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getCreateMultipleDepositAddressesJobStatusRequestBuilder(jobId))
+                                    getCreateMultipleDepositAddressesJobStatusRequestBuilder(
+                                            jobId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCreateMultipleDepositAddressesJobStatusRequestBuilder(
-                                                    jobId);
+                                                    jobId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1891,7 +2787,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1911,18 +2812,41 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    CreateMultipleDepositAddressesJobStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateMultipleDepositAddressesJobStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            CreateMultipleDepositAddressesJobStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateMultipleDepositAddressesJobStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateMultipleDepositAddressesJobStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        CreateMultipleDepositAddressesJobStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1944,7 +2868,8 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getCreateMultipleDepositAddressesJobStatusRequestBuilder(
-            String jobId) throws ApiException {
+            @jakarta.annotation.Nonnull String jobId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCreateMultipleDepositAddressesJobStatus", "jobId", jobId);
 
@@ -1962,11 +2887,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get job status of bulk creation of new vault accounts Returns the current status of (or error
      * for) the specified vault account bulk creation job. **Endpoint Permissions:** Admin,
@@ -1977,17 +2906,34 @@ public class VaultsApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateMultipleVaultAccountsJobStatus>>
-            getCreateMultipleVaultAccountsJobStatus(String jobId) {
+            getCreateMultipleVaultAccountsJobStatus(@jakarta.annotation.Nonnull String jobId) {
+        return getCreateMultipleVaultAccountsJobStatus(jobId, null);
+    }
+
+    /**
+     * Get job status of bulk creation of new vault accounts Returns the current status of (or error
+     * for) the specified vault account bulk creation job. **Endpoint Permissions:** Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param jobId The ID of the job to create addresses (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateMultipleVaultAccountsJobStatus&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateMultipleVaultAccountsJobStatus>>
+            getCreateMultipleVaultAccountsJobStatus(
+                    @jakarta.annotation.Nonnull String jobId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getCreateMultipleVaultAccountsJobStatusRequestBuilder(jobId))
+                                    getCreateMultipleVaultAccountsJobStatusRequestBuilder(
+                                            jobId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCreateMultipleVaultAccountsJobStatusRequestBuilder(
-                                                    jobId);
+                                                    jobId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1998,7 +2944,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2018,17 +2969,41 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateMultipleVaultAccountsJobStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateMultipleVaultAccountsJobStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            CreateMultipleVaultAccountsJobStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateMultipleVaultAccountsJobStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateMultipleVaultAccountsJobStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        CreateMultipleVaultAccountsJobStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2049,7 +3024,8 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder getCreateMultipleVaultAccountsJobStatusRequestBuilder(String jobId)
+    private HttpRequest.Builder getCreateMultipleVaultAccountsJobStatusRequestBuilder(
+            @jakarta.annotation.Nonnull String jobId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getCreateMultipleVaultAccountsJobStatus", "jobId", jobId);
@@ -2068,11 +3044,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get maximum BIP44 index used Retrieves the maximum BIP44 address index and change address
      * index used for a specific asset in a vault account (BIP44 standard).
@@ -2083,17 +3063,36 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetMaxBipIndexUsedResponse>> getMaxBipIndexUsed(
-            String vaultAccountId, String assetId) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return getMaxBipIndexUsed(vaultAccountId, assetId, null);
+    }
+
+    /**
+     * Get maximum BIP44 index used Retrieves the maximum BIP44 address index and change address
+     * index used for a specific asset in a vault account (BIP44 standard).
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetMaxBipIndexUsedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetMaxBipIndexUsedResponse>> getMaxBipIndexUsed(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getMaxBipIndexUsedRequestBuilder(vaultAccountId, assetId))
+                                    getMaxBipIndexUsedRequestBuilder(
+                                            vaultAccountId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getMaxBipIndexUsedRequestBuilder(
-                                                    vaultAccountId, assetId);
+                                                    vaultAccountId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2104,7 +3103,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2123,17 +3127,39 @@ public class VaultsApi {
                                                     "getMaxBipIndexUsed", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetMaxBipIndexUsedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetMaxBipIndexUsedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetMaxBipIndexUsedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetMaxBipIndexUsedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetMaxBipIndexUsedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetMaxBipIndexUsedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2154,7 +3180,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getMaxBipIndexUsedRequestBuilder(
-            String vaultAccountId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getMaxBipIndexUsed", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty("getMaxBipIndexUsed", "assetId", assetId);
@@ -2174,11 +3203,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get max spendable amount in a transaction **UTXO assets only.** Retrieve the maximum amount
      * of the specified asset that can be spent in a single transaction from the specified vault
@@ -2191,11 +3224,11 @@ public class VaultsApi {
      *     transaction will be signed by an automated co-signer server or on a mobile device.
      *     (optional)
      * @param includeAllLabels Only include UTXOs that have ALL of these labels (AND logic).
-     *     Requires the UTXO Manager. (optional
+     *     Requires the UTXO Manager. (optional)
      * @param includeAnyLabels Only include UTXOs that have ANY of these labels (OR logic). Requires
-     *     the UTXO Manager. (optional
+     *     the UTXO Manager. (optional)
      * @param excludeAnyLabels Exclude UTXOs that have ANY of these labels. Requires the UTXO
-     *     Manager. (optional
+     *     Manager. (optional)
      * @param address Only include UTXOs from this specific address. Requires the UTXO Manager.
      *     (optional)
      * @param minAmount Minimum UTXO amount in the asset&#39;s base unit. Requires the UTXO Manager.
@@ -2206,15 +3239,66 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetMaxSpendableAmountResponse>> getMaxSpendableAmount(
-            String vaultAccountId,
-            String assetId,
-            Boolean manualSignging,
-            List<String> includeAllLabels,
-            List<String> includeAnyLabels,
-            List<String> excludeAnyLabels,
-            String address,
-            String minAmount,
-            String maxAmount) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable Boolean manualSignging,
+            @jakarta.annotation.Nullable List<String> includeAllLabels,
+            @jakarta.annotation.Nullable List<String> includeAnyLabels,
+            @jakarta.annotation.Nullable List<String> excludeAnyLabels,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String minAmount,
+            @jakarta.annotation.Nullable String maxAmount) {
+        return getMaxSpendableAmount(
+                vaultAccountId,
+                assetId,
+                manualSignging,
+                includeAllLabels,
+                includeAnyLabels,
+                excludeAnyLabels,
+                address,
+                minAmount,
+                maxAmount,
+                null);
+    }
+
+    /**
+     * Get max spendable amount in a transaction **UTXO assets only.** Retrieve the maximum amount
+     * of the specified asset that can be spent in a single transaction from the specified vault
+     * account. **Endpoint Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param manualSignging False by default. The maximum number of inputs depends if the
+     *     transaction will be signed by an automated co-signer server or on a mobile device.
+     *     (optional)
+     * @param includeAllLabels Only include UTXOs that have ALL of these labels (AND logic).
+     *     Requires the UTXO Manager. (optional)
+     * @param includeAnyLabels Only include UTXOs that have ANY of these labels (OR logic). Requires
+     *     the UTXO Manager. (optional)
+     * @param excludeAnyLabels Exclude UTXOs that have ANY of these labels. Requires the UTXO
+     *     Manager. (optional)
+     * @param address Only include UTXOs from this specific address. Requires the UTXO Manager.
+     *     (optional)
+     * @param minAmount Minimum UTXO amount in the asset&#39;s base unit. Requires the UTXO Manager.
+     *     (optional)
+     * @param maxAmount Maximum UTXO amount in the asset&#39;s base unit. Requires the UTXO Manager.
+     *     (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetMaxSpendableAmountResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetMaxSpendableAmountResponse>> getMaxSpendableAmount(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable Boolean manualSignging,
+            @jakarta.annotation.Nullable List<String> includeAllLabels,
+            @jakarta.annotation.Nullable List<String> includeAnyLabels,
+            @jakarta.annotation.Nullable List<String> excludeAnyLabels,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String minAmount,
+            @jakarta.annotation.Nullable String maxAmount,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2228,7 +3312,8 @@ public class VaultsApi {
                                             excludeAnyLabels,
                                             address,
                                             minAmount,
-                                            maxAmount))
+                                            maxAmount,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2241,7 +3326,8 @@ public class VaultsApi {
                                                     excludeAnyLabels,
                                                     address,
                                                     minAmount,
-                                                    maxAmount);
+                                                    maxAmount,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2252,7 +3338,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2271,17 +3362,39 @@ public class VaultsApi {
                                                     "getMaxSpendableAmount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetMaxSpendableAmountResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetMaxSpendableAmountResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetMaxSpendableAmountResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetMaxSpendableAmountResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetMaxSpendableAmountResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetMaxSpendableAmountResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2302,15 +3415,16 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getMaxSpendableAmountRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            Boolean manualSignging,
-            List<String> includeAllLabels,
-            List<String> includeAnyLabels,
-            List<String> excludeAnyLabels,
-            String address,
-            String minAmount,
-            String maxAmount)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable Boolean manualSignging,
+            @jakarta.annotation.Nullable List<String> includeAllLabels,
+            @jakarta.annotation.Nullable List<String> includeAnyLabels,
+            @jakarta.annotation.Nullable List<String> excludeAnyLabels,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String minAmount,
+            @jakarta.annotation.Nullable String maxAmount,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getMaxSpendableAmount", "vaultAccountId", vaultAccountId);
@@ -2362,11 +3476,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List omnibus deposit addresses Returns a page of the deposit addresses of the omnibus account
      * of the given vault account, protocol and asset, ordered by index, highest first. **Note:**
@@ -2387,13 +3505,46 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListOmnibusAddressesResponse>> getOmnibusAddresses(
-            String vaultAccountId,
-            String protocol,
-            String assetId,
-            Integer fromIndex,
-            String search,
-            String pageCursor,
-            Integer pageSize) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable Integer fromIndex,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize) {
+        return getOmnibusAddresses(
+                vaultAccountId, protocol, assetId, fromIndex, search, pageCursor, pageSize, null);
+    }
+
+    /**
+     * List omnibus deposit addresses Returns a page of the deposit addresses of the omnibus account
+     * of the given vault account, protocol and asset, ordered by index, highest first. **Note:**
+     * This endpoint is currently in early availability and might be subject to changes. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param protocol The omnibus protocol (required)
+     * @param assetId The ID of the asset (required)
+     * @param fromIndex Return only addresses with an index greater than or equal to this value.
+     *     (optional)
+     * @param search Return only addresses that start with this value (case-insensitive).
+     *     Surrounding whitespace is ignored. (optional)
+     * @param pageCursor The cursor returned in &#x60;next&#x60; of the previous page. Omit for the
+     *     first page. (optional)
+     * @param pageSize The number of addresses per page. (optional, default to 100)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListOmnibusAddressesResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListOmnibusAddressesResponse>> getOmnibusAddresses(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable Integer fromIndex,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2405,7 +3556,8 @@ public class VaultsApi {
                                             fromIndex,
                                             search,
                                             pageCursor,
-                                            pageSize))
+                                            pageSize,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2416,7 +3568,8 @@ public class VaultsApi {
                                                     fromIndex,
                                                     search,
                                                     pageCursor,
-                                                    pageSize);
+                                                    pageSize,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2427,7 +3580,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2446,17 +3604,39 @@ public class VaultsApi {
                                                     "getOmnibusAddresses", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListOmnibusAddressesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListOmnibusAddressesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListOmnibusAddressesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListOmnibusAddressesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListOmnibusAddressesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListOmnibusAddressesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2477,13 +3657,14 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getOmnibusAddressesRequestBuilder(
-            String vaultAccountId,
-            String protocol,
-            String assetId,
-            Integer fromIndex,
-            String search,
-            String pageCursor,
-            Integer pageSize)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable Integer fromIndex,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getOmnibusAddresses", "vaultAccountId", vaultAccountId);
@@ -2528,11 +3709,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List omnibus deposit address balances Returns a page of the per-address balances of the asset
      * in the EVM omnibus account of the given vault account. Without &#x60;sortBy&#x60; and
@@ -2567,13 +3752,67 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> getOmnibusBalances(
-            String vaultAccountId,
-            String assetId,
-            String search,
-            Boolean excludeZeroBalances,
-            String sortBy,
-            String pageCursor,
-            Integer pageSize) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable Boolean excludeZeroBalances,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize) {
+        return getOmnibusBalances(
+                vaultAccountId,
+                assetId,
+                search,
+                excludeZeroBalances,
+                sortBy,
+                pageCursor,
+                pageSize,
+                null);
+    }
+
+    /**
+     * List omnibus deposit address balances Returns a page of the per-address balances of the asset
+     * in the EVM omnibus account of the given vault account. Without &#x60;sortBy&#x60; and
+     * &#x60;excludeZeroBalances&#x60;, addresses are ordered by index, highest first. Every address
+     * in the page is returned, including zero balances, unless &#x60;excludeZeroBalances&#x60; is
+     * set. **Note:** This endpoint is currently in early availability and might be subject to
+     * changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param search Return only addresses that start with this value (case-insensitive).
+     *     Surrounding whitespace is ignored. Without &#x60;sortBy&#x60; and
+     *     &#x60;excludeZeroBalances&#x60;, pages line up with the deposit addresses list: the same
+     *     &#x60;search&#x60;, &#x60;pageSize&#x60; and &#x60;pageCursor&#x60; return the balances
+     *     of the addresses on that list&#39;s page. (optional)
+     * @param excludeZeroBalances Omit addresses whose available balance is 0. Pages are still
+     *     filled up to &#x60;pageSize&#x60;; a page comes back short only on the last page or when
+     *     a request reaches its scan limit, in which case &#x60;next&#x60; resumes the scan.
+     *     (optional, default to false)
+     * @param sortBy Sort descending only: &#x60;LAST_DEPOSIT_AT&#x60; puts the newest deposit
+     *     first, &#x60;AVAILABLE_BALANCE&#x60; the highest available balance first. Every other
+     *     address follows by index, highest first. With &#x60;excludeZeroBalances&#x60;, only
+     *     addresses with an available balance are listed; without it, &#x60;LAST_DEPOSIT_AT&#x60;
+     *     lists every address with a recorded deposit first, whatever its balance. When omitted,
+     *     &#x60;excludeZeroBalances&#x60; orders by newest deposit first. A &#x60;pageCursor&#x60;
+     *     is valid only with the same &#x60;sortBy&#x60; and &#x60;excludeZeroBalances&#x60; it was
+     *     returned for. (optional)
+     * @param pageCursor The cursor returned in &#x60;next&#x60; of the previous page. Omit for the
+     *     first page. (optional)
+     * @param pageSize The number of addresses per page. (optional, default to 100)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetOmnibusBalancesResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetOmnibusBalancesResponse>> getOmnibusBalances(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable Boolean excludeZeroBalances,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2585,7 +3824,8 @@ public class VaultsApi {
                                             excludeZeroBalances,
                                             sortBy,
                                             pageCursor,
-                                            pageSize))
+                                            pageSize,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2596,7 +3836,8 @@ public class VaultsApi {
                                                     excludeZeroBalances,
                                                     sortBy,
                                                     pageCursor,
-                                                    pageSize);
+                                                    pageSize,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2607,7 +3848,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2626,17 +3872,39 @@ public class VaultsApi {
                                                     "getOmnibusBalances", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetOmnibusBalancesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetOmnibusBalancesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetOmnibusBalancesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetOmnibusBalancesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetOmnibusBalancesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetOmnibusBalancesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2657,13 +3925,14 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getOmnibusBalancesRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            String search,
-            Boolean excludeZeroBalances,
-            String sortBy,
-            String pageCursor,
-            Integer pageSize)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable Boolean excludeZeroBalances,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getOmnibusBalances", "vaultAccountId", vaultAccountId);
@@ -2709,11 +3978,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get vault accounts (Paginated) Gets all vault accounts in your workspace. This endpoint
      * returns a limited amount of results with a quick response time. Endpoint Permission: Admin,
@@ -2729,26 +4002,78 @@ public class VaultsApi {
      * @param before (optional)
      * @param after (optional)
      * @param limit (optional, default to 200)
-     * @param tagIds DEPRECATED - use includeTagIds instead (optional
+     * @param tagIds DEPRECATED - use includeTagIds instead (optional)
      * @param includeTagIds List of tag IDs to include. Vault accounts with any of these tags will
-     *     be included (optional
+     *     be included (optional)
      * @param excludeTagIds List of tag IDs to exclude. Vault accounts with any of these tags will
-     *     be filtered out (optional
+     *     be filtered out (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;VaultAccountsPagedResponse&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultAccountsPagedResponse>> getPagedVaultAccounts(
-            String namePrefix,
-            String nameSuffix,
-            BigDecimal minAmountThreshold,
-            String assetId,
-            String orderBy,
-            String before,
-            String after,
-            BigDecimal limit,
-            List<UUID> tagIds,
-            List<UUID> includeTagIds,
-            List<UUID> excludeTagIds) {
+            @jakarta.annotation.Nullable String namePrefix,
+            @jakarta.annotation.Nullable String nameSuffix,
+            @jakarta.annotation.Nullable BigDecimal minAmountThreshold,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable List<UUID> tagIds,
+            @jakarta.annotation.Nullable List<UUID> includeTagIds,
+            @jakarta.annotation.Nullable List<UUID> excludeTagIds) {
+        return getPagedVaultAccounts(
+                namePrefix,
+                nameSuffix,
+                minAmountThreshold,
+                assetId,
+                orderBy,
+                before,
+                after,
+                limit,
+                tagIds,
+                includeTagIds,
+                excludeTagIds,
+                null);
+    }
+
+    /**
+     * Get vault accounts (Paginated) Gets all vault accounts in your workspace. This endpoint
+     * returns a limited amount of results with a quick response time. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param namePrefix (optional)
+     * @param nameSuffix (optional)
+     * @param minAmountThreshold Specifying minAmountThreshold will filter accounts whose total
+     *     balance is greater than this value; otherwise, it returns all accounts. The amount set in
+     *     this parameter represents the native asset amount, not its USD value. (optional)
+     * @param assetId (optional)
+     * @param orderBy (optional, default to DESC)
+     * @param before (optional)
+     * @param after (optional)
+     * @param limit (optional, default to 200)
+     * @param tagIds DEPRECATED - use includeTagIds instead (optional)
+     * @param includeTagIds List of tag IDs to include. Vault accounts with any of these tags will
+     *     be included (optional)
+     * @param excludeTagIds List of tag IDs to exclude. Vault accounts with any of these tags will
+     *     be filtered out (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultAccountsPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAccountsPagedResponse>> getPagedVaultAccounts(
+            @jakarta.annotation.Nullable String namePrefix,
+            @jakarta.annotation.Nullable String nameSuffix,
+            @jakarta.annotation.Nullable BigDecimal minAmountThreshold,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable List<UUID> tagIds,
+            @jakarta.annotation.Nullable List<UUID> includeTagIds,
+            @jakarta.annotation.Nullable List<UUID> excludeTagIds,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2764,7 +4089,8 @@ public class VaultsApi {
                                             limit,
                                             tagIds,
                                             includeTagIds,
-                                            excludeTagIds))
+                                            excludeTagIds,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2779,7 +4105,8 @@ public class VaultsApi {
                                                     limit,
                                                     tagIds,
                                                     includeTagIds,
-                                                    excludeTagIds);
+                                                    excludeTagIds,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2790,7 +4117,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2809,17 +4141,39 @@ public class VaultsApi {
                                                     "getPagedVaultAccounts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultAccountsPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAccountsPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultAccountsPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAccountsPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultAccountsPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultAccountsPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2840,17 +4194,18 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getPagedVaultAccountsRequestBuilder(
-            String namePrefix,
-            String nameSuffix,
-            BigDecimal minAmountThreshold,
-            String assetId,
-            String orderBy,
-            String before,
-            String after,
-            BigDecimal limit,
-            List<UUID> tagIds,
-            List<UUID> includeTagIds,
-            List<UUID> excludeTagIds)
+            @jakarta.annotation.Nullable String namePrefix,
+            @jakarta.annotation.Nullable String nameSuffix,
+            @jakarta.annotation.Nullable BigDecimal minAmountThreshold,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable List<UUID> tagIds,
+            @jakarta.annotation.Nullable List<UUID> includeTagIds,
+            @jakarta.annotation.Nullable List<UUID> excludeTagIds,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -2904,11 +4259,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the public key for a derivation path Gets the public key information based on derivation
      * path and signing algorithm. Endpoint Permission: Admin, Non-Signing Admin.
@@ -2920,18 +4279,39 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfo(
-            String derivationPath, String algorithm, Boolean compressed) {
+            @jakarta.annotation.Nonnull String derivationPath,
+            @jakarta.annotation.Nonnull String algorithm,
+            @jakarta.annotation.Nullable Boolean compressed) {
+        return getPublicKeyInfo(derivationPath, algorithm, compressed, null);
+    }
+
+    /**
+     * Get the public key for a derivation path Gets the public key information based on derivation
+     * path and signing algorithm. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param derivationPath (required)
+     * @param algorithm (required)
+     * @param compressed (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PublicKeyInformation&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfo(
+            @jakarta.annotation.Nonnull String derivationPath,
+            @jakarta.annotation.Nonnull String algorithm,
+            @jakarta.annotation.Nullable Boolean compressed,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getPublicKeyInfoRequestBuilder(
-                                            derivationPath, algorithm, compressed))
+                                            derivationPath, algorithm, compressed, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getPublicKeyInfoRequestBuilder(
-                                                    derivationPath, algorithm, compressed);
+                                                    derivationPath, algorithm, compressed, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2942,7 +4322,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2960,17 +4345,39 @@ public class VaultsApi {
                                             getApiException("getPublicKeyInfo", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PublicKeyInformation>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PublicKeyInformation>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PublicKeyInformation>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PublicKeyInformation responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PublicKeyInformation>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PublicKeyInformation>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2991,7 +4398,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getPublicKeyInfoRequestBuilder(
-            String derivationPath, String algorithm, Boolean compressed) throws ApiException {
+            @jakarta.annotation.Nonnull String derivationPath,
+            @jakarta.annotation.Nonnull String algorithm,
+            @jakarta.annotation.Nullable Boolean compressed,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getPublicKeyInfo", "derivationPath", derivationPath);
         ValidationUtils.assertParamExistsAndNotEmpty("getPublicKeyInfo", "algorithm", algorithm);
@@ -3028,11 +4439,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get an asset&#39;s public key Get the public key information for a specific asset in a vault
      * account. Endpoint Permission: Admin, Non-Signing Admin.
@@ -3046,11 +4461,35 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoForAddress(
-            String vaultAccountId,
-            String assetId,
-            BigDecimal change,
-            BigDecimal addressIndex,
-            Boolean compressed) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull BigDecimal change,
+            @jakarta.annotation.Nonnull BigDecimal addressIndex,
+            @jakarta.annotation.Nullable Boolean compressed) {
+        return getPublicKeyInfoForAddress(
+                vaultAccountId, assetId, change, addressIndex, compressed, null);
+    }
+
+    /**
+     * Get an asset&#39;s public key Get the public key information for a specific asset in a vault
+     * account. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param vaultAccountId (required)
+     * @param assetId (required)
+     * @param change (required)
+     * @param addressIndex (required)
+     * @param compressed (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PublicKeyInformation&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PublicKeyInformation>> getPublicKeyInfoForAddress(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull BigDecimal change,
+            @jakarta.annotation.Nonnull BigDecimal addressIndex,
+            @jakarta.annotation.Nullable Boolean compressed,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3060,7 +4499,8 @@ public class VaultsApi {
                                             assetId,
                                             change,
                                             addressIndex,
-                                            compressed))
+                                            compressed,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -3069,7 +4509,8 @@ public class VaultsApi {
                                                     assetId,
                                                     change,
                                                     addressIndex,
-                                                    compressed);
+                                                    compressed,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3080,7 +4521,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3100,17 +4546,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PublicKeyInformation>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PublicKeyInformation>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PublicKeyInformation>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PublicKeyInformation responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PublicKeyInformation>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PublicKeyInformation>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3131,11 +4599,12 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getPublicKeyInfoForAddressRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            BigDecimal change,
-            BigDecimal addressIndex,
-            Boolean compressed)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull BigDecimal change,
+            @jakarta.annotation.Nonnull BigDecimal addressIndex,
+            @jakarta.annotation.Nullable Boolean compressed,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getPublicKeyInfoForAddress", "vaultAccountId", vaultAccountId);
@@ -3178,11 +4647,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get UTXO unspent inputs information Returns unspent inputs information of an UTXO asset in a
      * vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
@@ -3194,17 +4667,37 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<UnspentInputsResponse>>> getUnspentInputs(
-            String vaultAccountId, String assetId) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return getUnspentInputs(vaultAccountId, assetId, null);
+    }
+
+    /**
+     * Get UTXO unspent inputs information Returns unspent inputs information of an UTXO asset in a
+     * vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;UnspentInputsResponse&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<UnspentInputsResponse>>> getUnspentInputs(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getUnspentInputsRequestBuilder(vaultAccountId, assetId))
+                                    getUnspentInputsRequestBuilder(
+                                            vaultAccountId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getUnspentInputsRequestBuilder(
-                                                    vaultAccountId, assetId);
+                                                    vaultAccountId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3215,7 +4708,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3233,18 +4731,40 @@ public class VaultsApi {
                                             getApiException("getUnspentInputs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<UnspentInputsResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    UnspentInputsResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<UnspentInputsResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<UnspentInputsResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                UnspentInputsResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<UnspentInputsResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3265,7 +4785,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getUnspentInputsRequestBuilder(
-            String vaultAccountId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getUnspentInputs", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty("getUnspentInputs", "assetId", assetId);
@@ -3285,11 +4808,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Read the USDC Gateway deposit automations for a vault account Returns the USDC Gateway
      * deposit automations configured for the given vault account. Endpoint Permission: Admin,
@@ -3300,18 +4827,35 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetAutomationSettingsResponse>>
-            getUsdcGatewayDepositAutomationBeta(String vaultAccountId) {
+            getUsdcGatewayDepositAutomation(@jakarta.annotation.Nonnull String vaultAccountId) {
+        return getUsdcGatewayDepositAutomation(vaultAccountId, null);
+    }
+
+    /**
+     * Read the USDC Gateway deposit automations for a vault account Returns the USDC Gateway
+     * deposit automations configured for the given vault account. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetAutomationSettingsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetAutomationSettingsResponse>>
+            getUsdcGatewayDepositAutomation(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getUsdcGatewayDepositAutomationBetaRequestBuilder(
-                                            vaultAccountId))
+                                    getUsdcGatewayDepositAutomationRequestBuilder(
+                                            vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getUsdcGatewayDepositAutomationBetaRequestBuilder(
-                                                    vaultAccountId);
+                                            return getUsdcGatewayDepositAutomationRequestBuilder(
+                                                    vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3322,7 +4866,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3333,26 +4882,48 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "getUsdcGatewayDepositAutomationBeta",
+                                        "getUsdcGatewayDepositAutomation",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "getUsdcGatewayDepositAutomationBeta",
+                                                    "getUsdcGatewayDepositAutomation",
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetAutomationSettingsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetAutomationSettingsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetAutomationSettingsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetAutomationSettingsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetAutomationSettingsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetAutomationSettingsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3372,10 +4943,11 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder getUsdcGatewayDepositAutomationBetaRequestBuilder(
-            String vaultAccountId) throws ApiException {
+    private HttpRequest.Builder getUsdcGatewayDepositAutomationRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "getUsdcGatewayDepositAutomationBeta", "vaultAccountId", vaultAccountId);
+                "getUsdcGatewayDepositAutomation", "vaultAccountId", vaultAccountId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -3392,11 +4964,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get USDC Gateway wallet info Returns the USDC Gateway wallet information associated with the
      * given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
@@ -3406,18 +4982,33 @@ public class VaultsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;UsdcGatewayWalletInfoResponse&gt;&gt;, which
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>>
-            getUsdcGatewayWalletInfoBeta(String vaultAccountId) {
+    public CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> getUsdcGatewayWalletInfo(
+            @jakarta.annotation.Nonnull String vaultAccountId) {
+        return getUsdcGatewayWalletInfo(vaultAccountId, null);
+    }
+
+    /**
+     * Get USDC Gateway wallet info Returns the USDC Gateway wallet information associated with the
+     * given vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UsdcGatewayWalletInfoResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> getUsdcGatewayWalletInfo(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getUsdcGatewayWalletInfoBetaRequestBuilder(vaultAccountId))
+                                    getUsdcGatewayWalletInfoRequestBuilder(vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getUsdcGatewayWalletInfoBetaRequestBuilder(
-                                                    vaultAccountId);
+                                            return getUsdcGatewayWalletInfoRequestBuilder(
+                                                    vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3428,7 +5019,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3439,26 +5035,47 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "getUsdcGatewayWalletInfoBeta",
+                                        "getUsdcGatewayWalletInfo",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "getUsdcGatewayWalletInfoBeta",
-                                                    localVarResponse));
+                                                    "getUsdcGatewayWalletInfo", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UsdcGatewayWalletInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UsdcGatewayWalletInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UsdcGatewayWalletInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UsdcGatewayWalletInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UsdcGatewayWalletInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UsdcGatewayWalletInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3478,10 +5095,11 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder getUsdcGatewayWalletInfoBetaRequestBuilder(String vaultAccountId)
+    private HttpRequest.Builder getUsdcGatewayWalletInfoRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "getUsdcGatewayWalletInfoBeta", "vaultAccountId", vaultAccountId);
+                "getUsdcGatewayWalletInfo", "vaultAccountId", vaultAccountId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -3498,11 +5116,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a vault account by ID Get a vault account by its unique ID. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -3511,16 +5133,32 @@ public class VaultsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;VaultAccount&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<VaultAccount>> getVaultAccount(String vaultAccountId) {
+    public CompletableFuture<ApiResponse<VaultAccount>> getVaultAccount(
+            @jakarta.annotation.Nonnull String vaultAccountId) {
+        return getVaultAccount(vaultAccountId, null);
+    }
+
+    /**
+     * Get a vault account by ID Get a vault account by its unique ID. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultAccount&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAccount>> getVaultAccount(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getVaultAccountRequestBuilder(vaultAccountId))
+                                    getVaultAccountRequestBuilder(vaultAccountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getVaultAccountRequestBuilder(vaultAccountId);
+                                            return getVaultAccountRequestBuilder(
+                                                    vaultAccountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3531,7 +5169,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3549,17 +5192,39 @@ public class VaultsApi {
                                             getApiException("getVaultAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultAccount>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAccount>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultAccount>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAccount responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultAccount>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultAccount>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3577,7 +5242,8 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder getVaultAccountRequestBuilder(String vaultAccountId)
+    private HttpRequest.Builder getVaultAccountRequestBuilder(
+            @jakarta.annotation.Nonnull String vaultAccountId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getVaultAccount", "vaultAccountId", vaultAccountId);
@@ -3597,11 +5263,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the asset balance for a vault account Returns a specific vault wallet balance information
      * for a specific asset. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
@@ -3613,17 +5283,37 @@ public class VaultsApi {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultAsset>> getVaultAccountAsset(
-            String vaultAccountId, String assetId) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return getVaultAccountAsset(vaultAccountId, assetId, null);
+    }
+
+    /**
+     * Get the asset balance for a vault account Returns a specific vault wallet balance information
+     * for a specific asset. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
+     * Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account to return (required)
+     * @param assetId The ID of the asset (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultAsset&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAsset>> getVaultAccountAsset(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getVaultAccountAssetRequestBuilder(vaultAccountId, assetId))
+                                    getVaultAccountAssetRequestBuilder(
+                                            vaultAccountId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getVaultAccountAssetRequestBuilder(
-                                                    vaultAccountId, assetId);
+                                                    vaultAccountId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3634,7 +5324,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3653,17 +5348,38 @@ public class VaultsApi {
                                                     "getVaultAccountAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultAsset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAsset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultAsset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAsset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<VaultAsset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultAsset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3682,7 +5398,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getVaultAccountAssetRequestBuilder(
-            String vaultAccountId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getVaultAccountAsset", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty("getVaultAccountAsset", "assetId", assetId);
@@ -3702,11 +5421,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get asset addresses DEPRECATED! - If your application logic or scripts rely on the deprecated
      * endpoint, you should update to account for
@@ -3726,18 +5449,45 @@ public class VaultsApi {
      */
     @Deprecated
     public CompletableFuture<ApiResponse<List<VaultWalletAddress>>> getVaultAccountAssetAddresses(
-            String vaultAccountId, String assetId) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return getVaultAccountAssetAddresses(vaultAccountId, assetId, null);
+    }
+
+    /**
+     * Get asset addresses DEPRECATED! - If your application logic or scripts rely on the deprecated
+     * endpoint, you should update to account for
+     * GET/V1/vault/accounts/{vaultAccountId}/{assetId}/addresses_paginated before Mar 31,2024. -
+     * All workspaces created after Mar 31,2024. will have it disabled. If it is disabled for your
+     * workspace and you attempt to use it, you will receive the following error message:
+     * \&quot;This endpoint is unavailable. - Please use the GET
+     * /v1/vault/accounts/{vaultAccountId}/{assetId}/addresses_paginated endpoint to return all the
+     * wallet addresses associated with the specified vault account and asset in a paginated list.
+     * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account to return (required)
+     * @param assetId The ID of the asset (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;VaultWalletAddress&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
+     */
+    @Deprecated
+    public CompletableFuture<ApiResponse<List<VaultWalletAddress>>> getVaultAccountAssetAddresses(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getVaultAccountAssetAddressesRequestBuilder(
-                                            vaultAccountId, assetId))
+                                            vaultAccountId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getVaultAccountAssetAddressesRequestBuilder(
-                                                    vaultAccountId, assetId);
+                                                    vaultAccountId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3748,7 +5498,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3768,18 +5523,40 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<VaultWalletAddress>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    VaultWalletAddress>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<VaultWalletAddress>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<VaultWalletAddress> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                VaultWalletAddress>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<VaultWalletAddress>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3800,7 +5577,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getVaultAccountAssetAddressesRequestBuilder(
-            String vaultAccountId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getVaultAccountAssetAddresses", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -3821,11 +5601,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get addresses (Paginated) Returns a paginated response of the addresses for a given vault
      * account and asset. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
@@ -3841,22 +5625,53 @@ public class VaultsApi {
      */
     public CompletableFuture<ApiResponse<PaginatedAddressResponse>>
             getVaultAccountAssetAddressesPaginated(
-                    String vaultAccountId,
-                    String assetId,
-                    BigDecimal limit,
-                    String before,
-                    String after) {
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull String assetId,
+                    @jakarta.annotation.Nullable BigDecimal limit,
+                    @jakarta.annotation.Nullable String before,
+                    @jakarta.annotation.Nullable String after) {
+        return getVaultAccountAssetAddressesPaginated(
+                vaultAccountId, assetId, limit, before, after, null);
+    }
+
+    /**
+     * Get addresses (Paginated) Returns a paginated response of the addresses for a given vault
+     * account and asset. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param vaultAccountId The ID of the vault account to return (required)
+     * @param assetId The ID of the asset (required)
+     * @param limit (optional)
+     * @param before (optional)
+     * @param after (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;PaginatedAddressResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<PaginatedAddressResponse>>
+            getVaultAccountAssetAddressesPaginated(
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull String assetId,
+                    @jakarta.annotation.Nullable BigDecimal limit,
+                    @jakarta.annotation.Nullable String before,
+                    @jakarta.annotation.Nullable String after,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getVaultAccountAssetAddressesPaginatedRequestBuilder(
-                                            vaultAccountId, assetId, limit, before, after))
+                                            vaultAccountId, assetId, limit, before, after, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getVaultAccountAssetAddressesPaginatedRequestBuilder(
-                                                    vaultAccountId, assetId, limit, before, after);
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    limit,
+                                                    before,
+                                                    after,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3867,7 +5682,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3887,17 +5707,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<PaginatedAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            PaginatedAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<PaginatedAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        PaginatedAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        PaginatedAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<PaginatedAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3918,7 +5760,12 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getVaultAccountAssetAddressesPaginatedRequestBuilder(
-            String vaultAccountId, String assetId, BigDecimal limit, String before, String after)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable BigDecimal limit,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getVaultAccountAssetAddressesPaginated", "vaultAccountId", vaultAccountId);
@@ -3960,11 +5807,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get vault accounts DEPRECATED - Please use &#x60;/vault/accounts_paged&#x60; endpoint
      * instead. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -3979,13 +5830,43 @@ public class VaultsApi {
      */
     @Deprecated
     public CompletableFuture<ApiResponse<List<VaultAccount>>> getVaultAccounts(
-            String namePrefix, String nameSuffix, BigDecimal minAmountThreshold, String assetId) {
+            @jakarta.annotation.Nullable String namePrefix,
+            @jakarta.annotation.Nullable String nameSuffix,
+            @jakarta.annotation.Nullable BigDecimal minAmountThreshold,
+            @jakarta.annotation.Nullable String assetId) {
+        return getVaultAccounts(namePrefix, nameSuffix, minAmountThreshold, assetId, null);
+    }
+
+    /**
+     * Get vault accounts DEPRECATED - Please use &#x60;/vault/accounts_paged&#x60; endpoint
+     * instead. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param namePrefix (optional)
+     * @param nameSuffix (optional)
+     * @param minAmountThreshold (optional)
+     * @param assetId (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;VaultAccount&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
+     */
+    @Deprecated
+    public CompletableFuture<ApiResponse<List<VaultAccount>>> getVaultAccounts(
+            @jakarta.annotation.Nullable String namePrefix,
+            @jakarta.annotation.Nullable String nameSuffix,
+            @jakarta.annotation.Nullable BigDecimal minAmountThreshold,
+            @jakarta.annotation.Nullable String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getVaultAccountsRequestBuilder(
-                                            namePrefix, nameSuffix, minAmountThreshold, assetId))
+                                            namePrefix,
+                                            nameSuffix,
+                                            minAmountThreshold,
+                                            assetId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -3993,7 +5874,8 @@ public class VaultsApi {
                                                     namePrefix,
                                                     nameSuffix,
                                                     minAmountThreshold,
-                                                    assetId);
+                                                    assetId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4004,7 +5886,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4022,18 +5909,39 @@ public class VaultsApi {
                                             getApiException("getVaultAccounts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<VaultAccount>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    VaultAccount>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<VaultAccount>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<VaultAccount> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<VaultAccount>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<VaultAccount>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4052,7 +5960,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getVaultAccountsRequestBuilder(
-            String namePrefix, String nameSuffix, BigDecimal minAmountThreshold, String assetId)
+            @jakarta.annotation.Nullable String namePrefix,
+            @jakarta.annotation.Nullable String nameSuffix,
+            @jakarta.annotation.Nullable BigDecimal minAmountThreshold,
+            @jakarta.annotation.Nullable String assetId,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -4090,11 +6002,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get asset balance for chosen assets Gets the assets amount summary for all accounts or
      * filtered accounts. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
@@ -4106,18 +6022,37 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<VaultAsset>>> getVaultAssets(
-            String accountNamePrefix, String accountNameSuffix) {
+            @jakarta.annotation.Nullable String accountNamePrefix,
+            @jakarta.annotation.Nullable String accountNameSuffix) {
+        return getVaultAssets(accountNamePrefix, accountNameSuffix, null);
+    }
+
+    /**
+     * Get asset balance for chosen assets Gets the assets amount summary for all accounts or
+     * filtered accounts. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param accountNamePrefix (optional)
+     * @param accountNameSuffix (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;VaultAsset&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<VaultAsset>>> getVaultAssets(
+            @jakarta.annotation.Nullable String accountNamePrefix,
+            @jakarta.annotation.Nullable String accountNameSuffix,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getVaultAssetsRequestBuilder(
-                                            accountNamePrefix, accountNameSuffix))
+                                            accountNamePrefix, accountNameSuffix, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getVaultAssetsRequestBuilder(
-                                                    accountNamePrefix, accountNameSuffix);
+                                                    accountNamePrefix, accountNameSuffix, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4128,7 +6063,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4146,18 +6086,39 @@ public class VaultsApi {
                                             getApiException("getVaultAssets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<VaultAsset>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    VaultAsset>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<VaultAsset>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<VaultAsset> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<VaultAsset>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<VaultAsset>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4176,7 +6137,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder getVaultAssetsRequestBuilder(
-            String accountNamePrefix, String accountNameSuffix) throws ApiException {
+            @jakarta.annotation.Nullable String accountNamePrefix,
+            @jakarta.annotation.Nullable String accountNameSuffix,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -4210,11 +6174,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get vault balance by an asset Get the total balance of an asset across all the vault
      * accounts. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -4223,16 +6191,32 @@ public class VaultsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;VaultAsset&gt;&gt;, which completes exceptionally
      *     with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<VaultAsset>> getVaultBalanceByAsset(String assetId) {
+    public CompletableFuture<ApiResponse<VaultAsset>> getVaultBalanceByAsset(
+            @jakarta.annotation.Nonnull String assetId) {
+        return getVaultBalanceByAsset(assetId, null);
+    }
+
+    /**
+     * Get vault balance by an asset Get the total balance of an asset across all the vault
+     * accounts. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param assetId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultAsset&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAsset>> getVaultBalanceByAsset(
+            @jakarta.annotation.Nonnull String assetId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getVaultBalanceByAssetRequestBuilder(assetId))
+                                    getVaultBalanceByAssetRequestBuilder(assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getVaultBalanceByAssetRequestBuilder(assetId);
+                                            return getVaultBalanceByAssetRequestBuilder(
+                                                    assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4243,7 +6227,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4262,17 +6251,38 @@ public class VaultsApi {
                                                     "getVaultBalanceByAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultAsset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAsset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultAsset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAsset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<VaultAsset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultAsset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4290,7 +6300,8 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder getVaultBalanceByAssetRequestBuilder(String assetId)
+    private HttpRequest.Builder getVaultBalanceByAssetRequestBuilder(
+            @jakarta.annotation.Nonnull String assetId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getVaultBalanceByAsset", "assetId", assetId);
 
@@ -4308,11 +6319,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Hide a vault account in the console Hides the requested vault account from the web console
      * view. This operation is required when creating thousands of vault accounts to serve your
@@ -4331,17 +6346,44 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultActionStatus>> hideVaultAccount(
-            String vaultAccountId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return hideVaultAccount(vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Hide a vault account in the console Hides the requested vault account from the web console
+     * view. This operation is required when creating thousands of vault accounts to serve your
+     * end-users. Used for preventing the web console to be swamped with too much vault accounts.
+     * Learn more in the following
+     * [guide](https://developers.fireblocks.com/docs/create-direct-custody-wallets#hiding-vault-accounts).
+     * NOTE: Hiding the vault account from the web console will also hide all the related
+     * transactions to/from this vault. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     *
+     * @param vaultAccountId The vault account to hide (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultActionStatus&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultActionStatus>> hideVaultAccount(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    hideVaultAccountRequestBuilder(vaultAccountId, idempotencyKey))
+                                    hideVaultAccountRequestBuilder(
+                                            vaultAccountId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return hideVaultAccountRequestBuilder(
-                                                    vaultAccountId, idempotencyKey);
+                                                    vaultAccountId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4352,7 +6394,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4370,17 +6417,39 @@ public class VaultsApi {
                                             getApiException("hideVaultAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultActionStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultActionStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultActionStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultActionStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultActionStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultActionStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4399,7 +6468,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder hideVaultAccountRequestBuilder(
-            String vaultAccountId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "hideVaultAccount", "vaultAccountId", vaultAccountId);
 
@@ -4421,11 +6493,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Look up a vault account by blockchain address Resolves a blockchain address to the vault
      * account that owns it. Returns the vault account ID and the blockchains associated with the
@@ -4436,16 +6512,32 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressReverseLookupResponse>> lookupVaultByAddress(
-            String address) {
+            @jakarta.annotation.Nonnull String address) {
+        return lookupVaultByAddress(address, null);
+    }
+
+    /**
+     * Look up a vault account by blockchain address Resolves a blockchain address to the vault
+     * account that owns it. Returns the vault account ID and the blockchains associated with the
+     * address.
+     *
+     * @param address The blockchain address to resolve. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressReverseLookupResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressReverseLookupResponse>> lookupVaultByAddress(
+            @jakarta.annotation.Nonnull String address, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    lookupVaultByAddressRequestBuilder(address))
+                                    lookupVaultByAddressRequestBuilder(address, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return lookupVaultByAddressRequestBuilder(address);
+                                            return lookupVaultByAddressRequestBuilder(
+                                                    address, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4456,7 +6548,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4475,17 +6572,39 @@ public class VaultsApi {
                                                     "lookupVaultByAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressReverseLookupResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressReverseLookupResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AddressReverseLookupResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressReverseLookupResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressReverseLookupResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AddressReverseLookupResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4505,7 +6624,8 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder lookupVaultByAddressRequestBuilder(String address)
+    private HttpRequest.Builder lookupVaultByAddressRequestBuilder(
+            @jakarta.annotation.Nonnull String address, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("lookupVaultByAddress", "address", address);
 
@@ -4537,11 +6657,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Register a Tempo omnibus wallet Registers a Tempo omnibus wallet for the given vault account
      * and asset. Triggering this flow requires the vault account to hold PATH_USD with a balance
@@ -4557,18 +6681,46 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RegisterTempoOmnibusResponse>> registerTempoOmnibusWallet(
-            String vaultAccountId, String assetId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return registerTempoOmnibusWallet(vaultAccountId, assetId, idempotencyKey, null);
+    }
+
+    /**
+     * Register a Tempo omnibus wallet Registers a Tempo omnibus wallet for the given vault account
+     * and asset. Triggering this flow requires the vault account to hold PATH_USD with a balance
+     * sufficient to cover the gas fee. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     *
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param assetId The Tempo network asset to register for the vault account. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RegisterTempoOmnibusResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RegisterTempoOmnibusResponse>> registerTempoOmnibusWallet(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     registerTempoOmnibusWalletRequestBuilder(
-                                            vaultAccountId, assetId, idempotencyKey))
+                                            vaultAccountId, assetId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return registerTempoOmnibusWalletRequestBuilder(
-                                                    vaultAccountId, assetId, idempotencyKey);
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4579,7 +6731,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4599,17 +6756,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RegisterTempoOmnibusResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RegisterTempoOmnibusResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RegisterTempoOmnibusResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RegisterTempoOmnibusResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RegisterTempoOmnibusResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RegisterTempoOmnibusResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4630,7 +6809,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder registerTempoOmnibusWalletRequestBuilder(
-            String vaultAccountId, String assetId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "registerTempoOmnibusWallet", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -4654,11 +6837,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Assign AML customer reference ID Sets an AML/KYT customer reference ID for a specific
      * address. Endpoint Permission: Admin, Non-Signing Admin.
@@ -4675,11 +6862,45 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultActionStatus>> setCustomerRefIdForAddress(
-            SetCustomerRefIdForAddressRequest setCustomerRefIdForAddressRequest,
-            String vaultAccountId,
-            String assetId,
-            String addressId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    SetCustomerRefIdForAddressRequest setCustomerRefIdForAddressRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setCustomerRefIdForAddress(
+                setCustomerRefIdForAddressRequest,
+                vaultAccountId,
+                assetId,
+                addressId,
+                idempotencyKey,
+                null);
+    }
+
+    /**
+     * Assign AML customer reference ID Sets an AML/KYT customer reference ID for a specific
+     * address. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param setCustomerRefIdForAddressRequest (required)
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param addressId The address for which to add a description. For XRP, use
+     *     &lt;address&gt;:&lt;tag&gt;, for all other assets, use only the address (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultActionStatus&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultActionStatus>> setCustomerRefIdForAddress(
+            @jakarta.annotation.Nonnull
+                    SetCustomerRefIdForAddressRequest setCustomerRefIdForAddressRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -4689,7 +6910,8 @@ public class VaultsApi {
                                             vaultAccountId,
                                             assetId,
                                             addressId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -4698,7 +6920,8 @@ public class VaultsApi {
                                                     vaultAccountId,
                                                     assetId,
                                                     addressId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4709,7 +6932,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4729,17 +6957,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultActionStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultActionStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultActionStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultActionStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultActionStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultActionStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4758,11 +7008,13 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder setCustomerRefIdForAddressRequestBuilder(
-            SetCustomerRefIdForAddressRequest setCustomerRefIdForAddressRequest,
-            String vaultAccountId,
-            String assetId,
-            String addressId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    SetCustomerRefIdForAddressRequest setCustomerRefIdForAddressRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setCustomerRefIdForAddress",
@@ -4802,11 +7054,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set up a USDC Gateway deposit automation for a vault account Turns on automatic deposits into
      * the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an
@@ -4822,25 +7078,52 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>>
-            setUsdcGatewayDepositAutomationBeta(
-                    AutomationSettingsRequest automationSettingsRequest,
-                    String vaultAccountId,
-                    String idempotencyKey) {
+            setUsdcGatewayDepositAutomation(
+                    @jakarta.annotation.Nonnull AutomationSettingsRequest automationSettingsRequest,
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return setUsdcGatewayDepositAutomation(
+                automationSettingsRequest, vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Set up a USDC Gateway deposit automation for a vault account Turns on automatic deposits into
+     * the USDC Gateway wallet for the given vault account, on the schedule you choose. Returns an
+     * error if an automation already exists for this vault account and asset. Use PATCH to change
+     * it instead. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @param automationSettingsRequest (required)
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SaveAutomationSettingsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>>
+            setUsdcGatewayDepositAutomation(
+                    @jakarta.annotation.Nonnull AutomationSettingsRequest automationSettingsRequest,
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    setUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                    setUsdcGatewayDepositAutomationRequestBuilder(
                                             automationSettingsRequest,
                                             vaultAccountId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return setUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                            return setUsdcGatewayDepositAutomationRequestBuilder(
                                                     automationSettingsRequest,
                                                     vaultAccountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4851,7 +7134,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4862,26 +7150,48 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "setUsdcGatewayDepositAutomationBeta",
+                                        "setUsdcGatewayDepositAutomation",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "setUsdcGatewayDepositAutomationBeta",
+                                                    "setUsdcGatewayDepositAutomation",
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SaveAutomationSettingsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SaveAutomationSettingsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SaveAutomationSettingsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SaveAutomationSettingsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SaveAutomationSettingsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SaveAutomationSettingsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4901,17 +7211,18 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder setUsdcGatewayDepositAutomationBetaRequestBuilder(
-            AutomationSettingsRequest automationSettingsRequest,
-            String vaultAccountId,
-            String idempotencyKey)
+    private HttpRequest.Builder setUsdcGatewayDepositAutomationRequestBuilder(
+            @jakarta.annotation.Nonnull AutomationSettingsRequest automationSettingsRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
-                "setUsdcGatewayDepositAutomationBeta",
+                "setUsdcGatewayDepositAutomation",
                 "automationSettingsRequest",
                 automationSettingsRequest);
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "setUsdcGatewayDepositAutomationBeta", "vaultAccountId", vaultAccountId);
+                "setUsdcGatewayDepositAutomation", "vaultAccountId", vaultAccountId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -4939,11 +7250,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set auto fueling to on or off Toggles the auto fueling property of the vault account to
      * enabled or disabled. Vault Accounts with &#39;autoFuel&#x3D;true&#39; are monitored and auto
@@ -4960,20 +7275,50 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountAutoFuel(
-            SetAutoFuelRequest setAutoFuelRequest, String vaultAccountId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull SetAutoFuelRequest setAutoFuelRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setVaultAccountAutoFuel(setAutoFuelRequest, vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Set auto fueling to on or off Toggles the auto fueling property of the vault account to
+     * enabled or disabled. Vault Accounts with &#39;autoFuel&#x3D;true&#39; are monitored and auto
+     * fueled by the Fireblocks Gas Station. Learn more about the Fireblocks Gas Station in the
+     * following [guide](https://developers.fireblocks.com/docs/work-with-gas-station). Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param setAutoFuelRequest (required)
+     * @param vaultAccountId The vault account ID (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultActionStatus&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountAutoFuel(
+            @jakarta.annotation.Nonnull SetAutoFuelRequest setAutoFuelRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setVaultAccountAutoFuelRequestBuilder(
-                                            setAutoFuelRequest, vaultAccountId, idempotencyKey))
+                                            setAutoFuelRequest,
+                                            vaultAccountId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setVaultAccountAutoFuelRequestBuilder(
                                                     setAutoFuelRequest,
                                                     vaultAccountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4984,7 +7329,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5003,17 +7353,39 @@ public class VaultsApi {
                                                     "setVaultAccountAutoFuel", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultActionStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultActionStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultActionStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultActionStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultActionStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultActionStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5032,7 +7404,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder setVaultAccountAutoFuelRequestBuilder(
-            SetAutoFuelRequest setAutoFuelRequest, String vaultAccountId, String idempotencyKey)
+            @jakarta.annotation.Nonnull SetAutoFuelRequest setAutoFuelRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setVaultAccountAutoFuel", "setAutoFuelRequest", setAutoFuelRequest);
@@ -5064,11 +7439,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set an AML/KYT ID for a vault account Assigns an AML/KYT customer reference ID for the vault
      * account. Learn more about Fireblocks AML management in the following
@@ -5084,9 +7463,33 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountCustomerRefId(
-            SetCustomerRefIdRequest setCustomerRefIdRequest,
-            String vaultAccountId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SetCustomerRefIdRequest setCustomerRefIdRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setVaultAccountCustomerRefId(
+                setCustomerRefIdRequest, vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Set an AML/KYT ID for a vault account Assigns an AML/KYT customer reference ID for the vault
+     * account. Learn more about Fireblocks AML management in the following
+     * [guide](https://developers.fireblocks.com/docs/define-aml-policies). Endpoint Permission:
+     * Admin, Non-Signing Admin.
+     *
+     * @param setCustomerRefIdRequest (required)
+     * @param vaultAccountId The vault account ID (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultActionStatus&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultActionStatus>> setVaultAccountCustomerRefId(
+            @jakarta.annotation.Nonnull SetCustomerRefIdRequest setCustomerRefIdRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -5094,14 +7497,16 @@ public class VaultsApi {
                                     setVaultAccountCustomerRefIdRequestBuilder(
                                             setCustomerRefIdRequest,
                                             vaultAccountId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setVaultAccountCustomerRefIdRequestBuilder(
                                                     setCustomerRefIdRequest,
                                                     vaultAccountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5112,7 +7517,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5132,17 +7542,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultActionStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultActionStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultActionStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultActionStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultActionStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultActionStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5161,9 +7593,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder setVaultAccountCustomerRefIdRequestBuilder(
-            SetCustomerRefIdRequest setCustomerRefIdRequest,
-            String vaultAccountId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull SetCustomerRefIdRequest setCustomerRefIdRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setVaultAccountCustomerRefId", "setCustomerRefIdRequest", setCustomerRefIdRequest);
@@ -5196,11 +7629,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Sweep omnibus deposit addresses Sweeps the balances of the deposit addresses of the omnibus
      * account of the given vault account and asset into the main vault account. Send an empty
@@ -5221,10 +7658,40 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> triggerOmnibusSweep(
-            TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return triggerOmnibusSweep(
+                triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey, null);
+    }
+
+    /**
+     * Sweep omnibus deposit addresses Sweeps the balances of the deposit addresses of the omnibus
+     * account of the given vault account and asset into the main vault account. Send an empty
+     * object to sweep the available balance of every deposit address, or
+     * &#x60;addressesAmounts&#x60; to sweep specific amounts from specific addresses. The sweep is
+     * accepted asynchronously: the response carries the ID of the sweep transaction, and on-chain
+     * confirmation follows. Only EVM omnibus accounts can be swept. **Note:** This endpoint is
+     * currently in early availability and might be subject to changes. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param triggerOmnibusSweepRequest (required)
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TriggerOmnibusSweepResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> triggerOmnibusSweep(
+            @jakarta.annotation.Nonnull TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -5233,7 +7700,8 @@ public class VaultsApi {
                                             triggerOmnibusSweepRequest,
                                             vaultAccountId,
                                             assetId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -5241,7 +7709,8 @@ public class VaultsApi {
                                                     triggerOmnibusSweepRequest,
                                                     vaultAccountId,
                                                     assetId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5252,7 +7721,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5271,17 +7745,39 @@ public class VaultsApi {
                                                     "triggerOmnibusSweep", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TriggerOmnibusSweepResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TriggerOmnibusSweepResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TriggerOmnibusSweepResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TriggerOmnibusSweepResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TriggerOmnibusSweepResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TriggerOmnibusSweepResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5302,10 +7798,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder triggerOmnibusSweepRequestBuilder(
-            TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
-            String vaultAccountId,
-            String assetId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TriggerOmnibusSweepRequest triggerOmnibusSweepRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "triggerOmnibusSweep", "triggerOmnibusSweepRequest", triggerOmnibusSweepRequest);
@@ -5339,11 +7836,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Unhide a vault account in the console Makes a hidden vault account visible in web console
      * view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -5356,18 +7857,38 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultActionStatus>> unhideVaultAccount(
-            String vaultAccountId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return unhideVaultAccount(vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Unhide a vault account in the console Makes a hidden vault account visible in web console
+     * view. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param vaultAccountId The vault account to unhide (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultActionStatus&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultActionStatus>> unhideVaultAccount(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     unhideVaultAccountRequestBuilder(
-                                            vaultAccountId, idempotencyKey))
+                                            vaultAccountId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return unhideVaultAccountRequestBuilder(
-                                                    vaultAccountId, idempotencyKey);
+                                                    vaultAccountId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5378,7 +7899,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5397,17 +7923,39 @@ public class VaultsApi {
                                                     "unhideVaultAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultActionStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultActionStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultActionStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultActionStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultActionStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultActionStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5426,7 +7974,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder unhideVaultAccountRequestBuilder(
-            String vaultAccountId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "unhideVaultAccount", "vaultAccountId", vaultAccountId);
 
@@ -5448,11 +7999,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update an omnibus deposit address description Sets or clears the description of one deposit
      * address of the omnibus account of the given vault account, protocol and asset. Returns the
@@ -5469,11 +8024,45 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OmnibusAddress>> updateOmnibusAddressDescription(
-            UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
-            String vaultAccountId,
-            String protocol,
-            String assetId,
-            Integer addressIndex) {
+            @jakarta.annotation.Nonnull
+                    UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull Integer addressIndex) {
+        return updateOmnibusAddressDescription(
+                updateOmnibusAddressDescriptionRequest,
+                vaultAccountId,
+                protocol,
+                assetId,
+                addressIndex,
+                null);
+    }
+
+    /**
+     * Update an omnibus deposit address description Sets or clears the description of one deposit
+     * address of the omnibus account of the given vault account, protocol and asset. Returns the
+     * updated address. For EVM, the description also appears in transaction history. **Note:** This
+     * endpoint is currently in early availability and might be subject to changes. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param updateOmnibusAddressDescriptionRequest (required)
+     * @param vaultAccountId The ID of the omnibus vault account (required)
+     * @param protocol The omnibus protocol (required)
+     * @param assetId The ID of the asset (required)
+     * @param addressIndex The index of the deposit address within the omnibus account (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OmnibusAddress&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OmnibusAddress>> updateOmnibusAddressDescription(
+            @jakarta.annotation.Nonnull
+                    UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull Integer addressIndex,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -5483,7 +8072,8 @@ public class VaultsApi {
                                             vaultAccountId,
                                             protocol,
                                             assetId,
-                                            addressIndex))
+                                            addressIndex,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -5492,7 +8082,8 @@ public class VaultsApi {
                                                     vaultAccountId,
                                                     protocol,
                                                     assetId,
-                                                    addressIndex);
+                                                    addressIndex,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5503,7 +8094,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5523,17 +8119,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OmnibusAddress>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OmnibusAddress>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OmnibusAddress>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OmnibusAddress responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OmnibusAddress>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OmnibusAddress>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5552,11 +8170,13 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder updateOmnibusAddressDescriptionRequestBuilder(
-            UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
-            String vaultAccountId,
-            String protocol,
-            String assetId,
-            Integer addressIndex)
+            @jakarta.annotation.Nonnull
+                    UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String protocol,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull Integer addressIndex,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateOmnibusAddressDescription",
@@ -5596,11 +8216,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Change a USDC Gateway deposit automation Changes an existing USDC Gateway deposit automation
      * for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
@@ -5616,28 +8240,62 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AutomationSettingsResponse>>
-            updateUsdcGatewayDepositAutomationBeta(
-                    UpdateAutomationSettingsRequest updateAutomationSettingsRequest,
-                    String vaultAccountId,
-                    UUID automationId,
-                    String idempotencyKey) {
+            updateUsdcGatewayDepositAutomation(
+                    @jakarta.annotation.Nonnull
+                            UpdateAutomationSettingsRequest updateAutomationSettingsRequest,
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull UUID automationId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateUsdcGatewayDepositAutomation(
+                updateAutomationSettingsRequest,
+                vaultAccountId,
+                automationId,
+                idempotencyKey,
+                null);
+    }
+
+    /**
+     * Change a USDC Gateway deposit automation Changes an existing USDC Gateway deposit automation
+     * for a vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @param updateAutomationSettingsRequest (required)
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param automationId The ID of the deposit automation, returned when it was created or read
+     *     (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AutomationSettingsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AutomationSettingsResponse>>
+            updateUsdcGatewayDepositAutomation(
+                    @jakarta.annotation.Nonnull
+                            UpdateAutomationSettingsRequest updateAutomationSettingsRequest,
+                    @jakarta.annotation.Nonnull String vaultAccountId,
+                    @jakarta.annotation.Nonnull UUID automationId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    updateUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                    updateUsdcGatewayDepositAutomationRequestBuilder(
                                             updateAutomationSettingsRequest,
                                             vaultAccountId,
                                             automationId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return updateUsdcGatewayDepositAutomationBetaRequestBuilder(
+                                            return updateUsdcGatewayDepositAutomationRequestBuilder(
                                                     updateAutomationSettingsRequest,
                                                     vaultAccountId,
                                                     automationId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5648,7 +8306,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5659,26 +8322,48 @@ public class VaultsApi {
                                 // is present on allowed error responses too.
                                 LifecycleWarning.warn(
                                         localVarResponse.headers(),
-                                        "updateUsdcGatewayDepositAutomationBeta",
+                                        "updateUsdcGatewayDepositAutomation",
                                         localVarResponse.statusCode());
                                 if (localVarResponse.statusCode() / 100 != 2) {
                                     return CompletableFuture.failedFuture(
                                             getApiException(
-                                                    "updateUsdcGatewayDepositAutomationBeta",
+                                                    "updateUsdcGatewayDepositAutomation",
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AutomationSettingsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AutomationSettingsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AutomationSettingsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AutomationSettingsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AutomationSettingsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AutomationSettingsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5698,20 +8383,22 @@ public class VaultsApi {
         }
     }
 
-    private HttpRequest.Builder updateUsdcGatewayDepositAutomationBetaRequestBuilder(
-            UpdateAutomationSettingsRequest updateAutomationSettingsRequest,
-            String vaultAccountId,
-            UUID automationId,
-            String idempotencyKey)
+    private HttpRequest.Builder updateUsdcGatewayDepositAutomationRequestBuilder(
+            @jakarta.annotation.Nonnull
+                    UpdateAutomationSettingsRequest updateAutomationSettingsRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull UUID automationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
-                "updateUsdcGatewayDepositAutomationBeta",
+                "updateUsdcGatewayDepositAutomation",
                 "updateAutomationSettingsRequest",
                 updateAutomationSettingsRequest);
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "updateUsdcGatewayDepositAutomationBeta", "vaultAccountId", vaultAccountId);
+                "updateUsdcGatewayDepositAutomation", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
-                "updateUsdcGatewayDepositAutomationBeta", "automationId", automationId.toString());
+                "updateUsdcGatewayDepositAutomation", "automationId", automationId.toString());
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -5739,11 +8426,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Rename a vault account Renames the requested vault account. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver.
@@ -5757,9 +8448,30 @@ public class VaultsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RenameVaultAccountResponse>> updateVaultAccount(
-            UpdateVaultAccountRequest updateVaultAccountRequest,
-            String vaultAccountId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull UpdateVaultAccountRequest updateVaultAccountRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateVaultAccount(updateVaultAccountRequest, vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Rename a vault account Renames the requested vault account. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver.
+     *
+     * @param updateVaultAccountRequest (required)
+     * @param vaultAccountId The ID of the vault account to edit (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RenameVaultAccountResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RenameVaultAccountResponse>> updateVaultAccount(
+            @jakarta.annotation.Nonnull UpdateVaultAccountRequest updateVaultAccountRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -5767,14 +8479,16 @@ public class VaultsApi {
                                     updateVaultAccountRequestBuilder(
                                             updateVaultAccountRequest,
                                             vaultAccountId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateVaultAccountRequestBuilder(
                                                     updateVaultAccountRequest,
                                                     vaultAccountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5785,7 +8499,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5804,17 +8523,39 @@ public class VaultsApi {
                                                     "updateVaultAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RenameVaultAccountResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RenameVaultAccountResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RenameVaultAccountResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RenameVaultAccountResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RenameVaultAccountResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RenameVaultAccountResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5835,9 +8576,10 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder updateVaultAccountRequestBuilder(
-            UpdateVaultAccountRequest updateVaultAccountRequest,
-            String vaultAccountId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull UpdateVaultAccountRequest updateVaultAccountRequest,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateVaultAccount", "updateVaultAccountRequest", updateVaultAccountRequest);
@@ -5870,11 +8612,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update address description Updates the description of an existing address of an asset in a
      * vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -5891,11 +8637,45 @@ public class VaultsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultActionStatus>> updateVaultAccountAssetAddress(
-            String vaultAccountId,
-            String assetId,
-            String addressId,
-            UpdateVaultAccountAssetAddressRequest updateVaultAccountAssetAddressRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable
+                    UpdateVaultAccountAssetAddressRequest updateVaultAccountAssetAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateVaultAccountAssetAddress(
+                vaultAccountId,
+                assetId,
+                addressId,
+                updateVaultAccountAssetAddressRequest,
+                idempotencyKey,
+                null);
+    }
+
+    /**
+     * Update address description Updates the description of an existing address of an asset in a
+     * vault account. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param vaultAccountId The ID of the vault account (required)
+     * @param assetId The ID of the asset (required)
+     * @param addressId The address for which to add a description. For XRP, use
+     *     &lt;address&gt;:&lt;tag&gt;, for all other assets, use only the address (required)
+     * @param updateVaultAccountAssetAddressRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultActionStatus&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultActionStatus>> updateVaultAccountAssetAddress(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable
+                    UpdateVaultAccountAssetAddressRequest updateVaultAccountAssetAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -5905,7 +8685,8 @@ public class VaultsApi {
                                             assetId,
                                             addressId,
                                             updateVaultAccountAssetAddressRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -5914,7 +8695,8 @@ public class VaultsApi {
                                                     assetId,
                                                     addressId,
                                                     updateVaultAccountAssetAddressRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -5925,7 +8707,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -5945,17 +8732,39 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultActionStatus>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultActionStatus>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultActionStatus>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultActionStatus responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        VaultActionStatus>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultActionStatus>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -5974,11 +8783,13 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder updateVaultAccountAssetAddressRequestBuilder(
-            String vaultAccountId,
-            String assetId,
-            String addressId,
-            UpdateVaultAccountAssetAddressRequest updateVaultAccountAssetAddressRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String addressId,
+            @jakarta.annotation.Nullable
+                    UpdateVaultAccountAssetAddressRequest updateVaultAccountAssetAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "updateVaultAccountAssetAddress", "vaultAccountId", vaultAccountId);
@@ -6014,11 +8825,15 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Refresh asset balance data Updates the balance of a specific asset in a vault account. This
      * API endpoint is subject to a strict rate limit. Should be used by clients in very specific
@@ -6033,18 +8848,45 @@ public class VaultsApi {
      *     with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<VaultAsset>> updateVaultAccountAssetBalance(
-            String vaultAccountId, String assetId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateVaultAccountAssetBalance(vaultAccountId, assetId, idempotencyKey, null);
+    }
+
+    /**
+     * Refresh asset balance data Updates the balance of a specific asset in a vault account. This
+     * API endpoint is subject to a strict rate limit. Should be used by clients in very specific
+     * scenarios. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param vaultAccountId The ID of the vault account to return (required)
+     * @param assetId The ID of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;VaultAsset&gt;&gt;, which completes exceptionally
+     *     with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<VaultAsset>> updateVaultAccountAssetBalance(
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateVaultAccountAssetBalanceRequestBuilder(
-                                            vaultAccountId, assetId, idempotencyKey))
+                                            vaultAccountId, assetId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateVaultAccountAssetBalanceRequestBuilder(
-                                                    vaultAccountId, assetId, idempotencyKey);
+                                                    vaultAccountId,
+                                                    assetId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -6055,7 +8897,12 @@ public class VaultsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -6075,17 +8922,38 @@ public class VaultsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<VaultAsset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            VaultAsset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<VaultAsset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        VaultAsset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<VaultAsset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<VaultAsset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -6104,7 +8972,11 @@ public class VaultsApi {
     }
 
     private HttpRequest.Builder updateVaultAccountAssetBalanceRequestBuilder(
-            String vaultAccountId, String assetId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "updateVaultAccountAssetBalance", "vaultAccountId", vaultAccountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -6128,6 +9000,9 @@ public class VaultsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

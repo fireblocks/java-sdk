@@ -53,7 +53,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TradingPair {
     public static final String JSON_PROPERTY_PROVIDER_ID = "providerId";
     @jakarta.annotation.Nonnull private String providerId;
@@ -104,13 +104,11 @@ public class TradingPair {
 
     @JsonCreator
     public TradingPair(
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true) String providerId,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId,
-            @JsonProperty(value = JSON_PROPERTY_SIDE, required = true) TradingPairSide side,
-            @JsonProperty(value = JSON_PROPERTY_TRADE_CLASS, required = true)
-                    TradeClass tradeClass) {
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) String providerId,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId,
+            @JsonProperty(JSON_PROPERTY_SIDE) TradingPairSide side,
+            @JsonProperty(JSON_PROPERTY_TRADE_CLASS) TradeClass tradeClass) {
         this.providerId = providerId;
         this.baseAssetId = baseAssetId;
         this.quoteAssetId = quoteAssetId;
@@ -129,13 +127,13 @@ public class TradingPair {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull String providerId) {
         this.providerId = providerId;
@@ -154,13 +152,13 @@ public class TradingPair {
      * @return accountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountId(@jakarta.annotation.Nullable String accountId) {
         this.accountId = accountId;
@@ -178,13 +176,13 @@ public class TradingPair {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -202,13 +200,13 @@ public class TradingPair {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -228,13 +226,13 @@ public class TradingPair {
      * @return baseSymbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseSymbol() {
         return baseSymbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseSymbol(@jakarta.annotation.Nullable String baseSymbol) {
         this.baseSymbol = baseSymbol;
@@ -254,13 +252,13 @@ public class TradingPair {
      * @return quoteSymbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getQuoteSymbol() {
         return quoteSymbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteSymbol(@jakarta.annotation.Nullable String quoteSymbol) {
         this.quoteSymbol = quoteSymbol;
@@ -279,13 +277,13 @@ public class TradingPair {
      * @return baseChain
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_CHAIN)
+    @JsonProperty(value = JSON_PROPERTY_BASE_CHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseChain() {
         return baseChain;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_CHAIN)
+    @JsonProperty(value = JSON_PROPERTY_BASE_CHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseChain(@jakarta.annotation.Nullable String baseChain) {
         this.baseChain = baseChain;
@@ -304,13 +302,13 @@ public class TradingPair {
      * @return quoteChain
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_CHAIN)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_CHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getQuoteChain() {
         return quoteChain;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_CHAIN)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_CHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteChain(@jakarta.annotation.Nullable String quoteChain) {
         this.quoteChain = quoteChain;
@@ -327,13 +325,13 @@ public class TradingPair {
      * @return side
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TradingPairSide getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSide(@jakarta.annotation.Nonnull TradingPairSide side) {
         this.side = side;
@@ -350,13 +348,13 @@ public class TradingPair {
      * @return tradeClass
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRADE_CLASS)
+    @JsonProperty(value = JSON_PROPERTY_TRADE_CLASS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TradeClass getTradeClass() {
         return tradeClass;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRADE_CLASS)
+    @JsonProperty(value = JSON_PROPERTY_TRADE_CLASS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTradeClass(@jakarta.annotation.Nonnull TradeClass tradeClass) {
         this.tradeClass = tradeClass;
@@ -373,13 +371,13 @@ public class TradingPair {
      * @return baseAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getBaseAssetRail() {
         return baseAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetRail(@jakarta.annotation.Nullable TransferRail baseAssetRail) {
         this.baseAssetRail = baseAssetRail;
@@ -396,13 +394,13 @@ public class TradingPair {
      * @return quoteAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getQuoteAssetRail() {
         return quoteAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAssetRail(@jakarta.annotation.Nullable TransferRail quoteAssetRail) {
         this.quoteAssetRail = quoteAssetRail;
@@ -420,13 +418,13 @@ public class TradingPair {
      * @return prefunded
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREFUNDED)
+    @JsonProperty(value = JSON_PROPERTY_PREFUNDED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getPrefunded() {
         return prefunded;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREFUNDED)
+    @JsonProperty(value = JSON_PROPERTY_PREFUNDED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrefunded(@jakarta.annotation.Nullable Boolean prefunded) {
         this.prefunded = prefunded;
@@ -443,13 +441,13 @@ public class TradingPair {
      * @return min
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MIN)
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMin() {
         return min;
     }
 
-    @JsonProperty(JSON_PROPERTY_MIN)
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMin(@jakarta.annotation.Nullable String min) {
         this.min = min;
@@ -466,13 +464,13 @@ public class TradingPair {
      * @return max
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX)
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMax() {
         return max;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX)
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMax(@jakarta.annotation.Nullable String max) {
         this.max = max;
@@ -553,10 +551,7 @@ public class TradingPair {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -595,6 +590,7 @@ public class TradingPair {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -605,6 +601,7 @@ public class TradingPair {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -615,6 +612,7 @@ public class TradingPair {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -625,6 +623,7 @@ public class TradingPair {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -635,6 +634,7 @@ public class TradingPair {
         if (getBaseSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseSymbol%s=%s",
                             prefix,
                             suffix,
@@ -645,6 +645,7 @@ public class TradingPair {
         if (getQuoteSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteSymbol%s=%s",
                             prefix,
                             suffix,
@@ -655,6 +656,7 @@ public class TradingPair {
         if (getBaseChain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseChain%s=%s",
                             prefix,
                             suffix,
@@ -665,6 +667,7 @@ public class TradingPair {
         if (getQuoteChain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteChain%s=%s",
                             prefix,
                             suffix,
@@ -675,6 +678,7 @@ public class TradingPair {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,
@@ -685,6 +689,7 @@ public class TradingPair {
         if (getTradeClass() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stradeClass%s=%s",
                             prefix,
                             suffix,
@@ -695,6 +700,7 @@ public class TradingPair {
         if (getBaseAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -705,6 +711,7 @@ public class TradingPair {
         if (getQuoteAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -715,6 +722,7 @@ public class TradingPair {
         if (getPrefunded() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprefunded%s=%s",
                             prefix,
                             suffix,
@@ -725,6 +733,7 @@ public class TradingPair {
         if (getMin() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smin%s=%s",
                             prefix,
                             suffix,
@@ -735,6 +744,7 @@ public class TradingPair {
         if (getMax() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smax%s=%s",
                             prefix,
                             suffix,

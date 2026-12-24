@@ -13,13 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -38,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AccountBasedAccessProvider {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -65,14 +69,12 @@ public class AccountBasedAccessProvider {
 
     @JsonCreator
     public AccountBasedAccessProvider(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
-                    Boolean accountBased,
-            @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true) Manifest manifest,
-            @JsonProperty(value = JSON_PROPERTY_CONNECTED, required = true) Boolean connected,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
-                    List<AccountBase> accounts) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED) Boolean accountBased,
+            @JsonProperty(JSON_PROPERTY_MANIFEST) Manifest manifest,
+            @JsonProperty(JSON_PROPERTY_CONNECTED) Boolean connected,
+            @JsonProperty(JSON_PROPERTY_ACCOUNTS) List<AccountBase> accounts) {
         this.id = id;
         this.name = name;
         this.accountBased = accountBased;
@@ -92,13 +94,13 @@ public class AccountBasedAccessProvider {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -115,13 +117,13 @@ public class AccountBasedAccessProvider {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -138,13 +140,13 @@ public class AccountBasedAccessProvider {
      * @return logo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLogo() {
         return logo;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLogo(@jakarta.annotation.Nullable String logo) {
         this.logo = logo;
@@ -162,13 +164,13 @@ public class AccountBasedAccessProvider {
      * @return accountBased
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getAccountBased() {
         return accountBased;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountBased(@jakarta.annotation.Nonnull Boolean accountBased) {
         this.accountBased = accountBased;
@@ -185,13 +187,13 @@ public class AccountBasedAccessProvider {
      * @return manifest
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Manifest getManifest() {
         return manifest;
     }
 
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setManifest(@jakarta.annotation.Nonnull Manifest manifest) {
         this.manifest = manifest;
@@ -208,13 +210,13 @@ public class AccountBasedAccessProvider {
      * @return connected
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONNECTED)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getConnected() {
         return connected;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTED)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConnected(@jakarta.annotation.Nonnull Boolean connected) {
         this.connected = connected;
@@ -240,16 +242,62 @@ public class AccountBasedAccessProvider {
      * @return accounts
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AccountBase> getAccounts() {
         return accounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNTS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccounts(@jakarta.annotation.Nonnull List<AccountBase> accounts) {
         this.accounts = accounts;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public AccountBasedAccessProvider putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this AccountBasedAccessProvider object is equal to o. */
@@ -268,12 +316,15 @@ public class AccountBasedAccessProvider {
                 && Objects.equals(this.accountBased, accountBasedAccessProvider.accountBased)
                 && Objects.equals(this.manifest, accountBasedAccessProvider.manifest)
                 && Objects.equals(this.connected, accountBasedAccessProvider.connected)
-                && Objects.equals(this.accounts, accountBasedAccessProvider.accounts);
+                && Objects.equals(this.accounts, accountBasedAccessProvider.accounts)
+                && Objects.equals(
+                        this.additionalProperties, accountBasedAccessProvider.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, logo, accountBased, manifest, connected, accounts);
+        return Objects.hash(
+                id, name, logo, accountBased, manifest, connected, accounts, additionalProperties);
     }
 
     @Override
@@ -287,6 +338,9 @@ public class AccountBasedAccessProvider {
         sb.append("    manifest: ").append(toIndentedString(manifest)).append("\n");
         sb.append("    connected: ").append(toIndentedString(connected)).append("\n");
         sb.append("    accounts: ").append(toIndentedString(accounts)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -296,10 +350,7 @@ public class AccountBasedAccessProvider {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -338,14 +389,18 @@ public class AccountBasedAccessProvider {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -356,6 +411,7 @@ public class AccountBasedAccessProvider {
         if (getLogo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogo%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +422,7 @@ public class AccountBasedAccessProvider {
         if (getAccountBased() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountBased%s=%s",
                             prefix,
                             suffix,
@@ -381,6 +438,7 @@ public class AccountBasedAccessProvider {
         if (getConnected() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnected%s=%s",
                             prefix,
                             suffix,
@@ -396,12 +454,14 @@ public class AccountBasedAccessProvider {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saccounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

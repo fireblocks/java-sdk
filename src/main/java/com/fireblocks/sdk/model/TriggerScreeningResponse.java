@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TriggerScreeningResponse {
     public static final String JSON_PROPERTY_SCREENING_ID = "screeningId";
     @jakarta.annotation.Nonnull private String screeningId;
@@ -40,8 +40,8 @@ public class TriggerScreeningResponse {
 
     @JsonCreator
     public TriggerScreeningResponse(
-            @JsonProperty(value = JSON_PROPERTY_SCREENING_ID, required = true) String screeningId,
-            @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = true)
+            @JsonProperty(JSON_PROPERTY_SCREENING_ID) String screeningId,
+            @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
                     ComplianceScreeningStatusEnum screeningStatus) {
         this.screeningId = screeningId;
         this.screeningStatus = screeningStatus;
@@ -59,13 +59,13 @@ public class TriggerScreeningResponse {
      * @return screeningId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCREENING_ID)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getScreeningId() {
         return screeningId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCREENING_ID)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScreeningId(@jakarta.annotation.Nonnull String screeningId) {
         this.screeningId = screeningId;
@@ -83,13 +83,13 @@ public class TriggerScreeningResponse {
      * @return screeningStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ComplianceScreeningStatusEnum getScreeningStatus() {
         return screeningStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setScreeningStatus(
             @jakarta.annotation.Nonnull ComplianceScreeningStatusEnum screeningStatus) {
@@ -130,10 +130,7 @@ public class TriggerScreeningResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -172,6 +169,7 @@ public class TriggerScreeningResponse {
         if (getScreeningId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscreeningId%s=%s",
                             prefix,
                             suffix,
@@ -182,6 +180,7 @@ public class TriggerScreeningResponse {
         if (getScreeningStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscreeningStatus%s=%s",
                             prefix,
                             suffix,

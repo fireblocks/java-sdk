@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GleifOtherLegalEntityName {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -40,8 +40,8 @@ public class GleifOtherLegalEntityName {
 
     @JsonCreator
     public GleifOtherLegalEntityName(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_LANGUAGE, required = true) String language) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_LANGUAGE) String language) {
         this.name = name;
         this.language = language;
     }
@@ -57,13 +57,13 @@ public class GleifOtherLegalEntityName {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -80,13 +80,13 @@ public class GleifOtherLegalEntityName {
      * @return language
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LANGUAGE)
+    @JsonProperty(value = JSON_PROPERTY_LANGUAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLanguage() {
         return language;
     }
 
-    @JsonProperty(JSON_PROPERTY_LANGUAGE)
+    @JsonProperty(value = JSON_PROPERTY_LANGUAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLanguage(@jakarta.annotation.Nonnull String language) {
         this.language = language;
@@ -126,10 +126,7 @@ public class GleifOtherLegalEntityName {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class GleifOtherLegalEntityName {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +176,7 @@ public class GleifOtherLegalEntityName {
         if (getLanguage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slanguage%s=%s",
                             prefix,
                             suffix,

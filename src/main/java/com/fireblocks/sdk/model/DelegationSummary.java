@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DelegationSummary {
     public static final String JSON_PROPERTY_ACTIVE = "active";
     @jakarta.annotation.Nonnull private List<AmountAndChainDescriptor> active;
@@ -49,14 +49,11 @@ public class DelegationSummary {
 
     @JsonCreator
     public DelegationSummary(
-            @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = true)
-                    List<AmountAndChainDescriptor> active,
-            @JsonProperty(value = JSON_PROPERTY_INACTIVE, required = true)
-                    List<AmountAndChainDescriptor> inactive,
-            @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = true)
+            @JsonProperty(JSON_PROPERTY_ACTIVE) List<AmountAndChainDescriptor> active,
+            @JsonProperty(JSON_PROPERTY_INACTIVE) List<AmountAndChainDescriptor> inactive,
+            @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
                     List<AmountAndChainDescriptor> rewardsAmount,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED, required = true)
-                    List<AmountAndChainDescriptor> totalStaked) {
+            @JsonProperty(JSON_PROPERTY_TOTAL_STAKED) List<AmountAndChainDescriptor> totalStaked) {
         this.active = active;
         this.inactive = inactive;
         this.rewardsAmount = rewardsAmount;
@@ -84,13 +81,13 @@ public class DelegationSummary {
      * @return active
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AmountAndChainDescriptor> getActive() {
         return active;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActive(@jakarta.annotation.Nonnull List<AmountAndChainDescriptor> active) {
         this.active = active;
@@ -117,13 +114,13 @@ public class DelegationSummary {
      * @return inactive
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_INACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AmountAndChainDescriptor> getInactive() {
         return inactive;
     }
 
-    @JsonProperty(JSON_PROPERTY_INACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_INACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInactive(@jakarta.annotation.Nonnull List<AmountAndChainDescriptor> inactive) {
         this.inactive = inactive;
@@ -150,13 +147,13 @@ public class DelegationSummary {
      * @return rewardsAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AmountAndChainDescriptor> getRewardsAmount() {
         return rewardsAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRewardsAmount(
             @jakarta.annotation.Nonnull List<AmountAndChainDescriptor> rewardsAmount) {
@@ -184,13 +181,13 @@ public class DelegationSummary {
      * @return totalStaked
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_STAKED)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AmountAndChainDescriptor> getTotalStaked() {
         return totalStaked;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_STAKED)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_STAKED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalStaked(
             @jakarta.annotation.Nonnull List<AmountAndChainDescriptor> totalStaked) {
@@ -235,10 +232,7 @@ public class DelegationSummary {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -282,12 +276,14 @@ public class DelegationSummary {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sactive%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -305,12 +301,14 @@ public class DelegationSummary {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinactive%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -328,12 +326,14 @@ public class DelegationSummary {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srewardsAmount%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -351,12 +351,14 @@ public class DelegationSummary {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stotalStaked%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

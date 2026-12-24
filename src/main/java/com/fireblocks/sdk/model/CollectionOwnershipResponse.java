@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionOwnershipResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -144,8 +144,8 @@ public class CollectionOwnershipResponse {
 
     @JsonCreator
     public CollectionOwnershipResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
                     BlockchainDescriptorEnum blockchainDescriptor) {
         this.id = id;
         this.blockchainDescriptor = blockchainDescriptor;
@@ -162,13 +162,13 @@ public class CollectionOwnershipResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -185,13 +185,13 @@ public class CollectionOwnershipResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -208,13 +208,13 @@ public class CollectionOwnershipResponse {
      * @return symbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -231,13 +231,13 @@ public class CollectionOwnershipResponse {
      * @return standard
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStandard() {
         return standard;
     }
 
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStandard(@jakarta.annotation.Nullable String standard) {
         this.standard = standard;
@@ -255,13 +255,13 @@ public class CollectionOwnershipResponse {
      * @return blockchainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainDescriptorEnum getBlockchainDescriptor() {
         return blockchainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainDescriptor(
             @jakarta.annotation.Nonnull BlockchainDescriptorEnum blockchainDescriptor) {
@@ -280,13 +280,13 @@ public class CollectionOwnershipResponse {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
         this.contractAddress = contractAddress;
@@ -338,10 +338,7 @@ public class CollectionOwnershipResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -380,14 +377,18 @@ public class CollectionOwnershipResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -398,6 +399,7 @@ public class CollectionOwnershipResponse {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +410,7 @@ public class CollectionOwnershipResponse {
         if (getStandard() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstandard%s=%s",
                             prefix,
                             suffix,
@@ -418,6 +421,7 @@ public class CollectionOwnershipResponse {
         if (getBlockchainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -429,6 +433,7 @@ public class CollectionOwnershipResponse {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,

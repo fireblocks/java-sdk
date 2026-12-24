@@ -14,13 +14,19 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.StringJoiner;
+import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** CreateVaultAccountRequest */
 @JsonPropertyOrder({
@@ -29,11 +35,12 @@ import java.util.StringJoiner;
     CreateVaultAccountRequest.JSON_PROPERTY_CUSTOMER_REF_ID,
     CreateVaultAccountRequest.JSON_PROPERTY_AUTO_FUEL,
     CreateVaultAccountRequest.JSON_PROPERTY_VAULT_TYPE,
-    CreateVaultAccountRequest.JSON_PROPERTY_AUTO_ASSIGN
+    CreateVaultAccountRequest.JSON_PROPERTY_AUTO_ASSIGN,
+    CreateVaultAccountRequest.JSON_PROPERTY_TAG_IDS
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateVaultAccountRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nullable private String name;
@@ -89,6 +96,9 @@ public class CreateVaultAccountRequest {
     public static final String JSON_PROPERTY_AUTO_ASSIGN = "autoAssign";
     @jakarta.annotation.Nullable private Boolean autoAssign = false;
 
+    public static final String JSON_PROPERTY_TAG_IDS = "tagIds";
+    private JsonNullable<Set<UUID>> tagIds = JsonNullable.<Set<UUID>>undefined();
+
     public CreateVaultAccountRequest() {}
 
     public CreateVaultAccountRequest name(@jakarta.annotation.Nullable String name) {
@@ -102,13 +112,13 @@ public class CreateVaultAccountRequest {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -126,13 +136,13 @@ public class CreateVaultAccountRequest {
      * @return hiddenOnUI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HIDDEN_ON_U_I)
+    @JsonProperty(value = JSON_PROPERTY_HIDDEN_ON_U_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getHiddenOnUI() {
         return hiddenOnUI;
     }
 
-    @JsonProperty(JSON_PROPERTY_HIDDEN_ON_U_I)
+    @JsonProperty(value = JSON_PROPERTY_HIDDEN_ON_U_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHiddenOnUI(@jakarta.annotation.Nullable Boolean hiddenOnUI) {
         this.hiddenOnUI = hiddenOnUI;
@@ -150,13 +160,13 @@ public class CreateVaultAccountRequest {
      * @return customerRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerRefId() {
         return customerRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerRefId(@jakarta.annotation.Nullable String customerRefId) {
         this.customerRefId = customerRefId;
@@ -173,13 +183,13 @@ public class CreateVaultAccountRequest {
      * @return autoFuel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTO_FUEL)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_FUEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAutoFuel() {
         return autoFuel;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_FUEL)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_FUEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAutoFuel(@jakarta.annotation.Nullable Boolean autoFuel) {
         this.autoFuel = autoFuel;
@@ -198,13 +208,13 @@ public class CreateVaultAccountRequest {
      * @return vaultType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public VaultTypeEnum getVaultType() {
         return vaultType;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultType(@jakarta.annotation.Nullable VaultTypeEnum vaultType) {
         this.vaultType = vaultType;
@@ -224,16 +234,60 @@ public class CreateVaultAccountRequest {
      * @return autoAssign
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTO_ASSIGN)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_ASSIGN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAutoAssign() {
         return autoAssign;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_ASSIGN)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_ASSIGN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAutoAssign(@jakarta.annotation.Nullable Boolean autoAssign) {
         this.autoAssign = autoAssign;
+    }
+
+    public CreateVaultAccountRequest tagIds(@jakarta.annotation.Nullable Set<UUID> tagIds) {
+        this.tagIds = JsonNullable.<Set<UUID>>of(tagIds);
+        return this;
+    }
+
+    public CreateVaultAccountRequest addTagIdsItem(UUID tagIdsItem) {
+        if (this.tagIds == null || !this.tagIds.isPresent() || this.tagIds.get() == null) {
+            this.tagIds = JsonNullable.<Set<UUID>>of(new LinkedHashSet<>());
+        }
+        try {
+            this.tagIds.get().add(tagIdsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
+        return this;
+    }
+
+    /**
+     * Optional - IDs of the tags to attach to the new vault account. The vault account and its tags
+     * are created together; if the tags cannot be attached, the vault account is not created.
+     *
+     * @return tagIds
+     */
+    @jakarta.annotation.Nullable
+    @JsonIgnore
+    public Set<UUID> getTagIds() {
+        return tagIds.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Set<UUID>> getTagIds_JsonNullable() {
+        return tagIds;
+    }
+
+    @JsonProperty(JSON_PROPERTY_TAG_IDS)
+    public void setTagIds_JsonNullable(JsonNullable<Set<UUID>> tagIds) {
+        this.tagIds = tagIds;
+    }
+
+    public void setTagIds(@jakarta.annotation.Nullable Set<UUID> tagIds) {
+        this.tagIds = JsonNullable.<Set<UUID>>of(tagIds);
     }
 
     /** Return true if this CreateVaultAccountRequest object is equal to o. */
@@ -251,12 +305,36 @@ public class CreateVaultAccountRequest {
                 && Objects.equals(this.customerRefId, createVaultAccountRequest.customerRefId)
                 && Objects.equals(this.autoFuel, createVaultAccountRequest.autoFuel)
                 && Objects.equals(this.vaultType, createVaultAccountRequest.vaultType)
-                && Objects.equals(this.autoAssign, createVaultAccountRequest.autoAssign);
+                && Objects.equals(this.autoAssign, createVaultAccountRequest.autoAssign)
+                && equalsNullable(this.tagIds, createVaultAccountRequest.tagIds);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, hiddenOnUI, customerRefId, autoFuel, vaultType, autoAssign);
+        return Objects.hash(
+                name,
+                hiddenOnUI,
+                customerRefId,
+                autoFuel,
+                vaultType,
+                autoAssign,
+                hashCodeNullable(tagIds));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -269,6 +347,7 @@ public class CreateVaultAccountRequest {
         sb.append("    autoFuel: ").append(toIndentedString(autoFuel)).append("\n");
         sb.append("    vaultType: ").append(toIndentedString(vaultType)).append("\n");
         sb.append("    autoAssign: ").append(toIndentedString(autoAssign)).append("\n");
+        sb.append("    tagIds: ").append(toIndentedString(tagIds)).append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -278,10 +357,7 @@ public class CreateVaultAccountRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -320,6 +396,7 @@ public class CreateVaultAccountRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -330,6 +407,7 @@ public class CreateVaultAccountRequest {
         if (getHiddenOnUI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shiddenOnUI%s=%s",
                             prefix,
                             suffix,
@@ -340,6 +418,7 @@ public class CreateVaultAccountRequest {
         if (getCustomerRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerRefId%s=%s",
                             prefix,
                             suffix,
@@ -350,6 +429,7 @@ public class CreateVaultAccountRequest {
         if (getAutoFuel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoFuel%s=%s",
                             prefix,
                             suffix,
@@ -360,6 +440,7 @@ public class CreateVaultAccountRequest {
         if (getVaultType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultType%s=%s",
                             prefix,
                             suffix,
@@ -370,10 +451,36 @@ public class CreateVaultAccountRequest {
         if (getAutoAssign() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoAssign%s=%s",
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getAutoAssign()))));
+        }
+
+        // add `tagIds` to the URL query string
+        if (getTagIds() != null) {
+            int i = 0;
+            for (UUID _item : getTagIds()) {
+                if (_item != null) {
+                    joiner.add(
+                            String.format(
+                                    java.util.Locale.ROOT,
+                                    "%stagIds%s%s=%s",
+                                    prefix,
+                                    suffix,
+                                    "".equals(suffix)
+                                            ? ""
+                                            : String.format(
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
+                                    ApiClient.urlEncode(ApiClient.valueToString(_item))));
+                }
+                i++;
+            }
         }
 
         return joiner.toString();

@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.ValidationUtils;
@@ -26,6 +27,8 @@ import com.fireblocks.sdk.model.CreateWalletRequest;
 import com.fireblocks.sdk.model.ExternalWalletAsset;
 import com.fireblocks.sdk.model.SetCustomerRefIdRequest;
 import com.fireblocks.sdk.model.UnmanagedWallet;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -34,6 +37,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -43,19 +47,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExternalWalletsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ExternalWalletsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ExternalWalletsApi(ApiClient apiClient) {
@@ -78,11 +103,22 @@ public class ExternalWalletsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -118,6 +154,61 @@ public class ExternalWalletsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Add an asset to an external wallet. Adds an asset to an existing external wallet. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
      *
@@ -131,10 +222,36 @@ public class ExternalWalletsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ExternalWalletAsset>> addAssetToExternalWallet(
-            String walletId,
-            String assetId,
-            AddAssetToExternalWalletRequest addAssetToExternalWalletRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable
+                    AddAssetToExternalWalletRequest addAssetToExternalWalletRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return addAssetToExternalWallet(
+                walletId, assetId, addAssetToExternalWalletRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Add an asset to an external wallet. Adds an asset to an existing external wallet. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param walletId The ID of the wallet (required)
+     * @param assetId The ID of the asset to add (required)
+     * @param addAssetToExternalWalletRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ExternalWalletAsset&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ExternalWalletAsset>> addAssetToExternalWallet(
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable
+                    AddAssetToExternalWalletRequest addAssetToExternalWalletRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -143,7 +260,8 @@ public class ExternalWalletsApi {
                                             walletId,
                                             assetId,
                                             addAssetToExternalWalletRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -151,7 +269,8 @@ public class ExternalWalletsApi {
                                                     walletId,
                                                     assetId,
                                                     addAssetToExternalWalletRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -162,7 +281,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -181,17 +305,39 @@ public class ExternalWalletsApi {
                                                     "addAssetToExternalWallet", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ExternalWalletAsset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ExternalWalletAsset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ExternalWalletAsset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ExternalWalletAsset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ExternalWalletAsset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ExternalWalletAsset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -210,10 +356,12 @@ public class ExternalWalletsApi {
     }
 
     private HttpRequest.Builder addAssetToExternalWalletRequestBuilder(
-            String walletId,
-            String assetId,
-            AddAssetToExternalWalletRequest addAssetToExternalWalletRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nullable
+                    AddAssetToExternalWalletRequest addAssetToExternalWalletRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "addAssetToExternalWallet", "walletId", walletId);
@@ -246,11 +394,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create an external wallet Creates a new external wallet with the requested name. External
      * Wallet is a whitelisted address of a wallet that belongs to your users/counterparties. - You
@@ -266,18 +418,41 @@ public class ExternalWalletsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UnmanagedWallet>> createExternalWallet(
-            CreateWalletRequest createWalletRequest, String idempotencyKey) {
+            @jakarta.annotation.Nullable CreateWalletRequest createWalletRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createExternalWallet(createWalletRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create an external wallet Creates a new external wallet with the requested name. External
+     * Wallet is a whitelisted address of a wallet that belongs to your users/counterparties. - You
+     * cannot see the balance of the external wallet. - You cannot initiate transactions from an
+     * external wallet as the source via Fireblocks. Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor.
+     *
+     * @param createWalletRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UnmanagedWallet&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UnmanagedWallet>> createExternalWallet(
+            @jakarta.annotation.Nullable CreateWalletRequest createWalletRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createExternalWalletRequestBuilder(
-                                            createWalletRequest, idempotencyKey))
+                                            createWalletRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createExternalWalletRequestBuilder(
-                                                    createWalletRequest, idempotencyKey);
+                                                    createWalletRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -288,7 +463,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -307,17 +487,39 @@ public class ExternalWalletsApi {
                                                     "createExternalWallet", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UnmanagedWallet>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UnmanagedWallet>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UnmanagedWallet>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UnmanagedWallet responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UnmanagedWallet>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UnmanagedWallet>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -336,7 +538,10 @@ public class ExternalWalletsApi {
     }
 
     private HttpRequest.Builder createExternalWalletRequestBuilder(
-            CreateWalletRequest createWalletRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nullable CreateWalletRequest createWalletRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -360,11 +565,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete an external wallet Deletes an external wallet by ID. External Wallet is a whitelisted
      * address of a wallet that belongs to your users/counterparties. Endpoint Permission: Admin,
@@ -374,16 +583,33 @@ public class ExternalWalletsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> deleteExternalWallet(String walletId) {
+    public CompletableFuture<ApiResponse<Void>> deleteExternalWallet(
+            @jakarta.annotation.Nonnull String walletId) {
+        return deleteExternalWallet(walletId, null);
+    }
+
+    /**
+     * Delete an external wallet Deletes an external wallet by ID. External Wallet is a whitelisted
+     * address of a wallet that belongs to your users/counterparties. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param walletId The ID of the wallet to delete (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> deleteExternalWallet(
+            @jakarta.annotation.Nonnull String walletId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteExternalWalletRequestBuilder(walletId))
+                                    deleteExternalWalletRequestBuilder(walletId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteExternalWalletRequestBuilder(walletId);
+                                            return deleteExternalWalletRequestBuilder(
+                                                    walletId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -394,7 +620,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -412,11 +643,26 @@ public class ExternalWalletsApi {
                                             getApiException(
                                                     "deleteExternalWallet", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -430,7 +676,8 @@ public class ExternalWalletsApi {
         }
     }
 
-    private HttpRequest.Builder deleteExternalWalletRequestBuilder(String walletId)
+    private HttpRequest.Builder deleteExternalWalletRequestBuilder(
+            @jakarta.annotation.Nonnull String walletId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("deleteExternalWallet", "walletId", walletId);
 
@@ -448,11 +695,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Find an external wallet Returns an external wallet by ID. External Wallet is a whitelisted
      * address of a wallet that belongs to your users/counterparties. Endpoint Permission: Admin,
@@ -462,16 +713,33 @@ public class ExternalWalletsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;UnmanagedWallet&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<UnmanagedWallet>> getExternalWallet(String walletId) {
+    public CompletableFuture<ApiResponse<UnmanagedWallet>> getExternalWallet(
+            @jakarta.annotation.Nonnull String walletId) {
+        return getExternalWallet(walletId, null);
+    }
+
+    /**
+     * Find an external wallet Returns an external wallet by ID. External Wallet is a whitelisted
+     * address of a wallet that belongs to your users/counterparties. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param walletId The ID of the wallet to return (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UnmanagedWallet&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UnmanagedWallet>> getExternalWallet(
+            @jakarta.annotation.Nonnull String walletId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getExternalWalletRequestBuilder(walletId))
+                                    getExternalWalletRequestBuilder(walletId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getExternalWalletRequestBuilder(walletId);
+                                            return getExternalWalletRequestBuilder(
+                                                    walletId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -482,7 +750,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -500,17 +773,39 @@ public class ExternalWalletsApi {
                                             getApiException("getExternalWallet", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UnmanagedWallet>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UnmanagedWallet>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UnmanagedWallet>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UnmanagedWallet responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UnmanagedWallet>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UnmanagedWallet>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -528,7 +823,8 @@ public class ExternalWalletsApi {
         }
     }
 
-    private HttpRequest.Builder getExternalWalletRequestBuilder(String walletId)
+    private HttpRequest.Builder getExternalWalletRequestBuilder(
+            @jakarta.annotation.Nonnull String walletId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getExternalWallet", "walletId", walletId);
 
@@ -546,11 +842,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get an asset from an external wallet Returns an external wallet by wallet ID and asset ID.
      * External Wallet is a whitelisted address of a wallet that belongs to your
@@ -563,17 +863,38 @@ public class ExternalWalletsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ExternalWalletAsset>> getExternalWalletAsset(
-            String walletId, String assetId) {
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return getExternalWalletAsset(walletId, assetId, null);
+    }
+
+    /**
+     * Get an asset from an external wallet Returns an external wallet by wallet ID and asset ID.
+     * External Wallet is a whitelisted address of a wallet that belongs to your
+     * users/counterparties. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
+     * Editor, Viewer.
+     *
+     * @param walletId The ID of the wallet (required)
+     * @param assetId The ID of the asset to return (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ExternalWalletAsset&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ExternalWalletAsset>> getExternalWalletAsset(
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getExternalWalletAssetRequestBuilder(walletId, assetId))
+                                    getExternalWalletAssetRequestBuilder(
+                                            walletId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getExternalWalletAssetRequestBuilder(
-                                                    walletId, assetId);
+                                                    walletId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -584,7 +905,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -603,17 +929,39 @@ public class ExternalWalletsApi {
                                                     "getExternalWalletAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ExternalWalletAsset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ExternalWalletAsset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ExternalWalletAsset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ExternalWalletAsset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ExternalWalletAsset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ExternalWalletAsset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -632,7 +980,10 @@ public class ExternalWalletsApi {
     }
 
     private HttpRequest.Builder getExternalWalletAssetRequestBuilder(
-            String walletId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getExternalWalletAsset", "walletId", walletId);
         ValidationUtils.assertParamExistsAndNotEmpty("getExternalWalletAsset", "assetId", assetId);
@@ -652,11 +1003,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List external wallets Gets a list of external wallets under the workspace. External Wallet is
      * a whitelisted address of a wallet that belongs to your users/counterparties. - You cannot see
@@ -668,14 +1023,31 @@ public class ExternalWalletsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getExternalWallets() {
+        return getExternalWallets(null);
+    }
+
+    /**
+     * List external wallets Gets a list of external wallets under the workspace. External Wallet is
+     * a whitelisted address of a wallet that belongs to your users/counterparties. - You cannot see
+     * the balance of the external wallet. - You cannot initiate transactions from an external
+     * wallet as the source via Fireblocks. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor, Viewer.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;UnmanagedWallet&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<UnmanagedWallet>>> getExternalWallets(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getExternalWalletsRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getExternalWalletsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getExternalWalletsRequestBuilder();
+                                            return getExternalWalletsRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -686,7 +1058,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -705,18 +1082,40 @@ public class ExternalWalletsApi {
                                                     "getExternalWallets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<UnmanagedWallet>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    UnmanagedWallet>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<UnmanagedWallet>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<UnmanagedWallet> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                UnmanagedWallet>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<UnmanagedWallet>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -736,7 +1135,8 @@ public class ExternalWalletsApi {
         }
     }
 
-    private HttpRequest.Builder getExternalWalletsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getExternalWalletsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -750,11 +1150,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete an asset from an external wallet Deletes an external wallet asset by ID. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -765,17 +1169,36 @@ public class ExternalWalletsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> removeAssetFromExternalWallet(
-            String walletId, String assetId) {
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return removeAssetFromExternalWallet(walletId, assetId, null);
+    }
+
+    /**
+     * Delete an asset from an external wallet Deletes an external wallet asset by ID. Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param walletId The ID of the wallet (required)
+     * @param assetId The ID of the asset to delete (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> removeAssetFromExternalWallet(
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    removeAssetFromExternalWalletRequestBuilder(walletId, assetId))
+                                    removeAssetFromExternalWalletRequestBuilder(
+                                            walletId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return removeAssetFromExternalWalletRequestBuilder(
-                                                    walletId, assetId);
+                                                    walletId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -786,7 +1209,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -805,11 +1233,26 @@ public class ExternalWalletsApi {
                                                     "removeAssetFromExternalWallet",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -824,7 +1267,10 @@ public class ExternalWalletsApi {
     }
 
     private HttpRequest.Builder removeAssetFromExternalWalletRequestBuilder(
-            String walletId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "removeAssetFromExternalWallet", "walletId", walletId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -845,11 +1291,15 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set an AML customer reference ID for an external wallet Sets an AML/KYT customer reference ID
      * for the specific external wallet. External Wallet is a whitelisted address of a wallet that
@@ -865,22 +1315,50 @@ public class ExternalWalletsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> setExternalWalletCustomerRefId(
-            SetCustomerRefIdRequest setCustomerRefIdRequest,
-            String walletId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull SetCustomerRefIdRequest setCustomerRefIdRequest,
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setExternalWalletCustomerRefId(
+                setCustomerRefIdRequest, walletId, idempotencyKey, null);
+    }
+
+    /**
+     * Set an AML customer reference ID for an external wallet Sets an AML/KYT customer reference ID
+     * for the specific external wallet. External Wallet is a whitelisted address of a wallet that
+     * belongs to your users/counterparties. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     *
+     * @param setCustomerRefIdRequest (required)
+     * @param walletId The wallet ID (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> setExternalWalletCustomerRefId(
+            @jakarta.annotation.Nonnull SetCustomerRefIdRequest setCustomerRefIdRequest,
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setExternalWalletCustomerRefIdRequestBuilder(
-                                            setCustomerRefIdRequest, walletId, idempotencyKey))
+                                            setCustomerRefIdRequest,
+                                            walletId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setExternalWalletCustomerRefIdRequestBuilder(
                                                     setCustomerRefIdRequest,
                                                     walletId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -891,7 +1369,12 @@ public class ExternalWalletsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -910,11 +1393,26 @@ public class ExternalWalletsApi {
                                                     "setExternalWalletCustomerRefId",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -929,7 +1427,10 @@ public class ExternalWalletsApi {
     }
 
     private HttpRequest.Builder setExternalWalletCustomerRefIdRequestBuilder(
-            SetCustomerRefIdRequest setCustomerRefIdRequest, String walletId, String idempotencyKey)
+            @jakarta.annotation.Nonnull SetCustomerRefIdRequest setCustomerRefIdRequest,
+            @jakarta.annotation.Nonnull String walletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setExternalWalletCustomerRefId",
@@ -963,6 +1464,9 @@ public class ExternalWalletsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

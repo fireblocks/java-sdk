@@ -21,7 +21,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createOrder
 
-> CompletableFuture<ApiResponse<OrderDetails>> createOrder createOrder(createOrderRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<OrderDetails>> createOrder(createOrderRequest, idempotencyKey)
 
 Create an order
 
@@ -105,7 +105,7 @@ No authorization required
 
 ## createQuote
 
-> CompletableFuture<ApiResponse<QuotesResponse>> createQuote createQuote(createQuote, idempotencyKey)
+> CompletableFuture<ApiResponse<QuotesResponse>> createQuote(createQuote, idempotencyKey)
 
 Create a quote
 
@@ -189,7 +189,7 @@ No authorization required
 
 ## fetchAllOffers
 
-> CompletableFuture<ApiResponse<OffersResponse>> fetchAllOffers fetchAllOffers(createOffersRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<OffersResponse>> fetchAllOffers(createOffersRequest, idempotencyKey)
 
 Get all offers
 
@@ -273,7 +273,7 @@ No authorization required
 
 ## fetchRates
 
-> CompletableFuture<ApiResponse<RatesResponse>> fetchRates fetchRates(ratesRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<RatesResponse>> fetchRates(ratesRequest, idempotencyKey)
 
 Get rates
 
@@ -357,7 +357,7 @@ No authorization required
 
 ## getOrder
 
-> CompletableFuture<ApiResponse<OrderDetails>> getOrder getOrder(orderId)
+> CompletableFuture<ApiResponse<OrderDetails>> getOrder(orderId)
 
 Get order details
 
@@ -439,7 +439,7 @@ No authorization required
 
 ## getOrderRequirements
 
-> CompletableFuture<ApiResponse<OrderRequirementDetails>> getOrderRequirements getOrderRequirements(orderId)
+> CompletableFuture<ApiResponse<OrderRequirementDetails>> getOrderRequirements(orderId)
 
 Get order requirement details for an order
 
@@ -522,7 +522,7 @@ No authorization required
 
 ## getOrders
 
-> CompletableFuture<ApiResponse<GetOrdersResponse>> getOrders getOrders(pageSize, pageCursor, order, accountId, providerId, statuses, startTime, endTime, assetConversionType)
+> CompletableFuture<ApiResponse<GetOrdersResponse>> getOrders(pageSize, pageCursor, order, accountId, providerId, statuses, startTime, endTime, assetConversionType)
 
 Get orders
 
@@ -619,7 +619,7 @@ No authorization required
 
 ## getTradingPairs
 
-> CompletableFuture<ApiResponse<TradingPairsListPage>> getTradingPairs getTradingPairs(baseAsset, quoteAsset, baseChain, quoteChain, baseSymbol, quoteSymbol, baseRail, quoteRail, side, tradeClass, providerId, accountId, prefunded, min, max, aggregateBy, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<TradingPairsListPage>> getTradingPairs(baseAsset, quoteAsset, baseChain, quoteChain, baseSymbol, quoteSymbol, baseRail, quoteRail, side, tradeClass, providerId, accountId, prefunded, min, max, aggregateBy, pageSize, pageCursor)
 
 Get trading pairs
 
@@ -694,8 +694,8 @@ public class Example {
 | **quoteChain** | **String**| Filter by quote asset blockchain &#x60;legacyId&#x60; (e.g. &#x60;ETH&#x60;, &#x60;BASECHAIN_ETH&#x60;, &#x60;SOL&#x60;). Matches both concrete-asset rows and &#x60;*&#x60; rows on that chain. | [optional] |
 | **baseSymbol** | **String**| Filter by base asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. | [optional] |
 | **quoteSymbol** | **String**| Filter by quote asset display symbol (exact match, case-sensitive). &#x60;~&#x60; and &#x60;*&#x60; are not valid filter values. | [optional] |
-| **baseRail** | [**TransferRail**](.md)| Filter by base asset transfer rail. | [optional] [enum: BLOCKCHAIN, INTERNAL, SWIFT, IBAN, US_WIRE, ACH, SEPA, SPEI, PIX, LBT, MOMO, CHAPS, PAYID, INTERAC, INTERNAL_TRANSFER, CIPS, NEQUI, FPS_UK, FPS_HK, INSTA_PAY, PESONET] |
-| **quoteRail** | [**TransferRail**](.md)| Filter by quote asset transfer rail. | [optional] [enum: BLOCKCHAIN, INTERNAL, SWIFT, IBAN, US_WIRE, ACH, SEPA, SPEI, PIX, LBT, MOMO, CHAPS, PAYID, INTERAC, INTERNAL_TRANSFER, CIPS, NEQUI, FPS_UK, FPS_HK, INSTA_PAY, PESONET] |
+| **baseRail** | [**TransferRail**](.md)| Filter by base asset transfer rail. | [optional] [enum: BLOCKCHAIN, INTERNAL, SWIFT, IBAN, US_WIRE, ACH, SEPA, SPEI, PIX, LBT, MOMO, CHAPS, PAYID, INTERAC, INTERNAL_TRANSFER, CIPS, NEQUI, FPS_UK, FPS_HK, INSTA_PAY, PESONET, FEDWIRE] |
+| **quoteRail** | [**TransferRail**](.md)| Filter by quote asset transfer rail. | [optional] [enum: BLOCKCHAIN, INTERNAL, SWIFT, IBAN, US_WIRE, ACH, SEPA, SPEI, PIX, LBT, MOMO, CHAPS, PAYID, INTERAC, INTERNAL_TRANSFER, CIPS, NEQUI, FPS_UK, FPS_HK, INSTA_PAY, PESONET, FEDWIRE] |
 | **side** | [**TradingPairSide**](.md)| Filter by trading side. &#x60;BUY&#x60; or &#x60;SELL&#x60; also matches rows whose side is &#x60;BOTH&#x60;; &#x60;BOTH&#x60; matches rows of any side. | [optional] [enum: BUY, SELL, BOTH] |
 | **tradeClass** | [**TradeClass**](.md)| Filter by trade class. | [optional] [enum: SWAP_DEFI, SWAP_CEFI, BRIDGE_DEFI, BRIDGE_CEFI, INTERNAL_LEDGER, ON_RAMP, OFF_RAMP, FX, OTC, UNKNOWN] |
 | **providerId** | [**List&lt;String&gt;**](String.md)| Filter by provider ID. Repeat the parameter to match any of several providers, up to 50. | [optional] |
@@ -735,7 +735,7 @@ No authorization required
 
 ## getTradingProviderById
 
-> CompletableFuture<ApiResponse<TradingProvider>> getTradingProviderById getTradingProviderById(providerId)
+> CompletableFuture<ApiResponse<TradingProvider>> getTradingProviderById(providerId)
 
 Get trading provider by ID
 
@@ -817,7 +817,7 @@ No authorization required
 
 ## getTradingProviders
 
-> CompletableFuture<ApiResponse<ProvidersListResponse>> getTradingProviders getTradingProviders(pageSize, pageCursor)
+> CompletableFuture<ApiResponse<ProvidersListResponse>> getTradingProviders(pageSize, pageCursor)
 
 Get providers
 
@@ -900,7 +900,7 @@ No authorization required
 
 ## submitOrderRequirements
 
-> CompletableFuture<ApiResponse<Void>> submitOrderRequirements submitOrderRequirements(submitOrderRequirementRequest, orderId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> submitOrderRequirements(submitOrderRequirementRequest, orderId, idempotencyKey)
 
 Submit a response to an order requirement
 
@@ -987,7 +987,7 @@ No authorization required
 
 ## uploadOrderRequirementFile
 
-> CompletableFuture<ApiResponse<Void>> uploadOrderRequirementFile uploadOrderRequirementFile(fileKey, _file, orderId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> uploadOrderRequirementFile(fileKey, _file, orderId, idempotencyKey)
 
 Upload a file for an order requirement
 

@@ -37,7 +37,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CounterpartyGroup {
     public static final String JSON_PROPERTY_GROUP_ID = "groupId";
     @jakarta.annotation.Nonnull private UUID groupId;
@@ -64,13 +64,11 @@ public class CounterpartyGroup {
 
     @JsonCreator
     public CounterpartyGroup(
-            @JsonProperty(value = JSON_PROPERTY_GROUP_ID, required = true) UUID groupId,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_IS_ACTIVE, required = true) Boolean isActive,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
-                    OffsetDateTime updatedAt) {
+            @JsonProperty(JSON_PROPERTY_GROUP_ID) UUID groupId,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_IS_ACTIVE) Boolean isActive,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt) {
         this.groupId = groupId;
         this.name = name;
         this.isActive = isActive;
@@ -89,13 +87,13 @@ public class CounterpartyGroup {
      * @return groupId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_GROUP_ID)
+    @JsonProperty(value = JSON_PROPERTY_GROUP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getGroupId() {
         return groupId;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUP_ID)
+    @JsonProperty(value = JSON_PROPERTY_GROUP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setGroupId(@jakarta.annotation.Nonnull UUID groupId) {
         this.groupId = groupId;
@@ -112,13 +110,13 @@ public class CounterpartyGroup {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -135,13 +133,13 @@ public class CounterpartyGroup {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -167,13 +165,13 @@ public class CounterpartyGroup {
      * @return jurisdictionCodes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_JURISDICTION_CODES)
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTION_CODES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getJurisdictionCodes() {
         return jurisdictionCodes;
     }
 
-    @JsonProperty(JSON_PROPERTY_JURISDICTION_CODES)
+    @JsonProperty(value = JSON_PROPERTY_JURISDICTION_CODES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setJurisdictionCodes(@jakarta.annotation.Nullable List<String> jurisdictionCodes) {
         this.jurisdictionCodes = jurisdictionCodes;
@@ -190,13 +188,13 @@ public class CounterpartyGroup {
      * @return isActive
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_IS_ACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsActive() {
         return isActive;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_IS_ACTIVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsActive(@jakarta.annotation.Nonnull Boolean isActive) {
         this.isActive = isActive;
@@ -213,13 +211,13 @@ public class CounterpartyGroup {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -236,13 +234,13 @@ public class CounterpartyGroup {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -295,10 +293,7 @@ public class CounterpartyGroup {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -337,6 +332,7 @@ public class CounterpartyGroup {
         if (getGroupId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgroupId%s=%s",
                             prefix,
                             suffix,
@@ -347,6 +343,7 @@ public class CounterpartyGroup {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -357,6 +354,7 @@ public class CounterpartyGroup {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -368,13 +366,18 @@ public class CounterpartyGroup {
             for (int i = 0; i < getJurisdictionCodes().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sjurisdictionCodes%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getJurisdictionCodes().get(i)))));
             }
@@ -384,6 +387,7 @@ public class CounterpartyGroup {
         if (getIsActive() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisActive%s=%s",
                             prefix,
                             suffix,
@@ -394,6 +398,7 @@ public class CounterpartyGroup {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -404,6 +409,7 @@ public class CounterpartyGroup {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,

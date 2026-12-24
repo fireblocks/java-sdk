@@ -17,7 +17,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getAsset
 
-> CompletableFuture<ApiResponse<Asset>> getAsset getAsset(id, idempotencyKey)
+> CompletableFuture<ApiResponse<Asset>> getAsset(id, idempotencyKey)
 
 Get an asset
 
@@ -98,7 +98,7 @@ No authorization required
 
 ## getBlockchain
 
-> CompletableFuture<ApiResponse<BlockchainResponse>> getBlockchain getBlockchain(id)
+> CompletableFuture<ApiResponse<BlockchainResponse>> getBlockchain(id)
 
 Get a Blockchain by ID
 
@@ -177,7 +177,7 @@ No authorization required
 
 ## getSupportedAssets
 
-> CompletableFuture<ApiResponse<List<AssetTypeResponse>>> getSupportedAssets getSupportedAssets()
+> CompletableFuture<ApiResponse<List<AssetTypeResponse>>> getSupportedAssets()
 
 List assets (Legacy)
 
@@ -250,7 +250,7 @@ No authorization required
 
 ## listAssets
 
-> CompletableFuture<ApiResponse<ListAssetsResponse>> listAssets listAssets(blockchainId, assetClass, symbol, scope, deprecated, ids, pageCursor, pageSize, idempotencyKey)
+> CompletableFuture<ApiResponse<ListAssetsResponse>> listAssets(blockchainId, assetClass, symbol, scope, deprecated, ids, pageCursor, pageSize, idempotencyKey)
 
 List assets
 
@@ -344,7 +344,7 @@ No authorization required
 
 ## listBlockchains
 
-> CompletableFuture<ApiResponse<ListBlockchainsResponse>> listBlockchains listBlockchains(protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<ListBlockchainsResponse>> listBlockchains(protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize)
 
 List blockchains
 
@@ -434,7 +434,7 @@ No authorization required
 
 ## registerNewAsset
 
-> CompletableFuture<ApiResponse<AssetResponse>> registerNewAsset registerNewAsset(registerNewAssetRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AssetResponse>> registerNewAsset(registerNewAssetRequest, idempotencyKey)
 
 Register an asset
 
@@ -518,7 +518,7 @@ No authorization required
 
 ## setAssetPrice
 
-> CompletableFuture<ApiResponse<AssetPriceResponse>> setAssetPrice setAssetPrice(id, setAssetPriceRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AssetPriceResponse>> setAssetPrice(id, setAssetPriceRequest, idempotencyKey)
 
 Set asset price
 
@@ -601,7 +601,7 @@ No authorization required
 
 ## updateAssetUserMetadata
 
-> CompletableFuture<ApiResponse<Asset>> updateAssetUserMetadata updateAssetUserMetadata(id, updateAssetUserMetadataRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<Asset>> updateAssetUserMetadata(id, updateAssetUserMetadataRequest, idempotencyKey)
 
 Update the user’s metadata for an asset
 

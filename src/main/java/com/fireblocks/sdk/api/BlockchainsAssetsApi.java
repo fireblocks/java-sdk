@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -34,6 +35,8 @@ import com.fireblocks.sdk.model.ListBlockchainsResponse;
 import com.fireblocks.sdk.model.RegisterNewAssetRequest;
 import com.fireblocks.sdk.model.SetAssetPriceRequest;
 import com.fireblocks.sdk.model.UpdateAssetUserMetadataRequest;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -44,6 +47,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -54,19 +58,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainsAssetsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public BlockchainsAssetsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public BlockchainsAssetsApi(ApiClient apiClient) {
@@ -89,11 +114,22 @@ public class BlockchainsAssetsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -129,6 +165,61 @@ public class BlockchainsAssetsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Get an asset Returns an asset by ID or legacyID. **Note**: - We will continue displaying and
      * supporting the legacy ID (API ID). Since not all Fireblocks services fully support the new
      * Assets UUID, please use only the legacy ID until further notice.
@@ -140,16 +231,39 @@ public class BlockchainsAssetsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Asset&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Asset>> getAsset(String id, String idempotencyKey) {
+    public CompletableFuture<ApiResponse<Asset>> getAsset(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return getAsset(id, idempotencyKey, null);
+    }
+
+    /**
+     * Get an asset Returns an asset by ID or legacyID. **Note**: - We will continue displaying and
+     * supporting the legacy ID (API ID). Since not all Fireblocks services fully support the new
+     * Assets UUID, please use only the legacy ID until further notice.
+     *
+     * @param id The ID or legacyId of the asset (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Asset&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Asset>> getAsset(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getAssetRequestBuilder(id, idempotencyKey))
+                                    getAssetRequestBuilder(id, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getAssetRequestBuilder(id, idempotencyKey);
+                                            return getAssetRequestBuilder(
+                                                    id, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -160,7 +274,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -178,17 +297,38 @@ public class BlockchainsAssetsApi {
                                             getApiException("getAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Asset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Asset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Asset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Asset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Asset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Asset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -205,7 +345,10 @@ public class BlockchainsAssetsApi {
         }
     }
 
-    private HttpRequest.Builder getAssetRequestBuilder(String id, String idempotencyKey)
+    private HttpRequest.Builder getAssetRequestBuilder(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getAsset", "id", id);
 
@@ -224,11 +367,15 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a Blockchain by ID Returns a blockchain by ID or legacyID.
      *
@@ -236,15 +383,30 @@ public class BlockchainsAssetsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;BlockchainResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<BlockchainResponse>> getBlockchain(String id) {
+    public CompletableFuture<ApiResponse<BlockchainResponse>> getBlockchain(
+            @jakarta.annotation.Nonnull String id) {
+        return getBlockchain(id, null);
+    }
+
+    /**
+     * Get a Blockchain by ID Returns a blockchain by ID or legacyID.
+     *
+     * @param id The ID or legacyId of the blockchain (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;BlockchainResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<BlockchainResponse>> getBlockchain(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getBlockchainRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(
+                                    getBlockchainRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getBlockchainRequestBuilder(id);
+                                            return getBlockchainRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -255,7 +417,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -273,17 +440,39 @@ public class BlockchainsAssetsApi {
                                             getApiException("getBlockchain", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<BlockchainResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            BlockchainResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<BlockchainResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        BlockchainResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        BlockchainResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<BlockchainResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -301,7 +490,9 @@ public class BlockchainsAssetsApi {
         }
     }
 
-    private HttpRequest.Builder getBlockchainRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getBlockchainRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getBlockchain", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -317,11 +508,15 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List assets (Legacy) **This legacy endpoint has not been deprecated but it should not be used
      * in your operations. Instead, use the new [List
@@ -334,14 +529,32 @@ public class BlockchainsAssetsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<AssetTypeResponse>>> getSupportedAssets() {
+        return getSupportedAssets(null);
+    }
+
+    /**
+     * List assets (Legacy) **This legacy endpoint has not been deprecated but it should not be used
+     * in your operations. Instead, use the new [List
+     * assets](https://developers.fireblocks.com/reference/listassets) endpoint for better
+     * performance and to retrieve more detailed asset information.** Retrieves all assets supported
+     * by Fireblocks in your workspace. **Endpoint Permissions:** Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;AssetTypeResponse&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<AssetTypeResponse>>> getSupportedAssets(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getSupportedAssetsRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getSupportedAssetsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getSupportedAssetsRequestBuilder();
+                                            return getSupportedAssetsRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -352,7 +565,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -371,18 +589,40 @@ public class BlockchainsAssetsApi {
                                                     "getSupportedAssets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<AssetTypeResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    AssetTypeResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<AssetTypeResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<AssetTypeResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                AssetTypeResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<AssetTypeResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -402,7 +642,8 @@ public class BlockchainsAssetsApi {
         }
     }
 
-    private HttpRequest.Builder getSupportedAssetsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getSupportedAssetsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -416,11 +657,15 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List assets Retrieves a paginated list of all assets supported by Fireblocks in your
      * workspace **Note:** We will continue to support and display the legacy ID (API ID). Since not
@@ -432,7 +677,7 @@ public class BlockchainsAssetsApi {
      * @param symbol Assets onchain symbol (optional)
      * @param scope Scope of the assets (optional)
      * @param deprecated Are assets deprecated (optional)
-     * @param ids A list of asset IDs (max 100) (optional
+     * @param ids A list of asset IDs (max 100) (optional)
      * @param pageCursor Next page cursor to fetch (optional)
      * @param pageSize Items per page (optional, default to 500)
      * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
@@ -442,15 +687,60 @@ public class BlockchainsAssetsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListAssetsResponse>> listAssets(
-            String blockchainId,
-            AssetClass assetClass,
-            String symbol,
-            AssetScope scope,
-            Boolean deprecated,
-            List<String> ids,
-            String pageCursor,
-            BigDecimal pageSize,
-            String idempotencyKey) {
+            @jakarta.annotation.Nullable String blockchainId,
+            @jakarta.annotation.Nullable AssetClass assetClass,
+            @jakarta.annotation.Nullable String symbol,
+            @jakarta.annotation.Nullable AssetScope scope,
+            @jakarta.annotation.Nullable Boolean deprecated,
+            @jakarta.annotation.Nullable List<String> ids,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return listAssets(
+                blockchainId,
+                assetClass,
+                symbol,
+                scope,
+                deprecated,
+                ids,
+                pageCursor,
+                pageSize,
+                idempotencyKey,
+                null);
+    }
+
+    /**
+     * List assets Retrieves a paginated list of all assets supported by Fireblocks in your
+     * workspace **Note:** We will continue to support and display the legacy ID (API ID). Since not
+     * all Fireblocks services fully support the new Assets UUID, please use only the legacy ID
+     * until further notice.
+     *
+     * @param blockchainId Blockchain id of the assets (optional)
+     * @param assetClass Assets class (optional)
+     * @param symbol Assets onchain symbol (optional)
+     * @param scope Scope of the assets (optional)
+     * @param deprecated Are assets deprecated (optional)
+     * @param ids A list of asset IDs (max 100) (optional)
+     * @param pageCursor Next page cursor to fetch (optional)
+     * @param pageSize Items per page (optional, default to 500)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListAssetsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListAssetsResponse>> listAssets(
+            @jakarta.annotation.Nullable String blockchainId,
+            @jakarta.annotation.Nullable AssetClass assetClass,
+            @jakarta.annotation.Nullable String symbol,
+            @jakarta.annotation.Nullable AssetScope scope,
+            @jakarta.annotation.Nullable Boolean deprecated,
+            @jakarta.annotation.Nullable List<String> ids,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -464,7 +754,8 @@ public class BlockchainsAssetsApi {
                                             ids,
                                             pageCursor,
                                             pageSize,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -477,7 +768,8 @@ public class BlockchainsAssetsApi {
                                                     ids,
                                                     pageCursor,
                                                     pageSize,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -488,7 +780,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -506,17 +803,39 @@ public class BlockchainsAssetsApi {
                                             getApiException("listAssets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListAssetsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListAssetsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListAssetsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListAssetsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListAssetsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListAssetsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -535,15 +854,16 @@ public class BlockchainsAssetsApi {
     }
 
     private HttpRequest.Builder listAssetsRequestBuilder(
-            String blockchainId,
-            AssetClass assetClass,
-            String symbol,
-            AssetScope scope,
-            Boolean deprecated,
-            List<String> ids,
-            String pageCursor,
-            BigDecimal pageSize,
-            String idempotencyKey)
+            @jakarta.annotation.Nullable String blockchainId,
+            @jakarta.annotation.Nullable AssetClass assetClass,
+            @jakarta.annotation.Nullable String symbol,
+            @jakarta.annotation.Nullable AssetScope scope,
+            @jakarta.annotation.Nullable Boolean deprecated,
+            @jakarta.annotation.Nullable List<String> ids,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -591,18 +911,22 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List blockchains Returns all blockchains supported by Fireblocks.
      *
      * @param protocol Blockchain protocol (optional)
      * @param deprecated Is blockchain deprecated (optional)
      * @param test Is test blockchain (optional)
-     * @param ids A list of blockchain IDs (max 100) (optional
+     * @param ids A list of blockchain IDs (max 100) (optional)
      * @param slaLevel Only blockchains with this SLA level. Applied only for workspaces with the
      *     Blockchain SLA feature enabled; otherwise ignored. (optional)
      * @param pageCursor Page cursor to fetch (optional)
@@ -611,13 +935,41 @@ public class BlockchainsAssetsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListBlockchainsResponse>> listBlockchains(
-            String protocol,
-            Boolean deprecated,
-            Boolean test,
-            List<String> ids,
-            String slaLevel,
-            String pageCursor,
-            BigDecimal pageSize) {
+            @jakarta.annotation.Nullable String protocol,
+            @jakarta.annotation.Nullable Boolean deprecated,
+            @jakarta.annotation.Nullable Boolean test,
+            @jakarta.annotation.Nullable List<String> ids,
+            @jakarta.annotation.Nullable String slaLevel,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize) {
+        return listBlockchains(
+                protocol, deprecated, test, ids, slaLevel, pageCursor, pageSize, null);
+    }
+
+    /**
+     * List blockchains Returns all blockchains supported by Fireblocks.
+     *
+     * @param protocol Blockchain protocol (optional)
+     * @param deprecated Is blockchain deprecated (optional)
+     * @param test Is test blockchain (optional)
+     * @param ids A list of blockchain IDs (max 100) (optional)
+     * @param slaLevel Only blockchains with this SLA level. Applied only for workspaces with the
+     *     Blockchain SLA feature enabled; otherwise ignored. (optional)
+     * @param pageCursor Page cursor to fetch (optional)
+     * @param pageSize Items per page (max 500) (optional, default to 500)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListBlockchainsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListBlockchainsResponse>> listBlockchains(
+            @jakarta.annotation.Nullable String protocol,
+            @jakarta.annotation.Nullable Boolean deprecated,
+            @jakarta.annotation.Nullable Boolean test,
+            @jakarta.annotation.Nullable List<String> ids,
+            @jakarta.annotation.Nullable String slaLevel,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -629,7 +981,8 @@ public class BlockchainsAssetsApi {
                                             ids,
                                             slaLevel,
                                             pageCursor,
-                                            pageSize))
+                                            pageSize,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -640,7 +993,8 @@ public class BlockchainsAssetsApi {
                                                     ids,
                                                     slaLevel,
                                                     pageCursor,
-                                                    pageSize);
+                                                    pageSize,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -651,7 +1005,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -669,17 +1028,39 @@ public class BlockchainsAssetsApi {
                                             getApiException("listBlockchains", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListBlockchainsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListBlockchainsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListBlockchainsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListBlockchainsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListBlockchainsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListBlockchainsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -700,13 +1081,14 @@ public class BlockchainsAssetsApi {
     }
 
     private HttpRequest.Builder listBlockchainsRequestBuilder(
-            String protocol,
-            Boolean deprecated,
-            Boolean test,
-            List<String> ids,
-            String slaLevel,
-            String pageCursor,
-            BigDecimal pageSize)
+            @jakarta.annotation.Nullable String protocol,
+            @jakarta.annotation.Nullable Boolean deprecated,
+            @jakarta.annotation.Nullable Boolean test,
+            @jakarta.annotation.Nullable List<String> ids,
+            @jakarta.annotation.Nullable String slaLevel,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -749,11 +1131,15 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Register an asset Register a new asset to a workspace and return the newly created
      * asset&#39;s details. Currently supported chains are: - EVM based chains - Stellar - Algorand
@@ -767,18 +1153,41 @@ public class BlockchainsAssetsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AssetResponse>> registerNewAsset(
-            RegisterNewAssetRequest registerNewAssetRequest, String idempotencyKey) {
+            @jakarta.annotation.Nullable RegisterNewAssetRequest registerNewAssetRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return registerNewAsset(registerNewAssetRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Register an asset Register a new asset to a workspace and return the newly created
+     * asset&#39;s details. Currently supported chains are: - EVM based chains - Stellar - Algorand
+     * - TRON - NEAR - Solana - Sui - TON
+     *
+     * @param registerNewAssetRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AssetResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AssetResponse>> registerNewAsset(
+            @jakarta.annotation.Nullable RegisterNewAssetRequest registerNewAssetRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     registerNewAssetRequestBuilder(
-                                            registerNewAssetRequest, idempotencyKey))
+                                            registerNewAssetRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return registerNewAssetRequestBuilder(
-                                                    registerNewAssetRequest, idempotencyKey);
+                                                    registerNewAssetRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -789,7 +1198,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -807,17 +1221,39 @@ public class BlockchainsAssetsApi {
                                             getApiException("registerNewAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AssetResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AssetResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AssetResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AssetResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AssetResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AssetResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -836,7 +1272,9 @@ public class BlockchainsAssetsApi {
     }
 
     private HttpRequest.Builder registerNewAssetRequestBuilder(
-            RegisterNewAssetRequest registerNewAssetRequest, String idempotencyKey)
+            @jakarta.annotation.Nullable RegisterNewAssetRequest registerNewAssetRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -862,11 +1300,15 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set asset price Set asset price for the given asset id. Returns the asset price response.
      *
@@ -879,18 +1321,43 @@ public class BlockchainsAssetsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AssetPriceResponse>> setAssetPrice(
-            String id, SetAssetPriceRequest setAssetPriceRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable SetAssetPriceRequest setAssetPriceRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setAssetPrice(id, setAssetPriceRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set asset price Set asset price for the given asset id. Returns the asset price response.
+     *
+     * @param id The ID of the asset (required)
+     * @param setAssetPriceRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AssetPriceResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AssetPriceResponse>> setAssetPrice(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable SetAssetPriceRequest setAssetPriceRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setAssetPriceRequestBuilder(
-                                            id, setAssetPriceRequest, idempotencyKey))
+                                            id, setAssetPriceRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setAssetPriceRequestBuilder(
-                                                    id, setAssetPriceRequest, idempotencyKey);
+                                                    id,
+                                                    setAssetPriceRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -901,7 +1368,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -919,17 +1391,39 @@ public class BlockchainsAssetsApi {
                                             getApiException("setAssetPrice", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AssetPriceResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AssetPriceResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AssetPriceResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AssetPriceResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AssetPriceResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AssetPriceResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -948,7 +1442,10 @@ public class BlockchainsAssetsApi {
     }
 
     private HttpRequest.Builder setAssetPriceRequestBuilder(
-            String id, SetAssetPriceRequest setAssetPriceRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable SetAssetPriceRequest setAssetPriceRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("setAssetPrice", "id", id);
 
@@ -975,11 +1472,15 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update the user’s metadata for an asset Update the user’s metadata for an asset. Endpoint
      * Permission: Owner, Admin, Non-Signing Admin, NCW Admin, Signer, Editor.
@@ -993,22 +1494,49 @@ public class BlockchainsAssetsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Asset>> updateAssetUserMetadata(
-            String id,
-            UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable
+                    UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateAssetUserMetadata(id, updateAssetUserMetadataRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Update the user’s metadata for an asset Update the user’s metadata for an asset. Endpoint
+     * Permission: Owner, Admin, Non-Signing Admin, NCW Admin, Signer, Editor.
+     *
+     * @param id The ID or legacyId of the asset (required)
+     * @param updateAssetUserMetadataRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Asset&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Asset>> updateAssetUserMetadata(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable
+                    UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateAssetUserMetadataRequestBuilder(
-                                            id, updateAssetUserMetadataRequest, idempotencyKey))
+                                            id,
+                                            updateAssetUserMetadataRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateAssetUserMetadataRequestBuilder(
                                                     id,
                                                     updateAssetUserMetadataRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1019,7 +1547,12 @@ public class BlockchainsAssetsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1038,17 +1571,38 @@ public class BlockchainsAssetsApi {
                                                     "updateAssetUserMetadata", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Asset>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            Asset>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Asset>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Asset responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Asset>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Asset>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1066,9 +1620,11 @@ public class BlockchainsAssetsApi {
     }
 
     private HttpRequest.Builder updateAssetUserMetadataRequestBuilder(
-            String id,
-            UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable
+                    UpdateAssetUserMetadataRequest updateAssetUserMetadataRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("updateAssetUserMetadata", "id", id);
 
@@ -1095,6 +1651,9 @@ public class BlockchainsAssetsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

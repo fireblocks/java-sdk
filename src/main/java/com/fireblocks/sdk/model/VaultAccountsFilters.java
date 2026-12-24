@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccountsFilters {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_IDS = "vaultAccountIds";
     @jakarta.annotation.Nullable private List<String> vaultAccountIds;
@@ -88,13 +88,13 @@ public class VaultAccountsFilters {
      * @return vaultAccountIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getVaultAccountIds() {
         return vaultAccountIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountIds(@jakarta.annotation.Nullable List<String> vaultAccountIds) {
         this.vaultAccountIds = vaultAccountIds;
@@ -120,13 +120,13 @@ public class VaultAccountsFilters {
      * @return assets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssets(@jakarta.annotation.Nullable List<String> assets) {
         this.assets = assets;
@@ -145,13 +145,13 @@ public class VaultAccountsFilters {
      * @return accountNamePrefix
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME_PREFIX)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME_PREFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountNamePrefix() {
         return accountNamePrefix;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME_PREFIX)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME_PREFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountNamePrefix(@jakarta.annotation.Nullable String accountNamePrefix) {
         this.accountNamePrefix = accountNamePrefix;
@@ -170,13 +170,13 @@ public class VaultAccountsFilters {
      * @return accountNameSuffix
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME_SUFFIX)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME_SUFFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountNameSuffix() {
         return accountNameSuffix;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME_SUFFIX)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME_SUFFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountNameSuffix(@jakarta.annotation.Nullable String accountNameSuffix) {
         this.accountNameSuffix = accountNameSuffix;
@@ -195,13 +195,13 @@ public class VaultAccountsFilters {
      * @return totalBalanceGte
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE_GTE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE_GTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalBalanceGte() {
         return totalBalanceGte;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE_GTE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE_GTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalBalanceGte(@jakarta.annotation.Nullable String totalBalanceGte) {
         this.totalBalanceGte = totalBalanceGte;
@@ -220,13 +220,13 @@ public class VaultAccountsFilters {
      * @return totalBalanceLte
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE_LTE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE_LTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalBalanceLte() {
         return totalBalanceLte;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE_LTE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE_LTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalBalanceLte(@jakarta.annotation.Nullable String totalBalanceLte) {
         this.totalBalanceLte = totalBalanceLte;
@@ -247,13 +247,13 @@ public class VaultAccountsFilters {
      * @return lastUpdatedAfter
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED_AFTER)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED_AFTER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastUpdatedAfter() {
         return lastUpdatedAfter;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED_AFTER)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED_AFTER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastUpdatedAfter(@jakarta.annotation.Nullable OffsetDateTime lastUpdatedAfter) {
         this.lastUpdatedAfter = lastUpdatedAfter;
@@ -274,13 +274,13 @@ public class VaultAccountsFilters {
      * @return lastUpdatedBefore
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED_BEFORE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED_BEFORE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastUpdatedBefore() {
         return lastUpdatedBefore;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED_BEFORE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED_BEFORE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastUpdatedBefore(
             @jakarta.annotation.Nullable OffsetDateTime lastUpdatedBefore) {
@@ -347,10 +347,7 @@ public class VaultAccountsFilters {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -390,13 +387,18 @@ public class VaultAccountsFilters {
             for (int i = 0; i < getVaultAccountIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%svaultAccountIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getVaultAccountIds().get(i)))));
             }
@@ -407,13 +409,18 @@ public class VaultAccountsFilters {
             for (int i = 0; i < getAssets().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sassets%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getAssets().get(i)))));
             }
         }
@@ -422,6 +429,7 @@ public class VaultAccountsFilters {
         if (getAccountNamePrefix() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNamePrefix%s=%s",
                             prefix,
                             suffix,
@@ -432,6 +440,7 @@ public class VaultAccountsFilters {
         if (getAccountNameSuffix() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNameSuffix%s=%s",
                             prefix,
                             suffix,
@@ -442,6 +451,7 @@ public class VaultAccountsFilters {
         if (getTotalBalanceGte() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalBalanceGte%s=%s",
                             prefix,
                             suffix,
@@ -452,6 +462,7 @@ public class VaultAccountsFilters {
         if (getTotalBalanceLte() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalBalanceLte%s=%s",
                             prefix,
                             suffix,
@@ -462,6 +473,7 @@ public class VaultAccountsFilters {
         if (getLastUpdatedAfter() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdatedAfter%s=%s",
                             prefix,
                             suffix,
@@ -472,6 +484,7 @@ public class VaultAccountsFilters {
         if (getLastUpdatedBefore() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdatedBefore%s=%s",
                             prefix,
                             suffix,

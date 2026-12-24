@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ChannelDvnConfigWithConfirmations {
     public static final String JSON_PROPERTY_SEND_CONFIG = "sendConfig";
     @jakarta.annotation.Nullable private DvnConfigWithConfirmations sendConfig;
@@ -48,13 +48,13 @@ public class ChannelDvnConfigWithConfirmations {
      * @return sendConfig
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SEND_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_SEND_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DvnConfigWithConfirmations getSendConfig() {
         return sendConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_SEND_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_SEND_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSendConfig(@jakarta.annotation.Nullable DvnConfigWithConfirmations sendConfig) {
         this.sendConfig = sendConfig;
@@ -72,13 +72,13 @@ public class ChannelDvnConfigWithConfirmations {
      * @return receiveConfig
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RECEIVE_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_RECEIVE_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DvnConfigWithConfirmations getReceiveConfig() {
         return receiveConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECEIVE_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_RECEIVE_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReceiveConfig(
             @jakarta.annotation.Nullable DvnConfigWithConfirmations receiveConfig) {
@@ -121,10 +121,7 @@ public class ChannelDvnConfigWithConfirmations {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

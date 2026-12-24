@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendByQueryRequest {
     public static final String JSON_PROPERTY_STATUSES = "statuses";
     @jakarta.annotation.Nullable private List<NotificationStatus> statuses;
@@ -73,13 +73,13 @@ public class ResendByQueryRequest {
      * @return statuses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUSES)
+    @JsonProperty(value = JSON_PROPERTY_STATUSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<NotificationStatus> getStatuses() {
         return statuses;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUSES)
+    @JsonProperty(value = JSON_PROPERTY_STATUSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatuses(@jakarta.annotation.Nullable List<NotificationStatus> statuses) {
         this.statuses = statuses;
@@ -99,13 +99,13 @@ public class ResendByQueryRequest {
      * @return startTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_START_TIME)
+    @JsonProperty(value = JSON_PROPERTY_START_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getStartTime() {
         return startTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_START_TIME)
+    @JsonProperty(value = JSON_PROPERTY_START_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStartTime(@jakarta.annotation.Nullable BigDecimal startTime) {
         this.startTime = startTime;
@@ -125,13 +125,13 @@ public class ResendByQueryRequest {
      * @return endTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_END_TIME)
+    @JsonProperty(value = JSON_PROPERTY_END_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getEndTime() {
         return endTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_END_TIME)
+    @JsonProperty(value = JSON_PROPERTY_END_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEndTime(@jakarta.annotation.Nullable BigDecimal endTime) {
         this.endTime = endTime;
@@ -157,13 +157,13 @@ public class ResendByQueryRequest {
      * @return events
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<WebhookEvent> getEvents() {
         return events;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENTS)
+    @JsonProperty(value = JSON_PROPERTY_EVENTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEvents(@jakarta.annotation.Nullable List<WebhookEvent> events) {
         this.events = events;
@@ -180,13 +180,13 @@ public class ResendByQueryRequest {
      * @return resourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RESOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getResourceId() {
         return resourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RESOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResourceId(@jakarta.annotation.Nullable String resourceId) {
         this.resourceId = resourceId;
@@ -232,10 +232,7 @@ public class ResendByQueryRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -276,13 +273,18 @@ public class ResendByQueryRequest {
                 if (getStatuses().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sstatuses%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getStatuses().get(i)))));
                 }
@@ -293,6 +295,7 @@ public class ResendByQueryRequest {
         if (getStartTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstartTime%s=%s",
                             prefix,
                             suffix,
@@ -303,6 +306,7 @@ public class ResendByQueryRequest {
         if (getEndTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sendTime%s=%s",
                             prefix,
                             suffix,
@@ -315,13 +319,18 @@ public class ResendByQueryRequest {
                 if (getEvents().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sevents%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getEvents().get(i)))));
                 }
@@ -332,6 +341,7 @@ public class ResendByQueryRequest {
         if (getResourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresourceId%s=%s",
                             prefix,
                             suffix,

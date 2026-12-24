@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateTokenOwnershipStatusDto.JSON_PROPERTY_STATUS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateTokenOwnershipStatusDto {
     /** Gets or Sets status */
     public enum StatusEnum {
@@ -67,8 +67,7 @@ public class UpdateTokenOwnershipStatusDto {
     public UpdateTokenOwnershipStatusDto() {}
 
     @JsonCreator
-    public UpdateTokenOwnershipStatusDto(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+    public UpdateTokenOwnershipStatusDto(@JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.status = status;
     }
 
@@ -83,13 +82,13 @@ public class UpdateTokenOwnershipStatusDto {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -128,10 +127,7 @@ public class UpdateTokenOwnershipStatusDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class UpdateTokenOwnershipStatusDto {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

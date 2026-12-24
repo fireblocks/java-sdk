@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({DtccOnboardingRejectPayload.JSON_PROPERTY_REASON})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DtccOnboardingRejectPayload {
     public static final String JSON_PROPERTY_REASON = "reason";
     @jakarta.annotation.Nonnull private String reason;
@@ -33,8 +33,7 @@ public class DtccOnboardingRejectPayload {
     public DtccOnboardingRejectPayload() {}
 
     @JsonCreator
-    public DtccOnboardingRejectPayload(
-            @JsonProperty(value = JSON_PROPERTY_REASON, required = true) String reason) {
+    public DtccOnboardingRejectPayload(@JsonProperty(JSON_PROPERTY_REASON) String reason) {
         this.reason = reason;
     }
 
@@ -49,13 +48,13 @@ public class DtccOnboardingRejectPayload {
      * @return reason
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getReason() {
         return reason;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON)
+    @JsonProperty(value = JSON_PROPERTY_REASON, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReason(@jakarta.annotation.Nonnull String reason) {
         this.reason = reason;
@@ -93,10 +92,7 @@ public class DtccOnboardingRejectPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class DtccOnboardingRejectPayload {
         if (getReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreason%s=%s",
                             prefix,
                             suffix,

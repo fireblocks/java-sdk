@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonCallParticipantOnboarding {
     /** Which call to make. Selects the shape of &#x60;payload&#x60;. */
     public enum TypeEnum {
@@ -116,11 +116,9 @@ public class CantonCallParticipantOnboarding {
 
     @JsonCreator
     public CantonCallParticipantOnboarding(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
-                    BlockchainIdEnum blockchainId) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID) BlockchainIdEnum blockchainId) {
         this.type = type;
         this.vaultAccountId = vaultAccountId;
         this.blockchainId = blockchainId;
@@ -137,13 +135,13 @@ public class CantonCallParticipantOnboarding {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -161,13 +159,13 @@ public class CantonCallParticipantOnboarding {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -186,13 +184,13 @@ public class CantonCallParticipantOnboarding {
      * @return blockchainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainIdEnum getBlockchainId() {
         return blockchainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainId(@jakarta.annotation.Nonnull BlockchainIdEnum blockchainId) {
         this.blockchainId = blockchainId;
@@ -210,13 +208,13 @@ public class CantonCallParticipantOnboarding {
      * @return payload
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantOnboardingPayload getPayload() {
         return payload;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPayload(@jakarta.annotation.Nullable ParticipantOnboardingPayload payload) {
         this.payload = payload;
@@ -262,10 +260,7 @@ public class CantonCallParticipantOnboarding {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -304,6 +299,7 @@ public class CantonCallParticipantOnboarding {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -314,6 +310,7 @@ public class CantonCallParticipantOnboarding {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -324,6 +321,7 @@ public class CantonCallParticipantOnboarding {
         if (getBlockchainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainId%s=%s",
                             prefix,
                             suffix,

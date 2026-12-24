@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DeployLayerZeroAdaptersRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -100,9 +100,8 @@ public class DeployLayerZeroAdaptersRequest {
 
     @JsonCreator
     public DeployLayerZeroAdaptersRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_CREATE_PARAMS, required = true)
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_CREATE_PARAMS)
                     List<LayerZeroAdapterCreateParams> createParams) {
         this.vaultAccountId = vaultAccountId;
         this.createParams = createParams;
@@ -120,13 +119,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -153,13 +152,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return createParams
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATE_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<LayerZeroAdapterCreateParams> getCreateParams() {
         return createParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreateParams(
             @jakarta.annotation.Nonnull List<LayerZeroAdapterCreateParams> createParams) {
@@ -178,13 +177,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return displayName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisplayName(@jakarta.annotation.Nullable String displayName) {
         this.displayName = displayName;
@@ -202,13 +201,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return useGasless
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUseGasless() {
         return useGasless;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUseGasless(@jakarta.annotation.Nullable Boolean useGasless) {
         this.useGasless = useGasless;
@@ -226,13 +225,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -250,13 +249,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -274,13 +273,13 @@ public class DeployLayerZeroAdaptersRequest {
      * @return salt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SALT)
+    @JsonProperty(value = JSON_PROPERTY_SALT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSalt() {
         return salt;
     }
 
-    @JsonProperty(JSON_PROPERTY_SALT)
+    @JsonProperty(value = JSON_PROPERTY_SALT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSalt(@jakarta.annotation.Nullable String salt) {
         this.salt = salt;
@@ -332,10 +331,7 @@ public class DeployLayerZeroAdaptersRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -374,6 +370,7 @@ public class DeployLayerZeroAdaptersRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -389,12 +386,14 @@ public class DeployLayerZeroAdaptersRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%screateParams%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -407,6 +406,7 @@ public class DeployLayerZeroAdaptersRequest {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,
@@ -417,6 +417,7 @@ public class DeployLayerZeroAdaptersRequest {
         if (getUseGasless() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suseGasless%s=%s",
                             prefix,
                             suffix,
@@ -427,6 +428,7 @@ public class DeployLayerZeroAdaptersRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -437,6 +439,7 @@ public class DeployLayerZeroAdaptersRequest {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -447,6 +450,7 @@ public class DeployLayerZeroAdaptersRequest {
         if (getSalt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssalt%s=%s",
                             prefix,
                             suffix,

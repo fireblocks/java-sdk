@@ -42,7 +42,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createWebhook
 
-> CompletableFuture<ApiResponse<Webhook>> createWebhook createWebhook(createWebhookRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<Webhook>> createWebhook(createWebhookRequest, idempotencyKey)
 
 Create a new webhook
 
@@ -121,7 +121,7 @@ No authorization required
 
 ## createWebhookCustomHeaders
 
-> CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> createWebhookCustomHeaders createWebhookCustomHeaders(createWebhookCustomHeadersRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> createWebhookCustomHeaders(createWebhookCustomHeadersRequest, idempotencyKey)
 
 Create a custom headers set
 
@@ -200,7 +200,7 @@ No authorization required
 
 ## createWebhookMtlsConfig
 
-> CompletableFuture<ApiResponse<WebhookMtlsConfig>> createWebhookMtlsConfig createWebhookMtlsConfig(createWebhookMtlsConfigRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<WebhookMtlsConfig>> createWebhookMtlsConfig(createWebhookMtlsConfigRequest, idempotencyKey)
 
 Create an mTLS configuration
 
@@ -279,7 +279,7 @@ No authorization required
 
 ## createWebhookOauth
 
-> CompletableFuture<ApiResponse<WebhookOauthCredentials>> createWebhookOauth createWebhookOauth(createWebhookOauthRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<WebhookOauthCredentials>> createWebhookOauth(createWebhookOauthRequest, idempotencyKey)
 
 Create OAuth credentials
 
@@ -358,7 +358,7 @@ No authorization required
 
 ## deleteWebhook
 
-> CompletableFuture<ApiResponse<Webhook>> deleteWebhook deleteWebhook(webhookId)
+> CompletableFuture<ApiResponse<Webhook>> deleteWebhook(webhookId)
 
 Delete webhook
 
@@ -435,7 +435,7 @@ No authorization required
 
 ## deleteWebhookCustomHeaders
 
-> CompletableFuture<ApiResponse<DeleteWebhookCustomHeadersResponse>> deleteWebhookCustomHeaders deleteWebhookCustomHeaders(webhookCustomHeadersId, forceDelete)
+> CompletableFuture<ApiResponse<DeleteWebhookCustomHeadersResponse>> deleteWebhookCustomHeaders(webhookCustomHeadersId, forceDelete)
 
 Delete a custom headers set
 
@@ -515,7 +515,7 @@ No authorization required
 
 ## deleteWebhookMtlsConfig
 
-> CompletableFuture<ApiResponse<DeleteWebhookMtlsConfigResponse>> deleteWebhookMtlsConfig deleteWebhookMtlsConfig(webhookMtlsId, forceDelete)
+> CompletableFuture<ApiResponse<DeleteWebhookMtlsConfigResponse>> deleteWebhookMtlsConfig(webhookMtlsId, forceDelete)
 
 Delete an mTLS configuration
 
@@ -595,7 +595,7 @@ No authorization required
 
 ## deleteWebhookOauth
 
-> CompletableFuture<ApiResponse<DeleteWebhookOauthResponse>> deleteWebhookOauth deleteWebhookOauth(webhookOauthId, forceDelete)
+> CompletableFuture<ApiResponse<DeleteWebhookOauthResponse>> deleteWebhookOauth(webhookOauthId, forceDelete)
 
 Delete OAuth credentials
 
@@ -675,7 +675,7 @@ No authorization required
 
 ## getMetrics
 
-> CompletableFuture<ApiResponse<WebhookMetric>> getMetrics getMetrics(webhookId, metricName)
+> CompletableFuture<ApiResponse<WebhookMetric>> getMetrics(webhookId, metricName)
 
 Get webhook metrics
 
@@ -754,7 +754,7 @@ No authorization required
 
 ## getMtlsCsr
 
-> CompletableFuture<ApiResponse<WebhookMtlsCsrResponse>> getMtlsCsr getMtlsCsr(keyAlgorithm)
+> CompletableFuture<ApiResponse<WebhookMtlsCsrResponse>> getMtlsCsr(keyAlgorithm)
 
 Get mTLS CSR
 
@@ -831,7 +831,7 @@ No authorization required
 
 ## getNotification
 
-> CompletableFuture<ApiResponse<NotificationWithData>> getNotification getNotification(webhookId, notificationId, includeData)
+> CompletableFuture<ApiResponse<NotificationWithData>> getNotification(webhookId, notificationId, includeData)
 
 Get notification by id
 
@@ -912,7 +912,7 @@ No authorization required
 
 ## getNotificationAttempts
 
-> CompletableFuture<ApiResponse<NotificationAttemptsPaginatedResponse>> getNotificationAttempts getNotificationAttempts(webhookId, notificationId, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<NotificationAttemptsPaginatedResponse>> getNotificationAttempts(webhookId, notificationId, pageCursor, pageSize)
 
 Get notification attempts
 
@@ -995,7 +995,7 @@ No authorization required
 
 ## getNotifications
 
-> CompletableFuture<ApiResponse<NotificationPaginatedResponse>> getNotifications getNotifications(webhookId, order, sortBy, pageCursor, pageSize, startTime, endTime, statuses, events, resourceId)
+> CompletableFuture<ApiResponse<NotificationPaginatedResponse>> getNotifications(webhookId, order, sortBy, pageCursor, pageSize, startTime, endTime, statuses, events, resourceId)
 
 Get all notifications by webhook id
 
@@ -1090,7 +1090,7 @@ No authorization required
 
 ## getResendByQueryJobStatus
 
-> CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>> getResendByQueryJobStatus getResendByQueryJobStatus(webhookId, jobId)
+> CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>> getResendByQueryJobStatus(webhookId, jobId)
 
 Get resend by query job status
 
@@ -1169,7 +1169,7 @@ No authorization required
 
 ## getResendJobStatus
 
-> CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>> getResendJobStatus getResendJobStatus(webhookId, jobId)
+> CompletableFuture<ApiResponse<ResendFailedNotificationsJobStatusResponse>> getResendJobStatus(webhookId, jobId)
 
 Get resend job status
 
@@ -1248,7 +1248,7 @@ No authorization required
 
 ## getWebhook
 
-> CompletableFuture<ApiResponse<Webhook>> getWebhook getWebhook(webhookId)
+> CompletableFuture<ApiResponse<Webhook>> getWebhook(webhookId)
 
 Get webhook by id
 
@@ -1325,7 +1325,7 @@ No authorization required
 
 ## getWebhookCustomHeaders
 
-> CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> getWebhookCustomHeaders getWebhookCustomHeaders(webhookCustomHeadersId)
+> CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> getWebhookCustomHeaders(webhookCustomHeadersId)
 
 Get a custom headers set by id
 
@@ -1402,7 +1402,7 @@ No authorization required
 
 ## getWebhookCustomHeadersList
 
-> CompletableFuture<ApiResponse<List<WebhookCustomHeadersSet>>> getWebhookCustomHeadersList getWebhookCustomHeadersList()
+> CompletableFuture<ApiResponse<List<WebhookCustomHeadersSet>>> getWebhookCustomHeadersList()
 
 Get all custom headers sets
 
@@ -1475,7 +1475,7 @@ No authorization required
 
 ## getWebhookMtlsConfig
 
-> CompletableFuture<ApiResponse<WebhookMtlsConfig>> getWebhookMtlsConfig getWebhookMtlsConfig(webhookMtlsId)
+> CompletableFuture<ApiResponse<WebhookMtlsConfig>> getWebhookMtlsConfig(webhookMtlsId)
 
 Get an mTLS configuration by id
 
@@ -1552,7 +1552,7 @@ No authorization required
 
 ## getWebhookMtlsConfigs
 
-> CompletableFuture<ApiResponse<List<WebhookMtlsConfig>>> getWebhookMtlsConfigs getWebhookMtlsConfigs(ids)
+> CompletableFuture<ApiResponse<List<WebhookMtlsConfig>>> getWebhookMtlsConfigs(ids)
 
 List the uploaded mTLS configurations
 
@@ -1629,7 +1629,7 @@ No authorization required
 
 ## getWebhookOauth
 
-> CompletableFuture<ApiResponse<WebhookOauthCredentials>> getWebhookOauth getWebhookOauth(webhookOauthId)
+> CompletableFuture<ApiResponse<WebhookOauthCredentials>> getWebhookOauth(webhookOauthId)
 
 Get OAuth credentials by id
 
@@ -1706,7 +1706,7 @@ No authorization required
 
 ## getWebhookOauths
 
-> CompletableFuture<ApiResponse<List<WebhookOauthCredentials>>> getWebhookOauths getWebhookOauths()
+> CompletableFuture<ApiResponse<List<WebhookOauthCredentials>>> getWebhookOauths()
 
 Get all OAuth credentials
 
@@ -1779,7 +1779,7 @@ No authorization required
 
 ## getWebhooks
 
-> CompletableFuture<ApiResponse<WebhookPaginatedResponse>> getWebhooks getWebhooks(order, pageCursor, pageSize)
+> CompletableFuture<ApiResponse<WebhookPaginatedResponse>> getWebhooks(order, pageCursor, pageSize)
 
 Get all webhooks
 
@@ -1860,7 +1860,7 @@ No authorization required
 
 ## resendFailedNotifications
 
-> CompletableFuture<ApiResponse<ResendFailedNotificationsResponse>> resendFailedNotifications resendFailedNotifications(resendFailedNotificationsRequest, webhookId, idempotencyKey)
+> CompletableFuture<ApiResponse<ResendFailedNotificationsResponse>> resendFailedNotifications(resendFailedNotificationsRequest, webhookId, idempotencyKey)
 
 Resend failed notifications
 
@@ -1942,7 +1942,7 @@ No authorization required
 
 ## resendNotificationById
 
-> CompletableFuture<ApiResponse<Void>> resendNotificationById resendNotificationById(webhookId, notificationId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> resendNotificationById(webhookId, notificationId, idempotencyKey)
 
 Resend notification by id
 
@@ -2022,7 +2022,7 @@ No authorization required
 
 ## resendNotificationsByQuery
 
-> CompletableFuture<ApiResponse<ResendByQueryResponse>> resendNotificationsByQuery resendNotificationsByQuery(resendByQueryRequest, webhookId, idempotencyKey)
+> CompletableFuture<ApiResponse<ResendByQueryResponse>> resendNotificationsByQuery(resendByQueryRequest, webhookId, idempotencyKey)
 
 Resend notifications by query
 
@@ -2104,7 +2104,7 @@ No authorization required
 
 ## resendNotificationsByResourceId
 
-> CompletableFuture<ApiResponse<Void>> resendNotificationsByResourceId resendNotificationsByResourceId(resendNotificationsByResourceIdRequest, webhookId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> resendNotificationsByResourceId(resendNotificationsByResourceIdRequest, webhookId, idempotencyKey)
 
 Resend notifications by resource Id
 
@@ -2184,7 +2184,7 @@ No authorization required
 
 ## revokeWebhookOauthKey
 
-> CompletableFuture<ApiResponse<RevokeWebhookOauthKeyResponse>> revokeWebhookOauthKey revokeWebhookOauthKey(webhookOauthId, revokeWebhookOauthKeyRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<RevokeWebhookOauthKeyResponse>> revokeWebhookOauthKey(webhookOauthId, revokeWebhookOauthKeyRequest, idempotencyKey)
 
 Revoke a signing key of OAuth credentials
 
@@ -2267,7 +2267,7 @@ No authorization required
 
 ## rotateWebhookOauthKey
 
-> CompletableFuture<ApiResponse<RotateWebhookOauthKeyResponse>> rotateWebhookOauthKey rotateWebhookOauthKey(webhookOauthId, idempotencyKey)
+> CompletableFuture<ApiResponse<RotateWebhookOauthKeyResponse>> rotateWebhookOauthKey(webhookOauthId, idempotencyKey)
 
 Rotate the signing key of OAuth credentials
 
@@ -2348,7 +2348,7 @@ No authorization required
 
 ## updateWebhook
 
-> CompletableFuture<ApiResponse<Webhook>> updateWebhook updateWebhook(updateWebhookRequest, webhookId)
+> CompletableFuture<ApiResponse<Webhook>> updateWebhook(updateWebhookRequest, webhookId)
 
 Update webhook
 
@@ -2427,7 +2427,7 @@ No authorization required
 
 ## updateWebhookCustomHeaders
 
-> CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> updateWebhookCustomHeaders updateWebhookCustomHeaders(updateWebhookCustomHeadersRequest, webhookCustomHeadersId)
+> CompletableFuture<ApiResponse<WebhookCustomHeadersSet>> updateWebhookCustomHeaders(updateWebhookCustomHeadersRequest, webhookCustomHeadersId)
 
 Update a custom headers set
 
@@ -2507,7 +2507,7 @@ No authorization required
 
 ## updateWebhookMtlsConfig
 
-> CompletableFuture<ApiResponse<WebhookMtlsConfig>> updateWebhookMtlsConfig updateWebhookMtlsConfig(updateWebhookMtlsConfigRequest, webhookMtlsId)
+> CompletableFuture<ApiResponse<WebhookMtlsConfig>> updateWebhookMtlsConfig(updateWebhookMtlsConfigRequest, webhookMtlsId)
 
 Update an mTLS configuration
 
@@ -2587,7 +2587,7 @@ No authorization required
 
 ## updateWebhookOauth
 
-> CompletableFuture<ApiResponse<WebhookOauthCredentials>> updateWebhookOauth updateWebhookOauth(updateWebhookOauthRequest, webhookOauthId)
+> CompletableFuture<ApiResponse<WebhookOauthCredentials>> updateWebhookOauth(updateWebhookOauthRequest, webhookOauthId)
 
 Update OAuth credentials
 

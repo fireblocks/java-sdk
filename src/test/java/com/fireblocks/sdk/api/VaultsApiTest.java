@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddressReverseLookupResponse;
 import com.fireblocks.sdk.model.AutomationSettingsRequest;
@@ -64,11 +65,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for VaultsApi */
-@Ignore
+@Disabled
 public class VaultsApiTest {
 
     private final VaultsApi api = new VaultsApi();
@@ -79,9 +80,11 @@ public class VaultsApiTest {
      * <p>Initiates activation for a wallet in a vault account. Activation is required for tokens
      * that need an on-chain transaction for creation. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void activateAssetForVaultAccountTest() {
+    public void activateAssetForVaultAccountTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String idempotencyKey = null;
@@ -89,6 +92,8 @@ public class VaultsApiTest {
         CompletableFuture<ApiResponse<CreateVaultAssetResponse>> response =
                 api.activateAssetForVaultAccount(
                         vaultAccountId, assetId, idempotencyKey, blockchainWalletType);
+
+        // TODO: test validations
     }
 
     /**
@@ -97,13 +102,17 @@ public class VaultsApiTest {
      * <p>Activates the USDC Gateway wallet associated with the given vault account. If the wallet
      * does not yet exist it is created in an activated state. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void activateUsdcGatewayWalletBetaTest() {
+    public void activateUsdcGatewayWalletTest() throws ApiException {
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> response =
-                api.activateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey);
+                api.activateUsdcGatewayWallet(vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -112,15 +121,19 @@ public class VaultsApiTest {
      * <p>Attach or detach one or more tags from the requested vault accounts. Endpoint Permission:
      * For protected tags: Owner, Admin, Non-Signing Admin, Editor. For non protected tags: Owner,
      * Admin, Non-Signing Admin, Signer, Editor, Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void attachOrDetachTagsFromVaultAccountsTest() {
+    public void attachOrDetachTagsFromVaultAccountsTest() throws ApiException {
         VaultAccountsTagAttachmentOperationsRequest vaultAccountsTagAttachmentOperationsRequest =
                 null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultAccountsTagAttachmentOperationsResponse>> response =
                 api.attachOrDetachTagsFromVaultAccounts(
                         vaultAccountsTagAttachmentOperationsRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -128,15 +141,19 @@ public class VaultsApiTest {
      *
      * <p>Converts an existing segwit address to the legacy format. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createLegacyAddressTest() {
+    public void createLegacyAddressTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String addressId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateAddressResponse>> response =
                 api.createLegacyAddress(vaultAccountId, assetId, addressId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -148,13 +165,17 @@ public class VaultsApiTest {
      * &#x60;autoAssign: true&#x60; to bind them to the workspace&#39;s signing keys (see
      * &#x60;vaultType&#x60; and &#x60;autoAssign&#x60;). **Endpoint Permissions:** Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createMultipleAccountsTest() {
+    public void createMultipleAccountsTest() throws ApiException {
         CreateMultipleAccountsRequest createMultipleAccountsRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<JobCreated>> response =
                 api.createMultipleAccounts(createMultipleAccountsRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -165,14 +186,18 @@ public class VaultsApiTest {
      * - Limited to a maximum of 10,000 addresses per operation. Use multiple operations for the
      * same Vault account/permanent address if needed. **Endpoint Permissions:** Admin, Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createMultipleDepositAddressesTest() {
+    public void createMultipleDepositAddressesTest() throws ApiException {
         CreateMultipleDepositAddressesRequest createMultipleDepositAddressesRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<JobCreated>> response =
                 api.createMultipleDepositAddresses(
                         createMultipleDepositAddressesRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -181,9 +206,11 @@ public class VaultsApiTest {
      * <p>Creates a batch of deposit addresses for the omnibus account of the given vault account,
      * protocol and asset. **Note:** This endpoint is currently in early availability and might be
      * subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createOmnibusAddressesTest() {
+    public void createOmnibusAddressesTest() throws ApiException {
         CreateOmnibusAddressesRequest createOmnibusAddressesRequest = null;
         String vaultAccountId = null;
         String protocol = null;
@@ -196,6 +223,8 @@ public class VaultsApiTest {
                         protocol,
                         assetId,
                         idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -205,13 +234,17 @@ public class VaultsApiTest {
      * consist of ASCII characters only. Learn more about Fireblocks Vault Accounts in the following
      * [guide](https://developers.fireblocks.com/reference/create-vault-account). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createVaultAccountTest() {
+    public void createVaultAccountTest() throws ApiException {
         CreateVaultAccountRequest createVaultAccountRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultAccount>> response =
                 api.createVaultAccount(createVaultAccountRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -221,9 +254,11 @@ public class VaultsApiTest {
      * Vault Wallets in the following
      * [guide](https://developers.fireblocks.com/reference/create-vault-wallet). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createVaultAccountAssetTest() {
+    public void createVaultAccountAssetTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CreateAssetsRequest createAssetsRequest = null;
@@ -236,6 +271,8 @@ public class VaultsApiTest {
                         createAssetsRequest,
                         idempotencyKey,
                         blockchainWalletType);
+
+        // TODO: test validations
     }
 
     /**
@@ -244,9 +281,11 @@ public class VaultsApiTest {
      * <p>Creates a new deposit address for an asset of a vault account. Should be used for UTXO or
      * Tag/Memo based assets ONLY. Requests with account based assets will fail. Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createVaultAccountAssetAddressTest() {
+    public void createVaultAccountAssetAddressTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CreateAddressRequest createAddressRequest = null;
@@ -254,6 +293,8 @@ public class VaultsApiTest {
         CompletableFuture<ApiResponse<CreateAddressResponse>> response =
                 api.createVaultAccountAssetAddress(
                         vaultAccountId, assetId, createAddressRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -261,13 +302,17 @@ public class VaultsApiTest {
      *
      * <p>Deactivates the USDC Gateway wallet associated with the given vault account. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deactivateUsdcGatewayWalletBetaTest() {
+    public void deactivateUsdcGatewayWalletTest() throws ApiException {
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UsdcGatewayWalletStatusResponse>> response =
-                api.deactivateUsdcGatewayWalletBeta(vaultAccountId, idempotencyKey);
+                api.deactivateUsdcGatewayWallet(vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -277,14 +322,18 @@ public class VaultsApiTest {
      * configured, only its schedule stops. Turn it back on later with PATCH, without setting up the
      * automation again from scratch. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void disableUsdcGatewayDepositAutomationScheduleBetaTest() {
+    public void disableUsdcGatewayDepositAutomationScheduleTest() throws ApiException {
         String vaultAccountId = null;
         UUID automationId = null;
 
         CompletableFuture<ApiResponse<Void>> response =
-                api.disableUsdcGatewayDepositAutomationScheduleBeta(vaultAccountId, automationId);
+                api.disableUsdcGatewayDepositAutomationSchedule(vaultAccountId, automationId);
+
+        // TODO: test validations
     }
 
     /**
@@ -293,9 +342,11 @@ public class VaultsApiTest {
      * <p>Get all vault wallets of the vault accounts in your workspace. A vault wallet is an asset
      * in a vault account. This method allows fast traversal of all account balances. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAssetWalletsTest() {
+    public void getAssetWalletsTest() throws ApiException {
         BigDecimal totalAmountLargerThan = null;
         String assetId = null;
         String orderBy = null;
@@ -304,6 +355,8 @@ public class VaultsApiTest {
         BigDecimal limit = null;
         CompletableFuture<ApiResponse<PaginatedAssetWalletResponse>> response =
                 api.getAssetWallets(totalAmountLargerThan, assetId, orderBy, before, after, limit);
+
+        // TODO: test validations
     }
 
     /**
@@ -312,12 +365,16 @@ public class VaultsApiTest {
      * <p>Returns the current status of (or an error for) the specified deposit addresss bulk
      * creation job. **Endpoint Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor,
      * and Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCreateMultipleDepositAddressesJobStatusTest() {
+    public void getCreateMultipleDepositAddressesJobStatusTest() throws ApiException {
         String jobId = null;
         CompletableFuture<ApiResponse<CreateMultipleDepositAddressesJobStatus>> response =
                 api.getCreateMultipleDepositAddressesJobStatus(jobId);
+
+        // TODO: test validations
     }
 
     /**
@@ -325,12 +382,16 @@ public class VaultsApiTest {
      *
      * <p>Returns the current status of (or error for) the specified vault account bulk creation
      * job. **Endpoint Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCreateMultipleVaultAccountsJobStatusTest() {
+    public void getCreateMultipleVaultAccountsJobStatusTest() throws ApiException {
         String jobId = null;
         CompletableFuture<ApiResponse<CreateMultipleVaultAccountsJobStatus>> response =
                 api.getCreateMultipleVaultAccountsJobStatus(jobId);
+
+        // TODO: test validations
     }
 
     /**
@@ -338,13 +399,17 @@ public class VaultsApiTest {
      *
      * <p>Retrieves the maximum BIP44 address index and change address index used for a specific
      * asset in a vault account (BIP44 standard).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getMaxBipIndexUsedTest() {
+    public void getMaxBipIndexUsedTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<GetMaxBipIndexUsedResponse>> response =
                 api.getMaxBipIndexUsed(vaultAccountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -353,9 +418,11 @@ public class VaultsApiTest {
      * <p>**UTXO assets only.** Retrieve the maximum amount of the specified asset that can be spent
      * in a single transaction from the specified vault account. **Endpoint Permissions:** Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getMaxSpendableAmountTest() {
+    public void getMaxSpendableAmountTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         Boolean manualSignging = null;
@@ -376,6 +443,8 @@ public class VaultsApiTest {
                         address,
                         minAmount,
                         maxAmount);
+
+        // TODO: test validations
     }
 
     /**
@@ -385,9 +454,11 @@ public class VaultsApiTest {
      * protocol and asset, ordered by index, highest first. **Note:** This endpoint is currently in
      * early availability and might be subject to changes. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOmnibusAddressesTest() {
+    public void getOmnibusAddressesTest() throws ApiException {
         String vaultAccountId = null;
         String protocol = null;
         String assetId = null;
@@ -398,6 +469,8 @@ public class VaultsApiTest {
         CompletableFuture<ApiResponse<ListOmnibusAddressesResponse>> response =
                 api.getOmnibusAddresses(
                         vaultAccountId, protocol, assetId, fromIndex, search, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -409,9 +482,11 @@ public class VaultsApiTest {
      * including zero balances, unless &#x60;excludeZeroBalances&#x60; is set. **Note:** This
      * endpoint is currently in early availability and might be subject to changes. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOmnibusBalancesTest() {
+    public void getOmnibusBalancesTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String search = null;
@@ -428,6 +503,8 @@ public class VaultsApiTest {
                         sortBy,
                         pageCursor,
                         pageSize);
+
+        // TODO: test validations
     }
 
     /**
@@ -436,9 +513,11 @@ public class VaultsApiTest {
      * <p>Gets all vault accounts in your workspace. This endpoint returns a limited amount of
      * results with a quick response time. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPagedVaultAccountsTest() {
+    public void getPagedVaultAccountsTest() throws ApiException {
         String namePrefix = null;
         String nameSuffix = null;
         BigDecimal minAmountThreshold = null;
@@ -463,6 +542,8 @@ public class VaultsApiTest {
                         tagIds,
                         includeTagIds,
                         excludeTagIds);
+
+        // TODO: test validations
     }
 
     /**
@@ -470,14 +551,18 @@ public class VaultsApiTest {
      *
      * <p>Gets the public key information based on derivation path and signing algorithm. Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPublicKeyInfoTest() {
+    public void getPublicKeyInfoTest() throws ApiException {
         String derivationPath = null;
         String algorithm = null;
         Boolean compressed = null;
         CompletableFuture<ApiResponse<PublicKeyInformation>> response =
                 api.getPublicKeyInfo(derivationPath, algorithm, compressed);
+
+        // TODO: test validations
     }
 
     /**
@@ -485,9 +570,11 @@ public class VaultsApiTest {
      *
      * <p>Get the public key information for a specific asset in a vault account. Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPublicKeyInfoForAddressTest() {
+    public void getPublicKeyInfoForAddressTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         BigDecimal change = null;
@@ -496,6 +583,8 @@ public class VaultsApiTest {
         CompletableFuture<ApiResponse<PublicKeyInformation>> response =
                 api.getPublicKeyInfoForAddress(
                         vaultAccountId, assetId, change, addressIndex, compressed);
+
+        // TODO: test validations
     }
 
     /**
@@ -503,13 +592,17 @@ public class VaultsApiTest {
      *
      * <p>Returns unspent inputs information of an UTXO asset in a vault account. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUnspentInputsTest() {
+    public void getUnspentInputsTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<List<UnspentInputsResponse>>> response =
                 api.getUnspentInputs(vaultAccountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -517,12 +610,16 @@ public class VaultsApiTest {
      *
      * <p>Returns the USDC Gateway deposit automations configured for the given vault account.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUsdcGatewayDepositAutomationBetaTest() {
+    public void getUsdcGatewayDepositAutomationTest() throws ApiException {
         String vaultAccountId = null;
         CompletableFuture<ApiResponse<GetAutomationSettingsResponse>> response =
-                api.getUsdcGatewayDepositAutomationBeta(vaultAccountId);
+                api.getUsdcGatewayDepositAutomation(vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -530,12 +627,16 @@ public class VaultsApiTest {
      *
      * <p>Returns the USDC Gateway wallet information associated with the given vault account.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getUsdcGatewayWalletInfoBetaTest() {
+    public void getUsdcGatewayWalletInfoTest() throws ApiException {
         String vaultAccountId = null;
         CompletableFuture<ApiResponse<UsdcGatewayWalletInfoResponse>> response =
-                api.getUsdcGatewayWalletInfoBeta(vaultAccountId);
+                api.getUsdcGatewayWalletInfo(vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -543,11 +644,15 @@ public class VaultsApiTest {
      *
      * <p>Get a vault account by its unique ID. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAccountTest() {
+    public void getVaultAccountTest() throws ApiException {
         String vaultAccountId = null;
         CompletableFuture<ApiResponse<VaultAccount>> response = api.getVaultAccount(vaultAccountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -555,13 +660,17 @@ public class VaultsApiTest {
      *
      * <p>Returns a specific vault wallet balance information for a specific asset. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAccountAssetTest() {
+    public void getVaultAccountAssetTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<VaultAsset>> response =
                 api.getVaultAccountAsset(vaultAccountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -576,13 +685,17 @@ public class VaultsApiTest {
      * /v1/vault/accounts/{vaultAccountId}/{assetId}/addresses_paginated endpoint to return all the
      * wallet addresses associated with the specified vault account and asset in a paginated list.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAccountAssetAddressesTest() {
+    public void getVaultAccountAssetAddressesTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<List<VaultWalletAddress>>> response =
                 api.getVaultAccountAssetAddresses(vaultAccountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -590,9 +703,11 @@ public class VaultsApiTest {
      *
      * <p>Returns a paginated response of the addresses for a given vault account and asset.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAccountAssetAddressesPaginatedTest() {
+    public void getVaultAccountAssetAddressesPaginatedTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         BigDecimal limit = null;
@@ -601,6 +716,8 @@ public class VaultsApiTest {
         CompletableFuture<ApiResponse<PaginatedAddressResponse>> response =
                 api.getVaultAccountAssetAddressesPaginated(
                         vaultAccountId, assetId, limit, before, after);
+
+        // TODO: test validations
     }
 
     /**
@@ -608,15 +725,19 @@ public class VaultsApiTest {
      *
      * <p>DEPRECATED - Please use &#x60;/vault/accounts_paged&#x60; endpoint instead. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAccountsTest() {
+    public void getVaultAccountsTest() throws ApiException {
         String namePrefix = null;
         String nameSuffix = null;
         BigDecimal minAmountThreshold = null;
         String assetId = null;
         CompletableFuture<ApiResponse<List<VaultAccount>>> response =
                 api.getVaultAccounts(namePrefix, nameSuffix, minAmountThreshold, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -624,13 +745,17 @@ public class VaultsApiTest {
      *
      * <p>Gets the assets amount summary for all accounts or filtered accounts. Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultAssetsTest() {
+    public void getVaultAssetsTest() throws ApiException {
         String accountNamePrefix = null;
         String accountNameSuffix = null;
         CompletableFuture<ApiResponse<List<VaultAsset>>> response =
                 api.getVaultAssets(accountNamePrefix, accountNameSuffix);
+
+        // TODO: test validations
     }
 
     /**
@@ -638,11 +763,15 @@ public class VaultsApiTest {
      *
      * <p>Get the total balance of an asset across all the vault accounts. Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getVaultBalanceByAssetTest() {
+    public void getVaultBalanceByAssetTest() throws ApiException {
         String assetId = null;
         CompletableFuture<ApiResponse<VaultAsset>> response = api.getVaultBalanceByAsset(assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -655,13 +784,17 @@ public class VaultsApiTest {
      * NOTE: Hiding the vault account from the web console will also hide all the related
      * transactions to/from this vault. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void hideVaultAccountTest() {
+    public void hideVaultAccountTest() throws ApiException {
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultActionStatus>> response =
                 api.hideVaultAccount(vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -669,12 +802,16 @@ public class VaultsApiTest {
      *
      * <p>Resolves a blockchain address to the vault account that owns it. Returns the vault account
      * ID and the blockchains associated with the address.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void lookupVaultByAddressTest() {
+    public void lookupVaultByAddressTest() throws ApiException {
         String address = null;
         CompletableFuture<ApiResponse<AddressReverseLookupResponse>> response =
                 api.lookupVaultByAddress(address);
+
+        // TODO: test validations
     }
 
     /**
@@ -683,14 +820,18 @@ public class VaultsApiTest {
      * <p>Registers a Tempo omnibus wallet for the given vault account and asset. Triggering this
      * flow requires the vault account to hold PATH_USD with a balance sufficient to cover the gas
      * fee. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void registerTempoOmnibusWalletTest() {
+    public void registerTempoOmnibusWalletTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RegisterTempoOmnibusResponse>> response =
                 api.registerTempoOmnibusWallet(vaultAccountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -698,9 +839,11 @@ public class VaultsApiTest {
      *
      * <p>Sets an AML/KYT customer reference ID for a specific address. Endpoint Permission: Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setCustomerRefIdForAddressTest() {
+    public void setCustomerRefIdForAddressTest() throws ApiException {
         SetCustomerRefIdForAddressRequest setCustomerRefIdForAddressRequest = null;
         String vaultAccountId = null;
         String assetId = null;
@@ -713,6 +856,8 @@ public class VaultsApiTest {
                         assetId,
                         addressId,
                         idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -722,15 +867,19 @@ public class VaultsApiTest {
      * the schedule you choose. Returns an error if an automation already exists for this vault
      * account and asset. Use PATCH to change it instead. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setUsdcGatewayDepositAutomationBetaTest() {
+    public void setUsdcGatewayDepositAutomationTest() throws ApiException {
         AutomationSettingsRequest automationSettingsRequest = null;
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SaveAutomationSettingsResponse>> response =
-                api.setUsdcGatewayDepositAutomationBeta(
+                api.setUsdcGatewayDepositAutomation(
                         automationSettingsRequest, vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -741,14 +890,18 @@ public class VaultsApiTest {
      * Gas Station. Learn more about the Fireblocks Gas Station in the following
      * [guide](https://developers.fireblocks.com/docs/work-with-gas-station). Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setVaultAccountAutoFuelTest() {
+    public void setVaultAccountAutoFuelTest() throws ApiException {
         SetAutoFuelRequest setAutoFuelRequest = null;
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultActionStatus>> response =
                 api.setVaultAccountAutoFuel(setAutoFuelRequest, vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -758,15 +911,19 @@ public class VaultsApiTest {
      * Fireblocks AML management in the following
      * [guide](https://developers.fireblocks.com/docs/define-aml-policies). Endpoint Permission:
      * Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setVaultAccountCustomerRefIdTest() {
+    public void setVaultAccountCustomerRefIdTest() throws ApiException {
         SetCustomerRefIdRequest setCustomerRefIdRequest = null;
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultActionStatus>> response =
                 api.setVaultAccountCustomerRefId(
                         setCustomerRefIdRequest, vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -779,9 +936,11 @@ public class VaultsApiTest {
      * the sweep transaction, and on-chain confirmation follows. Only EVM omnibus accounts can be
      * swept. **Note:** This endpoint is currently in early availability and might be subject to
      * changes. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void triggerOmnibusSweepTest() {
+    public void triggerOmnibusSweepTest() throws ApiException {
         TriggerOmnibusSweepRequest triggerOmnibusSweepRequest = null;
         String vaultAccountId = null;
         String assetId = null;
@@ -789,6 +948,8 @@ public class VaultsApiTest {
         CompletableFuture<ApiResponse<TriggerOmnibusSweepResponse>> response =
                 api.triggerOmnibusSweep(
                         triggerOmnibusSweepRequest, vaultAccountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -796,13 +957,17 @@ public class VaultsApiTest {
      *
      * <p>Makes a hidden vault account visible in web console view. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void unhideVaultAccountTest() {
+    public void unhideVaultAccountTest() throws ApiException {
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultActionStatus>> response =
                 api.unhideVaultAccount(vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -813,9 +978,11 @@ public class VaultsApiTest {
      * appears in transaction history. **Note:** This endpoint is currently in early availability
      * and might be subject to changes. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateOmnibusAddressDescriptionTest() {
+    public void updateOmnibusAddressDescriptionTest() throws ApiException {
         UpdateOmnibusAddressDescriptionRequest updateOmnibusAddressDescriptionRequest = null;
         String vaultAccountId = null;
         String protocol = null;
@@ -828,6 +995,8 @@ public class VaultsApiTest {
                         protocol,
                         assetId,
                         addressIndex);
+
+        // TODO: test validations
     }
 
     /**
@@ -835,19 +1004,23 @@ public class VaultsApiTest {
      *
      * <p>Changes an existing USDC Gateway deposit automation for a vault account. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateUsdcGatewayDepositAutomationBetaTest() {
+    public void updateUsdcGatewayDepositAutomationTest() throws ApiException {
         UpdateAutomationSettingsRequest updateAutomationSettingsRequest = null;
         String vaultAccountId = null;
         UUID automationId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AutomationSettingsResponse>> response =
-                api.updateUsdcGatewayDepositAutomationBeta(
+                api.updateUsdcGatewayDepositAutomation(
                         updateAutomationSettingsRequest,
                         vaultAccountId,
                         automationId,
                         idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -855,14 +1028,18 @@ public class VaultsApiTest {
      *
      * <p>Renames the requested vault account. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateVaultAccountTest() {
+    public void updateVaultAccountTest() throws ApiException {
         UpdateVaultAccountRequest updateVaultAccountRequest = null;
         String vaultAccountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RenameVaultAccountResponse>> response =
                 api.updateVaultAccount(updateVaultAccountRequest, vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -870,9 +1047,11 @@ public class VaultsApiTest {
      *
      * <p>Updates the description of an existing address of an asset in a vault account. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateVaultAccountAssetAddressTest() {
+    public void updateVaultAccountAssetAddressTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String addressId = null;
@@ -885,6 +1064,8 @@ public class VaultsApiTest {
                         addressId,
                         updateVaultAccountAssetAddressRequest,
                         idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -893,13 +1074,17 @@ public class VaultsApiTest {
      * <p>Updates the balance of a specific asset in a vault account. This API endpoint is subject
      * to a strict rate limit. Should be used by clients in very specific scenarios. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateVaultAccountAssetBalanceTest() {
+    public void updateVaultAccountAssetBalanceTest() throws ApiException {
         String vaultAccountId = null;
         String assetId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<VaultAsset>> response =
                 api.updateVaultAccountAssetBalance(vaultAccountId, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

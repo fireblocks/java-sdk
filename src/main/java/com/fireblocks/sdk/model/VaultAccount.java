@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccount {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -70,13 +70,13 @@ public class VaultAccount {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -93,13 +93,13 @@ public class VaultAccount {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -124,13 +124,13 @@ public class VaultAccount {
      * @return assets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<VaultAsset> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssets(@jakarta.annotation.Nullable List<VaultAsset> assets) {
         this.assets = assets;
@@ -147,13 +147,13 @@ public class VaultAccount {
      * @return hiddenOnUI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HIDDEN_ON_U_I)
+    @JsonProperty(value = JSON_PROPERTY_HIDDEN_ON_U_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getHiddenOnUI() {
         return hiddenOnUI;
     }
 
-    @JsonProperty(JSON_PROPERTY_HIDDEN_ON_U_I)
+    @JsonProperty(value = JSON_PROPERTY_HIDDEN_ON_U_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHiddenOnUI(@jakarta.annotation.Nullable Boolean hiddenOnUI) {
         this.hiddenOnUI = hiddenOnUI;
@@ -170,13 +170,13 @@ public class VaultAccount {
      * @return customerRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerRefId() {
         return customerRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerRefId(@jakarta.annotation.Nullable String customerRefId) {
         this.customerRefId = customerRefId;
@@ -193,13 +193,13 @@ public class VaultAccount {
      * @return autoFuel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTO_FUEL)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_FUEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAutoFuel() {
         return autoFuel;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_FUEL)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_FUEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAutoFuel(@jakarta.annotation.Nullable Boolean autoFuel) {
         this.autoFuel = autoFuel;
@@ -224,13 +224,13 @@ public class VaultAccount {
      * @return tags
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Tag> getTags() {
         return tags;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTags(@jakarta.annotation.Nullable List<Tag> tags) {
         this.tags = tags;
@@ -280,10 +280,7 @@ public class VaultAccount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -322,14 +319,18 @@ public class VaultAccount {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -345,12 +346,14 @@ public class VaultAccount {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sassets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -363,6 +366,7 @@ public class VaultAccount {
         if (getHiddenOnUI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shiddenOnUI%s=%s",
                             prefix,
                             suffix,
@@ -373,6 +377,7 @@ public class VaultAccount {
         if (getCustomerRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerRefId%s=%s",
                             prefix,
                             suffix,
@@ -383,6 +388,7 @@ public class VaultAccount {
         if (getAutoFuel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoFuel%s=%s",
                             prefix,
                             suffix,
@@ -398,12 +404,14 @@ public class VaultAccount {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stags%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddConnectedAccountRequest;
 import com.fireblocks.sdk.model.AddConnectedAccountResponse;
@@ -30,11 +31,11 @@ import com.fireblocks.sdk.model.RenameConnectedAccountResponse;
 import com.fireblocks.sdk.model.UpdateConnectedAccountCredentialsRequest;
 import com.fireblocks.sdk.model.UpdateConnectedAccountCredentialsResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ConnectedAccountsApi */
-@Ignore
+@Disabled
 public class ConnectedAccountsApiTest {
 
     private final ConnectedAccountsApi api = new ConnectedAccountsApi();
@@ -47,37 +48,49 @@ public class ConnectedAccountsApiTest {
      * /connected_accounts/credentials/public_key&#x60; to retrieve the public key for encryption.
      * The &#x60;providerType&#x60; is derived server-side from the &#x60;providerId&#x60; — callers
      * do not supply it. Endpoint Permission: Editor, Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addConnectedAccountTest() {
+    public void addConnectedAccountTest() throws ApiException {
         AddConnectedAccountRequest addConnectedAccountRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddConnectedAccountResponse>> response =
                 api.addConnectedAccount(addConnectedAccountRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Disconnect connected account
      *
      * <p>Disconnect a connected account by ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void disconnectConnectedAccountTest() {
+    public void disconnectConnectedAccountTest() throws ApiException {
         String accountId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.disconnectConnectedAccount(accountId);
+
+        // TODO: test validations
     }
 
     /**
      * Get connected account
      *
      * <p>Retrieve detailed information about a specific connected account by ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountTest() {
+    public void getConnectedAccountTest() throws ApiException {
         String accountId = null;
         CompletableFuture<ApiResponse<ConnectedSingleAccountResponse>> response =
                 api.getConnectedAccount(accountId);
+
+        // TODO: test validations
     }
 
     /**
@@ -85,9 +98,11 @@ public class ConnectedAccountsApiTest {
      *
      * <p>Retrieves the address allowlist for a specified connected account. **Note:** Currently
      * supports CoinbaseExchange/Binance accounts only.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountAllowlistTest() {
+    public void getConnectedAccountAllowlistTest() throws ApiException {
         String accountId = null;
         AllowlistEntryStatus status = null;
         String assetId = null;
@@ -106,6 +121,8 @@ public class ConnectedAccountsApiTest {
                         pageCursor,
                         pageSize,
                         order);
+
+        // TODO: test validations
     }
 
     /**
@@ -113,13 +130,17 @@ public class ConnectedAccountsApiTest {
      *
      * <p>Retrieves a single allowlist entry by its Fireblocks identifier for a specified connected
      * account. **Note:** Currently supports CoinbaseExchange/Binance accounts only.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountAllowlistEntryTest() {
+    public void getConnectedAccountAllowlistEntryTest() throws ApiException {
         String accountId = null;
         String allowlistId = null;
         CompletableFuture<ApiResponse<AllowlistEntryResponse>> response =
                 api.getConnectedAccountAllowlistEntry(accountId, allowlistId);
+
+        // TODO: test validations
     }
 
     /**
@@ -127,14 +148,18 @@ public class ConnectedAccountsApiTest {
      *
      * <p>Retrieve current asset balances for a specific connected account as a flat list (one row
      * per &#x60;assetId&#x60;, &#x60;balanceType&#x60;).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountBalancesTest() {
+    public void getConnectedAccountBalancesTest() throws ApiException {
         String accountId = null;
         Integer pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<ConnectedAccountBalancesResponse>> response =
                 api.getConnectedAccountBalances(accountId, pageSize, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -142,14 +167,18 @@ public class ConnectedAccountsApiTest {
      *
      * <p>Retrieve current exchange rates for converting between specific assets in a connected
      * account.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountRatesTest() {
+    public void getConnectedAccountRatesTest() throws ApiException {
         String accountId = null;
         String baseAssetId = null;
         String quoteAssetId = null;
         CompletableFuture<ApiResponse<ConnectedAccountRateResponse>> response =
                 api.getConnectedAccountRates(accountId, baseAssetId, quoteAssetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -157,28 +186,36 @@ public class ConnectedAccountsApiTest {
      *
      * <p>Retrieve all asset trading pairs supported by a specific connected account, including the
      * pair type (&#x60;quote&#x60;, &#x60;market&#x60;, &#x60;onOffRamp&#x60;).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountTradingPairsTest() {
+    public void getConnectedAccountTradingPairsTest() throws ApiException {
         String accountId = null;
         Integer pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<ConnectedAccountTradingPairsResponse>> response =
                 api.getConnectedAccountTradingPairs(accountId, pageSize, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
      * Get connected accounts
      *
      * <p>Returns all connected accounts.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountsTest() {
+    public void getConnectedAccountsTest() throws ApiException {
         Boolean mainAccounts = null;
         Integer pageSize = null;
         String pageCursor = null;
         CompletableFuture<ApiResponse<ConnectedAccountsResponse>> response =
                 api.getConnectedAccounts(mainAccounts, pageSize, pageCursor);
+
+        // TODO: test validations
     }
 
     /**
@@ -187,26 +224,34 @@ public class ConnectedAccountsApiTest {
      * <p>Returns the RSA public key used to encrypt the &#x60;creds&#x60; field before calling
      * &#x60;POST /connected_accounts&#x60;. The key is a singleton resource scoped to the
      * connected-accounts credentials domain — there is one per tenant context.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConnectedAccountsCredentialsPublicKeyTest() {
+    public void getConnectedAccountsCredentialsPublicKeyTest() throws ApiException {
         CompletableFuture<ApiResponse<GetConnectedAccountsCredentialsPublicKeyResponse>> response =
                 api.getConnectedAccountsCredentialsPublicKey();
+
+        // TODO: test validations
     }
 
     /**
      * Rename Connected Account
      *
      * <p>Rename a connected account by account ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void renameConnectedAccountTest() {
+    public void renameConnectedAccountTest() throws ApiException {
         RenameConnectedAccountRequest renameConnectedAccountRequest = null;
         String accountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RenameConnectedAccountResponse>> response =
                 api.renameConnectedAccount(
                         renameConnectedAccountRequest, accountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -215,14 +260,18 @@ public class ConnectedAccountsApiTest {
      * <p>Triggers an on-demand sync from the exchange, bypassing the cache and fetching live data
      * immediately. **Rate limit:** 1 request per minute per connected account. **Note:** Currently
      * supports CoinbaseExchange/Binance accounts only.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void syncConnectedAccountAllowlistTest() {
+    public void syncConnectedAccountAllowlistTest() throws ApiException {
         String accountId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.syncConnectedAccountAllowlist(accountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -237,14 +286,18 @@ public class ConnectedAccountsApiTest {
      * is synchronous, but the update itself is **pending mobile approval** — the existing
      * credentials stay live until the change is approved, so none of the affected accounts are
      * disconnected in the meantime. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateConnectedAccountCredentialsTest() {
+    public void updateConnectedAccountCredentialsTest() throws ApiException {
         UpdateConnectedAccountCredentialsRequest updateConnectedAccountCredentialsRequest = null;
         String accountId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UpdateConnectedAccountCredentialsResponse>> response =
                 api.updateConnectedAccountCredentials(
                         updateConnectedAccountCredentialsRequest, accountId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

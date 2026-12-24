@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionTokenMetadataAttributeDto {
     public static final String JSON_PROPERTY_TRAIT_TYPE = "trait_type";
     @jakarta.annotation.Nonnull private String traitType;
@@ -44,8 +44,8 @@ public class CollectionTokenMetadataAttributeDto {
 
     @JsonCreator
     public CollectionTokenMetadataAttributeDto(
-            @JsonProperty(value = JSON_PROPERTY_TRAIT_TYPE, required = true) String traitType,
-            @JsonProperty(value = JSON_PROPERTY_VALUE, required = true) String value) {
+            @JsonProperty(JSON_PROPERTY_TRAIT_TYPE) String traitType,
+            @JsonProperty(JSON_PROPERTY_VALUE) String value) {
         this.traitType = traitType;
         this.value = value;
     }
@@ -62,13 +62,13 @@ public class CollectionTokenMetadataAttributeDto {
      * @return traitType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRAIT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TRAIT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTraitType() {
         return traitType;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAIT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TRAIT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTraitType(@jakarta.annotation.Nonnull String traitType) {
         this.traitType = traitType;
@@ -85,13 +85,13 @@ public class CollectionTokenMetadataAttributeDto {
      * @return value
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValue() {
         return value;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValue(@jakarta.annotation.Nonnull String value) {
         this.value = value;
@@ -109,13 +109,13 @@ public class CollectionTokenMetadataAttributeDto {
      * @return displayType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISPLAY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDisplayType() {
         return displayType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisplayType(@jakarta.annotation.Nullable String displayType) {
         this.displayType = displayType;
@@ -159,10 +159,7 @@ public class CollectionTokenMetadataAttributeDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -201,6 +198,7 @@ public class CollectionTokenMetadataAttributeDto {
         if (getTraitType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%strait_type%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +209,7 @@ public class CollectionTokenMetadataAttributeDto {
         if (getValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalue%s=%s",
                             prefix,
                             suffix,
@@ -221,6 +220,7 @@ public class CollectionTokenMetadataAttributeDto {
         if (getDisplayType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplay_type%s=%s",
                             prefix,
                             suffix,

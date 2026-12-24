@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetMpcKeysResponse {
     public static final String JSON_PROPERTY_TENANT_ID = "tenantId";
     @jakarta.annotation.Nonnull private String tenantId;
@@ -42,8 +42,8 @@ public class GetMpcKeysResponse {
 
     @JsonCreator
     public GetMpcKeysResponse(
-            @JsonProperty(value = JSON_PROPERTY_TENANT_ID, required = true) String tenantId,
-            @JsonProperty(value = JSON_PROPERTY_KEYS, required = true) List<MpcKey> keys) {
+            @JsonProperty(JSON_PROPERTY_TENANT_ID) String tenantId,
+            @JsonProperty(JSON_PROPERTY_KEYS) List<MpcKey> keys) {
         this.tenantId = tenantId;
         this.keys = keys;
     }
@@ -59,13 +59,13 @@ public class GetMpcKeysResponse {
      * @return tenantId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TENANT_ID)
+    @JsonProperty(value = JSON_PROPERTY_TENANT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTenantId() {
         return tenantId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TENANT_ID)
+    @JsonProperty(value = JSON_PROPERTY_TENANT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTenantId(@jakarta.annotation.Nonnull String tenantId) {
         this.tenantId = tenantId;
@@ -90,13 +90,13 @@ public class GetMpcKeysResponse {
      * @return keys
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEYS)
+    @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<MpcKey> getKeys() {
         return keys;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEYS)
+    @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeys(@jakarta.annotation.Nonnull List<MpcKey> keys) {
         this.keys = keys;
@@ -136,10 +136,7 @@ public class GetMpcKeysResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -178,6 +175,7 @@ public class GetMpcKeysResponse {
         if (getTenantId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stenantId%s=%s",
                             prefix,
                             suffix,
@@ -193,12 +191,14 @@ public class GetMpcKeysResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%skeys%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

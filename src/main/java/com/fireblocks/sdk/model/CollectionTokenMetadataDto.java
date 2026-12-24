@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CollectionTokenMetadataDto {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -58,8 +58,8 @@ public class CollectionTokenMetadataDto {
 
     @JsonCreator
     public CollectionTokenMetadataDto(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description) {
         this.name = name;
         this.description = description;
     }
@@ -75,13 +75,13 @@ public class CollectionTokenMetadataDto {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -98,13 +98,13 @@ public class CollectionTokenMetadataDto {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -121,13 +121,13 @@ public class CollectionTokenMetadataDto {
      * @return image
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IMAGE)
+    @JsonProperty(value = JSON_PROPERTY_IMAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getImage() {
         return image;
     }
 
-    @JsonProperty(JSON_PROPERTY_IMAGE)
+    @JsonProperty(value = JSON_PROPERTY_IMAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setImage(@jakarta.annotation.Nullable String image) {
         this.image = image;
@@ -145,13 +145,13 @@ public class CollectionTokenMetadataDto {
      * @return animationUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ANIMATION_URL)
+    @JsonProperty(value = JSON_PROPERTY_ANIMATION_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAnimationUrl() {
         return animationUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_ANIMATION_URL)
+    @JsonProperty(value = JSON_PROPERTY_ANIMATION_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAnimationUrl(@jakarta.annotation.Nullable String animationUrl) {
         this.animationUrl = animationUrl;
@@ -168,13 +168,13 @@ public class CollectionTokenMetadataDto {
      * @return externalUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_URL)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalUrl() {
         return externalUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_URL)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalUrl(@jakarta.annotation.Nullable String externalUrl) {
         this.externalUrl = externalUrl;
@@ -201,13 +201,13 @@ public class CollectionTokenMetadataDto {
      * @return attributes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<CollectionTokenMetadataAttributeDto> getAttributes() {
         return attributes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ATTRIBUTES)
+    @JsonProperty(value = JSON_PROPERTY_ATTRIBUTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAttributes(
             @jakarta.annotation.Nullable List<CollectionTokenMetadataAttributeDto> attributes) {
@@ -256,10 +256,7 @@ public class CollectionTokenMetadataDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -298,6 +295,7 @@ public class CollectionTokenMetadataDto {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -308,6 +306,7 @@ public class CollectionTokenMetadataDto {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -318,6 +317,7 @@ public class CollectionTokenMetadataDto {
         if (getImage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%simage%s=%s",
                             prefix,
                             suffix,
@@ -328,6 +328,7 @@ public class CollectionTokenMetadataDto {
         if (getAnimationUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sanimation_url%s=%s",
                             prefix,
                             suffix,
@@ -338,6 +339,7 @@ public class CollectionTokenMetadataDto {
         if (getExternalUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternal_url%s=%s",
                             prefix,
                             suffix,
@@ -353,12 +355,14 @@ public class CollectionTokenMetadataDto {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sattributes%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

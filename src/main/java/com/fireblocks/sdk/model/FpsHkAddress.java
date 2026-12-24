@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FpsHkAddress {
     public static final String JSON_PROPERTY_RECIPIENT_LEGAL_NAME = "recipientLegalName";
     @jakarta.annotation.Nullable private String recipientLegalName;
@@ -64,13 +64,13 @@ public class FpsHkAddress {
      * @return recipientLegalName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_LEGAL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_LEGAL_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRecipientLegalName() {
         return recipientLegalName;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECIPIENT_LEGAL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RECIPIENT_LEGAL_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRecipientLegalName(@jakarta.annotation.Nullable String recipientLegalName) {
         this.recipientLegalName = recipientLegalName;
@@ -87,13 +87,13 @@ public class FpsHkAddress {
      * @return accountNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountNumber(@jakarta.annotation.Nullable String accountNumber) {
         this.accountNumber = accountNumber;
@@ -110,13 +110,13 @@ public class FpsHkAddress {
      * @return bankCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankCode() {
         return bankCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankCode(@jakarta.annotation.Nullable String bankCode) {
         this.bankCode = bankCode;
@@ -133,13 +133,13 @@ public class FpsHkAddress {
      * @return phone
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPhone() {
         return phone;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPhone(@jakarta.annotation.Nullable String phone) {
         this.phone = phone;
@@ -156,13 +156,13 @@ public class FpsHkAddress {
      * @return email
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEmail(@jakarta.annotation.Nullable String email) {
         this.email = email;
@@ -179,13 +179,13 @@ public class FpsHkAddress {
      * @return fpsId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FPS_ID)
+    @JsonProperty(value = JSON_PROPERTY_FPS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFpsId() {
         return fpsId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FPS_ID)
+    @JsonProperty(value = JSON_PROPERTY_FPS_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFpsId(@jakarta.annotation.Nullable String fpsId) {
         this.fpsId = fpsId;
@@ -235,10 +235,7 @@ public class FpsHkAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -277,6 +274,7 @@ public class FpsHkAddress {
         if (getRecipientLegalName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srecipientLegalName%s=%s",
                             prefix,
                             suffix,
@@ -287,6 +285,7 @@ public class FpsHkAddress {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -297,6 +296,7 @@ public class FpsHkAddress {
         if (getBankCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankCode%s=%s",
                             prefix,
                             suffix,
@@ -307,6 +307,7 @@ public class FpsHkAddress {
         if (getPhone() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sphone%s=%s",
                             prefix,
                             suffix,
@@ -317,6 +318,7 @@ public class FpsHkAddress {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -327,6 +329,7 @@ public class FpsHkAddress {
         if (getFpsId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfpsId%s=%s",
                             prefix,
                             suffix,

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SOLAccountWithValue {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -48,8 +48,8 @@ public class SOLAccountWithValue {
 
     @JsonCreator
     public SOLAccountWithValue(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address) {
         this.name = name;
         this.address = address;
     }
@@ -65,13 +65,13 @@ public class SOLAccountWithValue {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -89,13 +89,13 @@ public class SOLAccountWithValue {
      * @return signer
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIGNER)
+    @JsonProperty(value = JSON_PROPERTY_SIGNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getSigner() {
         return signer;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNER)
+    @JsonProperty(value = JSON_PROPERTY_SIGNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSigner(@jakarta.annotation.Nullable Boolean signer) {
         this.signer = signer;
@@ -112,13 +112,13 @@ public class SOLAccountWithValue {
      * @return writable
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WRITABLE)
+    @JsonProperty(value = JSON_PROPERTY_WRITABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getWritable() {
         return writable;
     }
 
-    @JsonProperty(JSON_PROPERTY_WRITABLE)
+    @JsonProperty(value = JSON_PROPERTY_WRITABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWritable(@jakarta.annotation.Nullable Boolean writable) {
         this.writable = writable;
@@ -135,13 +135,13 @@ public class SOLAccountWithValue {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -185,10 +185,7 @@ public class SOLAccountWithValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -227,6 +224,7 @@ public class SOLAccountWithValue {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +235,7 @@ public class SOLAccountWithValue {
         if (getSigner() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssigner%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +246,7 @@ public class SOLAccountWithValue {
         if (getWritable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swritable%s=%s",
                             prefix,
                             suffix,
@@ -257,6 +257,7 @@ public class SOLAccountWithValue {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,

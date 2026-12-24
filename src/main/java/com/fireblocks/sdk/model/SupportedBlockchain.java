@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SupportedBlockchain {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -48,11 +48,10 @@ public class SupportedBlockchain {
 
     @JsonCreator
     public SupportedBlockchain(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true) String legacyId,
-            @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true) String displayName,
-            @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET_ID, required = true)
-                    String nativeAssetId) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_LEGACY_ID) String legacyId,
+            @JsonProperty(JSON_PROPERTY_DISPLAY_NAME) String displayName,
+            @JsonProperty(JSON_PROPERTY_NATIVE_ASSET_ID) String nativeAssetId) {
         this.id = id;
         this.legacyId = legacyId;
         this.displayName = displayName;
@@ -70,13 +69,13 @@ public class SupportedBlockchain {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -93,13 +92,13 @@ public class SupportedBlockchain {
      * @return legacyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegacyId() {
         return legacyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegacyId(@jakarta.annotation.Nonnull String legacyId) {
         this.legacyId = legacyId;
@@ -116,13 +115,13 @@ public class SupportedBlockchain {
      * @return displayName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDisplayName(@jakarta.annotation.Nonnull String displayName) {
         this.displayName = displayName;
@@ -139,13 +138,13 @@ public class SupportedBlockchain {
      * @return nativeAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNativeAssetId() {
         return nativeAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIVE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNativeAssetId(@jakarta.annotation.Nonnull String nativeAssetId) {
         this.nativeAssetId = nativeAssetId;
@@ -189,10 +188,7 @@ public class SupportedBlockchain {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -231,14 +227,18 @@ public class SupportedBlockchain {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `legacyId` to the URL query string
         if (getLegacyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyId%s=%s",
                             prefix,
                             suffix,
@@ -249,6 +249,7 @@ public class SupportedBlockchain {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,
@@ -259,6 +260,7 @@ public class SupportedBlockchain {
         if (getNativeAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snativeAssetId%s=%s",
                             prefix,
                             suffix,

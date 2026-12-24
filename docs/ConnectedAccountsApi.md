@@ -22,7 +22,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## addConnectedAccount
 
-> CompletableFuture<ApiResponse<AddConnectedAccountResponse>> addConnectedAccount addConnectedAccount(addConnectedAccountRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<AddConnectedAccountResponse>> addConnectedAccount(addConnectedAccountRequest, idempotencyKey)
 
 Add a connected account
 
@@ -106,7 +106,7 @@ No authorization required
 
 ## disconnectConnectedAccount
 
-> CompletableFuture<ApiResponse<Void>> disconnectConnectedAccount disconnectConnectedAccount(accountId)
+> CompletableFuture<ApiResponse<Void>> disconnectConnectedAccount(accountId)
 
 Disconnect connected account
 
@@ -182,7 +182,7 @@ No authorization required
 
 ## getConnectedAccount
 
-> CompletableFuture<ApiResponse<ConnectedSingleAccountResponse>> getConnectedAccount getConnectedAccount(accountId)
+> CompletableFuture<ApiResponse<ConnectedSingleAccountResponse>> getConnectedAccount(accountId)
 
 Get connected account
 
@@ -259,7 +259,7 @@ No authorization required
 
 ## getConnectedAccountAllowlist
 
-> CompletableFuture<ApiResponse<AllowlistResponse>> getConnectedAccountAllowlist getConnectedAccountAllowlist(accountId, status, assetId, networkId, address, pageCursor, pageSize, order)
+> CompletableFuture<ApiResponse<AllowlistResponse>> getConnectedAccountAllowlist(accountId, status, assetId, networkId, address, pageCursor, pageSize, order)
 
 Get allowlist for connected account
 
@@ -351,7 +351,7 @@ No authorization required
 
 ## getConnectedAccountAllowlistEntry
 
-> CompletableFuture<ApiResponse<AllowlistEntryResponse>> getConnectedAccountAllowlistEntry getConnectedAccountAllowlistEntry(accountId, allowlistId)
+> CompletableFuture<ApiResponse<AllowlistEntryResponse>> getConnectedAccountAllowlistEntry(accountId, allowlistId)
 
 Get a single allowlist entry for a connected account
 
@@ -431,7 +431,7 @@ No authorization required
 
 ## getConnectedAccountBalances
 
-> CompletableFuture<ApiResponse<ConnectedAccountBalancesResponse>> getConnectedAccountBalances getConnectedAccountBalances(accountId, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<ConnectedAccountBalancesResponse>> getConnectedAccountBalances(accountId, pageSize, pageCursor)
 
 Get balances for an account
 
@@ -512,7 +512,7 @@ No authorization required
 
 ## getConnectedAccountRates
 
-> CompletableFuture<ApiResponse<ConnectedAccountRateResponse>> getConnectedAccountRates getConnectedAccountRates(accountId, baseAssetId, quoteAssetId)
+> CompletableFuture<ApiResponse<ConnectedAccountRateResponse>> getConnectedAccountRates(accountId, baseAssetId, quoteAssetId)
 
 Get exchange rates for an account
 
@@ -593,7 +593,7 @@ No authorization required
 
 ## getConnectedAccountTradingPairs
 
-> CompletableFuture<ApiResponse<ConnectedAccountTradingPairsResponse>> getConnectedAccountTradingPairs getConnectedAccountTradingPairs(accountId, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<ConnectedAccountTradingPairsResponse>> getConnectedAccountTradingPairs(accountId, pageSize, pageCursor)
 
 Get supported trading pairs for an account
 
@@ -674,7 +674,7 @@ No authorization required
 
 ## getConnectedAccounts
 
-> CompletableFuture<ApiResponse<ConnectedAccountsResponse>> getConnectedAccounts getConnectedAccounts(mainAccounts, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<ConnectedAccountsResponse>> getConnectedAccounts(mainAccounts, pageSize, pageCursor)
 
 Get connected accounts
 
@@ -755,7 +755,7 @@ No authorization required
 
 ## getConnectedAccountsCredentialsPublicKey
 
-> CompletableFuture<ApiResponse<GetConnectedAccountsCredentialsPublicKeyResponse>> getConnectedAccountsCredentialsPublicKey getConnectedAccountsCredentialsPublicKey()
+> CompletableFuture<ApiResponse<GetConnectedAccountsCredentialsPublicKeyResponse>> getConnectedAccountsCredentialsPublicKey()
 
 Get public key to encrypt connected account credentials
 
@@ -828,7 +828,7 @@ No authorization required
 
 ## renameConnectedAccount
 
-> CompletableFuture<ApiResponse<RenameConnectedAccountResponse>> renameConnectedAccount renameConnectedAccount(renameConnectedAccountRequest, accountId, idempotencyKey)
+> CompletableFuture<ApiResponse<RenameConnectedAccountResponse>> renameConnectedAccount(renameConnectedAccountRequest, accountId, idempotencyKey)
 
 Rename Connected Account
 
@@ -914,7 +914,7 @@ No authorization required
 
 ## syncConnectedAccountAllowlist
 
-> CompletableFuture<ApiResponse<Void>> syncConnectedAccountAllowlist syncConnectedAccountAllowlist(accountId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> syncConnectedAccountAllowlist(accountId, idempotencyKey)
 
 Sync allowlist for connected account
 
@@ -992,7 +992,7 @@ No authorization required
 
 ## updateConnectedAccountCredentials
 
-> CompletableFuture<ApiResponse<UpdateConnectedAccountCredentialsResponse>> updateConnectedAccountCredentials updateConnectedAccountCredentials(updateConnectedAccountCredentialsRequest, accountId, idempotencyKey)
+> CompletableFuture<ApiResponse<UpdateConnectedAccountCredentialsResponse>> updateConnectedAccountCredentials(updateConnectedAccountCredentialsRequest, accountId, idempotencyKey)
 
 Update connected account credentials
 

@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoSelectionParams {
     /** Optional override for the UTXO selection strategy configured at the vault/tenant level. */
     public enum SelectionStrategyEnum {
@@ -91,13 +91,13 @@ public class UtxoSelectionParams {
      * @return selectionStrategy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SELECTION_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_SELECTION_STRATEGY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SelectionStrategyEnum getSelectionStrategy() {
         return selectionStrategy;
     }
 
-    @JsonProperty(JSON_PROPERTY_SELECTION_STRATEGY)
+    @JsonProperty(value = JSON_PROPERTY_SELECTION_STRATEGY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSelectionStrategy(
             @jakarta.annotation.Nullable SelectionStrategyEnum selectionStrategy) {
@@ -115,13 +115,13 @@ public class UtxoSelectionParams {
      * @return filters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FILTERS)
+    @JsonProperty(value = JSON_PROPERTY_FILTERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UtxoSelectionFilters getFilters() {
         return filters;
     }
 
-    @JsonProperty(JSON_PROPERTY_FILTERS)
+    @JsonProperty(value = JSON_PROPERTY_FILTERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFilters(@jakarta.annotation.Nullable UtxoSelectionFilters filters) {
         this.filters = filters;
@@ -139,13 +139,13 @@ public class UtxoSelectionParams {
      * @return inputSelection
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INPUT_SELECTION)
+    @JsonProperty(value = JSON_PROPERTY_INPUT_SELECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UtxoInputSelection getInputSelection() {
         return inputSelection;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT_SELECTION)
+    @JsonProperty(value = JSON_PROPERTY_INPUT_SELECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInputSelection(@jakarta.annotation.Nullable UtxoInputSelection inputSelection) {
         this.inputSelection = inputSelection;
@@ -189,10 +189,7 @@ public class UtxoSelectionParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -231,6 +228,7 @@ public class UtxoSelectionParams {
         if (getSelectionStrategy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sselectionStrategy%s=%s",
                             prefix,
                             suffix,

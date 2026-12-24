@@ -22,7 +22,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createBulkSigningKeys
 
-> CompletableFuture<ApiResponse<CreateBulkSigningKeysResponse>> createBulkSigningKeys createBulkSigningKeys(createBulkSigningKeys, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateBulkSigningKeysResponse>> createBulkSigningKeys(createBulkSigningKeys, idempotencyKey)
 
 Register signing keys in bulk
 
@@ -102,7 +102,7 @@ No authorization required
 
 ## createSigningKey
 
-> CompletableFuture<ApiResponse<SigningKeyDto>> createSigningKey createSigningKey(createSigningKeyDto, idempotencyKey)
+> CompletableFuture<ApiResponse<SigningKeyDto>> createSigningKey(createSigningKeyDto, idempotencyKey)
 
 Add a new signing key
 
@@ -181,7 +181,7 @@ No authorization required
 
 ## createValidationKey
 
-> CompletableFuture<ApiResponse<CreateValidationKeyResponseDto>> createValidationKey createValidationKey(createValidationKeyDto, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateValidationKeyResponseDto>> createValidationKey(createValidationKeyDto, idempotencyKey)
 
 Add a new validation key
 
@@ -260,7 +260,7 @@ No authorization required
 
 ## disableValidationKey
 
-> CompletableFuture<ApiResponse<ValidationKeyDto>> disableValidationKey disableValidationKey(modifyValidationKeyDto, keyId)
+> CompletableFuture<ApiResponse<ValidationKeyDto>> disableValidationKey(modifyValidationKeyDto, keyId)
 
 Disables a validation key
 
@@ -339,7 +339,7 @@ No authorization required
 
 ## getBulkSigningKeysJob
 
-> CompletableFuture<ApiResponse<BulkSigningKeyJob>> getBulkSigningKeysJob getBulkSigningKeysJob(jobId)
+> CompletableFuture<ApiResponse<BulkSigningKeyJob>> getBulkSigningKeysJob(jobId)
 
 Get a bulk registration job
 
@@ -416,7 +416,7 @@ No authorization required
 
 ## getBulkSigningKeysJobs
 
-> CompletableFuture<ApiResponse<GetBulkSigningKeysJobsResponse>> getBulkSigningKeysJobs getBulkSigningKeysJobs(pageCursor, pageSize)
+> CompletableFuture<ApiResponse<GetBulkSigningKeysJobsResponse>> getBulkSigningKeysJobs(pageCursor, pageSize)
 
 Get bulk registration jobs
 
@@ -495,7 +495,7 @@ No authorization required
 
 ## getSigningKey
 
-> CompletableFuture<ApiResponse<SigningKeyDto>> getSigningKey getSigningKey(keyId)
+> CompletableFuture<ApiResponse<SigningKeyDto>> getSigningKey(keyId)
 
 Get a signing key by &#x60;keyId&#x60;
 
@@ -572,7 +572,7 @@ No authorization required
 
 ## getSigningKeysList
 
-> CompletableFuture<ApiResponse<GetSigningKeyResponseDto>> getSigningKeysList getSigningKeysList(pageCursor, pageSize, sortBy, order, vaultAccountId, agentUserId, algorithm, enabled, available, isAssigned, keyPrefix)
+> CompletableFuture<ApiResponse<GetSigningKeyResponseDto>> getSigningKeysList(pageCursor, pageSize, sortBy, order, vaultAccountId, agentUserId, algorithm, enabled, available, isAssigned, keyPrefix)
 
 Get list of signing keys
 
@@ -669,7 +669,7 @@ No authorization required
 
 ## getValidationKey
 
-> CompletableFuture<ApiResponse<ValidationKeyDto>> getValidationKey getValidationKey(keyId)
+> CompletableFuture<ApiResponse<ValidationKeyDto>> getValidationKey(keyId)
 
 Get a validation key by &#x60;keyId&#x60;
 
@@ -746,7 +746,7 @@ No authorization required
 
 ## getValidationKeysList
 
-> CompletableFuture<ApiResponse<GetValidationKeyResponseDto>> getValidationKeysList getValidationKeysList(pageCursor, pageSize, sortBy, order, includeRevoked)
+> CompletableFuture<ApiResponse<GetValidationKeyResponseDto>> getValidationKeysList(pageCursor, pageSize, sortBy, order, includeRevoked)
 
 Get list of registered validation keys
 
@@ -831,7 +831,7 @@ No authorization required
 
 ## revokeValidationKey
 
-> CompletableFuture<ApiResponse<ValidationKeyDto>> revokeValidationKey revokeValidationKey(keyId, idempotencyKey)
+> CompletableFuture<ApiResponse<ValidationKeyDto>> revokeValidationKey(keyId, idempotencyKey)
 
 Revokes a validation key
 
@@ -910,7 +910,7 @@ No authorization required
 
 ## setAgentId
 
-> CompletableFuture<ApiResponse<Void>> setAgentId setAgentId(modifySigningKeyAgentIdDto, keyId)
+> CompletableFuture<ApiResponse<Void>> setAgentId(modifySigningKeyAgentIdDto, keyId)
 
 Set agent user id
 
@@ -988,7 +988,7 @@ No authorization required
 
 ## updateSigningKey
 
-> CompletableFuture<ApiResponse<SigningKeyDto>> updateSigningKey updateSigningKey(modifySigningKeyDto, keyId)
+> CompletableFuture<ApiResponse<SigningKeyDto>> updateSigningKey(modifySigningKeyDto, keyId)
 
 Modify the signing keyId
 

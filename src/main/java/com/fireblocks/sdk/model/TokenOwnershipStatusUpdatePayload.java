@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenOwnershipStatusUpdatePayload {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
     @jakarta.annotation.Nonnull private String assetId;
@@ -74,8 +74,8 @@ public class TokenOwnershipStatusUpdatePayload {
 
     @JsonCreator
     public TokenOwnershipStatusUpdatePayload(
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.assetId = assetId;
         this.status = status;
     }
@@ -91,13 +91,13 @@ public class TokenOwnershipStatusUpdatePayload {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -114,13 +114,13 @@ public class TokenOwnershipStatusUpdatePayload {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -161,10 +161,7 @@ public class TokenOwnershipStatusUpdatePayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -203,6 +200,7 @@ public class TokenOwnershipStatusUpdatePayload {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -213,6 +211,7 @@ public class TokenOwnershipStatusUpdatePayload {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

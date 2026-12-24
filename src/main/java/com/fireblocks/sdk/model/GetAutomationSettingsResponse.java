@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({GetAutomationSettingsResponse.JSON_PROPERTY_SETTINGS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetAutomationSettingsResponse {
     public static final String JSON_PROPERTY_SETTINGS = "settings";
     @jakarta.annotation.Nonnull private List<AutomationSettingsResponse> settings;
@@ -35,8 +35,7 @@ public class GetAutomationSettingsResponse {
 
     @JsonCreator
     public GetAutomationSettingsResponse(
-            @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = true)
-                    List<AutomationSettingsResponse> settings) {
+            @JsonProperty(JSON_PROPERTY_SETTINGS) List<AutomationSettingsResponse> settings) {
         this.settings = settings;
     }
 
@@ -60,13 +59,13 @@ public class GetAutomationSettingsResponse {
      * @return settings
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SETTINGS)
+    @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AutomationSettingsResponse> getSettings() {
         return settings;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTINGS)
+    @JsonProperty(value = JSON_PROPERTY_SETTINGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSettings(@jakarta.annotation.Nonnull List<AutomationSettingsResponse> settings) {
         this.settings = settings;
@@ -105,10 +104,7 @@ public class GetAutomationSettingsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -152,12 +148,14 @@ public class GetAutomationSettingsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%ssettings%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

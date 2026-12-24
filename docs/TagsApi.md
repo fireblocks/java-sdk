@@ -15,7 +15,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createTag
 
-> CompletableFuture<ApiResponse<Tag>> createTag createTag(createTagRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<Tag>> createTag(createTagRequest, idempotencyKey)
 
 Create a new tag
 
@@ -93,7 +93,7 @@ No authorization required
 
 ## deleteTag
 
-> CompletableFuture<ApiResponse<Void>> deleteTag deleteTag(tagId)
+> CompletableFuture<ApiResponse<Void>> deleteTag(tagId)
 
 Delete a tag
 
@@ -168,7 +168,7 @@ No authorization required
 
 ## getApprovalRequest
 
-> CompletableFuture<ApiResponse<ApprovalRequest>> getApprovalRequest getApprovalRequest(id)
+> CompletableFuture<ApiResponse<ApprovalRequest>> getApprovalRequest(id)
 
 Get an approval request by id
 
@@ -247,7 +247,7 @@ No authorization required
 
 ## getTag
 
-> CompletableFuture<ApiResponse<Tag>> getTag getTag(tagId)
+> CompletableFuture<ApiResponse<Tag>> getTag(tagId)
 
 Get a tag
 
@@ -323,7 +323,7 @@ No authorization required
 
 ## getTags
 
-> CompletableFuture<ApiResponse<TagsPagedResponse>> getTags getTags(pageCursor, pageSize, label, tagIds, includePendingApprovalsInfo, isProtected, type, allowedEntityType)
+> CompletableFuture<ApiResponse<TagsPagedResponse>> getTags(pageCursor, pageSize, label, tagIds, includePendingApprovalsInfo, isProtected, type, allowedEntityType)
 
 Get list of tags
 
@@ -413,7 +413,7 @@ No authorization required
 
 ## updateTag
 
-> CompletableFuture<ApiResponse<Tag>> updateTag updateTag(updateTagRequest, tagId, idempotencyKey)
+> CompletableFuture<ApiResponse<Tag>> updateTag(updateTagRequest, tagId, idempotencyKey)
 
 Update a tag
 

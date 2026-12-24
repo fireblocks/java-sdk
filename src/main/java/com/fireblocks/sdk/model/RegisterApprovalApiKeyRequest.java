@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RegisterApprovalApiKeyRequest {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -40,8 +40,8 @@ public class RegisterApprovalApiKeyRequest {
 
     @JsonCreator
     public RegisterApprovalApiKeyRequest(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY, required = true)
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY)
                     ApprovalApiPublicKey approvalApiPublicKey) {
         this.name = name;
         this.approvalApiPublicKey = approvalApiPublicKey;
@@ -58,13 +58,13 @@ public class RegisterApprovalApiKeyRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -82,13 +82,13 @@ public class RegisterApprovalApiKeyRequest {
      * @return approvalApiPublicKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ApprovalApiPublicKey getApprovalApiPublicKey() {
         return approvalApiPublicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApprovalApiPublicKey(
             @jakarta.annotation.Nonnull ApprovalApiPublicKey approvalApiPublicKey) {
@@ -134,10 +134,7 @@ public class RegisterApprovalApiKeyRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -176,6 +173,7 @@ public class RegisterApprovalApiKeyRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,

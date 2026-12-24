@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -28,6 +29,8 @@ import com.fireblocks.sdk.model.Tag;
 import com.fireblocks.sdk.model.TagType;
 import com.fireblocks.sdk.model.TagsPagedResponse;
 import com.fireblocks.sdk.model.UpdateTagRequest;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -38,6 +41,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -49,19 +53,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TagsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public TagsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public TagsApi(ApiClient apiClient) {
@@ -84,11 +109,22 @@ public class TagsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -124,6 +160,61 @@ public class TagsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Create a new tag Create a new tag. Endpoint Permissions: For protected tags:
      * ADMIN,NON_SIGNING_ADMIN,OWNER. For non protected tags:
      * ADMIN,NON_SIGNING_ADMIN,OWNER,SIGNER,EDITOR,APPROVER.
@@ -136,17 +227,39 @@ public class TagsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Tag>> createTag(
-            CreateTagRequest createTagRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateTagRequest createTagRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTag(createTagRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new tag Create a new tag. Endpoint Permissions: For protected tags:
+     * ADMIN,NON_SIGNING_ADMIN,OWNER. For non protected tags:
+     * ADMIN,NON_SIGNING_ADMIN,OWNER,SIGNER,EDITOR,APPROVER.
+     *
+     * @param createTagRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Tag&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Tag>> createTag(
+            @jakarta.annotation.Nonnull CreateTagRequest createTagRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    createTagRequestBuilder(createTagRequest, idempotencyKey))
+                                    createTagRequestBuilder(
+                                            createTagRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTagRequestBuilder(
-                                                    createTagRequest, idempotencyKey);
+                                                    createTagRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -157,7 +270,12 @@ public class TagsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -175,16 +293,38 @@ public class TagsApi {
                                             getApiException("createTag", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Tag>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<Tag>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Tag>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Tag responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Tag>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Tag>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -202,7 +342,10 @@ public class TagsApi {
     }
 
     private HttpRequest.Builder createTagRequestBuilder(
-            CreateTagRequest createTagRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateTagRequest createTagRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("createTag", "createTagRequest", createTagRequest);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -227,11 +370,15 @@ public class TagsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a tag Delete the specified tag. Endpoint Permission: For protected tags: Owner, Admin,
      * Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor,
@@ -241,15 +388,31 @@ public class TagsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> deleteTag(UUID tagId) {
+    public CompletableFuture<ApiResponse<Void>> deleteTag(@jakarta.annotation.Nonnull UUID tagId) {
+        return deleteTag(tagId, null);
+    }
+
+    /**
+     * Delete a tag Delete the specified tag. Endpoint Permission: For protected tags: Owner, Admin,
+     * Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin, Signer, Editor,
+     * Approver.
+     *
+     * @param tagId The ID of the tag to retrieve (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> deleteTag(
+            @jakarta.annotation.Nonnull UUID tagId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(deleteTagRequestBuilder(tagId))
+                            ? CompletableFuture.completedFuture(
+                                    deleteTagRequestBuilder(tagId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteTagRequestBuilder(tagId);
+                                            return deleteTagRequestBuilder(tagId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -260,7 +423,12 @@ public class TagsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -277,11 +445,26 @@ public class TagsApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("deleteTag", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -295,7 +478,9 @@ public class TagsApi {
         }
     }
 
-    private HttpRequest.Builder deleteTagRequestBuilder(UUID tagId) throws ApiException {
+    private HttpRequest.Builder deleteTagRequestBuilder(
+            @jakarta.annotation.Nonnull UUID tagId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("deleteTag", "tagId", tagId.toString());
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -311,11 +496,15 @@ public class TagsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get an approval request by id Get an approval request by id
      *
@@ -323,16 +512,30 @@ public class TagsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;ApprovalRequest&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<ApprovalRequest>> getApprovalRequest(String id) {
+    public CompletableFuture<ApiResponse<ApprovalRequest>> getApprovalRequest(
+            @jakarta.annotation.Nonnull String id) {
+        return getApprovalRequest(id, null);
+    }
+
+    /**
+     * Get an approval request by id Get an approval request by id
+     *
+     * @param id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ApprovalRequest&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ApprovalRequest>> getApprovalRequest(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getApprovalRequestRequestBuilder(id))
+                                    getApprovalRequestRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getApprovalRequestRequestBuilder(id);
+                                            return getApprovalRequestRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -343,7 +546,12 @@ public class TagsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -362,17 +570,39 @@ public class TagsApi {
                                                     "getApprovalRequest", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ApprovalRequest>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ApprovalRequest>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ApprovalRequest>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ApprovalRequest responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ApprovalRequest>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ApprovalRequest>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -390,7 +620,9 @@ public class TagsApi {
         }
     }
 
-    private HttpRequest.Builder getApprovalRequestRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getApprovalRequestRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getApprovalRequest", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -406,11 +638,15 @@ public class TagsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a tag Retrieve an existing tag by ID.
      *
@@ -418,15 +654,29 @@ public class TagsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Tag&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Tag>> getTag(UUID tagId) {
+    public CompletableFuture<ApiResponse<Tag>> getTag(@jakarta.annotation.Nonnull UUID tagId) {
+        return getTag(tagId, null);
+    }
+
+    /**
+     * Get a tag Retrieve an existing tag by ID.
+     *
+     * @param tagId The ID of the tag to retrieve (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Tag&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Tag>> getTag(
+            @jakarta.annotation.Nonnull UUID tagId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getTagRequestBuilder(tagId))
+                            ? CompletableFuture.completedFuture(
+                                    getTagRequestBuilder(tagId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTagRequestBuilder(tagId);
+                                            return getTagRequestBuilder(tagId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -437,7 +687,12 @@ public class TagsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -455,16 +710,38 @@ public class TagsApi {
                                             getApiException("getTag", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Tag>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<Tag>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Tag>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Tag responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Tag>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Tag>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -481,7 +758,9 @@ public class TagsApi {
         }
     }
 
-    private HttpRequest.Builder getTagRequestBuilder(UUID tagId) throws ApiException {
+    private HttpRequest.Builder getTagRequestBuilder(
+            @jakarta.annotation.Nonnull UUID tagId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTag", "tagId", tagId.toString());
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -497,11 +776,15 @@ public class TagsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get list of tags Retrieve a paged list of all tags according to filters.
      *
@@ -511,25 +794,67 @@ public class TagsApi {
      *     (optional)
      * @param pageSize Maximum number of items in the page (optional, default to 100)
      * @param label Label prefix to filter by. (optional)
-     * @param tagIds List of tag IDs to filter by. (optional
+     * @param tagIds List of tag IDs to filter by. (optional)
      * @param includePendingApprovalsInfo Whether to include pending approval requests info.
      *     (optional, default to false)
      * @param isProtected (optional)
-     * @param type Filter by tag type (optional
+     * @param type Filter by tag type (optional)
      * @param allowedEntityType Filter tags whose allow-list contains this entity type. Known
      *     values: vault_account, contact. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;TagsPagedResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TagsPagedResponse>> getTags(
-            String pageCursor,
-            BigDecimal pageSize,
-            String label,
-            List<UUID> tagIds,
-            Boolean includePendingApprovalsInfo,
-            Boolean isProtected,
-            List<TagType> type,
-            String allowedEntityType) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String label,
+            @jakarta.annotation.Nullable List<UUID> tagIds,
+            @jakarta.annotation.Nullable Boolean includePendingApprovalsInfo,
+            @jakarta.annotation.Nullable Boolean isProtected,
+            @jakarta.annotation.Nullable List<TagType> type,
+            @jakarta.annotation.Nullable String allowedEntityType) {
+        return getTags(
+                pageCursor,
+                pageSize,
+                label,
+                tagIds,
+                includePendingApprovalsInfo,
+                isProtected,
+                type,
+                allowedEntityType,
+                null);
+    }
+
+    /**
+     * Get list of tags Retrieve a paged list of all tags according to filters.
+     *
+     * @param pageCursor Page cursor to get the next page. Pass the &#x60;next&#x60; value of a page
+     *     to get the page after it, or the &#x60;prev&#x60; value of a page to get the page before
+     *     it, in the same order. A cursor only works with the same filters that returned it.
+     *     (optional)
+     * @param pageSize Maximum number of items in the page (optional, default to 100)
+     * @param label Label prefix to filter by. (optional)
+     * @param tagIds List of tag IDs to filter by. (optional)
+     * @param includePendingApprovalsInfo Whether to include pending approval requests info.
+     *     (optional, default to false)
+     * @param isProtected (optional)
+     * @param type Filter by tag type (optional)
+     * @param allowedEntityType Filter tags whose allow-list contains this entity type. Known
+     *     values: vault_account, contact. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TagsPagedResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TagsPagedResponse>> getTags(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String label,
+            @jakarta.annotation.Nullable List<UUID> tagIds,
+            @jakarta.annotation.Nullable Boolean includePendingApprovalsInfo,
+            @jakarta.annotation.Nullable Boolean isProtected,
+            @jakarta.annotation.Nullable List<TagType> type,
+            @jakarta.annotation.Nullable String allowedEntityType,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -542,7 +867,8 @@ public class TagsApi {
                                             includePendingApprovalsInfo,
                                             isProtected,
                                             type,
-                                            allowedEntityType))
+                                            allowedEntityType,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -554,7 +880,8 @@ public class TagsApi {
                                                     includePendingApprovalsInfo,
                                                     isProtected,
                                                     type,
-                                                    allowedEntityType);
+                                                    allowedEntityType,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -565,7 +892,12 @@ public class TagsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -583,17 +915,39 @@ public class TagsApi {
                                             getApiException("getTags", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TagsPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TagsPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TagsPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TagsPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TagsPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TagsPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -612,14 +966,15 @@ public class TagsApi {
     }
 
     private HttpRequest.Builder getTagsRequestBuilder(
-            String pageCursor,
-            BigDecimal pageSize,
-            String label,
-            List<UUID> tagIds,
-            Boolean includePendingApprovalsInfo,
-            Boolean isProtected,
-            List<TagType> type,
-            String allowedEntityType)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String label,
+            @jakarta.annotation.Nullable List<UUID> tagIds,
+            @jakarta.annotation.Nullable Boolean includePendingApprovalsInfo,
+            @jakarta.annotation.Nullable Boolean isProtected,
+            @jakarta.annotation.Nullable List<TagType> type,
+            @jakarta.annotation.Nullable String allowedEntityType,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -667,11 +1022,15 @@ public class TagsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update a tag Update an existing specified tag. Endpoint Permission: For protected tags:
      * Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin,
@@ -686,18 +1045,45 @@ public class TagsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Tag>> updateTag(
-            UpdateTagRequest updateTagRequest, UUID tagId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull UpdateTagRequest updateTagRequest,
+            @jakarta.annotation.Nonnull UUID tagId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTag(updateTagRequest, tagId, idempotencyKey, null);
+    }
+
+    /**
+     * Update a tag Update an existing specified tag. Endpoint Permission: For protected tags:
+     * Owner, Admin, Non-Signing Admin. For non protected tags: Owner, Admin, Non-Signing Admin,
+     * Signer, Editor, Approver.
+     *
+     * @param updateTagRequest (required)
+     * @param tagId The ID of the tag to update (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Tag&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Tag>> updateTag(
+            @jakarta.annotation.Nonnull UpdateTagRequest updateTagRequest,
+            @jakarta.annotation.Nonnull UUID tagId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateTagRequestBuilder(
-                                            updateTagRequest, tagId, idempotencyKey))
+                                            updateTagRequest, tagId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateTagRequestBuilder(
-                                                    updateTagRequest, tagId, idempotencyKey);
+                                                    updateTagRequest,
+                                                    tagId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -708,7 +1094,12 @@ public class TagsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -726,16 +1117,38 @@ public class TagsApi {
                                             getApiException("updateTag", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<Tag>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<Tag>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<Tag>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        Tag responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<Tag>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Tag>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -753,7 +1166,10 @@ public class TagsApi {
     }
 
     private HttpRequest.Builder updateTagRequestBuilder(
-            UpdateTagRequest updateTagRequest, UUID tagId, String idempotencyKey)
+            @jakarta.annotation.Nonnull UpdateTagRequest updateTagRequest,
+            @jakarta.annotation.Nonnull UUID tagId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("updateTag", "updateTagRequest", updateTagRequest);
         ValidationUtils.assertParamExistsAndNotEmpty("updateTag", "tagId", tagId.toString());
@@ -781,6 +1197,9 @@ public class TagsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

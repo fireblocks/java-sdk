@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PolicyRuleCheckResult {
     public static final String JSON_PROPERTY_INDEX = "index";
     @jakarta.annotation.Nonnull private BigDecimal index;
@@ -81,10 +81,9 @@ public class PolicyRuleCheckResult {
 
     @JsonCreator
     public PolicyRuleCheckResult(
-            @JsonProperty(value = JSON_PROPERTY_INDEX, required = true) BigDecimal index,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
-                    List<PolicyRuleError> errors) {
+            @JsonProperty(JSON_PROPERTY_INDEX) BigDecimal index,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_ERRORS) List<PolicyRuleError> errors) {
         this.index = index;
         this.status = status;
         this.errors = errors;
@@ -101,13 +100,13 @@ public class PolicyRuleCheckResult {
      * @return index
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getIndex() {
         return index;
     }
 
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIndex(@jakarta.annotation.Nonnull BigDecimal index) {
         this.index = index;
@@ -124,13 +123,13 @@ public class PolicyRuleCheckResult {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -155,13 +154,13 @@ public class PolicyRuleCheckResult {
      * @return errors
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PolicyRuleError> getErrors() {
         return errors;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERRORS)
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setErrors(@jakarta.annotation.Nonnull List<PolicyRuleError> errors) {
         this.errors = errors;
@@ -203,10 +202,7 @@ public class PolicyRuleCheckResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -245,6 +241,7 @@ public class PolicyRuleCheckResult {
         if (getIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sindex%s=%s",
                             prefix,
                             suffix,
@@ -255,6 +252,7 @@ public class PolicyRuleCheckResult {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -270,12 +268,14 @@ public class PolicyRuleCheckResult {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%serrors%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

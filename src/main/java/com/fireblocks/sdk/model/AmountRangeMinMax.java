@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AmountRangeMinMax.JSON_PROPERTY_MIN, AmountRangeMinMax.JSON_PROPERTY_MAX})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountRangeMinMax {
     public static final String JSON_PROPERTY_MIN = "min";
     @jakarta.annotation.Nullable private String min;
@@ -45,13 +45,13 @@ public class AmountRangeMinMax {
      * @return min
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MIN)
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMin() {
         return min;
     }
 
-    @JsonProperty(JSON_PROPERTY_MIN)
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMin(@jakarta.annotation.Nullable String min) {
         this.min = min;
@@ -68,13 +68,13 @@ public class AmountRangeMinMax {
      * @return max
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX)
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMax() {
         return max;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX)
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMax(@jakarta.annotation.Nullable String max) {
         this.max = max;
@@ -114,10 +114,7 @@ public class AmountRangeMinMax {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -156,6 +153,7 @@ public class AmountRangeMinMax {
         if (getMin() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smin%s=%s",
                             prefix,
                             suffix,
@@ -166,6 +164,7 @@ public class AmountRangeMinMax {
         if (getMax() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smax%s=%s",
                             prefix,
                             suffix,

@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletLatestBackupResponse {
     public static final String JSON_PROPERTY_PASSPHRASE_ID = "passphraseId";
     @jakarta.annotation.Nonnull private String passphraseId;
@@ -47,10 +47,9 @@ public class EmbeddedWalletLatestBackupResponse {
 
     @JsonCreator
     public EmbeddedWalletLatestBackupResponse(
-            @JsonProperty(value = JSON_PROPERTY_PASSPHRASE_ID, required = true) String passphraseId,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) BigDecimal createdAt,
-            @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
-                    List<EmbeddedWalletLatestBackupKey> keys) {
+            @JsonProperty(JSON_PROPERTY_PASSPHRASE_ID) String passphraseId,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) BigDecimal createdAt,
+            @JsonProperty(JSON_PROPERTY_KEYS) List<EmbeddedWalletLatestBackupKey> keys) {
         this.passphraseId = passphraseId;
         this.createdAt = createdAt;
         this.keys = keys;
@@ -68,13 +67,13 @@ public class EmbeddedWalletLatestBackupResponse {
      * @return passphraseId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PASSPHRASE_ID)
+    @JsonProperty(value = JSON_PROPERTY_PASSPHRASE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPassphraseId() {
         return passphraseId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PASSPHRASE_ID)
+    @JsonProperty(value = JSON_PROPERTY_PASSPHRASE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPassphraseId(@jakarta.annotation.Nonnull String passphraseId) {
         this.passphraseId = passphraseId;
@@ -92,13 +91,13 @@ public class EmbeddedWalletLatestBackupResponse {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull BigDecimal createdAt) {
         this.createdAt = createdAt;
@@ -124,13 +123,13 @@ public class EmbeddedWalletLatestBackupResponse {
      * @return keys
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEYS)
+    @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<EmbeddedWalletLatestBackupKey> getKeys() {
         return keys;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEYS)
+    @JsonProperty(value = JSON_PROPERTY_KEYS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeys(@jakarta.annotation.Nonnull List<EmbeddedWalletLatestBackupKey> keys) {
         this.keys = keys;
@@ -173,10 +172,7 @@ public class EmbeddedWalletLatestBackupResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -215,6 +211,7 @@ public class EmbeddedWalletLatestBackupResponse {
         if (getPassphraseId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spassphraseId%s=%s",
                             prefix,
                             suffix,
@@ -225,6 +222,7 @@ public class EmbeddedWalletLatestBackupResponse {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -240,12 +238,14 @@ public class EmbeddedWalletLatestBackupResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%skeys%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

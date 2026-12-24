@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleTransactionBlockchainInfo {
     public static final String JSON_PROPERTY_TX_HASH = "txHash";
     @jakarta.annotation.Nullable private String txHash;
@@ -52,13 +52,13 @@ public class TravelRuleTransactionBlockchainInfo {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -75,13 +75,13 @@ public class TravelRuleTransactionBlockchainInfo {
      * @return origin
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGIN)
+    @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOrigin() {
         return origin;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGIN)
+    @JsonProperty(value = JSON_PROPERTY_ORIGIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOrigin(@jakarta.annotation.Nullable String origin) {
         this.origin = origin;
@@ -99,13 +99,13 @@ public class TravelRuleTransactionBlockchainInfo {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(@jakarta.annotation.Nullable String destination) {
         this.destination = destination;
@@ -149,10 +149,7 @@ public class TravelRuleTransactionBlockchainInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -191,6 +188,7 @@ public class TravelRuleTransactionBlockchainInfo {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -201,6 +199,7 @@ public class TravelRuleTransactionBlockchainInfo {
         if (getOrigin() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sorigin%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +210,7 @@ public class TravelRuleTransactionBlockchainInfo {
         if (getDestination() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestination%s=%s",
                             prefix,
                             suffix,

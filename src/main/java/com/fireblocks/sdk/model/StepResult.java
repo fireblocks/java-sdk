@@ -14,14 +14,17 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * The result of one workflow step&#39;s execution during a screening. Carries the step&#39;s
@@ -50,7 +53,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StepResult {
     public static final String JSON_PROPERTY_STEP_ID = "stepId";
     @jakarta.annotation.Nonnull private String stepId;
@@ -65,13 +68,13 @@ public class StepResult {
     @jakarta.annotation.Nonnull private TriggerRuleOutcomeEnum triggerRuleOutcome;
 
     public static final String JSON_PROPERTY_MATCHED_TRIGGER_RULE = "matchedTriggerRule";
-    @jakarta.annotation.Nullable private Rule matchedTriggerRule;
+    private JsonNullable<Rule> matchedTriggerRule = JsonNullable.<Rule>undefined();
 
     public static final String JSON_PROPERTY_OUTCOME_RULE_OUTCOME = "outcomeRuleOutcome";
     @jakarta.annotation.Nullable private ScreeningOutcomeEnum outcomeRuleOutcome;
 
     public static final String JSON_PROPERTY_MATCHED_OUTCOME_RULE = "matchedOutcomeRule";
-    @jakarta.annotation.Nullable private Rule matchedOutcomeRule;
+    private JsonNullable<Rule> matchedOutcomeRule = JsonNullable.<Rule>undefined();
 
     public static final String JSON_PROPERTY_OUTCOME = "outcome";
     @jakarta.annotation.Nullable private ScreeningOutcomeEnum outcome;
@@ -80,34 +83,35 @@ public class StepResult {
     @jakarta.annotation.Nullable private Map<String, Object> metadata;
 
     public static final String JSON_PROPERTY_TICKET_ID = "ticketId";
-    @jakarta.annotation.Nullable private String ticketId;
+    private JsonNullable<String> ticketId = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_VERDICT = "verdict";
-    @jakarta.annotation.Nullable private ConnectorVerdictEnum verdict;
+    private JsonNullable<ConnectorVerdictEnum> verdict =
+            JsonNullable.<ConnectorVerdictEnum>undefined();
 
     public static final String JSON_PROPERTY_CONNECTOR_STATUS = "connectorStatus";
-    @jakarta.annotation.Nullable private ConnectorStatusEnum connectorStatus;
+    private JsonNullable<ConnectorStatusEnum> connectorStatus =
+            JsonNullable.<ConnectorStatusEnum>undefined();
 
     public static final String JSON_PROPERTY_BYPASS_REASON = "bypassReason";
-    @jakarta.annotation.Nullable private BypassReasonEnum bypassReason;
+    private JsonNullable<BypassReasonEnum> bypassReason =
+            JsonNullable.<BypassReasonEnum>undefined();
 
     public static final String JSON_PROPERTY_RISK = "risk";
-    @jakarta.annotation.Nullable private RiskLevelEnum risk;
+    private JsonNullable<RiskLevelEnum> risk = JsonNullable.<RiskLevelEnum>undefined();
 
     public StepResult() {}
 
     @JsonCreator
     public StepResult(
-            @JsonProperty(value = JSON_PROPERTY_STEP_ID, required = true) String stepId,
-            @JsonProperty(value = JSON_PROPERTY_CONNECTOR_ID, required = true) String connectorId,
-            @JsonProperty(value = JSON_PROPERTY_OPERATION, required = true)
-                    ScreeningOperationEnum operation,
-            @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_OUTCOME, required = true)
+            @JsonProperty(JSON_PROPERTY_STEP_ID) String stepId,
+            @JsonProperty(JSON_PROPERTY_CONNECTOR_ID) String connectorId,
+            @JsonProperty(JSON_PROPERTY_OPERATION) ScreeningOperationEnum operation,
+            @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_OUTCOME)
                     TriggerRuleOutcomeEnum triggerRuleOutcome,
-            @JsonProperty(value = JSON_PROPERTY_OUTCOME_RULE_OUTCOME, required = true)
+            @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_OUTCOME)
                     ScreeningOutcomeEnum outcomeRuleOutcome,
-            @JsonProperty(value = JSON_PROPERTY_OUTCOME, required = true)
-                    ScreeningOutcomeEnum outcome) {
+            @JsonProperty(JSON_PROPERTY_OUTCOME) ScreeningOutcomeEnum outcome) {
         this.stepId = stepId;
         this.connectorId = connectorId;
         this.operation = operation;
@@ -127,13 +131,13 @@ public class StepResult {
      * @return stepId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STEP_ID)
+    @JsonProperty(value = JSON_PROPERTY_STEP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStepId() {
         return stepId;
     }
 
-    @JsonProperty(JSON_PROPERTY_STEP_ID)
+    @JsonProperty(value = JSON_PROPERTY_STEP_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStepId(@jakarta.annotation.Nonnull String stepId) {
         this.stepId = stepId;
@@ -150,13 +154,13 @@ public class StepResult {
      * @return connectorId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONNECTOR_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTOR_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getConnectorId() {
         return connectorId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTOR_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTOR_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConnectorId(@jakarta.annotation.Nonnull String connectorId) {
         this.connectorId = connectorId;
@@ -173,13 +177,13 @@ public class StepResult {
      * @return operation
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningOperationEnum getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperation(@jakarta.annotation.Nonnull ScreeningOperationEnum operation) {
         this.operation = operation;
@@ -197,13 +201,13 @@ public class StepResult {
      * @return triggerRuleOutcome
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_OUTCOME)
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_OUTCOME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TriggerRuleOutcomeEnum getTriggerRuleOutcome() {
         return triggerRuleOutcome;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRIGGER_RULE_OUTCOME)
+    @JsonProperty(value = JSON_PROPERTY_TRIGGER_RULE_OUTCOME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTriggerRuleOutcome(
             @jakarta.annotation.Nonnull TriggerRuleOutcomeEnum triggerRuleOutcome) {
@@ -211,7 +215,7 @@ public class StepResult {
     }
 
     public StepResult matchedTriggerRule(@jakarta.annotation.Nullable Rule matchedTriggerRule) {
-        this.matchedTriggerRule = matchedTriggerRule;
+        this.matchedTriggerRule = JsonNullable.<Rule>of(matchedTriggerRule);
         return this;
     }
 
@@ -221,16 +225,24 @@ public class StepResult {
      * @return matchedTriggerRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_TRIGGER_RULE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Rule getMatchedTriggerRule() {
+        return matchedTriggerRule.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_TRIGGER_RULE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Rule> getMatchedTriggerRule_JsonNullable() {
         return matchedTriggerRule;
     }
 
     @JsonProperty(JSON_PROPERTY_MATCHED_TRIGGER_RULE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMatchedTriggerRule(@jakarta.annotation.Nullable Rule matchedTriggerRule) {
+    public void setMatchedTriggerRule_JsonNullable(JsonNullable<Rule> matchedTriggerRule) {
         this.matchedTriggerRule = matchedTriggerRule;
+    }
+
+    public void setMatchedTriggerRule(@jakarta.annotation.Nullable Rule matchedTriggerRule) {
+        this.matchedTriggerRule = JsonNullable.<Rule>of(matchedTriggerRule);
     }
 
     public StepResult outcomeRuleOutcome(
@@ -245,13 +257,13 @@ public class StepResult {
      * @return outcomeRuleOutcome
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_OUTCOME)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_RULE_OUTCOME, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningOutcomeEnum getOutcomeRuleOutcome() {
         return outcomeRuleOutcome;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTCOME_RULE_OUTCOME)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME_RULE_OUTCOME, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOutcomeRuleOutcome(
             @jakarta.annotation.Nullable ScreeningOutcomeEnum outcomeRuleOutcome) {
@@ -259,7 +271,7 @@ public class StepResult {
     }
 
     public StepResult matchedOutcomeRule(@jakarta.annotation.Nullable Rule matchedOutcomeRule) {
-        this.matchedOutcomeRule = matchedOutcomeRule;
+        this.matchedOutcomeRule = JsonNullable.<Rule>of(matchedOutcomeRule);
         return this;
     }
 
@@ -269,16 +281,24 @@ public class StepResult {
      * @return matchedOutcomeRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_OUTCOME_RULE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Rule getMatchedOutcomeRule() {
+        return matchedOutcomeRule.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_OUTCOME_RULE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Rule> getMatchedOutcomeRule_JsonNullable() {
         return matchedOutcomeRule;
     }
 
     @JsonProperty(JSON_PROPERTY_MATCHED_OUTCOME_RULE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setMatchedOutcomeRule(@jakarta.annotation.Nullable Rule matchedOutcomeRule) {
+    public void setMatchedOutcomeRule_JsonNullable(JsonNullable<Rule> matchedOutcomeRule) {
         this.matchedOutcomeRule = matchedOutcomeRule;
+    }
+
+    public void setMatchedOutcomeRule(@jakarta.annotation.Nullable Rule matchedOutcomeRule) {
+        this.matchedOutcomeRule = JsonNullable.<Rule>of(matchedOutcomeRule);
     }
 
     public StepResult outcome(@jakarta.annotation.Nullable ScreeningOutcomeEnum outcome) {
@@ -292,13 +312,13 @@ public class StepResult {
      * @return outcome
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OUTCOME)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ScreeningOutcomeEnum getOutcome() {
         return outcome;
     }
 
-    @JsonProperty(JSON_PROPERTY_OUTCOME)
+    @JsonProperty(value = JSON_PROPERTY_OUTCOME, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOutcome(@jakarta.annotation.Nullable ScreeningOutcomeEnum outcome) {
         this.outcome = outcome;
@@ -324,20 +344,20 @@ public class StepResult {
      * @return metadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Object> getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadata(@jakarta.annotation.Nullable Map<String, Object> metadata) {
         this.metadata = metadata;
     }
 
     public StepResult ticketId(@jakarta.annotation.Nullable String ticketId) {
-        this.ticketId = ticketId;
+        this.ticketId = JsonNullable.<String>of(ticketId);
         return this;
     }
 
@@ -347,20 +367,28 @@ public class StepResult {
      * @return ticketId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TICKET_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTicketId() {
+        return ticketId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TICKET_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTicketId_JsonNullable() {
         return ticketId;
     }
 
     @JsonProperty(JSON_PROPERTY_TICKET_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTicketId(@jakarta.annotation.Nullable String ticketId) {
+    public void setTicketId_JsonNullable(JsonNullable<String> ticketId) {
         this.ticketId = ticketId;
     }
 
+    public void setTicketId(@jakarta.annotation.Nullable String ticketId) {
+        this.ticketId = JsonNullable.<String>of(ticketId);
+    }
+
     public StepResult verdict(@jakarta.annotation.Nullable ConnectorVerdictEnum verdict) {
-        this.verdict = verdict;
+        this.verdict = JsonNullable.<ConnectorVerdictEnum>of(verdict);
         return this;
     }
 
@@ -370,21 +398,29 @@ public class StepResult {
      * @return verdict
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERDICT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public ConnectorVerdictEnum getVerdict() {
+        return verdict.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<ConnectorVerdictEnum> getVerdict_JsonNullable() {
         return verdict;
     }
 
     @JsonProperty(JSON_PROPERTY_VERDICT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setVerdict(@jakarta.annotation.Nullable ConnectorVerdictEnum verdict) {
+    public void setVerdict_JsonNullable(JsonNullable<ConnectorVerdictEnum> verdict) {
         this.verdict = verdict;
+    }
+
+    public void setVerdict(@jakarta.annotation.Nullable ConnectorVerdictEnum verdict) {
+        this.verdict = JsonNullable.<ConnectorVerdictEnum>of(verdict);
     }
 
     public StepResult connectorStatus(
             @jakarta.annotation.Nullable ConnectorStatusEnum connectorStatus) {
-        this.connectorStatus = connectorStatus;
+        this.connectorStatus = JsonNullable.<ConnectorStatusEnum>of(connectorStatus);
         return this;
     }
 
@@ -394,21 +430,29 @@ public class StepResult {
      * @return connectorStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONNECTOR_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public ConnectorStatusEnum getConnectorStatus() {
+        return connectorStatus.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CONNECTOR_STATUS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<ConnectorStatusEnum> getConnectorStatus_JsonNullable() {
         return connectorStatus;
     }
 
     @JsonProperty(JSON_PROPERTY_CONNECTOR_STATUS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setConnectorStatus(
-            @jakarta.annotation.Nullable ConnectorStatusEnum connectorStatus) {
+    public void setConnectorStatus_JsonNullable(JsonNullable<ConnectorStatusEnum> connectorStatus) {
         this.connectorStatus = connectorStatus;
     }
 
+    public void setConnectorStatus(
+            @jakarta.annotation.Nullable ConnectorStatusEnum connectorStatus) {
+        this.connectorStatus = JsonNullable.<ConnectorStatusEnum>of(connectorStatus);
+    }
+
     public StepResult bypassReason(@jakarta.annotation.Nullable BypassReasonEnum bypassReason) {
-        this.bypassReason = bypassReason;
+        this.bypassReason = JsonNullable.<BypassReasonEnum>of(bypassReason);
         return this;
     }
 
@@ -418,20 +462,28 @@ public class StepResult {
      * @return bypassReason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BYPASS_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public BypassReasonEnum getBypassReason() {
+        return bypassReason.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_REASON, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<BypassReasonEnum> getBypassReason_JsonNullable() {
         return bypassReason;
     }
 
     @JsonProperty(JSON_PROPERTY_BYPASS_REASON)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setBypassReason(@jakarta.annotation.Nullable BypassReasonEnum bypassReason) {
+    public void setBypassReason_JsonNullable(JsonNullable<BypassReasonEnum> bypassReason) {
         this.bypassReason = bypassReason;
     }
 
+    public void setBypassReason(@jakarta.annotation.Nullable BypassReasonEnum bypassReason) {
+        this.bypassReason = JsonNullable.<BypassReasonEnum>of(bypassReason);
+    }
+
     public StepResult risk(@jakarta.annotation.Nullable RiskLevelEnum risk) {
-        this.risk = risk;
+        this.risk = JsonNullable.<RiskLevelEnum>of(risk);
         return this;
     }
 
@@ -441,16 +493,24 @@ public class StepResult {
      * @return risk
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RISK)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public RiskLevelEnum getRisk() {
+        return risk.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_RISK, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<RiskLevelEnum> getRisk_JsonNullable() {
         return risk;
     }
 
     @JsonProperty(JSON_PROPERTY_RISK)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setRisk(@jakarta.annotation.Nullable RiskLevelEnum risk) {
+    public void setRisk_JsonNullable(JsonNullable<RiskLevelEnum> risk) {
         this.risk = risk;
+    }
+
+    public void setRisk(@jakarta.annotation.Nullable RiskLevelEnum risk) {
+        this.risk = JsonNullable.<RiskLevelEnum>of(risk);
     }
 
     /** Return true if this StepResult object is equal to o. */
@@ -467,16 +527,25 @@ public class StepResult {
                 && Objects.equals(this.connectorId, stepResult.connectorId)
                 && Objects.equals(this.operation, stepResult.operation)
                 && Objects.equals(this.triggerRuleOutcome, stepResult.triggerRuleOutcome)
-                && Objects.equals(this.matchedTriggerRule, stepResult.matchedTriggerRule)
+                && equalsNullable(this.matchedTriggerRule, stepResult.matchedTriggerRule)
                 && Objects.equals(this.outcomeRuleOutcome, stepResult.outcomeRuleOutcome)
-                && Objects.equals(this.matchedOutcomeRule, stepResult.matchedOutcomeRule)
+                && equalsNullable(this.matchedOutcomeRule, stepResult.matchedOutcomeRule)
                 && Objects.equals(this.outcome, stepResult.outcome)
                 && Objects.equals(this.metadata, stepResult.metadata)
-                && Objects.equals(this.ticketId, stepResult.ticketId)
-                && Objects.equals(this.verdict, stepResult.verdict)
-                && Objects.equals(this.connectorStatus, stepResult.connectorStatus)
-                && Objects.equals(this.bypassReason, stepResult.bypassReason)
-                && Objects.equals(this.risk, stepResult.risk);
+                && equalsNullable(this.ticketId, stepResult.ticketId)
+                && equalsNullable(this.verdict, stepResult.verdict)
+                && equalsNullable(this.connectorStatus, stepResult.connectorStatus)
+                && equalsNullable(this.bypassReason, stepResult.bypassReason)
+                && equalsNullable(this.risk, stepResult.risk);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
@@ -486,16 +555,23 @@ public class StepResult {
                 connectorId,
                 operation,
                 triggerRuleOutcome,
-                matchedTriggerRule,
+                hashCodeNullable(matchedTriggerRule),
                 outcomeRuleOutcome,
-                matchedOutcomeRule,
+                hashCodeNullable(matchedOutcomeRule),
                 outcome,
                 metadata,
-                ticketId,
-                verdict,
-                connectorStatus,
-                bypassReason,
-                risk);
+                hashCodeNullable(ticketId),
+                hashCodeNullable(verdict),
+                hashCodeNullable(connectorStatus),
+                hashCodeNullable(bypassReason),
+                hashCodeNullable(risk));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -533,10 +609,7 @@ public class StepResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -575,6 +648,7 @@ public class StepResult {
         if (getStepId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstepId%s=%s",
                             prefix,
                             suffix,
@@ -585,6 +659,7 @@ public class StepResult {
         if (getConnectorId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnectorId%s=%s",
                             prefix,
                             suffix,
@@ -595,6 +670,7 @@ public class StepResult {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -605,6 +681,7 @@ public class StepResult {
         if (getTriggerRuleOutcome() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%striggerRuleOutcome%s=%s",
                             prefix,
                             suffix,
@@ -622,6 +699,7 @@ public class StepResult {
         if (getOutcomeRuleOutcome() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutcomeRuleOutcome%s=%s",
                             prefix,
                             suffix,
@@ -639,6 +717,7 @@ public class StepResult {
         if (getOutcome() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soutcome%s=%s",
                             prefix,
                             suffix,
@@ -650,13 +729,18 @@ public class StepResult {
             for (String _key : getMetadata().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%smetadata%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getMetadata().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getMetadata().get(_key)))));
@@ -667,6 +751,7 @@ public class StepResult {
         if (getTicketId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sticketId%s=%s",
                             prefix,
                             suffix,
@@ -677,6 +762,7 @@ public class StepResult {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,
@@ -687,6 +773,7 @@ public class StepResult {
         if (getConnectorStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnectorStatus%s=%s",
                             prefix,
                             suffix,
@@ -697,6 +784,7 @@ public class StepResult {
         if (getBypassReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbypassReason%s=%s",
                             prefix,
                             suffix,
@@ -707,6 +795,7 @@ public class StepResult {
         if (getRisk() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srisk%s=%s",
                             prefix,
                             suffix,

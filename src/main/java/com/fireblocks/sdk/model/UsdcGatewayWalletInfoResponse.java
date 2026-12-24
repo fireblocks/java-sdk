@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UsdcGatewayWalletInfoResponse {
     public static final String JSON_PROPERTY_WALLET_ID = "walletId";
     @jakarta.annotation.Nonnull private String walletId;
@@ -96,15 +96,13 @@ public class UsdcGatewayWalletInfoResponse {
 
     @JsonCreator
     public UsdcGatewayWalletInfoResponse(
-            @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true) String walletId,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true) String symbol,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE, required = true) String totalBalance,
-            @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
-                    List<UsdcGatewayWalletAsset> assets,
-            @JsonProperty(value = JSON_PROPERTY_VIRTUAL_ASSET_ID, required = true)
-                    String virtualAssetId) {
+            @JsonProperty(JSON_PROPERTY_WALLET_ID) String walletId,
+            @JsonProperty(JSON_PROPERTY_TYPE) String type,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_SYMBOL) String symbol,
+            @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE) String totalBalance,
+            @JsonProperty(JSON_PROPERTY_ASSETS) List<UsdcGatewayWalletAsset> assets,
+            @JsonProperty(JSON_PROPERTY_VIRTUAL_ASSET_ID) String virtualAssetId) {
         this.walletId = walletId;
         this.type = type;
         this.status = status;
@@ -125,13 +123,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return walletId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWalletId() {
         return walletId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLET_ID)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWalletId(@jakarta.annotation.Nonnull String walletId) {
         this.walletId = walletId;
@@ -148,13 +146,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
@@ -171,13 +169,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -194,13 +192,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return symbol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSymbol(@jakarta.annotation.Nonnull String symbol) {
         this.symbol = symbol;
@@ -218,13 +216,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return totalBalance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotalBalance() {
         return totalBalance;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotalBalance(@jakarta.annotation.Nonnull String totalBalance) {
         this.totalBalance = totalBalance;
@@ -250,13 +248,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return assets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<UsdcGatewayWalletAsset> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssets(@jakarta.annotation.Nonnull List<UsdcGatewayWalletAsset> assets) {
         this.assets = assets;
@@ -274,13 +272,13 @@ public class UsdcGatewayWalletInfoResponse {
      * @return virtualAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VIRTUAL_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_VIRTUAL_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVirtualAssetId() {
         return virtualAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VIRTUAL_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_VIRTUAL_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVirtualAssetId(@jakarta.annotation.Nonnull String virtualAssetId) {
         this.virtualAssetId = virtualAssetId;
@@ -332,10 +330,7 @@ public class UsdcGatewayWalletInfoResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -374,6 +369,7 @@ public class UsdcGatewayWalletInfoResponse {
         if (getWalletId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swalletId%s=%s",
                             prefix,
                             suffix,
@@ -384,6 +380,7 @@ public class UsdcGatewayWalletInfoResponse {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -394,6 +391,7 @@ public class UsdcGatewayWalletInfoResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -404,6 +402,7 @@ public class UsdcGatewayWalletInfoResponse {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -414,6 +413,7 @@ public class UsdcGatewayWalletInfoResponse {
         if (getTotalBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalBalance%s=%s",
                             prefix,
                             suffix,
@@ -429,12 +429,14 @@ public class UsdcGatewayWalletInfoResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sassets%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -447,6 +449,7 @@ public class UsdcGatewayWalletInfoResponse {
         if (getVirtualAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svirtualAssetId%s=%s",
                             prefix,
                             suffix,

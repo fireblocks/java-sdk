@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningVerdictMatchedRule {
     public static final String JSON_PROPERTY_ACTION = "action";
     @jakarta.annotation.Nullable private String action;
@@ -50,13 +50,13 @@ public class ScreeningVerdictMatchedRule {
      * @return action
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAction(@jakarta.annotation.Nullable String action) {
         this.action = action;
@@ -82,13 +82,13 @@ public class ScreeningVerdictMatchedRule {
      * @return category
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategory(@jakarta.annotation.Nullable List<String> category) {
         this.category = category;
@@ -128,10 +128,7 @@ public class ScreeningVerdictMatchedRule {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +167,7 @@ public class ScreeningVerdictMatchedRule {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -181,13 +179,18 @@ public class ScreeningVerdictMatchedRule {
             for (int i = 0; i < getCategory().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scategory%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCategory().get(i)))));
             }

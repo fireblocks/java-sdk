@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ResendTransactionWebhooksRequest;
 import com.fireblocks.sdk.model.ResendWebhooksByTransactionIdResponse;
 import com.fireblocks.sdk.model.ResendWebhooksResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for WebhooksApi */
-@Ignore
+@Disabled
 public class WebhooksApiTest {
 
     private final WebhooksApi api = new WebhooksApi();
@@ -34,15 +35,19 @@ public class WebhooksApiTest {
      * Fireblocks Webhooks in the following
      * [guide](https://developers.fireblocks.com/docs/configure-webhooks). **Endpoint Permissions:**
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resendTransactionWebhooksTest() {
+    public void resendTransactionWebhooksTest() throws ApiException {
         ResendTransactionWebhooksRequest resendTransactionWebhooksRequest = null;
         String txId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ResendWebhooksByTransactionIdResponse>> response =
                 api.resendTransactionWebhooks(
                         resendTransactionWebhooksRequest, txId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -51,11 +56,15 @@ public class WebhooksApiTest {
      * <p>Resends all failed webhook notifications. Learn more about Fireblocks Webhooks in the
      * following [guide](https://developers.fireblocks.com/docs/configure-webhooks). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void resendWebhooksTest() {
+    public void resendWebhooksTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ResendWebhooksResponse>> response =
                 api.resendWebhooks(idempotencyKey);
+
+        // TODO: test validations
     }
 }

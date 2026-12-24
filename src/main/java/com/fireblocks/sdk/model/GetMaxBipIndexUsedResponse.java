@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetMaxBipIndexUsedResponse {
     public static final String JSON_PROPERTY_MAX_BIP44_ADDRESS_INDEX_USED =
             "maxBip44AddressIndexUsed";
@@ -51,13 +51,13 @@ public class GetMaxBipIndexUsedResponse {
      * @return maxBip44AddressIndexUsed
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_BIP44_ADDRESS_INDEX_USED)
+    @JsonProperty(value = JSON_PROPERTY_MAX_BIP44_ADDRESS_INDEX_USED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getMaxBip44AddressIndexUsed() {
         return maxBip44AddressIndexUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_BIP44_ADDRESS_INDEX_USED)
+    @JsonProperty(value = JSON_PROPERTY_MAX_BIP44_ADDRESS_INDEX_USED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxBip44AddressIndexUsed(
             @jakarta.annotation.Nullable Integer maxBip44AddressIndexUsed) {
@@ -76,13 +76,13 @@ public class GetMaxBipIndexUsedResponse {
      * @return maxBip44ChangeAddressIndexUsed
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_BIP44_CHANGE_ADDRESS_INDEX_USED)
+    @JsonProperty(value = JSON_PROPERTY_MAX_BIP44_CHANGE_ADDRESS_INDEX_USED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getMaxBip44ChangeAddressIndexUsed() {
         return maxBip44ChangeAddressIndexUsed;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_BIP44_CHANGE_ADDRESS_INDEX_USED)
+    @JsonProperty(value = JSON_PROPERTY_MAX_BIP44_CHANGE_ADDRESS_INDEX_USED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxBip44ChangeAddressIndexUsed(
             @jakarta.annotation.Nullable Integer maxBip44ChangeAddressIndexUsed) {
@@ -131,10 +131,7 @@ public class GetMaxBipIndexUsedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +170,7 @@ public class GetMaxBipIndexUsedResponse {
         if (getMaxBip44AddressIndexUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxBip44AddressIndexUsed%s=%s",
                             prefix,
                             suffix,
@@ -184,6 +182,7 @@ public class GetMaxBipIndexUsedResponse {
         if (getMaxBip44ChangeAddressIndexUsed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxBip44ChangeAddressIndexUsed%s=%s",
                             prefix,
                             suffix,

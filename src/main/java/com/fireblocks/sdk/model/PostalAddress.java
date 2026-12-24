@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PostalAddress {
     public static final String JSON_PROPERTY_STREET_NAME = "streetName";
     @jakarta.annotation.Nonnull private String streetName;
@@ -60,14 +60,13 @@ public class PostalAddress {
 
     @JsonCreator
     public PostalAddress(
-            @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = true) String streetName,
-            @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = true)
-                    String buildingNumber,
-            @JsonProperty(value = JSON_PROPERTY_POSTAL_CODE, required = true) String postalCode,
-            @JsonProperty(value = JSON_PROPERTY_CITY, required = true) String city,
-            @JsonProperty(value = JSON_PROPERTY_SUBDIVISION, required = true) String subdivision,
-            @JsonProperty(value = JSON_PROPERTY_DISTRICT, required = true) String district,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country) {
+            @JsonProperty(JSON_PROPERTY_STREET_NAME) String streetName,
+            @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER) String buildingNumber,
+            @JsonProperty(JSON_PROPERTY_POSTAL_CODE) String postalCode,
+            @JsonProperty(JSON_PROPERTY_CITY) String city,
+            @JsonProperty(JSON_PROPERTY_SUBDIVISION) String subdivision,
+            @JsonProperty(JSON_PROPERTY_DISTRICT) String district,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country) {
         this.streetName = streetName;
         this.buildingNumber = buildingNumber;
         this.postalCode = postalCode;
@@ -88,13 +87,13 @@ public class PostalAddress {
      * @return streetName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STREET_NAME)
+    @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStreetName() {
         return streetName;
     }
 
-    @JsonProperty(JSON_PROPERTY_STREET_NAME)
+    @JsonProperty(value = JSON_PROPERTY_STREET_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStreetName(@jakarta.annotation.Nonnull String streetName) {
         this.streetName = streetName;
@@ -111,13 +110,13 @@ public class PostalAddress {
      * @return buildingNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBuildingNumber() {
         return buildingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BUILDING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BUILDING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBuildingNumber(@jakarta.annotation.Nonnull String buildingNumber) {
         this.buildingNumber = buildingNumber;
@@ -134,13 +133,13 @@ public class PostalAddress {
      * @return postalCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPostalCode() {
         return postalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPostalCode(@jakarta.annotation.Nonnull String postalCode) {
         this.postalCode = postalCode;
@@ -157,13 +156,13 @@ public class PostalAddress {
      * @return city
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CITY)
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCity() {
         return city;
     }
 
-    @JsonProperty(JSON_PROPERTY_CITY)
+    @JsonProperty(value = JSON_PROPERTY_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCity(@jakarta.annotation.Nonnull String city) {
         this.city = city;
@@ -180,13 +179,13 @@ public class PostalAddress {
      * @return subdivision
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUBDIVISION)
+    @JsonProperty(value = JSON_PROPERTY_SUBDIVISION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSubdivision() {
         return subdivision;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUBDIVISION)
+    @JsonProperty(value = JSON_PROPERTY_SUBDIVISION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSubdivision(@jakarta.annotation.Nonnull String subdivision) {
         this.subdivision = subdivision;
@@ -203,13 +202,13 @@ public class PostalAddress {
      * @return district
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_DISTRICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDistrict() {
         return district;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_DISTRICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDistrict(@jakarta.annotation.Nonnull String district) {
         this.district = district;
@@ -226,13 +225,13 @@ public class PostalAddress {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -283,10 +282,7 @@ public class PostalAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -325,6 +321,7 @@ public class PostalAddress {
         if (getStreetName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstreetName%s=%s",
                             prefix,
                             suffix,
@@ -335,6 +332,7 @@ public class PostalAddress {
         if (getBuildingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbuildingNumber%s=%s",
                             prefix,
                             suffix,
@@ -345,6 +343,7 @@ public class PostalAddress {
         if (getPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spostalCode%s=%s",
                             prefix,
                             suffix,
@@ -355,6 +354,7 @@ public class PostalAddress {
         if (getCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scity%s=%s",
                             prefix,
                             suffix,
@@ -365,6 +365,7 @@ public class PostalAddress {
         if (getSubdivision() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubdivision%s=%s",
                             prefix,
                             suffix,
@@ -375,6 +376,7 @@ public class PostalAddress {
         if (getDistrict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdistrict%s=%s",
                             prefix,
                             suffix,
@@ -385,6 +387,7 @@ public class PostalAddress {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,

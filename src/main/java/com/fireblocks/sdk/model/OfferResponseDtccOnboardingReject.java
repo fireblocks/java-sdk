@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OfferResponseDtccOnboardingReject {
     /**
      * How you are answering the offer — one of the offer transaction&#39;s
@@ -77,10 +77,8 @@ public class OfferResponseDtccOnboardingReject {
 
     @JsonCreator
     public OfferResponseDtccOnboardingReject(
-            @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
-                    ResponseTypeEnum responseType,
-            @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
-                    DtccOnboardingRejectPayload payload) {
+            @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE) ResponseTypeEnum responseType,
+            @JsonProperty(JSON_PROPERTY_PAYLOAD) DtccOnboardingRejectPayload payload) {
         this.responseType = responseType;
         this.payload = payload;
     }
@@ -100,13 +98,13 @@ public class OfferResponseDtccOnboardingReject {
      * @return responseType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ResponseTypeEnum getResponseType() {
         return responseType;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResponseType(@jakarta.annotation.Nonnull ResponseTypeEnum responseType) {
         this.responseType = responseType;
@@ -124,13 +122,13 @@ public class OfferResponseDtccOnboardingReject {
      * @return payload
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DtccOnboardingRejectPayload getPayload() {
         return payload;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayload(@jakarta.annotation.Nonnull DtccOnboardingRejectPayload payload) {
         this.payload = payload;
@@ -171,10 +169,7 @@ public class OfferResponseDtccOnboardingReject {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +208,7 @@ public class OfferResponseDtccOnboardingReject {
         if (getResponseType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresponseType%s=%s",
                             prefix,
                             suffix,

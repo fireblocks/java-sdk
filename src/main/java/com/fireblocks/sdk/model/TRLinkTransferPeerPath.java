@@ -13,12 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Transfer peer path for destination matching */
 @JsonPropertyOrder({
@@ -29,24 +32,24 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkTransferPeerPath {
     public static final String JSON_PROPERTY_TYPE = "type";
-    @jakarta.annotation.Nullable private String type;
+    private JsonNullable<String> type = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ID = "id";
-    @jakarta.annotation.Nullable private String id;
+    private JsonNullable<String> id = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SUB_TYPE = "subType";
-    @jakarta.annotation.Nullable private String subType;
+    private JsonNullable<String> subType = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ADDRESS = "address";
-    @jakarta.annotation.Nullable private String address;
+    private JsonNullable<String> address = JsonNullable.<String>undefined();
 
     public TRLinkTransferPeerPath() {}
 
     public TRLinkTransferPeerPath type(@jakarta.annotation.Nullable String type) {
-        this.type = type;
+        this.type = JsonNullable.<String>of(type);
         return this;
     }
 
@@ -56,20 +59,28 @@ public class TRLinkTransferPeerPath {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getType() {
+        return type.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getType_JsonNullable() {
         return type;
     }
 
     @JsonProperty(JSON_PROPERTY_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setType(@jakarta.annotation.Nullable String type) {
+    public void setType_JsonNullable(JsonNullable<String> type) {
         this.type = type;
     }
 
+    public void setType(@jakarta.annotation.Nullable String type) {
+        this.type = JsonNullable.<String>of(type);
+    }
+
     public TRLinkTransferPeerPath id(@jakarta.annotation.Nullable String id) {
-        this.id = id;
+        this.id = JsonNullable.<String>of(id);
         return this;
     }
 
@@ -79,20 +90,28 @@ public class TRLinkTransferPeerPath {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getId() {
+        return id.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getId_JsonNullable() {
         return id;
     }
 
     @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setId(@jakarta.annotation.Nullable String id) {
+    public void setId_JsonNullable(JsonNullable<String> id) {
         this.id = id;
     }
 
+    public void setId(@jakarta.annotation.Nullable String id) {
+        this.id = JsonNullable.<String>of(id);
+    }
+
     public TRLinkTransferPeerPath subType(@jakarta.annotation.Nullable String subType) {
-        this.subType = subType;
+        this.subType = JsonNullable.<String>of(subType);
         return this;
     }
 
@@ -102,20 +121,28 @@ public class TRLinkTransferPeerPath {
      * @return subType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUB_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getSubType() {
+        return subType.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SUB_TYPE, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getSubType_JsonNullable() {
         return subType;
     }
 
     @JsonProperty(JSON_PROPERTY_SUB_TYPE)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSubType(@jakarta.annotation.Nullable String subType) {
+    public void setSubType_JsonNullable(JsonNullable<String> subType) {
         this.subType = subType;
     }
 
+    public void setSubType(@jakarta.annotation.Nullable String subType) {
+        this.subType = JsonNullable.<String>of(subType);
+    }
+
     public TRLinkTransferPeerPath address(@jakarta.annotation.Nullable String address) {
-        this.address = address;
+        this.address = JsonNullable.<String>of(address);
         return this;
     }
 
@@ -125,16 +152,24 @@ public class TRLinkTransferPeerPath {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getAddress() {
+        return address.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getAddress_JsonNullable() {
         return address;
     }
 
     @JsonProperty(JSON_PROPERTY_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAddress(@jakarta.annotation.Nullable String address) {
+    public void setAddress_JsonNullable(JsonNullable<String> address) {
         this.address = address;
+    }
+
+    public void setAddress(@jakarta.annotation.Nullable String address) {
+        this.address = JsonNullable.<String>of(address);
     }
 
     /** Return true if this TRLinkTransferPeerPath object is equal to o. */
@@ -147,15 +182,35 @@ public class TRLinkTransferPeerPath {
             return false;
         }
         TRLinkTransferPeerPath trLinkTransferPeerPath = (TRLinkTransferPeerPath) o;
-        return Objects.equals(this.type, trLinkTransferPeerPath.type)
-                && Objects.equals(this.id, trLinkTransferPeerPath.id)
-                && Objects.equals(this.subType, trLinkTransferPeerPath.subType)
-                && Objects.equals(this.address, trLinkTransferPeerPath.address);
+        return equalsNullable(this.type, trLinkTransferPeerPath.type)
+                && equalsNullable(this.id, trLinkTransferPeerPath.id)
+                && equalsNullable(this.subType, trLinkTransferPeerPath.subType)
+                && equalsNullable(this.address, trLinkTransferPeerPath.address);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, id, subType, address);
+        return Objects.hash(
+                hashCodeNullable(type),
+                hashCodeNullable(id),
+                hashCodeNullable(subType),
+                hashCodeNullable(address));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -175,10 +230,7 @@ public class TRLinkTransferPeerPath {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -217,6 +269,7 @@ public class TRLinkTransferPeerPath {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -227,14 +280,18 @@ public class TRLinkTransferPeerPath {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `subType` to the URL query string
         if (getSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubType%s=%s",
                             prefix,
                             suffix,
@@ -245,6 +302,7 @@ public class TRLinkTransferPeerPath {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,

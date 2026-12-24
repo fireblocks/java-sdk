@@ -46,7 +46,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningTravelRulePrescreeningRule {
     public static final String JSON_PROPERTY_BYPASS_REASON = "bypassReason";
     @jakarta.annotation.Nullable private String bypassReason;
@@ -113,13 +113,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return bypassReason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BYPASS_REASON)
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBypassReason() {
         return bypassReason;
     }
 
-    @JsonProperty(JSON_PROPERTY_BYPASS_REASON)
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBypassReason(@jakarta.annotation.Nullable String bypassReason) {
         this.bypassReason = bypassReason;
@@ -137,13 +137,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return sourceType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum2 getSourceType() {
         return sourceType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceType(@jakarta.annotation.Nullable TransferPeerTypeEnum2 sourceType) {
         this.sourceType = sourceType;
@@ -161,13 +161,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return sourceSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getSourceSubType() {
         return sourceSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceSubType(
             @jakarta.annotation.Nullable TransferPeerSubTypeEnum sourceSubType) {
@@ -186,13 +186,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return destType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum2 getDestType() {
         return destType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestType(@jakarta.annotation.Nullable TransferPeerTypeEnum2 destType) {
         this.destType = destType;
@@ -210,13 +210,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return destSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getDestSubType() {
         return destSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestSubType(@jakarta.annotation.Nullable TransferPeerSubTypeEnum destSubType) {
         this.destSubType = destSubType;
@@ -234,13 +234,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return transferPeerType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSFER_PEER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TRANSFER_PEER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum2 getTransferPeerType() {
         return transferPeerType;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSFER_PEER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TRANSFER_PEER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransferPeerType(
             @jakarta.annotation.Nullable TransferPeerTypeEnum2 transferPeerType) {
@@ -259,13 +259,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return transferPeerSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSFER_PEER_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TRANSFER_PEER_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getTransferPeerSubType() {
         return transferPeerSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSFER_PEER_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TRANSFER_PEER_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransferPeerSubType(
             @jakarta.annotation.Nullable TransferPeerSubTypeEnum transferPeerSubType) {
@@ -284,13 +284,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAddress() {
         return destAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
         this.destAddress = destAddress;
@@ -308,13 +308,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return sourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceId() {
         return sourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceId(@jakarta.annotation.Nullable String sourceId) {
         this.sourceId = sourceId;
@@ -331,13 +331,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return destId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestId() {
         return destId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestId(@jakarta.annotation.Nullable String destId) {
         this.destId = destId;
@@ -354,13 +354,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable String asset) {
         this.asset = asset;
@@ -378,13 +378,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return baseAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseAsset() {
         return baseAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAsset(@jakarta.annotation.Nullable String baseAsset) {
         this.baseAsset = baseAsset;
@@ -402,13 +402,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable BigDecimal amount) {
         this.amount = amount;
@@ -426,13 +426,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return amountUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getAmountUSD() {
         return amountUSD;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountUSD(@jakarta.annotation.Nullable BigDecimal amountUSD) {
         this.amountUSD = amountUSD;
@@ -450,13 +450,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return networkProtocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkProtocol() {
         return networkProtocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
         this.networkProtocol = networkProtocol;
@@ -474,13 +474,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionOperationEnum getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperation(@jakarta.annotation.Nullable TransactionOperationEnum operation) {
         this.operation = operation;
@@ -498,13 +498,13 @@ public class ScreeningTravelRulePrescreeningRule {
      * @return action
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleActionEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAction(@jakarta.annotation.Nullable TravelRuleActionEnum action) {
         this.action = action;
@@ -599,10 +599,7 @@ public class ScreeningTravelRulePrescreeningRule {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -641,6 +638,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getBypassReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbypassReason%s=%s",
                             prefix,
                             suffix,
@@ -651,6 +649,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getSourceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceType%s=%s",
                             prefix,
                             suffix,
@@ -661,6 +660,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getSourceSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceSubType%s=%s",
                             prefix,
                             suffix,
@@ -671,6 +671,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getDestType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestType%s=%s",
                             prefix,
                             suffix,
@@ -681,6 +682,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getDestSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestSubType%s=%s",
                             prefix,
                             suffix,
@@ -691,6 +693,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getTransferPeerType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransferPeerType%s=%s",
                             prefix,
                             suffix,
@@ -701,6 +704,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getTransferPeerSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransferPeerSubType%s=%s",
                             prefix,
                             suffix,
@@ -712,6 +716,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -722,6 +727,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getSourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceId%s=%s",
                             prefix,
                             suffix,
@@ -732,6 +738,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getDestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestId%s=%s",
                             prefix,
                             suffix,
@@ -742,6 +749,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -752,6 +760,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getBaseAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAsset%s=%s",
                             prefix,
                             suffix,
@@ -762,6 +771,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -772,6 +782,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getAmountUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUSD%s=%s",
                             prefix,
                             suffix,
@@ -782,6 +793,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -792,6 +804,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -802,6 +815,7 @@ public class ScreeningTravelRulePrescreeningRule {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

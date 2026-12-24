@@ -13,11 +13,15 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -35,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DirectAccessProvider {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -68,13 +72,11 @@ public class DirectAccessProvider {
 
     @JsonCreator
     public DirectAccessProvider(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
-                    Boolean accountBased,
-            @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true) Manifest manifest,
-            @JsonProperty(value = JSON_PROPERTY_HAS_TERMS_OF_SERVICE, required = true)
-                    Boolean hasTermsOfService) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED) Boolean accountBased,
+            @JsonProperty(JSON_PROPERTY_MANIFEST) Manifest manifest,
+            @JsonProperty(JSON_PROPERTY_HAS_TERMS_OF_SERVICE) Boolean hasTermsOfService) {
         this.id = id;
         this.name = name;
         this.accountBased = accountBased;
@@ -93,13 +95,13 @@ public class DirectAccessProvider {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -116,13 +118,13 @@ public class DirectAccessProvider {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -139,13 +141,13 @@ public class DirectAccessProvider {
      * @return logo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLogo() {
         return logo;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGO)
+    @JsonProperty(value = JSON_PROPERTY_LOGO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLogo(@jakarta.annotation.Nullable String logo) {
         this.logo = logo;
@@ -162,13 +164,13 @@ public class DirectAccessProvider {
      * @return accountBased
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getAccountBased() {
         return accountBased;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_BASED)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountBased(@jakarta.annotation.Nonnull Boolean accountBased) {
         this.accountBased = accountBased;
@@ -185,13 +187,13 @@ public class DirectAccessProvider {
      * @return manifest
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Manifest getManifest() {
         return manifest;
     }
 
-    @JsonProperty(JSON_PROPERTY_MANIFEST)
+    @JsonProperty(value = JSON_PROPERTY_MANIFEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setManifest(@jakarta.annotation.Nonnull Manifest manifest) {
         this.manifest = manifest;
@@ -208,13 +210,13 @@ public class DirectAccessProvider {
      * @return approved
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getApproved() {
         return approved;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApproved(@jakarta.annotation.Nullable Boolean approved) {
         this.approved = approved;
@@ -232,13 +234,13 @@ public class DirectAccessProvider {
      * @return hasTermsOfService
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HAS_TERMS_OF_SERVICE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_TERMS_OF_SERVICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getHasTermsOfService() {
         return hasTermsOfService;
     }
 
-    @JsonProperty(JSON_PROPERTY_HAS_TERMS_OF_SERVICE)
+    @JsonProperty(value = JSON_PROPERTY_HAS_TERMS_OF_SERVICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setHasTermsOfService(@jakarta.annotation.Nonnull Boolean hasTermsOfService) {
         this.hasTermsOfService = hasTermsOfService;
@@ -256,13 +258,13 @@ public class DirectAccessProvider {
      * @return termsOfServiceUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTermsOfServiceUrl() {
         return termsOfServiceUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTermsOfServiceUrl(@jakarta.annotation.Nullable String termsOfServiceUrl) {
         this.termsOfServiceUrl = termsOfServiceUrl;
@@ -280,16 +282,62 @@ public class DirectAccessProvider {
      * @return privacyPolicyUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRIVACY_POLICY_URL)
+    @JsonProperty(value = JSON_PROPERTY_PRIVACY_POLICY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrivacyPolicyUrl() {
         return privacyPolicyUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRIVACY_POLICY_URL)
+    @JsonProperty(value = JSON_PROPERTY_PRIVACY_POLICY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrivacyPolicyUrl(@jakarta.annotation.Nullable String privacyPolicyUrl) {
         this.privacyPolicyUrl = privacyPolicyUrl;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public DirectAccessProvider putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this DirectAccessProvider object is equal to o. */
@@ -310,7 +358,9 @@ public class DirectAccessProvider {
                 && Objects.equals(this.approved, directAccessProvider.approved)
                 && Objects.equals(this.hasTermsOfService, directAccessProvider.hasTermsOfService)
                 && Objects.equals(this.termsOfServiceUrl, directAccessProvider.termsOfServiceUrl)
-                && Objects.equals(this.privacyPolicyUrl, directAccessProvider.privacyPolicyUrl);
+                && Objects.equals(this.privacyPolicyUrl, directAccessProvider.privacyPolicyUrl)
+                && Objects.equals(
+                        this.additionalProperties, directAccessProvider.additionalProperties);
     }
 
     @Override
@@ -324,7 +374,8 @@ public class DirectAccessProvider {
                 approved,
                 hasTermsOfService,
                 termsOfServiceUrl,
-                privacyPolicyUrl);
+                privacyPolicyUrl,
+                additionalProperties);
     }
 
     @Override
@@ -344,6 +395,9 @@ public class DirectAccessProvider {
                 .append(toIndentedString(termsOfServiceUrl))
                 .append("\n");
         sb.append("    privacyPolicyUrl: ").append(toIndentedString(privacyPolicyUrl)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -353,10 +407,7 @@ public class DirectAccessProvider {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -395,14 +446,18 @@ public class DirectAccessProvider {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -413,6 +468,7 @@ public class DirectAccessProvider {
         if (getLogo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogo%s=%s",
                             prefix,
                             suffix,
@@ -423,6 +479,7 @@ public class DirectAccessProvider {
         if (getAccountBased() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountBased%s=%s",
                             prefix,
                             suffix,
@@ -438,6 +495,7 @@ public class DirectAccessProvider {
         if (getApproved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapproved%s=%s",
                             prefix,
                             suffix,
@@ -448,6 +506,7 @@ public class DirectAccessProvider {
         if (getHasTermsOfService() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shasTermsOfService%s=%s",
                             prefix,
                             suffix,
@@ -458,6 +517,7 @@ public class DirectAccessProvider {
         if (getTermsOfServiceUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stermsOfServiceUrl%s=%s",
                             prefix,
                             suffix,
@@ -468,6 +528,7 @@ public class DirectAccessProvider {
         if (getPrivacyPolicyUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprivacyPolicyUrl%s=%s",
                             prefix,
                             suffix,

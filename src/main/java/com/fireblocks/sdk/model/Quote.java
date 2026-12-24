@@ -47,7 +47,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Quote {
     public static final String JSON_PROPERTY_VIA = "via";
     @jakarta.annotation.Nonnull private AccessTypeResponse via;
@@ -138,16 +138,15 @@ public class Quote {
 
     @JsonCreator
     public Quote(
-            @JsonProperty(value = JSON_PROPERTY_VIA, required = true) AccessTypeResponse via,
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true) String baseAmount,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = true) String quoteAmount,
-            @JsonProperty(value = JSON_PROPERTY_SIDE, required = true) Side side,
-            @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true) String expiresAt,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type) {
+            @JsonProperty(JSON_PROPERTY_VIA) AccessTypeResponse via,
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_BASE_AMOUNT) String baseAmount,
+            @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT) String quoteAmount,
+            @JsonProperty(JSON_PROPERTY_SIDE) Side side,
+            @JsonProperty(JSON_PROPERTY_EXPIRES_AT) String expiresAt,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type) {
         this.via = via;
         this.id = id;
         this.quoteAssetId = quoteAssetId;
@@ -170,13 +169,13 @@ public class Quote {
      * @return via
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccessTypeResponse getVia() {
         return via;
     }
 
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVia(@jakarta.annotation.Nonnull AccessTypeResponse via) {
         this.via = via;
@@ -193,13 +192,13 @@ public class Quote {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -216,13 +215,13 @@ public class Quote {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -239,13 +238,13 @@ public class Quote {
      * @return quoteAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getQuoteAssetRail() {
         return quoteAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAssetRail(@jakarta.annotation.Nullable TransferRail quoteAssetRail) {
         this.quoteAssetRail = quoteAssetRail;
@@ -262,13 +261,13 @@ public class Quote {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -285,13 +284,13 @@ public class Quote {
      * @return baseAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getBaseAssetRail() {
         return baseAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetRail(@jakarta.annotation.Nullable TransferRail baseAssetRail) {
         this.baseAssetRail = baseAssetRail;
@@ -308,13 +307,13 @@ public class Quote {
      * @return baseAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAmount() {
         return baseAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_BASE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAmount(@jakarta.annotation.Nonnull String baseAmount) {
         this.baseAmount = baseAmount;
@@ -331,13 +330,13 @@ public class Quote {
      * @return quoteAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAmount() {
         return quoteAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAmount(@jakarta.annotation.Nonnull String quoteAmount) {
         this.quoteAmount = quoteAmount;
@@ -354,13 +353,13 @@ public class Quote {
      * @return priceImpact
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRICE_IMPACT)
+    @JsonProperty(value = JSON_PROPERTY_PRICE_IMPACT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getPriceImpact() {
         return priceImpact;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRICE_IMPACT)
+    @JsonProperty(value = JSON_PROPERTY_PRICE_IMPACT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPriceImpact(@jakarta.annotation.Nullable BigDecimal priceImpact) {
         this.priceImpact = priceImpact;
@@ -377,13 +376,13 @@ public class Quote {
      * @return quoteMinAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_MIN_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_MIN_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getQuoteMinAmount() {
         return quoteMinAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_MIN_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_MIN_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteMinAmount(@jakarta.annotation.Nullable String quoteMinAmount) {
         this.quoteMinAmount = quoteMinAmount;
@@ -400,13 +399,13 @@ public class Quote {
      * @return isSlippageApplied
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_SLIPPAGE_APPLIED)
+    @JsonProperty(value = JSON_PROPERTY_IS_SLIPPAGE_APPLIED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsSlippageApplied() {
         return isSlippageApplied;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_SLIPPAGE_APPLIED)
+    @JsonProperty(value = JSON_PROPERTY_IS_SLIPPAGE_APPLIED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsSlippageApplied(@jakarta.annotation.Nullable Boolean isSlippageApplied) {
         this.isSlippageApplied = isSlippageApplied;
@@ -432,13 +431,13 @@ public class Quote {
      * @return executionSteps
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXECUTION_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_STEPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<QuoteExecutionStep> getExecutionSteps() {
         return executionSteps;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_STEPS)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_STEPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExecutionSteps(
             @jakarta.annotation.Nullable List<QuoteExecutionStep> executionSteps) {
@@ -464,13 +463,13 @@ public class Quote {
      * @return generalFees
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GENERAL_FEES)
+    @JsonProperty(value = JSON_PROPERTY_GENERAL_FEES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Fee> getGeneralFees() {
         return generalFees;
     }
 
-    @JsonProperty(JSON_PROPERTY_GENERAL_FEES)
+    @JsonProperty(value = JSON_PROPERTY_GENERAL_FEES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGeneralFees(@jakarta.annotation.Nullable List<Fee> generalFees) {
         this.generalFees = generalFees;
@@ -487,13 +486,13 @@ public class Quote {
      * @return side
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Side getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSide(@jakarta.annotation.Nonnull Side side) {
         this.side = side;
@@ -512,13 +511,13 @@ public class Quote {
      * @return expiresAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExpiresAt(@jakarta.annotation.Nonnull String expiresAt) {
         this.expiresAt = expiresAt;
@@ -537,13 +536,17 @@ public class Quote {
      * @return requiredParticipantsIdentificationOnOrder
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUIRED_PARTICIPANTS_IDENTIFICATION_ON_ORDER)
+    @JsonProperty(
+            value = JSON_PROPERTY_REQUIRED_PARTICIPANTS_IDENTIFICATION_ON_ORDER,
+            required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRequiredParticipantsIdentificationOnOrder() {
         return requiredParticipantsIdentificationOnOrder;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRED_PARTICIPANTS_IDENTIFICATION_ON_ORDER)
+    @JsonProperty(
+            value = JSON_PROPERTY_REQUIRED_PARTICIPANTS_IDENTIFICATION_ON_ORDER,
+            required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequiredParticipantsIdentificationOnOrder(
             @jakarta.annotation.Nullable String requiredParticipantsIdentificationOnOrder) {
@@ -561,13 +564,13 @@ public class Quote {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -660,10 +663,7 @@ public class Quote {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -707,14 +707,18 @@ public class Quote {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `quoteAssetId` to the URL query string
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -725,6 +729,7 @@ public class Quote {
         if (getQuoteAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -735,6 +740,7 @@ public class Quote {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -745,6 +751,7 @@ public class Quote {
         if (getBaseAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -755,6 +762,7 @@ public class Quote {
         if (getBaseAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAmount%s=%s",
                             prefix,
                             suffix,
@@ -765,6 +773,7 @@ public class Quote {
         if (getQuoteAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAmount%s=%s",
                             prefix,
                             suffix,
@@ -775,6 +784,7 @@ public class Quote {
         if (getPriceImpact() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spriceImpact%s=%s",
                             prefix,
                             suffix,
@@ -785,6 +795,7 @@ public class Quote {
         if (getQuoteMinAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteMinAmount%s=%s",
                             prefix,
                             suffix,
@@ -795,6 +806,7 @@ public class Quote {
         if (getIsSlippageApplied() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisSlippageApplied%s=%s",
                             prefix,
                             suffix,
@@ -810,12 +822,14 @@ public class Quote {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sexecutionSteps%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -833,12 +847,14 @@ public class Quote {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sgeneralFees%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -851,6 +867,7 @@ public class Quote {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,
@@ -861,6 +878,7 @@ public class Quote {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,
@@ -871,6 +889,7 @@ public class Quote {
         if (getRequiredParticipantsIdentificationOnOrder() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequiredParticipantsIdentificationOnOrder%s=%s",
                             prefix,
                             suffix,
@@ -883,6 +902,7 @@ public class Quote {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ManifestQuoteInfo.JSON_PROPERTY_SETTLEMENT_TYPES})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ManifestQuoteInfo {
     public static final String JSON_PROPERTY_SETTLEMENT_TYPES = "settlementTypes";
     @jakarta.annotation.Nullable private List<DVPSettlementType> settlementTypes;
@@ -54,13 +54,13 @@ public class ManifestQuoteInfo {
      * @return settlementTypes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<DVPSettlementType> getSettlementTypes() {
         return settlementTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSettlementTypes(
             @jakarta.annotation.Nullable List<DVPSettlementType> settlementTypes) {
@@ -99,10 +99,7 @@ public class ManifestQuoteInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -143,13 +140,18 @@ public class ManifestQuoteInfo {
                 if (getSettlementTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%ssettlementTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getSettlementTypes().get(i)))));
                 }

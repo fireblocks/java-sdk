@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExchangeSettlementTransactionsResponse {
     public static final String JSON_PROPERTY_TO_EXCHANGE = "toExchange";
     @jakarta.annotation.Nullable private List<ToExchangeTransaction> toExchange;
@@ -59,13 +59,13 @@ public class ExchangeSettlementTransactionsResponse {
      * @return toExchange
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TO_EXCHANGE)
+    @JsonProperty(value = JSON_PROPERTY_TO_EXCHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ToExchangeTransaction> getToExchange() {
         return toExchange;
     }
 
-    @JsonProperty(JSON_PROPERTY_TO_EXCHANGE)
+    @JsonProperty(value = JSON_PROPERTY_TO_EXCHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setToExchange(@jakarta.annotation.Nullable List<ToExchangeTransaction> toExchange) {
         this.toExchange = toExchange;
@@ -92,13 +92,13 @@ public class ExchangeSettlementTransactionsResponse {
      * @return toCollateral
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TO_COLLATERAL)
+    @JsonProperty(value = JSON_PROPERTY_TO_COLLATERAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ToCollateralTransaction> getToCollateral() {
         return toCollateral;
     }
 
-    @JsonProperty(JSON_PROPERTY_TO_COLLATERAL)
+    @JsonProperty(value = JSON_PROPERTY_TO_COLLATERAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setToCollateral(
             @jakarta.annotation.Nullable List<ToCollateralTransaction> toCollateral) {
@@ -141,10 +141,7 @@ public class ExchangeSettlementTransactionsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -188,12 +185,14 @@ public class ExchangeSettlementTransactionsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stoExchange%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -211,12 +210,14 @@ public class ExchangeSettlementTransactionsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stoCollateral%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

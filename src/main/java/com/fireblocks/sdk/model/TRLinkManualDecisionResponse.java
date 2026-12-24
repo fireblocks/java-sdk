@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkManualDecisionResponse {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private TRLinkManualDecisionResponseStatusEnum status;
@@ -62,18 +62,13 @@ public class TRLinkManualDecisionResponse {
 
     @JsonCreator
     public TRLinkManualDecisionResponse(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    TRLinkManualDecisionResponseStatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
-                    TRLinkManualDecisionAction action,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
-                    TRLinkManualDecisionSource source,
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATIONS_AFFECTED, required = true)
-                    Integer destinationsAffected,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATIONS_SKIPPED, required = true)
-                    Integer destinationsSkipped,
-            @JsonProperty(value = JSON_PROPERTY_DETAILS, required = true)
+            @JsonProperty(JSON_PROPERTY_STATUS) TRLinkManualDecisionResponseStatusEnum status,
+            @JsonProperty(JSON_PROPERTY_ACTION) TRLinkManualDecisionAction action,
+            @JsonProperty(JSON_PROPERTY_SOURCE) TRLinkManualDecisionSource source,
+            @JsonProperty(JSON_PROPERTY_TX_ID) String txId,
+            @JsonProperty(JSON_PROPERTY_DESTINATIONS_AFFECTED) Integer destinationsAffected,
+            @JsonProperty(JSON_PROPERTY_DESTINATIONS_SKIPPED) Integer destinationsSkipped,
+            @JsonProperty(JSON_PROPERTY_DETAILS)
                     List<TRLinkManualDecisionDestinationDetail> details) {
         this.status = status;
         this.action = action;
@@ -96,13 +91,13 @@ public class TRLinkManualDecisionResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkManualDecisionResponseStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(
             @jakarta.annotation.Nonnull TRLinkManualDecisionResponseStatusEnum status) {
@@ -121,13 +116,13 @@ public class TRLinkManualDecisionResponse {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkManualDecisionAction getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull TRLinkManualDecisionAction action) {
         this.action = action;
@@ -145,13 +140,13 @@ public class TRLinkManualDecisionResponse {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkManualDecisionSource getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull TRLinkManualDecisionSource source) {
         this.source = source;
@@ -168,13 +163,13 @@ public class TRLinkManualDecisionResponse {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -192,13 +187,13 @@ public class TRLinkManualDecisionResponse {
      * @return destinationsAffected
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS_AFFECTED)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS_AFFECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getDestinationsAffected() {
         return destinationsAffected;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS_AFFECTED)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS_AFFECTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationsAffected(@jakarta.annotation.Nonnull Integer destinationsAffected) {
         this.destinationsAffected = destinationsAffected;
@@ -216,13 +211,13 @@ public class TRLinkManualDecisionResponse {
      * @return destinationsSkipped
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS_SKIPPED)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS_SKIPPED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getDestinationsSkipped() {
         return destinationsSkipped;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS_SKIPPED)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS_SKIPPED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationsSkipped(@jakarta.annotation.Nonnull Integer destinationsSkipped) {
         this.destinationsSkipped = destinationsSkipped;
@@ -249,13 +244,13 @@ public class TRLinkManualDecisionResponse {
      * @return details
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TRLinkManualDecisionDestinationDetail> getDetails() {
         return details;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDetails(
             @jakarta.annotation.Nonnull List<TRLinkManualDecisionDestinationDetail> details) {
@@ -315,10 +310,7 @@ public class TRLinkManualDecisionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -357,6 +349,7 @@ public class TRLinkManualDecisionResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -367,6 +360,7 @@ public class TRLinkManualDecisionResponse {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -377,6 +371,7 @@ public class TRLinkManualDecisionResponse {
         if (getSource() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssource%s=%s",
                             prefix,
                             suffix,
@@ -387,6 +382,7 @@ public class TRLinkManualDecisionResponse {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,
@@ -397,6 +393,7 @@ public class TRLinkManualDecisionResponse {
         if (getDestinationsAffected() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestinationsAffected%s=%s",
                             prefix,
                             suffix,
@@ -408,6 +405,7 @@ public class TRLinkManualDecisionResponse {
         if (getDestinationsSkipped() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestinationsSkipped%s=%s",
                             prefix,
                             suffix,
@@ -424,12 +422,14 @@ public class TRLinkManualDecisionResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdetails%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

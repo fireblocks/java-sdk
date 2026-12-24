@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SwiftAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -44,11 +44,9 @@ public class SwiftAddress {
 
     @JsonCreator
     public SwiftAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true) String swiftCode,
-            @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
-                    String routingNumber) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_SWIFT_CODE) String swiftCode,
+            @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER) String routingNumber) {
         this.accountHolder = accountHolder;
         this.swiftCode = swiftCode;
         this.routingNumber = routingNumber;
@@ -66,13 +64,13 @@ public class SwiftAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -89,13 +87,13 @@ public class SwiftAddress {
      * @return swiftCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SWIFT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSwiftCode() {
         return swiftCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_SWIFT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSwiftCode(@jakarta.annotation.Nonnull String swiftCode) {
         this.swiftCode = swiftCode;
@@ -112,13 +110,13 @@ public class SwiftAddress {
      * @return routingNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRoutingNumber() {
         return routingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoutingNumber(@jakarta.annotation.Nonnull String routingNumber) {
         this.routingNumber = routingNumber;
@@ -160,10 +158,7 @@ public class SwiftAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -207,6 +202,7 @@ public class SwiftAddress {
         if (getSwiftCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sswiftCode%s=%s",
                             prefix,
                             suffix,
@@ -217,6 +213,7 @@ public class SwiftAddress {
         if (getRoutingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sroutingNumber%s=%s",
                             prefix,
                             suffix,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Apy {
     public static final String JSON_PROPERTY_NATIVE = "native";
     @jakarta.annotation.Nullable private Double _native;
@@ -56,13 +56,13 @@ public class Apy {
      * @return _native
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATIVE)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Double getNative() {
         return _native;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATIVE)
+    @JsonProperty(value = JSON_PROPERTY_NATIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNative(@jakarta.annotation.Nullable Double _native) {
         this._native = _native;
@@ -79,13 +79,13 @@ public class Apy {
      * @return gross
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GROSS)
+    @JsonProperty(value = JSON_PROPERTY_GROSS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Double getGross() {
         return gross;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROSS)
+    @JsonProperty(value = JSON_PROPERTY_GROSS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGross(@jakarta.annotation.Nullable Double gross) {
         this.gross = gross;
@@ -102,13 +102,13 @@ public class Apy {
      * @return net
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NET)
+    @JsonProperty(value = JSON_PROPERTY_NET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Double getNet() {
         return net;
     }
 
-    @JsonProperty(JSON_PROPERTY_NET)
+    @JsonProperty(value = JSON_PROPERTY_NET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNet(@jakarta.annotation.Nullable Double net) {
         this.net = net;
@@ -126,13 +126,13 @@ public class Apy {
      * @return supplyIncentiveApy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUPPLY_INCENTIVE_APY)
+    @JsonProperty(value = JSON_PROPERTY_SUPPLY_INCENTIVE_APY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Double getSupplyIncentiveApy() {
         return supplyIncentiveApy;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPLY_INCENTIVE_APY)
+    @JsonProperty(value = JSON_PROPERTY_SUPPLY_INCENTIVE_APY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSupplyIncentiveApy(@jakarta.annotation.Nullable Double supplyIncentiveApy) {
         this.supplyIncentiveApy = supplyIncentiveApy;
@@ -178,10 +178,7 @@ public class Apy {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -220,6 +217,7 @@ public class Apy {
         if (getNative() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snative%s=%s",
                             prefix,
                             suffix,
@@ -230,6 +228,7 @@ public class Apy {
         if (getGross() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sgross%s=%s",
                             prefix,
                             suffix,
@@ -240,6 +239,7 @@ public class Apy {
         if (getNet() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snet%s=%s",
                             prefix,
                             suffix,
@@ -250,6 +250,7 @@ public class Apy {
         if (getSupplyIncentiveApy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssupplyIncentiveApy%s=%s",
                             prefix,
                             suffix,

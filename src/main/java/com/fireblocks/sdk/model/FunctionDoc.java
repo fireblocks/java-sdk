@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FunctionDoc {
     public static final String JSON_PROPERTY_DETAILS = "details";
     @jakarta.annotation.Nullable private String details;
@@ -54,13 +54,13 @@ public class FunctionDoc {
      * @return details
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDetails() {
         return details;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETAILS)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDetails(@jakarta.annotation.Nullable String details) {
         this.details = details;
@@ -85,13 +85,13 @@ public class FunctionDoc {
      * @return params
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, String> getParams() {
         return params;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParams(@jakarta.annotation.Nullable Map<String, String> params) {
         this.params = params;
@@ -116,13 +116,13 @@ public class FunctionDoc {
      * @return returns
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RETURNS)
+    @JsonProperty(value = JSON_PROPERTY_RETURNS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, String> getReturns() {
         return returns;
     }
 
-    @JsonProperty(JSON_PROPERTY_RETURNS)
+    @JsonProperty(value = JSON_PROPERTY_RETURNS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReturns(@jakarta.annotation.Nullable Map<String, String> returns) {
         this.returns = returns;
@@ -164,10 +164,7 @@ public class FunctionDoc {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -206,6 +203,7 @@ public class FunctionDoc {
         if (getDetails() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdetails%s=%s",
                             prefix,
                             suffix,
@@ -217,13 +215,18 @@ public class FunctionDoc {
             for (String _key : getParams().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sparams%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getParams().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getParams().get(_key)))));
@@ -235,13 +238,18 @@ public class FunctionDoc {
             for (String _key : getReturns().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sreturns%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getReturns().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getReturns().get(_key)))));

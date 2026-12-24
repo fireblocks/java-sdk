@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedAccountErrorResponse {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nonnull private String message;
@@ -48,8 +48,8 @@ public class ConnectedAccountErrorResponse {
 
     @JsonCreator
     public ConnectedAccountErrorResponse(
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message,
-            @JsonProperty(value = JSON_PROPERTY_CODE, required = true) Integer code) {
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message,
+            @JsonProperty(JSON_PROPERTY_CODE) Integer code) {
         this.message = message;
         this.code = code;
     }
@@ -65,13 +65,13 @@ public class ConnectedAccountErrorResponse {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -88,13 +88,13 @@ public class ConnectedAccountErrorResponse {
      * @return code
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CODE)
+    @JsonProperty(value = JSON_PROPERTY_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getCode() {
         return code;
     }
 
-    @JsonProperty(JSON_PROPERTY_CODE)
+    @JsonProperty(value = JSON_PROPERTY_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCode(@jakarta.annotation.Nonnull Integer code) {
         this.code = code;
@@ -112,13 +112,13 @@ public class ConnectedAccountErrorResponse {
      * @return errorMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getErrorMessage() {
         return errorMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setErrorMessage(@jakarta.annotation.Nullable String errorMessage) {
         this.errorMessage = errorMessage;
@@ -135,13 +135,13 @@ public class ConnectedAccountErrorResponse {
      * @return errorCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getErrorCode() {
         return errorCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setErrorCode(@jakarta.annotation.Nullable String errorCode) {
         this.errorCode = errorCode;
@@ -186,10 +186,7 @@ public class ConnectedAccountErrorResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -228,6 +225,7 @@ public class ConnectedAccountErrorResponse {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -238,6 +236,7 @@ public class ConnectedAccountErrorResponse {
         if (getCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scode%s=%s",
                             prefix,
                             suffix,
@@ -248,6 +247,7 @@ public class ConnectedAccountErrorResponse {
         if (getErrorMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorMessage%s=%s",
                             prefix,
                             suffix,
@@ -258,6 +258,7 @@ public class ConnectedAccountErrorResponse {
         if (getErrorCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorCode%s=%s",
                             prefix,
                             suffix,

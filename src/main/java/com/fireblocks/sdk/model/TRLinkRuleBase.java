@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkRuleBase {
     public static final String JSON_PROPERTY_CUSTOMER_ID = "customerId";
     @jakarta.annotation.Nullable private String customerId;
@@ -108,13 +108,13 @@ public class TRLinkRuleBase {
      * @return customerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerId() {
         return customerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerId(@jakarta.annotation.Nullable String customerId) {
         this.customerId = customerId;
@@ -131,13 +131,13 @@ public class TRLinkRuleBase {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionDirection getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable TransactionDirection direction) {
         this.direction = direction;
@@ -154,13 +154,13 @@ public class TRLinkRuleBase {
      * @return sourceType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum getSourceType() {
         return sourceType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceType(@jakarta.annotation.Nullable TransferPeerTypeEnum sourceType) {
         this.sourceType = sourceType;
@@ -178,13 +178,13 @@ public class TRLinkRuleBase {
      * @return sourceSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getSourceSubType() {
         return sourceSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceSubType(
             @jakarta.annotation.Nullable TransferPeerSubTypeEnum sourceSubType) {
@@ -202,13 +202,13 @@ public class TRLinkRuleBase {
      * @return sourceAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceAddress() {
         return sourceAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceAddress(@jakarta.annotation.Nullable String sourceAddress) {
         this.sourceAddress = sourceAddress;
@@ -225,13 +225,13 @@ public class TRLinkRuleBase {
      * @return destType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerTypeEnum getDestType() {
         return destType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestType(@jakarta.annotation.Nullable TransferPeerTypeEnum destType) {
         this.destType = destType;
@@ -249,13 +249,13 @@ public class TRLinkRuleBase {
      * @return destSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferPeerSubTypeEnum getDestSubType() {
         return destSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestSubType(@jakarta.annotation.Nullable TransferPeerSubTypeEnum destSubType) {
         this.destSubType = destSubType;
@@ -272,13 +272,13 @@ public class TRLinkRuleBase {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAddress() {
         return destAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
         this.destAddress = destAddress;
@@ -295,13 +295,13 @@ public class TRLinkRuleBase {
      * @return sourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceId() {
         return sourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceId(@jakarta.annotation.Nullable String sourceId) {
         this.sourceId = sourceId;
@@ -318,13 +318,13 @@ public class TRLinkRuleBase {
      * @return destId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestId() {
         return destId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestId(@jakarta.annotation.Nullable String destId) {
         this.destId = destId;
@@ -341,13 +341,13 @@ public class TRLinkRuleBase {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable String asset) {
         this.asset = asset;
@@ -364,13 +364,13 @@ public class TRLinkRuleBase {
      * @return baseAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseAsset() {
         return baseAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAsset(@jakarta.annotation.Nullable String baseAsset) {
         this.baseAsset = baseAsset;
@@ -387,13 +387,13 @@ public class TRLinkRuleBase {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable TRLinkAmount amount) {
         this.amount = amount;
@@ -410,13 +410,13 @@ public class TRLinkRuleBase {
      * @return networkProtocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkProtocol() {
         return networkProtocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
         this.networkProtocol = networkProtocol;
@@ -434,13 +434,13 @@ public class TRLinkRuleBase {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionOperationEnum getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperation(@jakarta.annotation.Nullable TransactionOperationEnum operation) {
         this.operation = operation;
@@ -457,13 +457,13 @@ public class TRLinkRuleBase {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -480,13 +480,13 @@ public class TRLinkRuleBase {
      * @return isDefault
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsDefault() {
         return isDefault;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsDefault(@jakarta.annotation.Nullable Boolean isDefault) {
         this.isDefault = isDefault;
@@ -573,10 +573,7 @@ public class TRLinkRuleBase {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -615,6 +612,7 @@ public class TRLinkRuleBase {
         if (getCustomerId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerId%s=%s",
                             prefix,
                             suffix,
@@ -625,6 +623,7 @@ public class TRLinkRuleBase {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -635,6 +634,7 @@ public class TRLinkRuleBase {
         if (getSourceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceType%s=%s",
                             prefix,
                             suffix,
@@ -645,6 +645,7 @@ public class TRLinkRuleBase {
         if (getSourceSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceSubType%s=%s",
                             prefix,
                             suffix,
@@ -655,6 +656,7 @@ public class TRLinkRuleBase {
         if (getSourceAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceAddress%s=%s",
                             prefix,
                             suffix,
@@ -665,6 +667,7 @@ public class TRLinkRuleBase {
         if (getDestType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestType%s=%s",
                             prefix,
                             suffix,
@@ -675,6 +678,7 @@ public class TRLinkRuleBase {
         if (getDestSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestSubType%s=%s",
                             prefix,
                             suffix,
@@ -685,6 +689,7 @@ public class TRLinkRuleBase {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -695,6 +700,7 @@ public class TRLinkRuleBase {
         if (getSourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceId%s=%s",
                             prefix,
                             suffix,
@@ -705,6 +711,7 @@ public class TRLinkRuleBase {
         if (getDestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestId%s=%s",
                             prefix,
                             suffix,
@@ -715,6 +722,7 @@ public class TRLinkRuleBase {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -725,6 +733,7 @@ public class TRLinkRuleBase {
         if (getBaseAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAsset%s=%s",
                             prefix,
                             suffix,
@@ -740,6 +749,7 @@ public class TRLinkRuleBase {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -750,6 +760,7 @@ public class TRLinkRuleBase {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -760,6 +771,7 @@ public class TRLinkRuleBase {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -770,6 +782,7 @@ public class TRLinkRuleBase {
         if (getIsDefault() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDefault%s=%s",
                             prefix,
                             suffix,

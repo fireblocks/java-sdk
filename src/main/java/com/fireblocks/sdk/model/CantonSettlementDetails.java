@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonSettlementDetails {
     public static final String JSON_PROPERTY_VERSION = "version";
     @jakarta.annotation.Nullable private Integer version;
@@ -60,13 +60,13 @@ public class CantonSettlementDetails {
      * @return version
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getVersion() {
         return version;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERSION)
+    @JsonProperty(value = JSON_PROPERTY_VERSION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVersion(@jakarta.annotation.Nullable Integer version) {
         this.version = version;
@@ -83,13 +83,13 @@ public class CantonSettlementDetails {
      * @return domain
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DOMAIN)
+    @JsonProperty(value = JSON_PROPERTY_DOMAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CantonDomainEnum getDomain() {
         return domain;
     }
 
-    @JsonProperty(JSON_PROPERTY_DOMAIN)
+    @JsonProperty(value = JSON_PROPERTY_DOMAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDomain(@jakarta.annotation.Nullable CantonDomainEnum domain) {
         this.domain = domain;
@@ -106,13 +106,13 @@ public class CantonSettlementDetails {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable String type) {
         this.type = type;
@@ -130,13 +130,13 @@ public class CantonSettlementDetails {
      * @return originalTransactionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINAL_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINAL_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOriginalTransactionId() {
         return originalTransactionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINAL_TRANSACTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINAL_TRANSACTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOriginalTransactionId(
             @jakarta.annotation.Nullable String originalTransactionId) {
@@ -184,10 +184,7 @@ public class CantonSettlementDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -226,6 +223,7 @@ public class CantonSettlementDetails {
         if (getVersion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sversion%s=%s",
                             prefix,
                             suffix,
@@ -236,6 +234,7 @@ public class CantonSettlementDetails {
         if (getDomain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdomain%s=%s",
                             prefix,
                             suffix,
@@ -246,6 +245,7 @@ public class CantonSettlementDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -256,6 +256,7 @@ public class CantonSettlementDetails {
         if (getOriginalTransactionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginalTransactionId%s=%s",
                             prefix,
                             suffix,

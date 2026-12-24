@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementAmountInstruction {
     public static final String JSON_PROPERTY_PAYEE_ACCOUNT = "payeeAccount";
     @jakarta.annotation.Nonnull private Destination payeeAccount;
@@ -44,10 +44,9 @@ public class DisbursementAmountInstruction {
 
     @JsonCreator
     public DisbursementAmountInstruction(
-            @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
-                    Destination payeeAccount,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+            @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT) Destination payeeAccount,
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.payeeAccount = payeeAccount;
         this.assetId = assetId;
         this.amount = amount;
@@ -65,13 +64,13 @@ public class DisbursementAmountInstruction {
      * @return payeeAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Destination getPayeeAccount() {
         return payeeAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayeeAccount(@jakarta.annotation.Nonnull Destination payeeAccount) {
         this.payeeAccount = payeeAccount;
@@ -88,13 +87,13 @@ public class DisbursementAmountInstruction {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -111,13 +110,13 @@ public class DisbursementAmountInstruction {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -160,10 +159,7 @@ public class DisbursementAmountInstruction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -207,6 +203,7 @@ public class DisbursementAmountInstruction {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -217,6 +214,7 @@ public class DisbursementAmountInstruction {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

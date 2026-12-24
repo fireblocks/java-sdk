@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RetryRequoteRequestDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private RetryRequoteTypeEnum type;
@@ -44,8 +44,8 @@ public class RetryRequoteRequestDetails {
 
     @JsonCreator
     public RetryRequoteRequestDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) RetryRequoteTypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_COUNT, required = true) Integer count) {
+            @JsonProperty(JSON_PROPERTY_TYPE) RetryRequoteTypeEnum type,
+            @JsonProperty(JSON_PROPERTY_COUNT) Integer count) {
         this.type = type;
         this.count = count;
     }
@@ -61,13 +61,13 @@ public class RetryRequoteRequestDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RetryRequoteTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull RetryRequoteTypeEnum type) {
         this.type = type;
@@ -85,13 +85,13 @@ public class RetryRequoteRequestDetails {
      * @return count
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getCount() {
         return count;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCount(@jakarta.annotation.Nonnull Integer count) {
         this.count = count;
@@ -110,13 +110,13 @@ public class RetryRequoteRequestDetails {
      * @return slippageBps
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BPS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getSlippageBps() {
         return slippageBps;
     }
 
-    @JsonProperty(JSON_PROPERTY_SLIPPAGE_BPS)
+    @JsonProperty(value = JSON_PROPERTY_SLIPPAGE_BPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSlippageBps(@jakarta.annotation.Nullable Integer slippageBps) {
         this.slippageBps = slippageBps;
@@ -158,10 +158,7 @@ public class RetryRequoteRequestDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -200,6 +197,7 @@ public class RetryRequoteRequestDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -210,6 +208,7 @@ public class RetryRequoteRequestDetails {
         if (getCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scount%s=%s",
                             prefix,
                             suffix,
@@ -220,6 +219,7 @@ public class RetryRequoteRequestDetails {
         if (getSlippageBps() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sslippageBps%s=%s",
                             prefix,
                             suffix,

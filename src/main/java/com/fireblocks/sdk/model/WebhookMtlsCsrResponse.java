@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WebhookMtlsCsrResponse {
     public static final String JSON_PROPERTY_CSR = "csr";
     @jakarta.annotation.Nonnull private String csr;
@@ -40,9 +40,8 @@ public class WebhookMtlsCsrResponse {
 
     @JsonCreator
     public WebhookMtlsCsrResponse(
-            @JsonProperty(value = JSON_PROPERTY_CSR, required = true) String csr,
-            @JsonProperty(value = JSON_PROPERTY_KEY_ALGORITHM, required = true)
-                    WebhookMtlsKeyAlgorithm keyAlgorithm) {
+            @JsonProperty(JSON_PROPERTY_CSR) String csr,
+            @JsonProperty(JSON_PROPERTY_KEY_ALGORITHM) WebhookMtlsKeyAlgorithm keyAlgorithm) {
         this.csr = csr;
         this.keyAlgorithm = keyAlgorithm;
     }
@@ -58,13 +57,13 @@ public class WebhookMtlsCsrResponse {
      * @return csr
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CSR)
+    @JsonProperty(value = JSON_PROPERTY_CSR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCsr() {
         return csr;
     }
 
-    @JsonProperty(JSON_PROPERTY_CSR)
+    @JsonProperty(value = JSON_PROPERTY_CSR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCsr(@jakarta.annotation.Nonnull String csr) {
         this.csr = csr;
@@ -82,13 +81,13 @@ public class WebhookMtlsCsrResponse {
      * @return keyAlgorithm
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public WebhookMtlsKeyAlgorithm getKeyAlgorithm() {
         return keyAlgorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyAlgorithm(@jakarta.annotation.Nonnull WebhookMtlsKeyAlgorithm keyAlgorithm) {
         this.keyAlgorithm = keyAlgorithm;
@@ -128,10 +127,7 @@ public class WebhookMtlsCsrResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class WebhookMtlsCsrResponse {
         if (getCsr() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scsr%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +177,7 @@ public class WebhookMtlsCsrResponse {
         if (getKeyAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyAlgorithm%s=%s",
                             prefix,
                             suffix,

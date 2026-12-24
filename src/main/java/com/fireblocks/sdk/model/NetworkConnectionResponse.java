@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NetworkConnectionResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -64,14 +64,11 @@ public class NetworkConnectionResponse {
 
     @JsonCreator
     public NetworkConnectionResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    NetworkConnectionStatus status,
-            @JsonProperty(value = JSON_PROPERTY_LOCAL_NETWORK_ID, required = true)
-                    NetworkId localNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_REMOTE_NETWORK_ID, required = true)
-                    NetworkId remoteNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_STATUS) NetworkConnectionStatus status,
+            @JsonProperty(JSON_PROPERTY_LOCAL_NETWORK_ID) NetworkId localNetworkId,
+            @JsonProperty(JSON_PROPERTY_REMOTE_NETWORK_ID) NetworkId remoteNetworkId,
+            @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
                     Map<String, NetworkConnectionRoutingPolicyValue> routingPolicy) {
         this.id = id;
         this.status = status;
@@ -91,13 +88,13 @@ public class NetworkConnectionResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -117,13 +114,13 @@ public class NetworkConnectionResponse {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCAL_CHANNEL)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_CHANNEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public NetworkChannel getLocalChannel() {
         return localChannel;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCAL_CHANNEL)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_CHANNEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLocalChannel(@jakarta.annotation.Nullable NetworkChannel localChannel) {
         this.localChannel = localChannel;
@@ -143,13 +140,13 @@ public class NetworkConnectionResponse {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REMOTE_CHANNEL)
+    @JsonProperty(value = JSON_PROPERTY_REMOTE_CHANNEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public NetworkChannel getRemoteChannel() {
         return remoteChannel;
     }
 
-    @JsonProperty(JSON_PROPERTY_REMOTE_CHANNEL)
+    @JsonProperty(value = JSON_PROPERTY_REMOTE_CHANNEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRemoteChannel(@jakarta.annotation.Nullable NetworkChannel remoteChannel) {
         this.remoteChannel = remoteChannel;
@@ -167,13 +164,13 @@ public class NetworkConnectionResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NetworkConnectionStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull NetworkConnectionStatus status) {
         this.status = status;
@@ -191,13 +188,13 @@ public class NetworkConnectionResponse {
      * @return localNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOCAL_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NetworkId getLocalNetworkId() {
         return localNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCAL_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLocalNetworkId(@jakarta.annotation.Nonnull NetworkId localNetworkId) {
         this.localNetworkId = localNetworkId;
@@ -215,13 +212,13 @@ public class NetworkConnectionResponse {
      * @return remoteNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REMOTE_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_REMOTE_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NetworkId getRemoteNetworkId() {
         return remoteNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REMOTE_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_REMOTE_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRemoteNetworkId(@jakarta.annotation.Nonnull NetworkId remoteNetworkId) {
         this.remoteNetworkId = remoteNetworkId;
@@ -249,13 +246,13 @@ public class NetworkConnectionResponse {
      * @return routingPolicy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Map<String, NetworkConnectionRoutingPolicyValue> getRoutingPolicy() {
         return routingPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoutingPolicy(
             @jakarta.annotation.Nonnull
@@ -314,10 +311,7 @@ public class NetworkConnectionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -356,8 +350,11 @@ public class NetworkConnectionResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `localChannel` to the URL query string
@@ -374,6 +371,7 @@ public class NetworkConnectionResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -399,12 +397,14 @@ public class NetworkConnectionResponse {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sroutingPolicy%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,

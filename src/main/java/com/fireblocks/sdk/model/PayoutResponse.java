@@ -38,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PayoutResponse {
     public static final String JSON_PROPERTY_PAYOUT_ID = "payoutId";
     @jakarta.annotation.Nonnull private String payoutId;
@@ -71,13 +71,12 @@ public class PayoutResponse {
 
     @JsonCreator
     public PayoutResponse(
-            @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = true) String payoutId,
-            @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
-                    PaymentAccountResponse paymentAccount,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) BigDecimal createdAt,
-            @JsonProperty(value = JSON_PROPERTY_STATE, required = true) PayoutState state,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) PayoutStatus status,
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
+            @JsonProperty(JSON_PROPERTY_PAYOUT_ID) String payoutId,
+            @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT) PaymentAccountResponse paymentAccount,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) BigDecimal createdAt,
+            @JsonProperty(JSON_PROPERTY_STATE) PayoutState state,
+            @JsonProperty(JSON_PROPERTY_STATUS) PayoutStatus status,
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
                     List<PayoutInstructionResponse> instructionSet) {
         this.payoutId = payoutId;
         this.paymentAccount = paymentAccount;
@@ -98,13 +97,13 @@ public class PayoutResponse {
      * @return payoutId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYOUT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPayoutId() {
         return payoutId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYOUT_ID)
+    @JsonProperty(value = JSON_PROPERTY_PAYOUT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayoutId(@jakarta.annotation.Nonnull String payoutId) {
         this.payoutId = payoutId;
@@ -122,13 +121,13 @@ public class PayoutResponse {
      * @return paymentAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PaymentAccountResponse getPaymentAccount() {
         return paymentAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPaymentAccount(
             @jakarta.annotation.Nonnull PaymentAccountResponse paymentAccount) {
@@ -146,13 +145,13 @@ public class PayoutResponse {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull BigDecimal createdAt) {
         this.createdAt = createdAt;
@@ -169,13 +168,13 @@ public class PayoutResponse {
      * @return state
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PayoutState getState() {
         return state;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setState(@jakarta.annotation.Nonnull PayoutState state) {
         this.state = state;
@@ -192,13 +191,13 @@ public class PayoutResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PayoutStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull PayoutStatus status) {
         this.status = status;
@@ -218,13 +217,13 @@ public class PayoutResponse {
      * @return reasonOfFailure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REASON_OF_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_REASON_OF_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReasonOfFailure() {
         return reasonOfFailure;
     }
 
-    @JsonProperty(JSON_PROPERTY_REASON_OF_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_REASON_OF_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReasonOfFailure(@jakarta.annotation.Nullable String reasonOfFailure) {
         this.reasonOfFailure = reasonOfFailure;
@@ -241,13 +240,13 @@ public class PayoutResponse {
      * @return initMethod
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INIT_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_INIT_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PayoutInitMethod getInitMethod() {
         return initMethod;
     }
 
-    @JsonProperty(JSON_PROPERTY_INIT_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_INIT_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInitMethod(@jakarta.annotation.Nullable PayoutInitMethod initMethod) {
         this.initMethod = initMethod;
@@ -273,13 +272,13 @@ public class PayoutResponse {
      * @return instructionSet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PayoutInstructionResponse> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInstructionSet(
             @jakarta.annotation.Nonnull List<PayoutInstructionResponse> instructionSet) {
@@ -297,13 +296,13 @@ public class PayoutResponse {
      * @return reportUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REPORT_URL)
+    @JsonProperty(value = JSON_PROPERTY_REPORT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReportUrl() {
         return reportUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_REPORT_URL)
+    @JsonProperty(value = JSON_PROPERTY_REPORT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReportUrl(@jakarta.annotation.Nullable String reportUrl) {
         this.reportUrl = reportUrl;
@@ -366,10 +365,7 @@ public class PayoutResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -408,6 +404,7 @@ public class PayoutResponse {
         if (getPayoutId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spayoutId%s=%s",
                             prefix,
                             suffix,
@@ -423,6 +420,7 @@ public class PayoutResponse {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -433,6 +431,7 @@ public class PayoutResponse {
         if (getState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstate%s=%s",
                             prefix,
                             suffix,
@@ -443,6 +442,7 @@ public class PayoutResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -453,6 +453,7 @@ public class PayoutResponse {
         if (getReasonOfFailure() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreasonOfFailure%s=%s",
                             prefix,
                             suffix,
@@ -463,6 +464,7 @@ public class PayoutResponse {
         if (getInitMethod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinitMethod%s=%s",
                             prefix,
                             suffix,
@@ -478,12 +480,14 @@ public class PayoutResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -496,6 +500,7 @@ public class PayoutResponse {
         if (getReportUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreportUrl%s=%s",
                             prefix,
                             suffix,

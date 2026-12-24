@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateAutomationSettingsRequest.JSON_PROPERTY_TIME_BASED})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateAutomationSettingsRequest {
     public static final String JSON_PROPERTY_TIME_BASED = "timeBased";
     @jakarta.annotation.Nonnull private TimeBasedTrigger timeBased;
@@ -33,8 +33,7 @@ public class UpdateAutomationSettingsRequest {
 
     @JsonCreator
     public UpdateAutomationSettingsRequest(
-            @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
-                    TimeBasedTrigger timeBased) {
+            @JsonProperty(JSON_PROPERTY_TIME_BASED) TimeBasedTrigger timeBased) {
         this.timeBased = timeBased;
     }
 
@@ -50,13 +49,13 @@ public class UpdateAutomationSettingsRequest {
      * @return timeBased
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_BASED)
+    @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimeBasedTrigger getTimeBased() {
         return timeBased;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_BASED)
+    @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimeBased(@jakarta.annotation.Nonnull TimeBasedTrigger timeBased) {
         this.timeBased = timeBased;
@@ -95,10 +94,7 @@ public class UpdateAutomationSettingsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

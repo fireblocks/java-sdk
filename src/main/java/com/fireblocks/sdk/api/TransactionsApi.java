@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -37,6 +38,8 @@ import com.fireblocks.sdk.model.UnfreezeTransactionResponse;
 import com.fireblocks.sdk.model.UtxoBoostTransactionRequest;
 import com.fireblocks.sdk.model.UtxoBoostTransactionResponse;
 import com.fireblocks.sdk.model.ValidateAddressResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -46,6 +49,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -57,19 +61,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public TransactionsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public TransactionsApi(ApiClient apiClient) {
@@ -92,11 +117,22 @@ public class TransactionsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -132,6 +168,61 @@ public class TransactionsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Cancel a transaction Cancels a transaction by Fireblocks Transaction ID. Can be used only for
      * transactions that did not get to the BROADCASTING state. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
@@ -146,18 +237,46 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CancelTransactionResponse>> cancelTransaction(
-            String txId, UUID xEndUserWalletId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return cancelTransaction(txId, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Cancel a transaction Cancels a transaction by Fireblocks Transaction ID. Can be used only for
+     * transactions that did not get to the BROADCASTING state. Endpoint Permission: Admin,
+     * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param txId The ID of the transaction to cancel (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CancelTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CancelTransactionResponse>> cancelTransaction(
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     cancelTransactionRequestBuilder(
-                                            txId, xEndUserWalletId, idempotencyKey))
+                                            txId, xEndUserWalletId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return cancelTransactionRequestBuilder(
-                                                    txId, xEndUserWalletId, idempotencyKey);
+                                                    txId,
+                                                    xEndUserWalletId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -168,7 +287,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -186,17 +310,39 @@ public class TransactionsApi {
                                             getApiException("cancelTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CancelTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CancelTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CancelTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CancelTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CancelTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CancelTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -217,7 +363,11 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder cancelTransactionRequestBuilder(
-            String txId, UUID xEndUserWalletId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("cancelTransaction", "txId", txId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -240,11 +390,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a new transaction Creates a new transaction. This endpoint can be used for regular
      * Transfers, Contract Calls, Raw &amp; Typed message signing. - For Transfers, the required
@@ -262,20 +416,51 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateTransactionResponse>> createTransaction(
-            TransactionRequest transactionRequest, UUID xEndUserWalletId, String idempotencyKey) {
+            @jakarta.annotation.Nullable TransactionRequest transactionRequest,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTransaction(transactionRequest, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new transaction Creates a new transaction. This endpoint can be used for regular
+     * Transfers, Contract Calls, Raw &amp; Typed message signing. - For Transfers, the required
+     * parameters are: &#x60;assetId&#x60;, &#x60;source&#x60;, &#x60;destination&#x60; and
+     * &#x60;amount&#x60;. - For Contract Calls, the required parameters are:
+     * &#x60;operation.CONTRACT_CALL&#x60;, &#x60;assetId&#x60; (Base Asset), &#x60;source&#x60;,
+     *
+     * @param transactionRequest (optional)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateTransactionResponse>> createTransaction(
+            @jakarta.annotation.Nullable TransactionRequest transactionRequest,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createTransactionRequestBuilder(
-                                            transactionRequest, xEndUserWalletId, idempotencyKey))
+                                            transactionRequest,
+                                            xEndUserWalletId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTransactionRequestBuilder(
                                                     transactionRequest,
                                                     xEndUserWalletId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -286,7 +471,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -304,17 +494,39 @@ public class TransactionsApi {
                                             getApiException("createTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -335,7 +547,10 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder createTransactionRequestBuilder(
-            TransactionRequest transactionRequest, UUID xEndUserWalletId, String idempotencyKey)
+            @jakarta.annotation.Nullable TransactionRequest transactionRequest,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -363,11 +578,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Drop ETH (EVM) transaction by ID Drops a stuck ETH (EVM) transaction and creates a
      * replacement transaction with 0 amount. Endpoint Permission: Admin, Non-Signing Admin, Signer,
@@ -384,10 +603,36 @@ public class TransactionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DropTransactionResponse>> dropTransaction(
-            String txId,
-            DropTransactionRequest dropTransactionRequest,
-            UUID xEndUserWalletId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable DropTransactionRequest dropTransactionRequest,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return dropTransaction(
+                txId, dropTransactionRequest, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Drop ETH (EVM) transaction by ID Drops a stuck ETH (EVM) transaction and creates a
+     * replacement transaction with 0 amount. Endpoint Permission: Admin, Non-Signing Admin, Signer,
+     * Approver, Editor.
+     *
+     * @param txId The ID of the transaction (required)
+     * @param dropTransactionRequest (optional)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DropTransactionResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DropTransactionResponse>> dropTransaction(
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable DropTransactionRequest dropTransactionRequest,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -396,7 +641,8 @@ public class TransactionsApi {
                                             txId,
                                             dropTransactionRequest,
                                             xEndUserWalletId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -404,7 +650,8 @@ public class TransactionsApi {
                                                     txId,
                                                     dropTransactionRequest,
                                                     xEndUserWalletId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -415,7 +662,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -433,17 +685,39 @@ public class TransactionsApi {
                                             getApiException("dropTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DropTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DropTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<DropTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DropTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DropTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DropTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -464,10 +738,11 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder dropTransactionRequestBuilder(
-            String txId,
-            DropTransactionRequest dropTransactionRequest,
-            UUID xEndUserWalletId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable DropTransactionRequest dropTransactionRequest,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("dropTransaction", "txId", txId);
 
@@ -498,11 +773,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Estimate the required fee for an asset Gets the estimated required fee for an asset.
      * Fireblocks fetches, calculates and caches the result every 30 seconds. Customers should query
@@ -526,16 +805,45 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<EstimatedNetworkFeeResponse>> estimateNetworkFee(
-            String assetId) {
+            @jakarta.annotation.Nonnull String assetId) {
+        return estimateNetworkFee(assetId, null);
+    }
+
+    /**
+     * Estimate the required fee for an asset Gets the estimated required fee for an asset.
+     * Fireblocks fetches, calculates and caches the result every 30 seconds. Customers should query
+     * this API while taking the caching interval into consideration. Notes: - The
+     * &#x60;networkFee&#x60; parameter is the &#x60;gasPrice&#x60; with a given delta added,
+     * multiplied by the gasLimit plus the delta. - The estimation provided depends on the asset
+     * type. - For UTXO-based assets, the response contains the &#x60;feePerByte&#x60; parameter -
+     * For ETH-based and all EVM based assets, the response will contain &#x60;gasPrice&#x60;
+     * parameter. This is calculated by adding the &#x60;baseFee&#x60; to the
+     * &#x60;actualPriority&#x60; based on the latest 12 blocks. The response for ETH-based contains
+     * the &#x60;baseFee&#x60;, &#x60;gasPrice&#x60;, and &#x60;priorityFee&#x60; parameters. - For
+     * ADA-based assets, the response will contain the parameter &#x60;networkFee&#x60; and
+     * &#x60;feePerByte&#x60; parameters. - For XRP and XLM, the response will contain the
+     * transaction fee. - For other assets, the response will contain the &#x60;networkFee&#x60;
+     * parameter. Learn more about Fireblocks Fee Management in the following
+     * [guide](https://developers.fireblocks.com/reference/estimate-transaction-fee). Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param assetId The asset for which to estimate the fee (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;EstimatedNetworkFeeResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<EstimatedNetworkFeeResponse>> estimateNetworkFee(
+            @jakarta.annotation.Nonnull String assetId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    estimateNetworkFeeRequestBuilder(assetId))
+                                    estimateNetworkFeeRequestBuilder(assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return estimateNetworkFeeRequestBuilder(assetId);
+                                            return estimateNetworkFeeRequestBuilder(
+                                                    assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -546,7 +854,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -565,17 +878,39 @@ public class TransactionsApi {
                                                     "estimateNetworkFee", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<EstimatedNetworkFeeResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            EstimatedNetworkFeeResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<EstimatedNetworkFeeResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        EstimatedNetworkFeeResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        EstimatedNetworkFeeResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<EstimatedNetworkFeeResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -595,7 +930,8 @@ public class TransactionsApi {
         }
     }
 
-    private HttpRequest.Builder estimateNetworkFeeRequestBuilder(String assetId)
+    private HttpRequest.Builder estimateNetworkFeeRequestBuilder(
+            @jakarta.annotation.Nonnull String assetId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("estimateNetworkFee", "assetId", assetId);
 
@@ -627,11 +963,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Estimate transaction fee Estimates the transaction fee for a specific transaction request.
      * This endpoint simulates a transaction which means that the system will expect to have the
@@ -651,18 +991,45 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<EstimatedTransactionFeeResponse>> estimateTransactionFee(
-            TransactionRequest transactionRequest, String idempotencyKey) {
+            @jakarta.annotation.Nullable TransactionRequest transactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return estimateTransactionFee(transactionRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Estimate transaction fee Estimates the transaction fee for a specific transaction request.
+     * This endpoint simulates a transaction which means that the system will expect to have the
+     * requested asset and balance in the specified wallet. **Note**: Supports all Fireblocks assets
+     * except ZCash (ZEC). The PROGRAM_CALL operation is not supported by this endpoint — fee
+     * estimation for Solana program calls is not available. The SOROBAN_CALL operation is not
+     * supported by this endpoint - fee estimation for Stellar Soroban contract calls is not
+     * available. Learn more about Fireblocks Fee Management in the following
+     * [guide](https://developers.fireblocks.com/reference/estimate-transaction-fee). Endpoint
+     * Permission: Admin, Signer, Approver, Editor.
+     *
+     * @param transactionRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;EstimatedTransactionFeeResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<EstimatedTransactionFeeResponse>> estimateTransactionFee(
+            @jakarta.annotation.Nullable TransactionRequest transactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     estimateTransactionFeeRequestBuilder(
-                                            transactionRequest, idempotencyKey))
+                                            transactionRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return estimateTransactionFeeRequestBuilder(
-                                                    transactionRequest, idempotencyKey);
+                                                    transactionRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -673,7 +1040,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -692,17 +1064,40 @@ public class TransactionsApi {
                                                     "estimateTransactionFee", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<EstimatedTransactionFeeResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            EstimatedTransactionFeeResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            EstimatedTransactionFeeResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        EstimatedTransactionFeeResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        EstimatedTransactionFeeResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<EstimatedTransactionFeeResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -723,7 +1118,10 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder estimateTransactionFeeRequestBuilder(
-            TransactionRequest transactionRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nullable TransactionRequest transactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -747,11 +1145,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Freeze a transaction Freezes a transaction by ID. Usually used for AML integrations when the
      * incoming funds should be quarantined. For account based assets - the entire amount of the
@@ -768,18 +1170,47 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<FreezeTransactionResponse>> freezeTransaction(
-            String txId, UUID xEndUserWalletId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return freezeTransaction(txId, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Freeze a transaction Freezes a transaction by ID. Usually used for AML integrations when the
+     * incoming funds should be quarantined. For account based assets - the entire amount of the
+     * transaction is frozen For UTXO based assets - all UTXOs of the specified transaction are
+     * frozen Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param txId The ID of the transaction to freeze (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;FreezeTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<FreezeTransactionResponse>> freezeTransaction(
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     freezeTransactionRequestBuilder(
-                                            txId, xEndUserWalletId, idempotencyKey))
+                                            txId, xEndUserWalletId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return freezeTransactionRequestBuilder(
-                                                    txId, xEndUserWalletId, idempotencyKey);
+                                                    txId,
+                                                    xEndUserWalletId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -790,7 +1221,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -808,17 +1244,39 @@ public class TransactionsApi {
                                             getApiException("freezeTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<FreezeTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            FreezeTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<FreezeTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        FreezeTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        FreezeTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<FreezeTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -839,7 +1297,11 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder freezeTransactionRequestBuilder(
-            String txId, UUID xEndUserWalletId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("freezeTransaction", "txId", txId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -862,11 +1324,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a specific transaction by Fireblocks transaction ID Get a specific transaction data by
      * Fireblocks Transaction ID Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
@@ -876,15 +1342,32 @@ public class TransactionsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;TransactionResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<TransactionResponse>> getTransaction(String txId) {
+    public CompletableFuture<ApiResponse<TransactionResponse>> getTransaction(
+            @jakarta.annotation.Nonnull String txId) {
+        return getTransaction(txId, null);
+    }
+
+    /**
+     * Get a specific transaction by Fireblocks transaction ID Get a specific transaction data by
+     * Fireblocks Transaction ID Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
+     * Editor, Viewer.
+     *
+     * @param txId The ID of the transaction to return (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TransactionResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TransactionResponse>> getTransaction(
+            @jakarta.annotation.Nonnull String txId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getTransactionRequestBuilder(txId))
+                            ? CompletableFuture.completedFuture(
+                                    getTransactionRequestBuilder(txId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTransactionRequestBuilder(txId);
+                                            return getTransactionRequestBuilder(txId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -895,7 +1378,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -913,17 +1401,39 @@ public class TransactionsApi {
                                             getApiException("getTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -941,7 +1451,9 @@ public class TransactionsApi {
         }
     }
 
-    private HttpRequest.Builder getTransactionRequestBuilder(String txId) throws ApiException {
+    private HttpRequest.Builder getTransactionRequestBuilder(
+            @jakarta.annotation.Nonnull String txId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTransaction", "txId", txId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -957,11 +1469,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a specific transaction by external transaction ID Returns transaction by external
      * transaction ID. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
@@ -972,17 +1488,32 @@ public class TransactionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TransactionResponse>> getTransactionByExternalId(
-            String externalTxId) {
+            @jakarta.annotation.Nonnull String externalTxId) {
+        return getTransactionByExternalId(externalTxId, null);
+    }
+
+    /**
+     * Get a specific transaction by external transaction ID Returns transaction by external
+     * transaction ID. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor,
+     * Viewer.
+     *
+     * @param externalTxId The external ID of the transaction to return (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TransactionResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TransactionResponse>> getTransactionByExternalId(
+            @jakarta.annotation.Nonnull String externalTxId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTransactionByExternalIdRequestBuilder(externalTxId))
+                                    getTransactionByExternalIdRequestBuilder(externalTxId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTransactionByExternalIdRequestBuilder(
-                                                    externalTxId);
+                                                    externalTxId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -993,7 +1524,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1013,17 +1549,39 @@ public class TransactionsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1041,7 +1599,8 @@ public class TransactionsApi {
         }
     }
 
-    private HttpRequest.Builder getTransactionByExternalIdRequestBuilder(String externalTxId)
+    private HttpRequest.Builder getTransactionByExternalIdRequestBuilder(
+            @jakarta.annotation.Nonnull String externalTxId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTransactionByExternalId", "externalTxId", externalTxId);
@@ -1060,11 +1619,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get transaction history Get the transaction history for your workspace. **Endpoint
      * Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
@@ -1102,22 +1665,97 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<TransactionResponse>>> getTransactions(
-            String next,
-            String prev,
-            String before,
-            String after,
-            String status,
-            String orderBy,
-            String sort,
-            Integer limit,
-            String sourceType,
-            String sourceId,
-            String destType,
-            String destId,
-            String assets,
-            String txHash,
-            String sourceWalletId,
-            String destWalletId) {
+            @jakarta.annotation.Nullable String next,
+            @jakarta.annotation.Nullable String prev,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable Integer limit,
+            @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String sourceId,
+            @jakarta.annotation.Nullable String destType,
+            @jakarta.annotation.Nullable String destId,
+            @jakarta.annotation.Nullable String assets,
+            @jakarta.annotation.Nullable String txHash,
+            @jakarta.annotation.Nullable String sourceWalletId,
+            @jakarta.annotation.Nullable String destWalletId) {
+        return getTransactions(
+                next,
+                prev,
+                before,
+                after,
+                status,
+                orderBy,
+                sort,
+                limit,
+                sourceType,
+                sourceId,
+                destType,
+                destId,
+                assets,
+                txHash,
+                sourceWalletId,
+                destWalletId,
+                null);
+    }
+
+    /**
+     * Get transaction history Get the transaction history for your workspace. **Endpoint
+     * Permissions:** Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @param next Cursor returned in next-page header that can be used to fetch the next page of
+     *     results (optional)
+     * @param prev Cursor returned in prev-page header that can be used to fetch the previous page
+     *     of results (optional)
+     * @param before Unix timestamp in milliseconds. Returns only transactions created before the
+     *     specified date. Provides an explicit end time. If not provided, default value will be
+     *     applied, and may change over time. The current default value is the past 90 days.
+     *     (optional)
+     * @param after Unix timestamp in milliseconds. Returns only transactions created after the
+     *     specified date. Provides an explicit start time. If not provided, default value will be
+     *     applied, and may change over time. The current default value is the past 90 days.
+     *     (optional)
+     * @param status You can filter by one of the statuses. (optional)
+     * @param orderBy The field to order the results by. **Note:** Ordering by a field that is not
+     *     &#x60;createdAt&#x60; may result in transactions that receive updates as you request the
+     *     next or previous pages of results, resulting in missing those transactions. (optional)
+     * @param sort The direction to order the results by (optional)
+     * @param limit Limits the number of results. If not provided, a limit of 200 will be used. The
+     *     maximum allowed limit is 500 (optional, default to 200)
+     * @param sourceType The source type of the transaction (optional)
+     * @param sourceId The source ID of the transaction (optional)
+     * @param destType The destination type of the transaction (optional)
+     * @param destId The destination ID of the transaction (optional)
+     * @param assets A list of assets to filter by, seperated by commas (optional)
+     * @param txHash Returns only results with a specified txHash (optional)
+     * @param sourceWalletId Returns only results where the source is a specific end user wallet
+     *     (optional)
+     * @param destWalletId Returns only results where the destination is a specific end user wallet
+     *     (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;TransactionResponse&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<TransactionResponse>>> getTransactions(
+            @jakarta.annotation.Nullable String next,
+            @jakarta.annotation.Nullable String prev,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable Integer limit,
+            @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String sourceId,
+            @jakarta.annotation.Nullable String destType,
+            @jakarta.annotation.Nullable String destId,
+            @jakarta.annotation.Nullable String assets,
+            @jakarta.annotation.Nullable String txHash,
+            @jakarta.annotation.Nullable String sourceWalletId,
+            @jakarta.annotation.Nullable String destWalletId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1138,7 +1776,8 @@ public class TransactionsApi {
                                             assets,
                                             txHash,
                                             sourceWalletId,
-                                            destWalletId))
+                                            destWalletId,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1158,7 +1797,8 @@ public class TransactionsApi {
                                                     assets,
                                                     txHash,
                                                     sourceWalletId,
-                                                    destWalletId);
+                                                    destWalletId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1169,7 +1809,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1187,18 +1832,40 @@ public class TransactionsApi {
                                             getApiException("getTransactions", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<TransactionResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    TransactionResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<TransactionResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<TransactionResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                TransactionResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<TransactionResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1219,22 +1886,23 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder getTransactionsRequestBuilder(
-            String next,
-            String prev,
-            String before,
-            String after,
-            String status,
-            String orderBy,
-            String sort,
-            Integer limit,
-            String sourceType,
-            String sourceId,
-            String destType,
-            String destId,
-            String assets,
-            String txHash,
-            String sourceWalletId,
-            String destWalletId)
+            @jakarta.annotation.Nullable String next,
+            @jakarta.annotation.Nullable String prev,
+            @jakarta.annotation.Nullable String before,
+            @jakarta.annotation.Nullable String after,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String orderBy,
+            @jakarta.annotation.Nullable String sort,
+            @jakarta.annotation.Nullable Integer limit,
+            @jakarta.annotation.Nullable String sourceType,
+            @jakarta.annotation.Nullable String sourceId,
+            @jakarta.annotation.Nullable String destType,
+            @jakarta.annotation.Nullable String destId,
+            @jakarta.annotation.Nullable String assets,
+            @jakarta.annotation.Nullable String txHash,
+            @jakarta.annotation.Nullable String sourceWalletId,
+            @jakarta.annotation.Nullable String destWalletId,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1295,11 +1963,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set confirmation threshold by transaction hash Overrides the required number of confirmations
      * for transaction completion by transaction hash. Endpoint Permission: Admin, Non-Signing
@@ -1315,9 +1987,35 @@ public class TransactionsApi {
      */
     public CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>>
             setConfirmationThresholdByTransactionHash(
-                    String txHash,
-                    SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull String txHash,
+                    @jakarta.annotation.Nullable
+                            SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return setConfirmationThresholdByTransactionHash(
+                txHash, setConfirmationsThresholdRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set confirmation threshold by transaction hash Overrides the required number of confirmations
+     * for transaction completion by transaction hash. Endpoint Permission: Admin, Non-Signing
+     * Admin, Signer, Approver, Editor.
+     *
+     * @param txHash The TxHash (required)
+     * @param setConfirmationsThresholdRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetConfirmationsThresholdResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>>
+            setConfirmationThresholdByTransactionHash(
+                    @jakarta.annotation.Nonnull String txHash,
+                    @jakarta.annotation.Nullable
+                            SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1325,14 +2023,16 @@ public class TransactionsApi {
                                     setConfirmationThresholdByTransactionHashRequestBuilder(
                                             txHash,
                                             setConfirmationsThresholdRequest,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setConfirmationThresholdByTransactionHashRequestBuilder(
                                                     txHash,
                                                     setConfirmationsThresholdRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1343,7 +2043,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1363,17 +2068,40 @@ public class TransactionsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetConfirmationsThresholdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetConfirmationsThresholdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SetConfirmationsThresholdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetConfirmationsThresholdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetConfirmationsThresholdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetConfirmationsThresholdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1395,9 +2123,11 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder setConfirmationThresholdByTransactionHashRequestBuilder(
-            String txHash,
-            SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String txHash,
+            @jakarta.annotation.Nullable
+                    SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "setConfirmationThresholdByTransactionHash", "txHash", txHash);
@@ -1427,11 +2157,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set confirmation threshold by Fireblocks Transaction ID Overrides the required number of
      * confirmations for transaction completion Fireblocks Transaction ID. Endpoint Permission:
@@ -1447,22 +2181,52 @@ public class TransactionsApi {
      */
     public CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>>
             setTransactionConfirmationThreshold(
-                    String txId,
-                    SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull String txId,
+                    @jakarta.annotation.Nullable
+                            SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return setTransactionConfirmationThreshold(
+                txId, setConfirmationsThresholdRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set confirmation threshold by Fireblocks Transaction ID Overrides the required number of
+     * confirmations for transaction completion Fireblocks Transaction ID. Endpoint Permission:
+     * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param txId The ID of the transaction (required)
+     * @param setConfirmationsThresholdRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetConfirmationsThresholdResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>>
+            setTransactionConfirmationThreshold(
+                    @jakarta.annotation.Nonnull String txId,
+                    @jakarta.annotation.Nullable
+                            SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setTransactionConfirmationThresholdRequestBuilder(
-                                            txId, setConfirmationsThresholdRequest, idempotencyKey))
+                                            txId,
+                                            setConfirmationsThresholdRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setTransactionConfirmationThresholdRequestBuilder(
                                                     txId,
                                                     setConfirmationsThresholdRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1473,7 +2237,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1493,17 +2262,40 @@ public class TransactionsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetConfirmationsThresholdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetConfirmationsThresholdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            SetConfirmationsThresholdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetConfirmationsThresholdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetConfirmationsThresholdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetConfirmationsThresholdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1525,9 +2317,11 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder setTransactionConfirmationThresholdRequestBuilder(
-            String txId,
-            SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable
+                    SetConfirmationsThresholdRequest setConfirmationsThresholdRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "setTransactionConfirmationThreshold", "txId", txId);
@@ -1557,11 +2351,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Unfreeze a transaction Unfreezes a transaction by Fireblocks Transaction ID and makes the
      * transaction available again. Endpoint Permission: Admin, Non-Signing Admin.
@@ -1576,18 +2374,45 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UnfreezeTransactionResponse>> unfreezeTransaction(
-            String txId, UUID xEndUserWalletId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return unfreezeTransaction(txId, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Unfreeze a transaction Unfreezes a transaction by Fireblocks Transaction ID and makes the
+     * transaction available again. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @param txId The ID of the transaction to unfreeze (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UnfreezeTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UnfreezeTransactionResponse>> unfreezeTransaction(
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     unfreezeTransactionRequestBuilder(
-                                            txId, xEndUserWalletId, idempotencyKey))
+                                            txId, xEndUserWalletId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return unfreezeTransactionRequestBuilder(
-                                                    txId, xEndUserWalletId, idempotencyKey);
+                                                    txId,
+                                                    xEndUserWalletId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1598,7 +2423,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1617,17 +2447,39 @@ public class TransactionsApi {
                                                     "unfreezeTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UnfreezeTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UnfreezeTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UnfreezeTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UnfreezeTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UnfreezeTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UnfreezeTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1648,7 +2500,11 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder unfreezeTransactionRequestBuilder(
-            String txId, UUID xEndUserWalletId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("unfreezeTransaction", "txId", txId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1671,11 +2527,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Boost a stuck UTXO transaction Accelerates a stuck UTXO transaction using CPFP
      * (Child-Pays-For-Parent): a second, small transaction is created that spends the
@@ -1697,22 +2557,55 @@ public class TransactionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> utxoBoostTransaction(
-            String txId,
-            UtxoBoostTransactionRequest utxoBoostTransactionRequest,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UtxoBoostTransactionRequest utxoBoostTransactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Boost a stuck UTXO transaction Accelerates a stuck UTXO transaction using CPFP
+     * (Child-Pays-For-Parent): a second, small transaction is created that spends the
+     * original&#39;s change output and carries a fee large enough to pull the original into a block
+     * alongside it. The original transaction is left untouched - same hash, same recipients - so
+     * recipients who have already seen it are unaffected. Supported for BTC, LTC and
+     * BTC_SIGNET_TEST. Other assets are refused with UTXO_BOOST_STATUS_UNSUPPORTED_ASSET. Requires
+     * the transaction to have left an unconfirmed change output to spend. If it did not, the boost
+     * is refused with UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This
+     * endpoint is in Early Availability (EA). Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Editor.
+     *
+     * @param txId The ID of the transaction to boost (required)
+     * @param utxoBoostTransactionRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;UtxoBoostTransactionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> utxoBoostTransaction(
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UtxoBoostTransactionRequest utxoBoostTransactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     utxoBoostTransactionRequestBuilder(
-                                            txId, utxoBoostTransactionRequest, idempotencyKey))
+                                            txId,
+                                            utxoBoostTransactionRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return utxoBoostTransactionRequestBuilder(
                                                     txId,
                                                     utxoBoostTransactionRequest,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1723,7 +2616,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1742,17 +2640,39 @@ public class TransactionsApi {
                                                     "utxoBoostTransaction", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<UtxoBoostTransactionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UtxoBoostTransactionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<UtxoBoostTransactionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UtxoBoostTransactionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UtxoBoostTransactionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<UtxoBoostTransactionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1773,9 +2693,10 @@ public class TransactionsApi {
     }
 
     private HttpRequest.Builder utxoBoostTransactionRequestBuilder(
-            String txId,
-            UtxoBoostTransactionRequest utxoBoostTransactionRequest,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull String txId,
+            @jakarta.annotation.Nullable UtxoBoostTransactionRequest utxoBoostTransactionRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("utxoBoostTransaction", "txId", txId);
 
@@ -1804,11 +2725,15 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Validate destination address Checks if an address is valid and active (for XRP, DOT, XLM, and
      * EOS). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
@@ -1819,16 +2744,35 @@ public class TransactionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ValidateAddressResponse>> validateAddress(
-            String assetId, String address) {
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String address) {
+        return validateAddress(assetId, address, null);
+    }
+
+    /**
+     * Validate destination address Checks if an address is valid and active (for XRP, DOT, XLM, and
+     * EOS). Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param assetId The asset of the address (required)
+     * @param address The address to validate (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ValidateAddressResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ValidateAddressResponse>> validateAddress(
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String address,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    validateAddressRequestBuilder(assetId, address))
+                                    validateAddressRequestBuilder(assetId, address, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return validateAddressRequestBuilder(assetId, address);
+                                            return validateAddressRequestBuilder(
+                                                    assetId, address, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1839,7 +2783,12 @@ public class TransactionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1857,17 +2806,39 @@ public class TransactionsApi {
                                             getApiException("validateAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ValidateAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ValidateAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ValidateAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ValidateAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ValidateAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ValidateAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1887,7 +2858,10 @@ public class TransactionsApi {
         }
     }
 
-    private HttpRequest.Builder validateAddressRequestBuilder(String assetId, String address)
+    private HttpRequest.Builder validateAddressRequestBuilder(
+            @jakarta.annotation.Nonnull String assetId,
+            @jakarta.annotation.Nonnull String address,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("validateAddress", "assetId", assetId);
         ValidationUtils.assertParamExistsAndNotEmpty("validateAddress", "address", address);
@@ -1907,6 +2881,9 @@ public class TransactionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

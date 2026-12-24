@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetScreeningResultResponse;
 import com.fireblocks.sdk.model.GetWorkflowResponse;
@@ -21,11 +22,11 @@ import com.fireblocks.sdk.model.TriggerScreeningResponse;
 import com.fireblocks.sdk.model.UpdateWorkflowStatusRequest;
 import com.fireblocks.sdk.model.UpdateWorkflowStatusResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ComplianceOrchestratorApi */
-@Ignore
+@Disabled
 public class ComplianceOrchestratorApiTest {
 
     private final ComplianceOrchestratorApi api = new ComplianceOrchestratorApi();
@@ -37,12 +38,16 @@ public class ComplianceOrchestratorApiTest {
      * /v1/compliance/orchestrator/screenings&#x60;, with a result per workflow step and an audit
      * log. Safe to poll: a screening still in flight reports &#x60;PENDING&#x60; or
      * &#x60;RUNNING&#x60;. Only screenings owned by the requesting tenant are returned.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getScreeningResultTest() {
+    public void getScreeningResultTest() throws ApiException {
         String screeningId = null;
         CompletableFuture<ApiResponse<GetScreeningResultResponse>> response =
                 api.getScreeningResult(screeningId);
+
+        // TODO: test validations
     }
 
     /**
@@ -50,11 +55,15 @@ public class ComplianceOrchestratorApiTest {
      *
      * <p>Returns a workflow&#39;s status and its steps in execution order. Read it to see what a
      * given &#x60;workflowId&#x60; will screen, and which fields its rules may reference.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWorkflowTest() {
+    public void getWorkflowTest() throws ApiException {
         String workflowId = null;
         CompletableFuture<ApiResponse<GetWorkflowResponse>> response = api.getWorkflow(workflowId);
+
+        // TODO: test validations
     }
 
     /**
@@ -65,13 +74,17 @@ public class ComplianceOrchestratorApiTest {
      * /v1/compliance/orchestrator/screenings/{screeningId}&#x60; for the result. Unlike the
      * screening that applies automatically to submitted transactions under
      * &#x60;/v1/screening&#x60;, this is called on demand, before anything exists on-chain.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void triggerScreeningTest() {
+    public void triggerScreeningTest() throws ApiException {
         TriggerScreeningRequest triggerScreeningRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TriggerScreeningResponse>> response =
                 api.triggerScreening(triggerScreeningRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -81,13 +94,17 @@ public class ComplianceOrchestratorApiTest {
      * &#x60;ACTIVE&#x60; before &#x60;POST /v1/compliance/orchestrator/screenings&#x60; will accept
      * a screening against it. Returns the workflow&#39;s id and new status, not its full
      * configuration.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateWorkflowStatusTest() {
+    public void updateWorkflowStatusTest() throws ApiException {
         UpdateWorkflowStatusRequest updateWorkflowStatusRequest = null;
         String workflowId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UpdateWorkflowStatusResponse>> response =
                 api.updateWorkflowStatus(updateWorkflowStatusRequest, workflowId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

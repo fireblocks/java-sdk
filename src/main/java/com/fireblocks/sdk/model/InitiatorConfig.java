@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class InitiatorConfig {
     public static final String JSON_PROPERTY_USERS = "users";
     @jakarta.annotation.Nullable private List<String> users;
@@ -74,13 +74,13 @@ public class InitiatorConfig {
      * @return users
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getUsers() {
         return users;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUsers(@jakarta.annotation.Nullable List<String> users) {
         this.users = users;
@@ -105,13 +105,13 @@ public class InitiatorConfig {
      * @return groups
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getGroups() {
         return groups;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGroups(@jakarta.annotation.Nullable List<String> groups) {
         this.groups = groups;
@@ -136,13 +136,13 @@ public class InitiatorConfig {
      * @return services
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SERVICES)
+    @JsonProperty(value = JSON_PROPERTY_SERVICES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getServices() {
         return services;
     }
 
-    @JsonProperty(JSON_PROPERTY_SERVICES)
+    @JsonProperty(value = JSON_PROPERTY_SERVICES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setServices(@jakarta.annotation.Nullable List<String> services) {
         this.services = services;
@@ -167,13 +167,13 @@ public class InitiatorConfig {
      * @return fbAdminGroups
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FB_ADMIN_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_FB_ADMIN_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getFbAdminGroups() {
         return fbAdminGroups;
     }
 
-    @JsonProperty(JSON_PROPERTY_FB_ADMIN_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_FB_ADMIN_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFbAdminGroups(@jakarta.annotation.Nullable List<String> fbAdminGroups) {
         this.fbAdminGroups = fbAdminGroups;
@@ -198,13 +198,13 @@ public class InitiatorConfig {
      * @return exchange
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXCHANGE)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getExchange() {
         return exchange;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCHANGE)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExchange(@jakarta.annotation.Nullable List<String> exchange) {
         this.exchange = exchange;
@@ -221,13 +221,13 @@ public class InitiatorConfig {
      * @return operator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyOperator getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperator(@jakarta.annotation.Nullable PolicyOperator operator) {
         this.operator = operator;
@@ -275,10 +275,7 @@ public class InitiatorConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -318,13 +315,18 @@ public class InitiatorConfig {
             for (int i = 0; i < getUsers().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%susers%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getUsers().get(i)))));
             }
         }
@@ -334,13 +336,18 @@ public class InitiatorConfig {
             for (int i = 0; i < getGroups().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sgroups%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getGroups().get(i)))));
             }
         }
@@ -350,13 +357,18 @@ public class InitiatorConfig {
             for (int i = 0; i < getServices().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sservices%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getServices().get(i)))));
             }
@@ -367,13 +379,18 @@ public class InitiatorConfig {
             for (int i = 0; i < getFbAdminGroups().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sfbAdminGroups%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getFbAdminGroups().get(i)))));
             }
@@ -384,13 +401,18 @@ public class InitiatorConfig {
             for (int i = 0; i < getExchange().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sexchange%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getExchange().get(i)))));
             }
@@ -400,6 +422,7 @@ public class InitiatorConfig {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,

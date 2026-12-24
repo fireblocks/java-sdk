@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FiatTransfer {
     /** Gets or Sets type */
     public enum TypeEnum {
@@ -75,8 +75,7 @@ public class FiatTransfer {
     public FiatTransfer() {}
 
     @JsonCreator
-    public FiatTransfer(
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+    public FiatTransfer(@JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.amount = amount;
     }
 
@@ -91,13 +90,13 @@ public class FiatTransfer {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -114,13 +113,13 @@ public class FiatTransfer {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -137,13 +136,13 @@ public class FiatTransfer {
      * @return referenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReferenceId() {
         return referenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReferenceId(@jakarta.annotation.Nullable String referenceId) {
         this.referenceId = referenceId;
@@ -185,10 +184,7 @@ public class FiatTransfer {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -227,6 +223,7 @@ public class FiatTransfer {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +234,7 @@ public class FiatTransfer {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +245,7 @@ public class FiatTransfer {
         if (getReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreferenceId%s=%s",
                             prefix,
                             suffix,

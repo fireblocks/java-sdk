@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveRolesResponse.JSON_PROPERTY_ACTIVE_ROLES})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveRolesResponse {
     public static final String JSON_PROPERTY_ACTIVE_ROLES = "activeRoles";
     @jakarta.annotation.Nonnull private Map<String, RoleDetails> activeRoles;
@@ -35,8 +35,7 @@ public class ActiveRolesResponse {
 
     @JsonCreator
     public ActiveRolesResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACTIVE_ROLES, required = true)
-                    Map<String, RoleDetails> activeRoles) {
+            @JsonProperty(JSON_PROPERTY_ACTIVE_ROLES) Map<String, RoleDetails> activeRoles) {
         this.activeRoles = activeRoles;
     }
 
@@ -62,13 +61,13 @@ public class ActiveRolesResponse {
      * @return activeRoles
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTIVE_ROLES)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE_ROLES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Map<String, RoleDetails> getActiveRoles() {
         return activeRoles;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVE_ROLES)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE_ROLES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActiveRoles(@jakarta.annotation.Nonnull Map<String, RoleDetails> activeRoles) {
         this.activeRoles = activeRoles;
@@ -106,10 +105,7 @@ public class ActiveRolesResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -153,12 +149,14 @@ public class ActiveRolesResponse {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sactiveRoles%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,

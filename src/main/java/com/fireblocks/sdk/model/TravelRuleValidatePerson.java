@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleValidatePerson {
     public static final String JSON_PROPERTY_NATURAL_PERSON = "naturalPerson";
     @jakarta.annotation.Nullable private TravelRuleValidateNaturalPerson naturalPerson;
@@ -48,13 +48,13 @@ public class TravelRuleValidatePerson {
      * @return naturalPerson
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NATURAL_PERSON)
+    @JsonProperty(value = JSON_PROPERTY_NATURAL_PERSON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleValidateNaturalPerson getNaturalPerson() {
         return naturalPerson;
     }
 
-    @JsonProperty(JSON_PROPERTY_NATURAL_PERSON)
+    @JsonProperty(value = JSON_PROPERTY_NATURAL_PERSON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNaturalPerson(
             @jakarta.annotation.Nullable TravelRuleValidateNaturalPerson naturalPerson) {
@@ -73,13 +73,13 @@ public class TravelRuleValidatePerson {
      * @return legalPerson
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_PERSON)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleValidateLegalPerson getLegalPerson() {
         return legalPerson;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_PERSON)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_PERSON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegalPerson(
             @jakarta.annotation.Nullable TravelRuleValidateLegalPerson legalPerson) {
@@ -120,10 +120,7 @@ public class TravelRuleValidatePerson {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

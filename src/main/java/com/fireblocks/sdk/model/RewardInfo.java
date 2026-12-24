@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RewardInfo.JSON_PROPERTY_SRC_REWARDS, RewardInfo.JSON_PROPERTY_DEST_REWARDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RewardInfo {
     public static final String JSON_PROPERTY_SRC_REWARDS = "srcRewards";
     @jakarta.annotation.Nullable private String srcRewards;
@@ -49,13 +49,13 @@ public class RewardInfo {
      * @return srcRewards
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SRC_REWARDS)
+    @JsonProperty(value = JSON_PROPERTY_SRC_REWARDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSrcRewards() {
         return srcRewards;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_REWARDS)
+    @JsonProperty(value = JSON_PROPERTY_SRC_REWARDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSrcRewards(@jakarta.annotation.Nullable String srcRewards) {
         this.srcRewards = srcRewards;
@@ -72,13 +72,13 @@ public class RewardInfo {
      * @return destRewards
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_REWARDS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_REWARDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestRewards() {
         return destRewards;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_REWARDS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_REWARDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestRewards(@jakarta.annotation.Nullable String destRewards) {
         this.destRewards = destRewards;
@@ -118,10 +118,7 @@ public class RewardInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -160,6 +157,7 @@ public class RewardInfo {
         if (getSrcRewards() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcRewards%s=%s",
                             prefix,
                             suffix,
@@ -170,6 +168,7 @@ public class RewardInfo {
         if (getDestRewards() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestRewards%s=%s",
                             prefix,
                             suffix,

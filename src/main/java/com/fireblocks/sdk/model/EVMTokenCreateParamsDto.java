@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EVMTokenCreateParamsDto {
     public static final String JSON_PROPERTY_CONTRACT_ID = "contractId";
     @jakarta.annotation.Nonnull private String contractId;
@@ -41,8 +41,7 @@ public class EVMTokenCreateParamsDto {
     public EVMTokenCreateParamsDto() {}
 
     @JsonCreator
-    public EVMTokenCreateParamsDto(
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true) String contractId) {
+    public EVMTokenCreateParamsDto(@JsonProperty(JSON_PROPERTY_CONTRACT_ID) String contractId) {
         this.contractId = contractId;
     }
 
@@ -57,13 +56,13 @@ public class EVMTokenCreateParamsDto {
      * @return contractId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractId() {
         return contractId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractId(@jakarta.annotation.Nonnull String contractId) {
         this.contractId = contractId;
@@ -90,13 +89,13 @@ public class EVMTokenCreateParamsDto {
      * @return deployFunctionParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEPLOY_FUNCTION_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_DEPLOY_FUNCTION_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ParameterWithValue> getDeployFunctionParams() {
         return deployFunctionParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEPLOY_FUNCTION_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_DEPLOY_FUNCTION_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDeployFunctionParams(
             @jakarta.annotation.Nullable List<ParameterWithValue> deployFunctionParams) {
@@ -140,10 +139,7 @@ public class EVMTokenCreateParamsDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -182,6 +178,7 @@ public class EVMTokenCreateParamsDto {
         if (getContractId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractId%s=%s",
                             prefix,
                             suffix,
@@ -197,12 +194,14 @@ public class EVMTokenCreateParamsDto {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdeployFunctionParams%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.math.BigDecimal;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkAssetData */
 @JsonPropertyOrder({
@@ -32,33 +35,32 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkAssetData {
     public static final String JSON_PROPERTY_TICKER = "ticker";
-    @jakarta.annotation.Nullable private String ticker;
+    private JsonNullable<String> ticker = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_NETWORK = "network";
     @jakarta.annotation.Nonnull private String network;
 
     public static final String JSON_PROPERTY_UCID = "ucid";
-    @jakarta.annotation.Nullable private BigDecimal ucid;
+    private JsonNullable<BigDecimal> ucid = JsonNullable.<BigDecimal>undefined();
 
     public static final String JSON_PROPERTY_CONTRACT_ADDRESS = "contractAddress";
-    @jakarta.annotation.Nullable private String contractAddress;
+    private JsonNullable<String> contractAddress = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_ID = "id";
-    @jakarta.annotation.Nullable private String id;
+    private JsonNullable<String> id = JsonNullable.<String>undefined();
 
     public TRLinkAssetData() {}
 
     @JsonCreator
-    public TRLinkAssetData(
-            @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true) String network) {
+    public TRLinkAssetData(@JsonProperty(JSON_PROPERTY_NETWORK) String network) {
         this.network = network;
     }
 
     public TRLinkAssetData ticker(@jakarta.annotation.Nullable String ticker) {
-        this.ticker = ticker;
+        this.ticker = JsonNullable.<String>of(ticker);
         return this;
     }
 
@@ -68,16 +70,24 @@ public class TRLinkAssetData {
      * @return ticker
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TICKER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getTicker() {
+        return ticker.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_TICKER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getTicker_JsonNullable() {
         return ticker;
     }
 
     @JsonProperty(JSON_PROPERTY_TICKER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setTicker(@jakarta.annotation.Nullable String ticker) {
+    public void setTicker_JsonNullable(JsonNullable<String> ticker) {
         this.ticker = ticker;
+    }
+
+    public void setTicker(@jakarta.annotation.Nullable String ticker) {
+        this.ticker = JsonNullable.<String>of(ticker);
     }
 
     public TRLinkAssetData network(@jakarta.annotation.Nonnull String network) {
@@ -91,20 +101,20 @@ public class TRLinkAssetData {
      * @return network
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNetwork() {
         return network;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNetwork(@jakarta.annotation.Nonnull String network) {
         this.network = network;
     }
 
     public TRLinkAssetData ucid(@jakarta.annotation.Nullable BigDecimal ucid) {
-        this.ucid = ucid;
+        this.ucid = JsonNullable.<BigDecimal>of(ucid);
         return this;
     }
 
@@ -114,20 +124,28 @@ public class TRLinkAssetData {
      * @return ucid
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UCID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public BigDecimal getUcid() {
+        return ucid.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_UCID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<BigDecimal> getUcid_JsonNullable() {
         return ucid;
     }
 
     @JsonProperty(JSON_PROPERTY_UCID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setUcid(@jakarta.annotation.Nullable BigDecimal ucid) {
+    public void setUcid_JsonNullable(JsonNullable<BigDecimal> ucid) {
         this.ucid = ucid;
     }
 
+    public void setUcid(@jakarta.annotation.Nullable BigDecimal ucid) {
+        this.ucid = JsonNullable.<BigDecimal>of(ucid);
+    }
+
     public TRLinkAssetData contractAddress(@jakarta.annotation.Nullable String contractAddress) {
-        this.contractAddress = contractAddress;
+        this.contractAddress = JsonNullable.<String>of(contractAddress);
         return this;
     }
 
@@ -137,20 +155,28 @@ public class TRLinkAssetData {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getContractAddress() {
+        return contractAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getContractAddress_JsonNullable() {
         return contractAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
+    public void setContractAddress_JsonNullable(JsonNullable<String> contractAddress) {
         this.contractAddress = contractAddress;
     }
 
+    public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
+        this.contractAddress = JsonNullable.<String>of(contractAddress);
+    }
+
     public TRLinkAssetData id(@jakarta.annotation.Nullable String id) {
-        this.id = id;
+        this.id = JsonNullable.<String>of(id);
         return this;
     }
 
@@ -160,16 +186,24 @@ public class TRLinkAssetData {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getId() {
+        return id.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getId_JsonNullable() {
         return id;
     }
 
     @JsonProperty(JSON_PROPERTY_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setId(@jakarta.annotation.Nullable String id) {
+    public void setId_JsonNullable(JsonNullable<String> id) {
         this.id = id;
+    }
+
+    public void setId(@jakarta.annotation.Nullable String id) {
+        this.id = JsonNullable.<String>of(id);
     }
 
     /** Return true if this TRLinkAssetData object is equal to o. */
@@ -182,16 +216,37 @@ public class TRLinkAssetData {
             return false;
         }
         TRLinkAssetData trLinkAssetData = (TRLinkAssetData) o;
-        return Objects.equals(this.ticker, trLinkAssetData.ticker)
+        return equalsNullable(this.ticker, trLinkAssetData.ticker)
                 && Objects.equals(this.network, trLinkAssetData.network)
-                && Objects.equals(this.ucid, trLinkAssetData.ucid)
-                && Objects.equals(this.contractAddress, trLinkAssetData.contractAddress)
-                && Objects.equals(this.id, trLinkAssetData.id);
+                && equalsNullable(this.ucid, trLinkAssetData.ucid)
+                && equalsNullable(this.contractAddress, trLinkAssetData.contractAddress)
+                && equalsNullable(this.id, trLinkAssetData.id);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(ticker, network, ucid, contractAddress, id);
+        return Objects.hash(
+                hashCodeNullable(ticker),
+                network,
+                hashCodeNullable(ucid),
+                hashCodeNullable(contractAddress),
+                hashCodeNullable(id));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -212,10 +267,7 @@ public class TRLinkAssetData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -254,6 +306,7 @@ public class TRLinkAssetData {
         if (getTicker() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sticker%s=%s",
                             prefix,
                             suffix,
@@ -264,6 +317,7 @@ public class TRLinkAssetData {
         if (getNetwork() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetwork%s=%s",
                             prefix,
                             suffix,
@@ -274,6 +328,7 @@ public class TRLinkAssetData {
         if (getUcid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sucid%s=%s",
                             prefix,
                             suffix,
@@ -284,6 +339,7 @@ public class TRLinkAssetData {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -294,8 +350,11 @@ public class TRLinkAssetData {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         return joiner.toString();

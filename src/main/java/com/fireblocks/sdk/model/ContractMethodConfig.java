@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractMethodConfig {
     public static final String JSON_PROPERTY_METHOD_CALLS = "methodCalls";
     @jakarta.annotation.Nonnull private List<String> methodCalls;
@@ -80,9 +80,8 @@ public class ContractMethodConfig {
 
     @JsonCreator
     public ContractMethodConfig(
-            @JsonProperty(value = JSON_PROPERTY_METHOD_CALLS, required = true)
-                    List<String> methodCalls,
-            @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true) OperatorEnum operator) {
+            @JsonProperty(JSON_PROPERTY_METHOD_CALLS) List<String> methodCalls,
+            @JsonProperty(JSON_PROPERTY_OPERATOR) OperatorEnum operator) {
         this.methodCalls = methodCalls;
         this.operator = operator;
     }
@@ -106,13 +105,13 @@ public class ContractMethodConfig {
      * @return methodCalls
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_METHOD_CALLS)
+    @JsonProperty(value = JSON_PROPERTY_METHOD_CALLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getMethodCalls() {
         return methodCalls;
     }
 
-    @JsonProperty(JSON_PROPERTY_METHOD_CALLS)
+    @JsonProperty(value = JSON_PROPERTY_METHOD_CALLS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMethodCalls(@jakarta.annotation.Nonnull List<String> methodCalls) {
         this.methodCalls = methodCalls;
@@ -129,13 +128,13 @@ public class ContractMethodConfig {
      * @return operator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OperatorEnum getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperator(@jakarta.annotation.Nonnull OperatorEnum operator) {
         this.operator = operator;
@@ -152,13 +151,13 @@ public class ContractMethodConfig {
      * @return payloadSuffix
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYLOAD_SUFFIX)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD_SUFFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPayloadSuffix() {
         return payloadSuffix;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYLOAD_SUFFIX)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD_SUFFIX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPayloadSuffix(@jakarta.annotation.Nullable String payloadSuffix) {
         this.payloadSuffix = payloadSuffix;
@@ -200,10 +199,7 @@ public class ContractMethodConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -243,13 +239,18 @@ public class ContractMethodConfig {
             for (int i = 0; i < getMethodCalls().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%smethodCalls%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getMethodCalls().get(i)))));
             }
@@ -259,6 +260,7 @@ public class ContractMethodConfig {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,
@@ -269,6 +271,7 @@ public class ContractMethodConfig {
         if (getPayloadSuffix() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spayloadSuffix%s=%s",
                             prefix,
                             suffix,

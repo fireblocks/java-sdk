@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TRLinkAsset.JSON_PROPERTY_FORMAT, TRLinkAsset.JSON_PROPERTY_DATA})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkAsset {
     public static final String JSON_PROPERTY_FORMAT = "format";
     @jakarta.annotation.Nonnull private TRLinkAssetFormat format;
@@ -37,8 +37,8 @@ public class TRLinkAsset {
 
     @JsonCreator
     public TRLinkAsset(
-            @JsonProperty(value = JSON_PROPERTY_FORMAT, required = true) TRLinkAssetFormat format,
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) TRLinkAssetData data) {
+            @JsonProperty(JSON_PROPERTY_FORMAT) TRLinkAssetFormat format,
+            @JsonProperty(JSON_PROPERTY_DATA) TRLinkAssetData data) {
         this.format = format;
         this.data = data;
     }
@@ -54,13 +54,13 @@ public class TRLinkAsset {
      * @return format
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkAssetFormat getFormat() {
         return format;
     }
 
-    @JsonProperty(JSON_PROPERTY_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFormat(@jakarta.annotation.Nonnull TRLinkAssetFormat format) {
         this.format = format;
@@ -77,13 +77,13 @@ public class TRLinkAsset {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkAssetData getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull TRLinkAssetData data) {
         this.data = data;
@@ -123,10 +123,7 @@ public class TRLinkAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -165,6 +162,7 @@ public class TRLinkAsset {
         if (getFormat() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sformat%s=%s",
                             prefix,
                             suffix,

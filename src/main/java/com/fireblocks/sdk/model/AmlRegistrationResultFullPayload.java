@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmlRegistrationResultFullPayload {
     public static final String JSON_PROPERTY_PROVIDER = "provider";
     @jakarta.annotation.Nullable private String provider;
@@ -53,13 +53,13 @@ public class AmlRegistrationResultFullPayload {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProvider(@jakarta.annotation.Nullable String provider) {
         this.provider = provider;
@@ -76,13 +76,13 @@ public class AmlRegistrationResultFullPayload {
      * @return success
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccess(@jakarta.annotation.Nullable Boolean success) {
         this.success = success;
@@ -100,13 +100,13 @@ public class AmlRegistrationResultFullPayload {
      * @return timestamp
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTimestamp(@jakarta.annotation.Nullable BigDecimal timestamp) {
         this.timestamp = timestamp;
@@ -149,10 +149,7 @@ public class AmlRegistrationResultFullPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -191,6 +188,7 @@ public class AmlRegistrationResultFullPayload {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -201,6 +199,7 @@ public class AmlRegistrationResultFullPayload {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +210,7 @@ public class AmlRegistrationResultFullPayload {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,

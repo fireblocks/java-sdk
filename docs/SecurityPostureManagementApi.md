@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getSecurityFindingById
 
-> CompletableFuture<ApiResponse<SecurityFindingDetailed>> getSecurityFindingById getSecurityFindingById(id)
+> CompletableFuture<ApiResponse<SecurityFindingDetailed>> getSecurityFindingById(id)
 
 Get a FSPM security finding by ID
 
@@ -89,7 +89,7 @@ No authorization required
 
 ## getSecurityFindings
 
-> CompletableFuture<ApiResponse<GetFindingsExternalResponse>> getSecurityFindings getSecurityFindings(pageCursor, pageSize, severity, category, status)
+> CompletableFuture<ApiResponse<GetFindingsExternalResponse>> getSecurityFindings(pageCursor, pageSize, severity, category, status)
 
 Get FSPM security findings
 
@@ -179,7 +179,7 @@ No authorization required
 
 ## updateSecurityFindingById
 
-> CompletableFuture<ApiResponse<SecurityFindingDetailed>> updateSecurityFindingById updateSecurityFindingById(updateFindingExternalRequest, id, idempotencyKey)
+> CompletableFuture<ApiResponse<SecurityFindingDetailed>> updateSecurityFindingById(updateFindingExternalRequest, id, idempotencyKey)
 
 Update a FSPM security finding by ID
 

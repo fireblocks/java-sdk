@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createConsoleUser
 
-> CompletableFuture<ApiResponse<Void>> createConsoleUser createConsoleUser(createConsoleUser, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> createConsoleUser(createConsoleUser, idempotencyKey)
 
 Create console user
 
@@ -94,7 +94,7 @@ No authorization required
 
 ## deleteConsoleUser
 
-> CompletableFuture<ApiResponse<ConsoleUser>> deleteConsoleUser deleteConsoleUser(id, force)
+> CompletableFuture<ApiResponse<ConsoleUser>> deleteConsoleUser(id, force)
 
 Request deletion of a console user
 
@@ -180,7 +180,7 @@ No authorization required
 
 ## getConsoleUsers
 
-> CompletableFuture<ApiResponse<GetConsoleUsersResponse>> getConsoleUsers getConsoleUsers()
+> CompletableFuture<ApiResponse<GetConsoleUsersResponse>> getConsoleUsers()
 
 Get console users
 

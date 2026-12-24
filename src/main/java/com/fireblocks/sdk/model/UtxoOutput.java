@@ -46,7 +46,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoOutput {
     public static final String JSON_PROPERTY_INPUT = "input";
     @jakarta.annotation.Nonnull private UtxoInput2 input;
@@ -137,11 +137,11 @@ public class UtxoOutput {
 
     @JsonCreator
     public UtxoOutput(
-            @JsonProperty(value = JSON_PROPERTY_INPUT, required = true) UtxoInput2 input,
-            @JsonProperty(value = JSON_PROPERTY_UTXO_ID, required = true) String utxoId,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_INPUT) UtxoInput2 input,
+            @JsonProperty(JSON_PROPERTY_UTXO_ID) String utxoId,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.input = input;
         this.utxoId = utxoId;
         this.address = address;
@@ -160,13 +160,13 @@ public class UtxoOutput {
      * @return input
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UtxoInput2 getInput() {
         return input;
     }
 
-    @JsonProperty(JSON_PROPERTY_INPUT)
+    @JsonProperty(value = JSON_PROPERTY_INPUT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInput(@jakarta.annotation.Nonnull UtxoInput2 input) {
         this.input = input;
@@ -183,13 +183,13 @@ public class UtxoOutput {
      * @return utxoId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UTXO_ID)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUtxoId() {
         return utxoId;
     }
 
-    @JsonProperty(JSON_PROPERTY_UTXO_ID)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUtxoId(@jakarta.annotation.Nonnull String utxoId) {
         this.utxoId = utxoId;
@@ -206,13 +206,13 @@ public class UtxoOutput {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -229,13 +229,13 @@ public class UtxoOutput {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -252,13 +252,13 @@ public class UtxoOutput {
      * @return confirmations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getConfirmations() {
         return confirmations;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIRMATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfirmations(@jakarta.annotation.Nullable Integer confirmations) {
         this.confirmations = confirmations;
@@ -275,13 +275,13 @@ public class UtxoOutput {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -298,13 +298,13 @@ public class UtxoOutput {
      * @return isChange
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_CHANGE)
+    @JsonProperty(value = JSON_PROPERTY_IS_CHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsChange() {
         return isChange;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_CHANGE)
+    @JsonProperty(value = JSON_PROPERTY_IS_CHANGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsChange(@jakarta.annotation.Nullable Boolean isChange) {
         this.isChange = isChange;
@@ -321,13 +321,13 @@ public class UtxoOutput {
      * @return isCoinbase
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_COINBASE)
+    @JsonProperty(value = JSON_PROPERTY_IS_COINBASE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsCoinbase() {
         return isCoinbase;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_COINBASE)
+    @JsonProperty(value = JSON_PROPERTY_IS_COINBASE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsCoinbase(@jakarta.annotation.Nullable Boolean isCoinbase) {
         this.isCoinbase = isCoinbase;
@@ -344,13 +344,13 @@ public class UtxoOutput {
      * @return fbTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FB_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_FB_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFbTxId() {
         return fbTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_FB_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_FB_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFbTxId(@jakarta.annotation.Nullable String fbTxId) {
         this.fbTxId = fbTxId;
@@ -367,13 +367,13 @@ public class UtxoOutput {
      * @return createdByHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_HASH)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCreatedByHash() {
         return createdByHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_HASH)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedByHash(@jakarta.annotation.Nullable String createdByHash) {
         this.createdByHash = createdByHash;
@@ -398,13 +398,13 @@ public class UtxoOutput {
      * @return spentByFbTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SPENT_BY_FB_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_SPENT_BY_FB_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getSpentByFbTxId() {
         return spentByFbTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPENT_BY_FB_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_SPENT_BY_FB_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSpentByFbTxId(@jakarta.annotation.Nullable List<String> spentByFbTxId) {
         this.spentByFbTxId = spentByFbTxId;
@@ -421,13 +421,13 @@ public class UtxoOutput {
      * @return createdByHeight
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getCreatedByHeight() {
         return createdByHeight;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_HEIGHT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_HEIGHT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedByHeight(@jakarta.annotation.Nullable Integer createdByHeight) {
         this.createdByHeight = createdByHeight;
@@ -444,13 +444,13 @@ public class UtxoOutput {
      * @return createdAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedAt(@jakarta.annotation.Nullable OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -467,13 +467,13 @@ public class UtxoOutput {
      * @return updatedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUpdatedAt(@jakarta.annotation.Nullable OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -498,13 +498,13 @@ public class UtxoOutput {
      * @return labels
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getLabels() {
         return labels;
     }
 
-    @JsonProperty(JSON_PROPERTY_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLabels(@jakarta.annotation.Nullable List<String> labels) {
         this.labels = labels;
@@ -521,13 +521,13 @@ public class UtxoOutput {
      * @return hasNativeAssets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HAS_NATIVE_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_HAS_NATIVE_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getHasNativeAssets() {
         return hasNativeAssets;
     }
 
-    @JsonProperty(JSON_PROPERTY_HAS_NATIVE_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_HAS_NATIVE_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHasNativeAssets(@jakarta.annotation.Nullable Boolean hasNativeAssets) {
         this.hasNativeAssets = hasNativeAssets;
@@ -611,10 +611,7 @@ public class UtxoOutput {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -658,6 +655,7 @@ public class UtxoOutput {
         if (getUtxoId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sutxoId%s=%s",
                             prefix,
                             suffix,
@@ -668,6 +666,7 @@ public class UtxoOutput {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -678,6 +677,7 @@ public class UtxoOutput {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -688,6 +688,7 @@ public class UtxoOutput {
         if (getConfirmations() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfirmations%s=%s",
                             prefix,
                             suffix,
@@ -698,6 +699,7 @@ public class UtxoOutput {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -708,6 +710,7 @@ public class UtxoOutput {
         if (getIsChange() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisChange%s=%s",
                             prefix,
                             suffix,
@@ -718,6 +721,7 @@ public class UtxoOutput {
         if (getIsCoinbase() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisCoinbase%s=%s",
                             prefix,
                             suffix,
@@ -728,6 +732,7 @@ public class UtxoOutput {
         if (getFbTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfbTxId%s=%s",
                             prefix,
                             suffix,
@@ -738,6 +743,7 @@ public class UtxoOutput {
         if (getCreatedByHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedByHash%s=%s",
                             prefix,
                             suffix,
@@ -749,13 +755,18 @@ public class UtxoOutput {
             for (int i = 0; i < getSpentByFbTxId().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sspentByFbTxId%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getSpentByFbTxId().get(i)))));
             }
@@ -765,6 +776,7 @@ public class UtxoOutput {
         if (getCreatedByHeight() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedByHeight%s=%s",
                             prefix,
                             suffix,
@@ -775,6 +787,7 @@ public class UtxoOutput {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -785,6 +798,7 @@ public class UtxoOutput {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -796,13 +810,18 @@ public class UtxoOutput {
             for (int i = 0; i < getLabels().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%slabels%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getLabels().get(i)))));
             }
         }
@@ -811,6 +830,7 @@ public class UtxoOutput {
         if (getHasNativeAssets() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%shasNativeAssets%s=%s",
                             prefix,
                             suffix,

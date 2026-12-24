@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SolParameterWithValue {
     public static final String JSON_PROPERTY_VALUE = "value";
     @jakarta.annotation.Nonnull private String value;
@@ -44,9 +44,9 @@ public class SolParameterWithValue {
 
     @JsonCreator
     public SolParameterWithValue(
-            @JsonProperty(value = JSON_PROPERTY_VALUE, required = true) String value,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) IdlType type) {
+            @JsonProperty(JSON_PROPERTY_VALUE) String value,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_TYPE) IdlType type) {
         this.value = value;
         this.name = name;
         this.type = type;
@@ -63,13 +63,13 @@ public class SolParameterWithValue {
      * @return value
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValue() {
         return value;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValue(@jakarta.annotation.Nonnull String value) {
         this.value = value;
@@ -86,13 +86,13 @@ public class SolParameterWithValue {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -109,13 +109,13 @@ public class SolParameterWithValue {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public IdlType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull IdlType type) {
         this.type = type;
@@ -157,10 +157,7 @@ public class SolParameterWithValue {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class SolParameterWithValue {
         if (getValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalue%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +207,7 @@ public class SolParameterWithValue {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -219,6 +218,7 @@ public class SolParameterWithValue {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AutomationSettingsRequest {
     /** The type of automation to configure. */
     public enum AutomationTypeEnum {
@@ -76,10 +76,8 @@ public class AutomationSettingsRequest {
 
     @JsonCreator
     public AutomationSettingsRequest(
-            @JsonProperty(value = JSON_PROPERTY_AUTOMATION_TYPE, required = true)
-                    AutomationTypeEnum automationType,
-            @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
-                    TimeBasedTrigger timeBased) {
+            @JsonProperty(JSON_PROPERTY_AUTOMATION_TYPE) AutomationTypeEnum automationType,
+            @JsonProperty(JSON_PROPERTY_TIME_BASED) TimeBasedTrigger timeBased) {
         this.automationType = automationType;
         this.timeBased = timeBased;
     }
@@ -96,13 +94,13 @@ public class AutomationSettingsRequest {
      * @return automationType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AutomationTypeEnum getAutomationType() {
         return automationType;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTOMATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AUTOMATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAutomationType(@jakarta.annotation.Nonnull AutomationTypeEnum automationType) {
         this.automationType = automationType;
@@ -120,13 +118,13 @@ public class AutomationSettingsRequest {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -144,13 +142,13 @@ public class AutomationSettingsRequest {
      * @return timeBased
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIME_BASED)
+    @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimeBasedTrigger getTimeBased() {
         return timeBased;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIME_BASED)
+    @JsonProperty(value = JSON_PROPERTY_TIME_BASED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimeBased(@jakarta.annotation.Nonnull TimeBasedTrigger timeBased) {
         this.timeBased = timeBased;
@@ -192,10 +190,7 @@ public class AutomationSettingsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -234,6 +229,7 @@ public class AutomationSettingsRequest {
         if (getAutomationType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautomationType%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +240,7 @@ public class AutomationSettingsRequest {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,

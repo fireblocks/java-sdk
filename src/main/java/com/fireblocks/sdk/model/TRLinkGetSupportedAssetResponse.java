@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkGetSupportedAssetResponse {
     public static final String JSON_PROPERTY_FIREBLOCKS_ASSET = "fireblocksAsset";
     @jakarta.annotation.Nonnull private TRLinkPublicAssetInfo fireblocksAsset;
@@ -55,14 +55,12 @@ public class TRLinkGetSupportedAssetResponse {
 
     @JsonCreator
     public TRLinkGetSupportedAssetResponse(
-            @JsonProperty(value = JSON_PROPERTY_FIREBLOCKS_ASSET, required = true)
-                    TRLinkPublicAssetInfo fireblocksAsset,
-            @JsonProperty(value = JSON_PROPERTY_PARTNER_RESPONSE, required = true)
-                    Map<String, Object> partnerResponse,
-            @JsonProperty(value = JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET, required = true)
+            @JsonProperty(JSON_PROPERTY_FIREBLOCKS_ASSET) TRLinkPublicAssetInfo fireblocksAsset,
+            @JsonProperty(JSON_PROPERTY_PARTNER_RESPONSE) Map<String, Object> partnerResponse,
+            @JsonProperty(JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET)
                     Boolean partnerCanHandleAnyAsset,
-            @JsonProperty(value = JSON_PROPERTY_NOTE, required = true) String note,
-            @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true) Boolean supported) {
+            @JsonProperty(JSON_PROPERTY_NOTE) String note,
+            @JsonProperty(JSON_PROPERTY_SUPPORTED) Boolean supported) {
         this.fireblocksAsset = fireblocksAsset;
         this.partnerResponse = partnerResponse;
         this.partnerCanHandleAnyAsset = partnerCanHandleAnyAsset;
@@ -82,13 +80,13 @@ public class TRLinkGetSupportedAssetResponse {
      * @return fireblocksAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FIREBLOCKS_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_FIREBLOCKS_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkPublicAssetInfo getFireblocksAsset() {
         return fireblocksAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIREBLOCKS_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_FIREBLOCKS_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFireblocksAsset(
             @jakarta.annotation.Nonnull TRLinkPublicAssetInfo fireblocksAsset) {
@@ -116,13 +114,13 @@ public class TRLinkGetSupportedAssetResponse {
      * @return partnerResponse
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTNER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public Map<String, Object> getPartnerResponse() {
         return partnerResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTNER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.ALWAYS)
     public void setPartnerResponse(
             @jakarta.annotation.Nullable Map<String, Object> partnerResponse) {
@@ -141,13 +139,13 @@ public class TRLinkGetSupportedAssetResponse {
      * @return partnerCanHandleAnyAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getPartnerCanHandleAnyAsset() {
         return partnerCanHandleAnyAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_PARTNER_CAN_HANDLE_ANY_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPartnerCanHandleAnyAsset(
             @jakarta.annotation.Nonnull Boolean partnerCanHandleAnyAsset) {
@@ -165,13 +163,13 @@ public class TRLinkGetSupportedAssetResponse {
      * @return note
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNote(@jakarta.annotation.Nonnull String note) {
         this.note = note;
@@ -189,13 +187,13 @@ public class TRLinkGetSupportedAssetResponse {
      * @return supported
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSupported() {
         return supported;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSupported(@jakarta.annotation.Nonnull Boolean supported) {
         this.supported = supported;
@@ -248,10 +246,7 @@ public class TRLinkGetSupportedAssetResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -296,13 +291,18 @@ public class TRLinkGetSupportedAssetResponse {
             for (String _key : getPartnerResponse().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%spartnerResponse%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getPartnerResponse().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getPartnerResponse().get(_key)))));
@@ -313,6 +313,7 @@ public class TRLinkGetSupportedAssetResponse {
         if (getPartnerCanHandleAnyAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spartnerCanHandleAnyAsset%s=%s",
                             prefix,
                             suffix,
@@ -324,6 +325,7 @@ public class TRLinkGetSupportedAssetResponse {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -334,6 +336,7 @@ public class TRLinkGetSupportedAssetResponse {
         if (getSupported() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssupported%s=%s",
                             prefix,
                             suffix,

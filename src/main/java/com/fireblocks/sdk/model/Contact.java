@@ -42,7 +42,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Contact {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -147,13 +147,12 @@ public class Contact {
 
     @JsonCreator
     public Contact(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
-                    OffsetDateTime updatedAt,
-            @JsonProperty(value = JSON_PROPERTY_TAGS, required = true) List<ContactTag> tags,
-            @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt,
+            @JsonProperty(JSON_PROPERTY_TAGS) List<ContactTag> tags,
+            @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
                     ContactApprovalRequest pendingApprovalRequest) {
         this.id = id;
         this.name = name;
@@ -174,13 +173,13 @@ public class Contact {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -197,13 +196,13 @@ public class Contact {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -220,13 +219,13 @@ public class Contact {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -243,13 +242,13 @@ public class Contact {
      * @return accessControl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCESS_CONTROL)
+    @JsonProperty(value = JSON_PROPERTY_ACCESS_CONTROL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AccessControlEnum getAccessControl() {
         return accessControl;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCESS_CONTROL)
+    @JsonProperty(value = JSON_PROPERTY_ACCESS_CONTROL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccessControl(@jakarta.annotation.Nullable AccessControlEnum accessControl) {
         this.accessControl = accessControl;
@@ -266,13 +265,13 @@ public class Contact {
      * @return notes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTES)
+    @JsonProperty(value = JSON_PROPERTY_NOTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNotes() {
         return notes;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTES)
+    @JsonProperty(value = JSON_PROPERTY_NOTES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNotes(@jakarta.annotation.Nullable String notes) {
         this.notes = notes;
@@ -289,13 +288,13 @@ public class Contact {
      * @return externalRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalRefId() {
         return externalRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalRefId(@jakarta.annotation.Nullable String externalRefId) {
         this.externalRefId = externalRefId;
@@ -312,13 +311,13 @@ public class Contact {
      * @return containerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTAINER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTAINER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getContainerId() {
         return containerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTAINER_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTAINER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContainerId(@jakarta.annotation.Nullable UUID containerId) {
         this.containerId = containerId;
@@ -335,13 +334,13 @@ public class Contact {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -359,13 +358,13 @@ public class Contact {
      * @return archivedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ARCHIVED_AT)
+    @JsonProperty(value = JSON_PROPERTY_ARCHIVED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getArchivedAt() {
         return archivedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_ARCHIVED_AT)
+    @JsonProperty(value = JSON_PROPERTY_ARCHIVED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setArchivedAt(@jakarta.annotation.Nullable OffsetDateTime archivedAt) {
         this.archivedAt = archivedAt;
@@ -390,13 +389,13 @@ public class Contact {
      * @return tags
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ContactTag> getTags() {
         return tags;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAGS)
+    @JsonProperty(value = JSON_PROPERTY_TAGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTags(@jakarta.annotation.Nonnull List<ContactTag> tags) {
         this.tags = tags;
@@ -414,13 +413,13 @@ public class Contact {
      * @return pendingApprovalRequest
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ContactApprovalRequest getPendingApprovalRequest() {
         return pendingApprovalRequest;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING_APPROVAL_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_PENDING_APPROVAL_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPendingApprovalRequest(
             @jakarta.annotation.Nullable ContactApprovalRequest pendingApprovalRequest) {
@@ -492,10 +491,7 @@ public class Contact {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -534,14 +530,18 @@ public class Contact {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -552,6 +552,7 @@ public class Contact {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -562,6 +563,7 @@ public class Contact {
         if (getAccessControl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccessControl%s=%s",
                             prefix,
                             suffix,
@@ -572,6 +574,7 @@ public class Contact {
         if (getNotes() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snotes%s=%s",
                             prefix,
                             suffix,
@@ -582,6 +585,7 @@ public class Contact {
         if (getExternalRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalRefId%s=%s",
                             prefix,
                             suffix,
@@ -592,6 +596,7 @@ public class Contact {
         if (getContainerId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontainerId%s=%s",
                             prefix,
                             suffix,
@@ -602,6 +607,7 @@ public class Contact {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -612,6 +618,7 @@ public class Contact {
         if (getArchivedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sarchivedAt%s=%s",
                             prefix,
                             suffix,
@@ -627,12 +634,14 @@ public class Contact {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%stags%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

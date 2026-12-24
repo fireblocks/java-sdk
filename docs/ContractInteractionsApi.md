@@ -15,7 +15,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## decodeContractData
 
-> CompletableFuture<ApiResponse<ContractDataDecodedResponse>> decodeContractData decodeContractData(contractDataDecodeRequest, contractAddress, baseAssetId, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractDataDecodedResponse>> decodeContractData(contractDataDecodeRequest, contractAddress, baseAssetId, idempotencyKey)
 
 Decode a function call data, error, or event log
 
@@ -99,7 +99,7 @@ No authorization required
 
 ## getContractAddress
 
-> CompletableFuture<ApiResponse<ContractAddressResponse>> getContractAddress getContractAddress(baseAssetId, txHash, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractAddressResponse>> getContractAddress(baseAssetId, txHash, idempotencyKey)
 
 Get contract address by transaction hash
 
@@ -180,7 +180,7 @@ No authorization required
 
 ## getDeployedContractAbi
 
-> CompletableFuture<ApiResponse<ContractAbiResponseDto>> getDeployedContractAbi getDeployedContractAbi(contractAddress, baseAssetId, idempotencyKey)
+> CompletableFuture<ApiResponse<ContractAbiResponseDto>> getDeployedContractAbi(contractAddress, baseAssetId, idempotencyKey)
 
 Return deployed contract&#39;s ABI
 
@@ -261,7 +261,7 @@ No authorization required
 
 ## getTransactionReceipt
 
-> CompletableFuture<ApiResponse<TransactionReceiptResponse>> getTransactionReceipt getTransactionReceipt(baseAssetId, txHash)
+> CompletableFuture<ApiResponse<TransactionReceiptResponse>> getTransactionReceipt(baseAssetId, txHash)
 
 Get transaction receipt
 
@@ -340,7 +340,7 @@ No authorization required
 
 ## readCallFunction
 
-> CompletableFuture<ApiResponse<List<ParameterWithValue>>> readCallFunction readCallFunction(readCallFunctionDto, contractAddress, baseAssetId, idempotencyKey)
+> CompletableFuture<ApiResponse<List<ParameterWithValue>>> readCallFunction(readCallFunctionDto, contractAddress, baseAssetId, idempotencyKey)
 
 Call a read function on a deployed contract
 
@@ -423,7 +423,7 @@ No authorization required
 
 ## writeCallFunction
 
-> CompletableFuture<ApiResponse<WriteCallFunctionResponseDto>> writeCallFunction writeCallFunction(writeCallFunctionDto, contractAddress, baseAssetId, idempotencyKey)
+> CompletableFuture<ApiResponse<WriteCallFunctionResponseDto>> writeCallFunction(writeCallFunctionDto, contractAddress, baseAssetId, idempotencyKey)
 
 Call a write function on a deployed contract
 

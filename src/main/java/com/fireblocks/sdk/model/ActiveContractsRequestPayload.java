@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ActiveContractsRequestPayload.JSON_PROPERTY_EVENT_FORMAT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsRequestPayload {
     public static final String JSON_PROPERTY_EVENT_FORMAT = "eventFormat";
     @jakarta.annotation.Nonnull private ActiveContractsEventFormat eventFormat;
@@ -33,8 +33,7 @@ public class ActiveContractsRequestPayload {
 
     @JsonCreator
     public ActiveContractsRequestPayload(
-            @JsonProperty(value = JSON_PROPERTY_EVENT_FORMAT, required = true)
-                    ActiveContractsEventFormat eventFormat) {
+            @JsonProperty(JSON_PROPERTY_EVENT_FORMAT) ActiveContractsEventFormat eventFormat) {
         this.eventFormat = eventFormat;
     }
 
@@ -50,13 +49,13 @@ public class ActiveContractsRequestPayload {
      * @return eventFormat
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EVENT_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractsEventFormat getEventFormat() {
         return eventFormat;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENT_FORMAT)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_FORMAT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEventFormat(@jakarta.annotation.Nonnull ActiveContractsEventFormat eventFormat) {
         this.eventFormat = eventFormat;
@@ -95,10 +94,7 @@ public class ActiveContractsRequestPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

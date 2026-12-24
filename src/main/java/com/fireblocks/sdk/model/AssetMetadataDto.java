@@ -40,7 +40,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetMetadataDto {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
     @jakarta.annotation.Nonnull private String assetId;
@@ -84,8 +84,7 @@ public class AssetMetadataDto {
     public AssetMetadataDto() {}
 
     @JsonCreator
-    public AssetMetadataDto(
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId) {
+    public AssetMetadataDto(@JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId) {
         this.assetId = assetId;
     }
 
@@ -100,13 +99,13 @@ public class AssetMetadataDto {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -123,13 +122,13 @@ public class AssetMetadataDto {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -146,13 +145,13 @@ public class AssetMetadataDto {
      * @return symbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -169,13 +168,13 @@ public class AssetMetadataDto {
      * @return networkProtocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkProtocol() {
         return networkProtocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
         this.networkProtocol = networkProtocol;
@@ -192,13 +191,13 @@ public class AssetMetadataDto {
      * @return totalSupply
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalSupply() {
         return totalSupply;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_SUPPLY)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_SUPPLY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalSupply(@jakarta.annotation.Nullable String totalSupply) {
         this.totalSupply = totalSupply;
@@ -215,13 +214,13 @@ public class AssetMetadataDto {
      * @return holdersCount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_HOLDERS_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_HOLDERS_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getHoldersCount() {
         return holdersCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_HOLDERS_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_HOLDERS_COUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setHoldersCount(@jakarta.annotation.Nullable BigDecimal holdersCount) {
         this.holdersCount = holdersCount;
@@ -238,13 +237,13 @@ public class AssetMetadataDto {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable String type) {
         this.type = type;
@@ -261,13 +260,13 @@ public class AssetMetadataDto {
      * @return contractAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setContractAddress(@jakarta.annotation.Nullable String contractAddress) {
         this.contractAddress = contractAddress;
@@ -284,13 +283,13 @@ public class AssetMetadataDto {
      * @return issuerAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIssuerAddress() {
         return issuerAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIssuerAddress(@jakarta.annotation.Nullable String issuerAddress) {
         this.issuerAddress = issuerAddress;
@@ -307,13 +306,13 @@ public class AssetMetadataDto {
      * @return testnet
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TESTNET)
+    @JsonProperty(value = JSON_PROPERTY_TESTNET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getTestnet() {
         return testnet;
     }
 
-    @JsonProperty(JSON_PROPERTY_TESTNET)
+    @JsonProperty(value = JSON_PROPERTY_TESTNET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTestnet(@jakarta.annotation.Nullable Boolean testnet) {
         this.testnet = testnet;
@@ -330,13 +329,13 @@ public class AssetMetadataDto {
      * @return blockchain
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockchain() {
         return blockchain;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockchain(@jakarta.annotation.Nullable String blockchain) {
         this.blockchain = blockchain;
@@ -353,13 +352,13 @@ public class AssetMetadataDto {
      * @return decimals
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDecimals(@jakarta.annotation.Nullable BigDecimal decimals) {
         this.decimals = decimals;
@@ -377,13 +376,13 @@ public class AssetMetadataDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountId(@jakarta.annotation.Nullable String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -458,10 +457,7 @@ public class AssetMetadataDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -500,6 +496,7 @@ public class AssetMetadataDto {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -510,6 +507,7 @@ public class AssetMetadataDto {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -520,6 +518,7 @@ public class AssetMetadataDto {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -530,6 +529,7 @@ public class AssetMetadataDto {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -540,6 +540,7 @@ public class AssetMetadataDto {
         if (getTotalSupply() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalSupply%s=%s",
                             prefix,
                             suffix,
@@ -550,6 +551,7 @@ public class AssetMetadataDto {
         if (getHoldersCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sholdersCount%s=%s",
                             prefix,
                             suffix,
@@ -560,6 +562,7 @@ public class AssetMetadataDto {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -570,6 +573,7 @@ public class AssetMetadataDto {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -580,6 +584,7 @@ public class AssetMetadataDto {
         if (getIssuerAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuerAddress%s=%s",
                             prefix,
                             suffix,
@@ -590,6 +595,7 @@ public class AssetMetadataDto {
         if (getTestnet() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stestnet%s=%s",
                             prefix,
                             suffix,
@@ -600,6 +606,7 @@ public class AssetMetadataDto {
         if (getBlockchain() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchain%s=%s",
                             prefix,
                             suffix,
@@ -610,6 +617,7 @@ public class AssetMetadataDto {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,
@@ -620,6 +628,7 @@ public class AssetMetadataDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,

@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractMetadataDto {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -52,12 +52,10 @@ public class ContractMetadataDto {
 
     @JsonCreator
     public ContractMetadataDto(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true) String blockchainId,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_TEMPLATE_ID, required = true)
-                    String contractTemplateId) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID) String blockchainId,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_TEMPLATE_ID) String contractTemplateId) {
         this.id = id;
         this.blockchainId = blockchainId;
         this.contractAddress = contractAddress;
@@ -75,13 +73,13 @@ public class ContractMetadataDto {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -98,13 +96,13 @@ public class ContractMetadataDto {
      * @return blockchainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockchainId() {
         return blockchainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainId(@jakarta.annotation.Nonnull String blockchainId) {
         this.blockchainId = blockchainId;
@@ -121,13 +119,13 @@ public class ContractMetadataDto {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -145,13 +143,13 @@ public class ContractMetadataDto {
      * @return contractTemplateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractTemplateId() {
         return contractTemplateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractTemplateId(@jakarta.annotation.Nonnull String contractTemplateId) {
         this.contractTemplateId = contractTemplateId;
@@ -168,13 +166,13 @@ public class ContractMetadataDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountId(@jakarta.annotation.Nullable String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -222,10 +220,7 @@ public class ContractMetadataDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -264,14 +259,18 @@ public class ContractMetadataDto {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `blockchainId` to the URL query string
         if (getBlockchainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainId%s=%s",
                             prefix,
                             suffix,
@@ -282,6 +281,7 @@ public class ContractMetadataDto {
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -292,6 +292,7 @@ public class ContractMetadataDto {
         if (getContractTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractTemplateId%s=%s",
                             prefix,
                             suffix,
@@ -302,6 +303,7 @@ public class ContractMetadataDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,

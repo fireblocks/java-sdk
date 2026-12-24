@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GenieChatMessage;
 import com.fireblocks.sdk.model.GenieCreateSessionResponse;
 import com.fireblocks.sdk.model.GenieSendMessageRequest;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for GenieApi */
-@Ignore
+@Disabled
 public class GenieApiTest {
 
     private final GenieApi api = new GenieApi();
@@ -34,12 +35,16 @@ public class GenieApiTest {
      * &#x60;sessionId&#x60; — pass it when sending messages, and reuse it across calls to keep one
      * continuous conversation. **Note:** This endpoint is currently in early availability and might
      * be subject to changes.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createGenieSessionTest() {
+    public void createGenieSessionTest() throws ApiException {
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<GenieCreateSessionResponse>> response =
                 api.createGenieSession(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -49,13 +54,17 @@ public class GenieApiTest {
      * from the original session on follow-up messages to continue the conversation with prior
      * context. **Note:** This endpoint is currently in early availability and might be subject to
      * changes.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void sendGenieMessageTest() {
+    public void sendGenieMessageTest() throws ApiException {
         GenieSendMessageRequest genieSendMessageRequest = null;
         String sessionId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<GenieChatMessage>> response =
                 api.sendGenieMessage(genieSendMessageRequest, sessionId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

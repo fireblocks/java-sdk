@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryCreateProofOfOwnershipResponse {
     public static final String JSON_PROPERTY_PDF = "pdf";
     @jakarta.annotation.Nonnull private byte[] pdf;
@@ -50,11 +50,10 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
 
     @JsonCreator
     public AddressRegistryCreateProofOfOwnershipResponse(
-            @JsonProperty(value = JSON_PROPERTY_PDF, required = true) byte[] pdf,
-            @JsonProperty(value = JSON_PROPERTY_EXPORT_ID, required = true) UUID exportId,
-            @JsonProperty(value = JSON_PROPERTY_VERIFICATION_HASH, required = true)
-                    String verificationHash,
-            @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true) String expiresAt) {
+            @JsonProperty(JSON_PROPERTY_PDF) byte[] pdf,
+            @JsonProperty(JSON_PROPERTY_EXPORT_ID) UUID exportId,
+            @JsonProperty(JSON_PROPERTY_VERIFICATION_HASH) String verificationHash,
+            @JsonProperty(JSON_PROPERTY_EXPIRES_AT) String expiresAt) {
         this.pdf = pdf;
         this.exportId = exportId;
         this.verificationHash = verificationHash;
@@ -74,13 +73,13 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
      * @return pdf
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PDF)
+    @JsonProperty(value = JSON_PROPERTY_PDF, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public byte[] getPdf() {
         return pdf;
     }
 
-    @JsonProperty(JSON_PROPERTY_PDF)
+    @JsonProperty(value = JSON_PROPERTY_PDF, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPdf(@jakarta.annotation.Nonnull byte[] pdf) {
         this.pdf = pdf;
@@ -98,13 +97,13 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
      * @return exportId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPORT_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXPORT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getExportId() {
         return exportId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPORT_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXPORT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExportId(@jakarta.annotation.Nonnull UUID exportId) {
         this.exportId = exportId;
@@ -122,13 +121,13 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
      * @return verificationHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERIFICATION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_VERIFICATION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVerificationHash() {
         return verificationHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERIFICATION_HASH)
+    @JsonProperty(value = JSON_PROPERTY_VERIFICATION_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerificationHash(@jakarta.annotation.Nonnull String verificationHash) {
         this.verificationHash = verificationHash;
@@ -146,13 +145,13 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
      * @return expiresAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExpiresAt(@jakarta.annotation.Nonnull String expiresAt) {
         this.expiresAt = expiresAt;
@@ -202,10 +201,7 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -244,6 +240,7 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
         if (getPdf() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spdf%s=%s",
                             prefix,
                             suffix,
@@ -254,6 +251,7 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
         if (getExportId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexportId%s=%s",
                             prefix,
                             suffix,
@@ -264,6 +262,7 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
         if (getVerificationHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverificationHash%s=%s",
                             prefix,
                             suffix,
@@ -274,6 +273,7 @@ public class AddressRegistryCreateProofOfOwnershipResponse {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,

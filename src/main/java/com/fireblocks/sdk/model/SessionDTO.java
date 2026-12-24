@@ -40,7 +40,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SessionDTO {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -172,20 +172,15 @@ public class SessionDTO {
 
     @JsonCreator
     public SessionDTO(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true) String userId,
-            @JsonProperty(value = JSON_PROPERTY_SESSION_METADATA, required = true)
-                    SessionMetadata sessionMetadata,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    BigDecimal vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true) FeeLevelEnum feeLevel,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = true) List<String> chainIds,
-            @JsonProperty(value = JSON_PROPERTY_CONNECTION_TYPE, required = true)
-                    ConnectionTypeEnum connectionType,
-            @JsonProperty(value = JSON_PROPERTY_CONNECTION_METHOD, required = true)
-                    ConnectionMethodEnum connectionMethod,
-            @JsonProperty(value = JSON_PROPERTY_CREATION_DATE, required = true)
-                    OffsetDateTime creationDate) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_USER_ID) String userId,
+            @JsonProperty(JSON_PROPERTY_SESSION_METADATA) SessionMetadata sessionMetadata,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) BigDecimal vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_FEE_LEVEL) FeeLevelEnum feeLevel,
+            @JsonProperty(JSON_PROPERTY_CHAIN_IDS) List<String> chainIds,
+            @JsonProperty(JSON_PROPERTY_CONNECTION_TYPE) ConnectionTypeEnum connectionType,
+            @JsonProperty(JSON_PROPERTY_CONNECTION_METHOD) ConnectionMethodEnum connectionMethod,
+            @JsonProperty(JSON_PROPERTY_CREATION_DATE) OffsetDateTime creationDate) {
         this.id = id;
         this.userId = userId;
         this.sessionMetadata = sessionMetadata;
@@ -208,13 +203,13 @@ public class SessionDTO {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -231,13 +226,13 @@ public class SessionDTO {
      * @return userId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(@jakarta.annotation.Nonnull String userId) {
         this.userId = userId;
@@ -254,13 +249,13 @@ public class SessionDTO {
      * @return sessionMetadata
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SESSION_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_SESSION_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SessionMetadata getSessionMetadata() {
         return sessionMetadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_SESSION_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_SESSION_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSessionMetadata(@jakarta.annotation.Nonnull SessionMetadata sessionMetadata) {
         this.sessionMetadata = sessionMetadata;
@@ -277,13 +272,13 @@ public class SessionDTO {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull BigDecimal vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -300,13 +295,13 @@ public class SessionDTO {
      * @return feeLevel
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFeeLevel(@jakarta.annotation.Nonnull FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -331,13 +326,13 @@ public class SessionDTO {
      * @return chainIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getChainIds() {
         return chainIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainIds(@jakarta.annotation.Nonnull List<String> chainIds) {
         this.chainIds = chainIds;
@@ -355,13 +350,13 @@ public class SessionDTO {
      * @return connectionType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONNECTION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectionTypeEnum getConnectionType() {
         return connectionType;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConnectionType(@jakarta.annotation.Nonnull ConnectionTypeEnum connectionType) {
         this.connectionType = connectionType;
@@ -379,13 +374,13 @@ public class SessionDTO {
      * @return connectionMethod
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONNECTION_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTION_METHOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConnectionMethodEnum getConnectionMethod() {
         return connectionMethod;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTION_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTION_METHOD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConnectionMethod(
             @jakarta.annotation.Nonnull ConnectionMethodEnum connectionMethod) {
@@ -403,13 +398,13 @@ public class SessionDTO {
      * @return creationDate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATION_DATE)
+    @JsonProperty(value = JSON_PROPERTY_CREATION_DATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreationDate() {
         return creationDate;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATION_DATE)
+    @JsonProperty(value = JSON_PROPERTY_CREATION_DATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreationDate(@jakarta.annotation.Nonnull OffsetDateTime creationDate) {
         this.creationDate = creationDate;
@@ -472,10 +467,7 @@ public class SessionDTO {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -514,14 +506,18 @@ public class SessionDTO {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `userId` to the URL query string
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -537,6 +533,7 @@ public class SessionDTO {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -547,6 +544,7 @@ public class SessionDTO {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -558,13 +556,18 @@ public class SessionDTO {
             for (int i = 0; i < getChainIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%schainIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getChainIds().get(i)))));
             }
@@ -574,6 +577,7 @@ public class SessionDTO {
         if (getConnectionType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnectionType%s=%s",
                             prefix,
                             suffix,
@@ -584,6 +588,7 @@ public class SessionDTO {
         if (getConnectionMethod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnectionMethod%s=%s",
                             prefix,
                             suffix,
@@ -594,6 +599,7 @@ public class SessionDTO {
         if (getCreationDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screationDate%s=%s",
                             prefix,
                             suffix,

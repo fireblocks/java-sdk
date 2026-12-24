@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RuleCondition {
     public static final String JSON_PROPERTY_FIELD = "field";
     @jakarta.annotation.Nonnull private String field;
@@ -44,10 +44,9 @@ public class RuleCondition {
 
     @JsonCreator
     public RuleCondition(
-            @JsonProperty(value = JSON_PROPERTY_FIELD, required = true) String field,
-            @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
-                    RuleConditionOperatorEnum operator,
-            @JsonProperty(value = JSON_PROPERTY_VALUE, required = true) String value) {
+            @JsonProperty(JSON_PROPERTY_FIELD) String field,
+            @JsonProperty(JSON_PROPERTY_OPERATOR) RuleConditionOperatorEnum operator,
+            @JsonProperty(JSON_PROPERTY_VALUE) String value) {
         this.field = field;
         this.operator = operator;
         this.value = value;
@@ -65,13 +64,13 @@ public class RuleCondition {
      * @return field
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FIELD)
+    @JsonProperty(value = JSON_PROPERTY_FIELD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getField() {
         return field;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIELD)
+    @JsonProperty(value = JSON_PROPERTY_FIELD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setField(@jakarta.annotation.Nonnull String field) {
         this.field = field;
@@ -88,13 +87,13 @@ public class RuleCondition {
      * @return operator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RuleConditionOperatorEnum getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperator(@jakarta.annotation.Nonnull RuleConditionOperatorEnum operator) {
         this.operator = operator;
@@ -111,13 +110,13 @@ public class RuleCondition {
      * @return value
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValue() {
         return value;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValue(@jakarta.annotation.Nonnull String value) {
         this.value = value;
@@ -159,10 +158,7 @@ public class RuleCondition {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -201,6 +197,7 @@ public class RuleCondition {
         if (getField() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfield%s=%s",
                             prefix,
                             suffix,
@@ -211,6 +208,7 @@ public class RuleCondition {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,
@@ -221,6 +219,7 @@ public class RuleCondition {
         if (getValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalue%s=%s",
                             prefix,
                             suffix,

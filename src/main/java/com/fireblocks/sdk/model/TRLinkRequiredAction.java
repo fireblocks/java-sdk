@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** A required action for processing the TRM */
 @JsonPropertyOrder({
@@ -29,22 +32,22 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkRequiredAction {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private String type;
 
     public static final String JSON_PROPERTY_DESCRIPTION = "description";
-    @jakarta.annotation.Nullable private String description;
+    private JsonNullable<String> description = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_DATA = "data";
-    @jakarta.annotation.Nullable private TRLinkRequiredActionData data;
+    private JsonNullable<TRLinkRequiredActionData> data =
+            JsonNullable.<TRLinkRequiredActionData>undefined();
 
     public TRLinkRequiredAction() {}
 
     @JsonCreator
-    public TRLinkRequiredAction(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) String type) {
+    public TRLinkRequiredAction(@JsonProperty(JSON_PROPERTY_TYPE) String type) {
         this.type = type;
     }
 
@@ -61,20 +64,20 @@ public class TRLinkRequiredAction {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull String type) {
         this.type = type;
     }
 
     public TRLinkRequiredAction description(@jakarta.annotation.Nullable String description) {
-        this.description = description;
+        this.description = JsonNullable.<String>of(description);
         return this;
     }
 
@@ -84,20 +87,28 @@ public class TRLinkRequiredAction {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getDescription() {
+        return description.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getDescription_JsonNullable() {
         return description;
     }
 
     @JsonProperty(JSON_PROPERTY_DESCRIPTION)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setDescription(@jakarta.annotation.Nullable String description) {
+    public void setDescription_JsonNullable(JsonNullable<String> description) {
         this.description = description;
     }
 
+    public void setDescription(@jakarta.annotation.Nullable String description) {
+        this.description = JsonNullable.<String>of(description);
+    }
+
     public TRLinkRequiredAction data(@jakarta.annotation.Nullable TRLinkRequiredActionData data) {
-        this.data = data;
+        this.data = JsonNullable.<TRLinkRequiredActionData>of(data);
         return this;
     }
 
@@ -107,16 +118,24 @@ public class TRLinkRequiredAction {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public TRLinkRequiredActionData getData() {
+        return data.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<TRLinkRequiredActionData> getData_JsonNullable() {
         return data;
     }
 
     @JsonProperty(JSON_PROPERTY_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setData(@jakarta.annotation.Nullable TRLinkRequiredActionData data) {
+    public void setData_JsonNullable(JsonNullable<TRLinkRequiredActionData> data) {
         this.data = data;
+    }
+
+    public void setData(@jakarta.annotation.Nullable TRLinkRequiredActionData data) {
+        this.data = JsonNullable.<TRLinkRequiredActionData>of(data);
     }
 
     /** Return true if this TRLinkRequiredAction object is equal to o. */
@@ -130,13 +149,29 @@ public class TRLinkRequiredAction {
         }
         TRLinkRequiredAction trLinkRequiredAction = (TRLinkRequiredAction) o;
         return Objects.equals(this.type, trLinkRequiredAction.type)
-                && Objects.equals(this.description, trLinkRequiredAction.description)
-                && Objects.equals(this.data, trLinkRequiredAction.data);
+                && equalsNullable(this.description, trLinkRequiredAction.description)
+                && equalsNullable(this.data, trLinkRequiredAction.data);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(type, description, data);
+        return Objects.hash(type, hashCodeNullable(description), hashCodeNullable(data));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -155,10 +190,7 @@ public class TRLinkRequiredAction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -197,6 +229,7 @@ public class TRLinkRequiredAction {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -207,6 +240,7 @@ public class TRLinkRequiredAction {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,

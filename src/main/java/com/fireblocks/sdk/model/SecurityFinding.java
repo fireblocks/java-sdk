@@ -35,7 +35,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SecurityFinding {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private UUID id;
@@ -181,13 +181,13 @@ public class SecurityFinding {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable UUID id) {
         this.id = id;
@@ -204,13 +204,13 @@ public class SecurityFinding {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable StatusEnum status) {
         this.status = status;
@@ -227,13 +227,13 @@ public class SecurityFinding {
      * @return severity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SEVERITY)
+    @JsonProperty(value = JSON_PROPERTY_SEVERITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SeverityEnum getSeverity() {
         return severity;
     }
 
-    @JsonProperty(JSON_PROPERTY_SEVERITY)
+    @JsonProperty(value = JSON_PROPERTY_SEVERITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSeverity(@jakarta.annotation.Nullable SeverityEnum severity) {
         this.severity = severity;
@@ -250,13 +250,13 @@ public class SecurityFinding {
      * @return category
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CategoryEnum getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategory(@jakarta.annotation.Nullable CategoryEnum category) {
         this.category = category;
@@ -273,13 +273,13 @@ public class SecurityFinding {
      * @return createdAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedAt(@jakarta.annotation.Nullable OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -296,13 +296,13 @@ public class SecurityFinding {
      * @return title
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TITLE)
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTitle() {
         return title;
     }
 
-    @JsonProperty(JSON_PROPERTY_TITLE)
+    @JsonProperty(value = JSON_PROPERTY_TITLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTitle(@jakarta.annotation.Nullable String title) {
         this.title = title;
@@ -350,10 +350,7 @@ public class SecurityFinding {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -392,14 +389,18 @@ public class SecurityFinding {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -410,6 +411,7 @@ public class SecurityFinding {
         if (getSeverity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sseverity%s=%s",
                             prefix,
                             suffix,
@@ -420,6 +422,7 @@ public class SecurityFinding {
         if (getCategory() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategory%s=%s",
                             prefix,
                             suffix,
@@ -430,6 +433,7 @@ public class SecurityFinding {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -440,6 +444,7 @@ public class SecurityFinding {
         if (getTitle() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stitle%s=%s",
                             prefix,
                             suffix,

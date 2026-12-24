@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.ValidationUtils;
@@ -27,6 +28,8 @@ import com.fireblocks.sdk.model.CallAccepted;
 import com.fireblocks.sdk.model.CantonCall;
 import com.fireblocks.sdk.model.OfferResponse;
 import com.fireblocks.sdk.model.OfferResponseAccepted;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -34,6 +37,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Map;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -43,19 +47,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public CantonApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public CantonApi(ApiClient apiClient) {
@@ -78,11 +103,22 @@ public class CantonApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -115,6 +151,61 @@ public class CantonApi {
             body = "[no body]";
         }
         return operationId + " call failed with: " + statusCode + " - " + body;
+    }
+
+    /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
     }
 
     /**
@@ -154,17 +245,63 @@ public class CantonApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CallAccepted>> createCantonCall(
-            CantonCall cantonCall, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CantonCall cantonCall,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createCantonCall(cantonCall, idempotencyKey, null);
+    }
+
+    /**
+     * Make a Canton call Submits a Canton call from a vault account&#39;s Canton wallet.
+     * &#x60;type&#x60; selects the call and the shape of &#x60;payload&#x60;. **Generic calls
+     * (&#x60;GENERIC_CANTON_CALL&#x60;).** &#x60;payload.commands&#x60; is a Canton JSON Ledger API
+     * &#x60;JsCommands&#x60; object with exactly one &#x60;CreateCommand&#x60; or
+     * &#x60;ExerciseCommand&#x60;. Fireblocks does not interpret the template arguments and applies
+     * no DTCC or Tradeweb defaults. - Send &#x60;Numeric&#x60; and &#x60;Int64&#x60; values as JSON
+     * strings. A JSON number is read as a floating-point number, so a decimal can be rounded
+     * without any error. A number that is not finite, or an integer above 9007199254740991, is a
+     * 400. - &#x60;actAs&#x60; is optional. When present it must be exactly the Canton party of the
+     * vault account that signs. &#x60;readAs&#x60; may be absent, empty, or only that party.
+     * Anything else is a 400, and no transaction is created. - Fireblocks sets &#x60;userId&#x60;,
+     * &#x60;synchronizerId&#x60;, &#x60;submissionId&#x60; and the deduplication period; sending
+     * any of them is a 400. &#x60;minLedgerTimeAbs&#x60; and &#x60;minLedgerTimeRel&#x60; are
+     * passed on. - &#x60;workflowId&#x60; is not supported. A non-empty &#x60;workflowId&#x60; is a
+     * 400 with \&quot;workflowId is not supported for generic Canton calls: they are externally
+     * signed, and the Canton Ledger API has no workflow id for externally signed commands\&quot;.
+     * Absent, &#x60;null&#x60; or &#x60;\&quot;\&quot;&#x60; means not set. Other
+     * &#x60;JsCommands&#x60; fields that Fireblocks does not use, such as
+     * &#x60;transactionFormat&#x60;, are accepted and not sent to the ledger. - Fields next to
+     * &#x60;payload&#x60; at the top level of the request body are dropped. -
+     * &#x60;Idempotency-Key&#x60; is not an exactly-once guarantee. If you send no
+     * &#x60;commandId&#x60;, Fireblocks makes a new one for every call, so a retry is a second
+     * transaction. If you send the same &#x60;commandId&#x60; again, the ledger refuses the repeat
+     * for its configured maximum deduplication window. That window is set on the ledger and is
+     * usually much longer than a few seconds. Use a new &#x60;commandId&#x60; and a new key for
+     * each new call. - &#x60;201&#x60; means the call was accepted for approval and signing, not
+     * that it is on the ledger.
+     *
+     * @param cantonCall (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CallAccepted&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CallAccepted>> createCantonCall(
+            @jakarta.annotation.Nonnull CantonCall cantonCall,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    createCantonCallRequestBuilder(cantonCall, idempotencyKey))
+                                    createCantonCallRequestBuilder(
+                                            cantonCall, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createCantonCallRequestBuilder(
-                                                    cantonCall, idempotencyKey);
+                                                    cantonCall, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -175,7 +312,12 @@ public class CantonApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -193,17 +335,39 @@ public class CantonApi {
                                             getApiException("createCantonCall", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CallAccepted>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CallAccepted>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CallAccepted>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CallAccepted responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CallAccepted>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CallAccepted>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -222,7 +386,10 @@ public class CantonApi {
     }
 
     private HttpRequest.Builder createCantonCallRequestBuilder(
-            CantonCall cantonCall, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CantonCall cantonCall,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("createCantonCall", "cantonCall", cantonCall);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -247,11 +414,15 @@ public class CantonApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get active Canton contracts Reads the active contracts of a vault account&#39;s Canton
      * wallet. The body mirrors Canton&#39;s &#x60;POST /v2/state/active-contracts&#x60;
@@ -277,18 +448,53 @@ public class CantonApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ActiveContractsResponse>> getCantonActiveContracts(
-            ActiveContractsRequest activeContractsRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull ActiveContractsRequest activeContractsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return getCantonActiveContracts(activeContractsRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Get active Canton contracts Reads the active contracts of a vault account&#39;s Canton
+     * wallet. The body mirrors Canton&#39;s &#x60;POST /v2/state/active-contracts&#x60;
+     * &#x60;eventFormat&#x60;, see
+     * https://cantonfoundation.mintlify.app/reference/json-api-reference/post-v2stateactive-contracts
+     * - &#x60;filtersByParty&#x60; must hold exactly one key, and it must be the vault
+     * account&#39;s own Canton party. Get it from the vault&#39;s Canton deposit address.
+     * &#x60;filtersForAnyParty&#x60;, &#x60;activeAtOffset&#x60; and paging are not supported. -
+     * &#x60;cumulative&#x60; holds 1 to 20 filters. - Template and interface ids are in
+     * package-name form, &#x60;#package-name:Module:Entity&#x60;. - The read is at the current
+     * ledger end. No ledger offset, &#x60;hasMore&#x60; or page token is returned. - At most 1000
+     * contracts, about 3 MiB in total, are returned. There is no paging yet. When more than 1000
+     * contracts match, or the matching contracts are larger than about 3 MiB in total, the answer
+     * is 400: narrow the filter. - A filter that names a template or interface id the ledger does
+     * not know is a 400: check the ids. - &#x60;createArgument&#x60; is free-form and depends on
+     * the template.
+     *
+     * @param activeContractsRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ActiveContractsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ActiveContractsResponse>> getCantonActiveContracts(
+            @jakarta.annotation.Nonnull ActiveContractsRequest activeContractsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getCantonActiveContractsRequestBuilder(
-                                            activeContractsRequest, idempotencyKey))
+                                            activeContractsRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getCantonActiveContractsRequestBuilder(
-                                                    activeContractsRequest, idempotencyKey);
+                                                    activeContractsRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -299,7 +505,12 @@ public class CantonApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -318,17 +529,39 @@ public class CantonApi {
                                                     "getCantonActiveContracts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ActiveContractsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ActiveContractsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ActiveContractsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ActiveContractsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ActiveContractsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ActiveContractsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -349,7 +582,9 @@ public class CantonApi {
     }
 
     private HttpRequest.Builder getCantonActiveContractsRequestBuilder(
-            ActiveContractsRequest activeContractsRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull ActiveContractsRequest activeContractsRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "getCantonActiveContracts", "activeContractsRequest", activeContractsRequest);
@@ -377,11 +612,15 @@ public class CantonApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Answer an offer Responds to an incoming Canton offer. Set &#x60;responseType&#x60; to one of
      * the values in the offer transaction&#39;s
@@ -396,18 +635,45 @@ public class CantonApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OfferResponseAccepted>> respondToCantonOffer(
-            OfferResponse offerResponse, String offerId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull OfferResponse offerResponse,
+            @jakarta.annotation.Nonnull String offerId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return respondToCantonOffer(offerResponse, offerId, idempotencyKey, null);
+    }
+
+    /**
+     * Answer an offer Responds to an incoming Canton offer. Set &#x60;responseType&#x60; to one of
+     * the values in the offer transaction&#39;s
+     * &#x60;cantonDetails.offerResponse.availableResponses&#x60;.
+     *
+     * @param offerResponse (required)
+     * @param offerId The Fireblocks transaction id of the incoming offer being answered. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OfferResponseAccepted&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OfferResponseAccepted>> respondToCantonOffer(
+            @jakarta.annotation.Nonnull OfferResponse offerResponse,
+            @jakarta.annotation.Nonnull String offerId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     respondToCantonOfferRequestBuilder(
-                                            offerResponse, offerId, idempotencyKey))
+                                            offerResponse, offerId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return respondToCantonOfferRequestBuilder(
-                                                    offerResponse, offerId, idempotencyKey);
+                                                    offerResponse,
+                                                    offerId,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -418,7 +684,12 @@ public class CantonApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -437,17 +708,39 @@ public class CantonApi {
                                                     "respondToCantonOffer", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OfferResponseAccepted>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OfferResponseAccepted>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OfferResponseAccepted>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OfferResponseAccepted responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OfferResponseAccepted>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OfferResponseAccepted>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -468,7 +761,10 @@ public class CantonApi {
     }
 
     private HttpRequest.Builder respondToCantonOfferRequestBuilder(
-            OfferResponse offerResponse, String offerId, String idempotencyKey)
+            @jakarta.annotation.Nonnull OfferResponse offerResponse,
+            @jakarta.annotation.Nonnull String offerId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists("respondToCantonOffer", "offerResponse", offerResponse);
         ValidationUtils.assertParamExistsAndNotEmpty("respondToCantonOffer", "offerId", offerId);
@@ -497,6 +793,9 @@ public class CantonApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

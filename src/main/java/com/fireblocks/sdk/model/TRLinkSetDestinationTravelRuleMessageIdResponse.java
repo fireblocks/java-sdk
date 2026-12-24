@@ -14,15 +14,18 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** TRLinkSetDestinationTravelRuleMessageIdResponse */
 @JsonPropertyOrder({
@@ -33,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkSetDestinationTravelRuleMessageIdResponse {
     public static final String JSON_PROPERTY_SUCCESS = "success";
     @jakarta.annotation.Nonnull private Boolean success;
@@ -45,17 +48,15 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
     @jakarta.annotation.Nonnull private BigDecimal failedDestinations;
 
     public static final String JSON_PROPERTY_ERRORS = "errors";
-    @jakarta.annotation.Nullable private List<String> errors;
+    private JsonNullable<List<String>> errors = JsonNullable.<List<String>>undefined();
 
     public TRLinkSetDestinationTravelRuleMessageIdResponse() {}
 
     @JsonCreator
     public TRLinkSetDestinationTravelRuleMessageIdResponse(
-            @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true) Boolean success,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_DESTINATIONS, required = true)
-                    BigDecimal updatedDestinations,
-            @JsonProperty(value = JSON_PROPERTY_FAILED_DESTINATIONS, required = true)
-                    BigDecimal failedDestinations) {
+            @JsonProperty(JSON_PROPERTY_SUCCESS) Boolean success,
+            @JsonProperty(JSON_PROPERTY_UPDATED_DESTINATIONS) BigDecimal updatedDestinations,
+            @JsonProperty(JSON_PROPERTY_FAILED_DESTINATIONS) BigDecimal failedDestinations) {
         this.success = success;
         this.updatedDestinations = updatedDestinations;
         this.failedDestinations = failedDestinations;
@@ -73,13 +74,13 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
      * @return success
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSuccess(@jakarta.annotation.Nonnull Boolean success) {
         this.success = success;
@@ -97,13 +98,13 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
      * @return updatedDestinations
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_DESTINATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getUpdatedDestinations() {
         return updatedDestinations;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_DESTINATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedDestinations(@jakarta.annotation.Nonnull BigDecimal updatedDestinations) {
         this.updatedDestinations = updatedDestinations;
@@ -121,13 +122,13 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
      * @return failedDestinations
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FAILED_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_FAILED_DESTINATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getFailedDestinations() {
         return failedDestinations;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAILED_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_FAILED_DESTINATIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFailedDestinations(@jakarta.annotation.Nonnull BigDecimal failedDestinations) {
         this.failedDestinations = failedDestinations;
@@ -135,15 +136,19 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
 
     public TRLinkSetDestinationTravelRuleMessageIdResponse errors(
             @jakarta.annotation.Nullable List<String> errors) {
-        this.errors = errors;
+        this.errors = JsonNullable.<List<String>>of(errors);
         return this;
     }
 
     public TRLinkSetDestinationTravelRuleMessageIdResponse addErrorsItem(String errorsItem) {
-        if (this.errors == null) {
-            this.errors = new ArrayList<>();
+        if (this.errors == null || !this.errors.isPresent() || this.errors.get() == null) {
+            this.errors = JsonNullable.<List<String>>of(new ArrayList<>());
         }
-        this.errors.add(errorsItem);
+        try {
+            this.errors.get().add(errorsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
@@ -153,16 +158,24 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
      * @return errors
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERRORS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public List<String> getErrors() {
+        return errors.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ERRORS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<List<String>> getErrors_JsonNullable() {
         return errors;
     }
 
     @JsonProperty(JSON_PROPERTY_ERRORS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setErrors(@jakarta.annotation.Nullable List<String> errors) {
+    public void setErrors_JsonNullable(JsonNullable<List<String>> errors) {
         this.errors = errors;
+    }
+
+    public void setErrors(@jakarta.annotation.Nullable List<String> errors) {
+        this.errors = JsonNullable.<List<String>>of(errors);
     }
 
     /** Return true if this TRLinkSetDestinationTravelRuleMessageIdResponse object is equal to o. */
@@ -184,13 +197,30 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
                 && Objects.equals(
                         this.failedDestinations,
                         trLinkSetDestinationTravelRuleMessageIdResponse.failedDestinations)
-                && Objects.equals(
+                && equalsNullable(
                         this.errors, trLinkSetDestinationTravelRuleMessageIdResponse.errors);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(success, updatedDestinations, failedDestinations, errors);
+        return Objects.hash(
+                success, updatedDestinations, failedDestinations, hashCodeNullable(errors));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -214,10 +244,7 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -256,6 +283,7 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -266,6 +294,7 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
         if (getUpdatedDestinations() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedDestinations%s=%s",
                             prefix,
                             suffix,
@@ -277,6 +306,7 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
         if (getFailedDestinations() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailedDestinations%s=%s",
                             prefix,
                             suffix,
@@ -288,13 +318,18 @@ public class TRLinkSetDestinationTravelRuleMessageIdResponse {
             for (int i = 0; i < getErrors().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%serrors%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getErrors().get(i)))));
             }
         }

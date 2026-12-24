@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AllowlistEntryResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private AllowlistEntry data;
@@ -38,8 +38,7 @@ public class AllowlistEntryResponse {
     public AllowlistEntryResponse() {}
 
     @JsonCreator
-    public AllowlistEntryResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true) AllowlistEntry data) {
+    public AllowlistEntryResponse(@JsonProperty(JSON_PROPERTY_DATA) AllowlistEntry data) {
         this.data = data;
     }
 
@@ -54,13 +53,13 @@ public class AllowlistEntryResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AllowlistEntry getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull AllowlistEntry data) {
         this.data = data;
@@ -78,13 +77,13 @@ public class AllowlistEntryResponse {
      * @return metadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AllowlistMetadata getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadata(@jakarta.annotation.Nullable AllowlistMetadata metadata) {
         this.metadata = metadata;
@@ -124,10 +123,7 @@ public class AllowlistEntryResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

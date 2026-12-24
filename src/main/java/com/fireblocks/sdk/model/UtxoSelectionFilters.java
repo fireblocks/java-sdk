@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UtxoSelectionFilters {
     public static final String JSON_PROPERTY_INCLUDE_ALL_LABELS = "includeAllLabels";
     @jakarta.annotation.Nullable private List<String> includeAllLabels;
@@ -75,13 +75,13 @@ public class UtxoSelectionFilters {
      * @return includeAllLabels
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCLUDE_ALL_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_ALL_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getIncludeAllLabels() {
         return includeAllLabels;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCLUDE_ALL_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_ALL_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncludeAllLabels(@jakarta.annotation.Nullable List<String> includeAllLabels) {
         this.includeAllLabels = includeAllLabels;
@@ -107,13 +107,13 @@ public class UtxoSelectionFilters {
      * @return includeAnyLabels
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INCLUDE_ANY_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_ANY_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getIncludeAnyLabels() {
         return includeAnyLabels;
     }
 
-    @JsonProperty(JSON_PROPERTY_INCLUDE_ANY_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_INCLUDE_ANY_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIncludeAnyLabels(@jakarta.annotation.Nullable List<String> includeAnyLabels) {
         this.includeAnyLabels = includeAnyLabels;
@@ -139,13 +139,13 @@ public class UtxoSelectionFilters {
      * @return excludeAnyLabels
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXCLUDE_ANY_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_EXCLUDE_ANY_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getExcludeAnyLabels() {
         return excludeAnyLabels;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCLUDE_ANY_LABELS)
+    @JsonProperty(value = JSON_PROPERTY_EXCLUDE_ANY_LABELS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExcludeAnyLabels(@jakarta.annotation.Nullable List<String> excludeAnyLabels) {
         this.excludeAnyLabels = excludeAnyLabels;
@@ -162,13 +162,13 @@ public class UtxoSelectionFilters {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -185,13 +185,13 @@ public class UtxoSelectionFilters {
      * @return minAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MIN_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_MIN_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMinAmount() {
         return minAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_MIN_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_MIN_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMinAmount(@jakarta.annotation.Nullable String minAmount) {
         this.minAmount = minAmount;
@@ -208,13 +208,13 @@ public class UtxoSelectionFilters {
      * @return maxAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_MAX_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxAmount() {
         return maxAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_MAX_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxAmount(@jakarta.annotation.Nullable String maxAmount) {
         this.maxAmount = maxAmount;
@@ -268,10 +268,7 @@ public class UtxoSelectionFilters {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -311,13 +308,18 @@ public class UtxoSelectionFilters {
             for (int i = 0; i < getIncludeAllLabels().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sincludeAllLabels%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getIncludeAllLabels().get(i)))));
             }
@@ -328,13 +330,18 @@ public class UtxoSelectionFilters {
             for (int i = 0; i < getIncludeAnyLabels().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sincludeAnyLabels%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getIncludeAnyLabels().get(i)))));
             }
@@ -345,13 +352,18 @@ public class UtxoSelectionFilters {
             for (int i = 0; i < getExcludeAnyLabels().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sexcludeAnyLabels%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getExcludeAnyLabels().get(i)))));
             }
@@ -361,6 +373,7 @@ public class UtxoSelectionFilters {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -371,6 +384,7 @@ public class UtxoSelectionFilters {
         if (getMinAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sminAmount%s=%s",
                             prefix,
                             suffix,
@@ -381,6 +395,7 @@ public class UtxoSelectionFilters {
         if (getMaxAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxAmount%s=%s",
                             prefix,
                             suffix,

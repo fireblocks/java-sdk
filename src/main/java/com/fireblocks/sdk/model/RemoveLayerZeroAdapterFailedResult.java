@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RemoveLayerZeroAdapterFailedResult.JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RemoveLayerZeroAdapterFailedResult {
     public static final String JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID = "adapterTokenLinkId";
     @jakarta.annotation.Nonnull private String adapterTokenLinkId;
@@ -34,8 +34,7 @@ public class RemoveLayerZeroAdapterFailedResult {
 
     @JsonCreator
     public RemoveLayerZeroAdapterFailedResult(
-            @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
-                    String adapterTokenLinkId) {
+            @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID) String adapterTokenLinkId) {
         this.adapterTokenLinkId = adapterTokenLinkId;
     }
 
@@ -51,13 +50,13 @@ public class RemoveLayerZeroAdapterFailedResult {
      * @return adapterTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAdapterTokenLinkId() {
         return adapterTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdapterTokenLinkId(@jakarta.annotation.Nonnull String adapterTokenLinkId) {
         this.adapterTokenLinkId = adapterTokenLinkId;
@@ -99,10 +98,7 @@ public class RemoveLayerZeroAdapterFailedResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -141,6 +137,7 @@ public class RemoveLayerZeroAdapterFailedResult {
         if (getAdapterTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sadapterTokenLinkId%s=%s",
                             prefix,
                             suffix,

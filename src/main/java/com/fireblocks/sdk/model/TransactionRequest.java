@@ -60,7 +60,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransactionRequest {
     public static final String JSON_PROPERTY_OPERATION = "operation";
 
@@ -209,13 +209,13 @@ public class TransactionRequest {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionOperation getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperation(@jakarta.annotation.Nullable TransactionOperation operation) {
         this.operation = operation;
@@ -233,13 +233,13 @@ public class TransactionRequest {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -264,13 +264,13 @@ public class TransactionRequest {
      * @return externalTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalTxId() {
         return externalTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalTxId(@jakarta.annotation.Nullable String externalTxId) {
         this.externalTxId = externalTxId;
@@ -291,13 +291,13 @@ public class TransactionRequest {
      * @return feeCurrency
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_FEE_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeeCurrency() {
         return feeCurrency;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_CURRENCY)
+    @JsonProperty(value = JSON_PROPERTY_FEE_CURRENCY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeCurrency(@jakarta.annotation.Nullable String feeCurrency) {
         this.feeCurrency = feeCurrency;
@@ -316,13 +316,13 @@ public class TransactionRequest {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -339,13 +339,13 @@ public class TransactionRequest {
      * @return source
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SourceTransferPeerPath getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSource(@jakarta.annotation.Nullable SourceTransferPeerPath source) {
         this.source = source;
@@ -363,13 +363,13 @@ public class TransactionRequest {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DestinationTransferPeerPath getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(
             @jakarta.annotation.Nullable DestinationTransferPeerPath destination) {
@@ -396,13 +396,13 @@ public class TransactionRequest {
      * @return destinations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TransactionRequestDestination> getDestinations() {
         return destinations;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestinations(
             @jakarta.annotation.Nullable List<TransactionRequestDestination> destinations) {
@@ -420,13 +420,13 @@ public class TransactionRequest {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestAmount getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable TransactionRequestAmount amount) {
         this.amount = amount;
@@ -448,13 +448,13 @@ public class TransactionRequest {
      * @return treatAsGrossAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getTreatAsGrossAmount() {
         return treatAsGrossAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TREAT_AS_GROSS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTreatAsGrossAmount(@jakarta.annotation.Nullable Boolean treatAsGrossAmount) {
         this.treatAsGrossAmount = treatAsGrossAmount;
@@ -475,13 +475,13 @@ public class TransactionRequest {
      * @return forceSweep
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FORCE_SWEEP)
+    @JsonProperty(value = JSON_PROPERTY_FORCE_SWEEP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getForceSweep() {
         return forceSweep;
     }
 
-    @JsonProperty(JSON_PROPERTY_FORCE_SWEEP)
+    @JsonProperty(value = JSON_PROPERTY_FORCE_SWEEP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setForceSweep(@jakarta.annotation.Nullable Boolean forceSweep) {
         this.forceSweep = forceSweep;
@@ -499,13 +499,13 @@ public class TransactionRequest {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -522,13 +522,13 @@ public class TransactionRequest {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestFee getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable TransactionRequestFee fee) {
         this.fee = fee;
@@ -546,13 +546,13 @@ public class TransactionRequest {
      * @return priorityFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRIORITY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PRIORITY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestPriorityFee getPriorityFee() {
         return priorityFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRIORITY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PRIORITY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPriorityFee(
             @jakarta.annotation.Nullable TransactionRequestPriorityFee priorityFee) {
@@ -572,13 +572,13 @@ public class TransactionRequest {
      * @return failOnLowFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FAIL_ON_LOW_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FAIL_ON_LOW_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getFailOnLowFee() {
         return failOnLowFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FAIL_ON_LOW_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FAIL_ON_LOW_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFailOnLowFee(@jakarta.annotation.Nullable Boolean failOnLowFee) {
         this.failOnLowFee = failOnLowFee;
@@ -597,13 +597,13 @@ public class TransactionRequest {
      * @return maxFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxFee() {
         return maxFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxFee(@jakarta.annotation.Nullable String maxFee) {
         this.maxFee = maxFee;
@@ -621,13 +621,13 @@ public class TransactionRequest {
      * @return maxTotalFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_TOTAL_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_TOTAL_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMaxTotalFee() {
         return maxTotalFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_TOTAL_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MAX_TOTAL_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxTotalFee(@jakarta.annotation.Nullable String maxTotalFee) {
         this.maxTotalFee = maxTotalFee;
@@ -645,13 +645,13 @@ public class TransactionRequest {
      * @return gasLimit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_GAS_LIMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestGasLimit getGasLimit() {
         return gasLimit;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_LIMIT)
+    @JsonProperty(value = JSON_PROPERTY_GAS_LIMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasLimit(@jakarta.annotation.Nullable TransactionRequestGasLimit gasLimit) {
         this.gasLimit = gasLimit;
@@ -669,13 +669,13 @@ public class TransactionRequest {
      * @return gasPrice
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestGasPrice getGasPrice() {
         return gasPrice;
     }
 
-    @JsonProperty(JSON_PROPERTY_GAS_PRICE)
+    @JsonProperty(value = JSON_PROPERTY_GAS_PRICE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGasPrice(@jakarta.annotation.Nullable TransactionRequestGasPrice gasPrice) {
         this.gasPrice = gasPrice;
@@ -693,13 +693,13 @@ public class TransactionRequest {
      * @return networkFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestNetworkFee getNetworkFee() {
         return networkFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkFee(
             @jakarta.annotation.Nullable TransactionRequestNetworkFee networkFee) {
@@ -719,13 +719,13 @@ public class TransactionRequest {
      * @return replaceTxByHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REPLACE_TX_BY_HASH)
+    @JsonProperty(value = JSON_PROPERTY_REPLACE_TX_BY_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReplaceTxByHash() {
         return replaceTxByHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_REPLACE_TX_BY_HASH)
+    @JsonProperty(value = JSON_PROPERTY_REPLACE_TX_BY_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReplaceTxByHash(@jakarta.annotation.Nullable String replaceTxByHash) {
         this.replaceTxByHash = replaceTxByHash;
@@ -743,13 +743,13 @@ public class TransactionRequest {
      * @return extraParameters
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTRA_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_EXTRA_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExtraParameters getExtraParameters() {
         return extraParameters;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTRA_PARAMETERS)
+    @JsonProperty(value = JSON_PROPERTY_EXTRA_PARAMETERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExtraParameters(@jakarta.annotation.Nullable ExtraParameters extraParameters) {
         this.extraParameters = extraParameters;
@@ -767,13 +767,13 @@ public class TransactionRequest {
      * @return utxoSelectionParams
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UTXO_SELECTION_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_SELECTION_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UtxoSelectionParams getUtxoSelectionParams() {
         return utxoSelectionParams;
     }
 
-    @JsonProperty(JSON_PROPERTY_UTXO_SELECTION_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_UTXO_SELECTION_PARAMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUtxoSelectionParams(
             @jakarta.annotation.Nullable UtxoSelectionParams utxoSelectionParams) {
@@ -791,13 +791,13 @@ public class TransactionRequest {
      * @return customerRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerRefId() {
         return customerRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerRefId(@jakarta.annotation.Nullable String customerRefId) {
         this.customerRefId = customerRefId;
@@ -815,13 +815,13 @@ public class TransactionRequest {
      * @return travelRuleMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleCreateTransactionRequest getTravelRuleMessage() {
         return travelRuleMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessage(
             @jakarta.annotation.Nullable TravelRuleCreateTransactionRequest travelRuleMessage) {
@@ -841,13 +841,13 @@ public class TransactionRequest {
      * @return travelRuleMessageId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleMessageId() {
         return travelRuleMessageId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessageId(@jakarta.annotation.Nullable String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
@@ -866,13 +866,13 @@ public class TransactionRequest {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUTO_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_STAKING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getAutoStaking() {
         return autoStaking;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUTO_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_AUTO_STAKING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAutoStaking(@jakarta.annotation.Nullable Boolean autoStaking) {
         this.autoStaking = autoStaking;
@@ -892,13 +892,13 @@ public class TransactionRequest {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_STAKING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestNetworkStaking getNetworkStaking() {
         return networkStaking;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_STAKING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkStaking(
             @jakarta.annotation.Nullable TransactionRequestNetworkStaking networkStaking) {
@@ -919,13 +919,13 @@ public class TransactionRequest {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CPU_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_CPU_STAKING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequestNetworkStaking getCpuStaking() {
         return cpuStaking;
     }
 
-    @JsonProperty(JSON_PROPERTY_CPU_STAKING)
+    @JsonProperty(value = JSON_PROPERTY_CPU_STAKING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCpuStaking(
             @jakarta.annotation.Nullable TransactionRequestNetworkStaking cpuStaking) {
@@ -943,13 +943,13 @@ public class TransactionRequest {
      * @return useGasless
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUseGasless() {
         return useGasless;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUseGasless(@jakarta.annotation.Nullable Boolean useGasless) {
         this.useGasless = useGasless;
@@ -967,13 +967,13 @@ public class TransactionRequest {
      * @return configurations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIGURATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionConfigurations getConfigurations() {
         return configurations;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIGURATIONS)
+    @JsonProperty(value = JSON_PROPERTY_CONFIGURATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfigurations(
             @jakarta.annotation.Nullable TransactionConfigurations configurations) {
@@ -1111,10 +1111,7 @@ public class TransactionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -1153,6 +1150,7 @@ public class TransactionRequest {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -1163,6 +1161,7 @@ public class TransactionRequest {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -1173,6 +1172,7 @@ public class TransactionRequest {
         if (getExternalTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalTxId%s=%s",
                             prefix,
                             suffix,
@@ -1183,6 +1183,7 @@ public class TransactionRequest {
         if (getFeeCurrency() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeCurrency%s=%s",
                             prefix,
                             suffix,
@@ -1193,6 +1194,7 @@ public class TransactionRequest {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -1218,12 +1220,14 @@ public class TransactionRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdestinations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -1241,6 +1245,7 @@ public class TransactionRequest {
         if (getTreatAsGrossAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%streatAsGrossAmount%s=%s",
                             prefix,
                             suffix,
@@ -1251,6 +1256,7 @@ public class TransactionRequest {
         if (getForceSweep() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sforceSweep%s=%s",
                             prefix,
                             suffix,
@@ -1261,6 +1267,7 @@ public class TransactionRequest {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -1281,6 +1288,7 @@ public class TransactionRequest {
         if (getFailOnLowFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfailOnLowFee%s=%s",
                             prefix,
                             suffix,
@@ -1291,6 +1299,7 @@ public class TransactionRequest {
         if (getMaxFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxFee%s=%s",
                             prefix,
                             suffix,
@@ -1301,6 +1310,7 @@ public class TransactionRequest {
         if (getMaxTotalFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxTotalFee%s=%s",
                             prefix,
                             suffix,
@@ -1326,6 +1336,7 @@ public class TransactionRequest {
         if (getReplaceTxByHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreplaceTxByHash%s=%s",
                             prefix,
                             suffix,
@@ -1336,6 +1347,7 @@ public class TransactionRequest {
         if (getExtraParameters() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sextraParameters%s=%s",
                             prefix,
                             suffix,
@@ -1353,6 +1365,7 @@ public class TransactionRequest {
         if (getCustomerRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerRefId%s=%s",
                             prefix,
                             suffix,
@@ -1369,6 +1382,7 @@ public class TransactionRequest {
         if (getTravelRuleMessageId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessageId%s=%s",
                             prefix,
                             suffix,
@@ -1380,6 +1394,7 @@ public class TransactionRequest {
         if (getAutoStaking() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sautoStaking%s=%s",
                             prefix,
                             suffix,
@@ -1400,6 +1415,7 @@ public class TransactionRequest {
         if (getUseGasless() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suseGasless%s=%s",
                             prefix,
                             suffix,

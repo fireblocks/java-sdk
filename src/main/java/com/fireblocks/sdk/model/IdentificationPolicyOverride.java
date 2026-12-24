@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class IdentificationPolicyOverride {
     public static final String JSON_PROPERTY_ASSET = "asset";
     @jakarta.annotation.Nullable private String asset;
@@ -53,8 +53,7 @@ public class IdentificationPolicyOverride {
     public IdentificationPolicyOverride() {}
 
     @JsonCreator
-    public IdentificationPolicyOverride(
-            @JsonProperty(value = JSON_PROPERTY_SCHEMA, required = true) String schema) {
+    public IdentificationPolicyOverride(@JsonProperty(JSON_PROPERTY_SCHEMA) String schema) {
         this.schema = schema;
     }
 
@@ -69,13 +68,13 @@ public class IdentificationPolicyOverride {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable String asset) {
         this.asset = asset;
@@ -92,13 +91,13 @@ public class IdentificationPolicyOverride {
      * @return rail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRail(@jakarta.annotation.Nullable TransferRail rail) {
         this.rail = rail;
@@ -116,13 +115,13 @@ public class IdentificationPolicyOverride {
      * @return flowDirection
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FLOW_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_FLOW_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FlowDirection getFlowDirection() {
         return flowDirection;
     }
 
-    @JsonProperty(JSON_PROPERTY_FLOW_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_FLOW_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFlowDirection(@jakarta.annotation.Nullable FlowDirection flowDirection) {
         this.flowDirection = flowDirection;
@@ -149,13 +148,13 @@ public class IdentificationPolicyOverride {
      * @return schema
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SCHEMA)
+    @JsonProperty(value = JSON_PROPERTY_SCHEMA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSchema() {
         return schema;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCHEMA)
+    @JsonProperty(value = JSON_PROPERTY_SCHEMA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSchema(@jakarta.annotation.Nonnull String schema) {
         this.schema = schema;
@@ -200,10 +199,7 @@ public class IdentificationPolicyOverride {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -242,6 +238,7 @@ public class IdentificationPolicyOverride {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -252,6 +249,7 @@ public class IdentificationPolicyOverride {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -262,6 +260,7 @@ public class IdentificationPolicyOverride {
         if (getFlowDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sflowDirection%s=%s",
                             prefix,
                             suffix,
@@ -272,6 +271,7 @@ public class IdentificationPolicyOverride {
         if (getSchema() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sschema%s=%s",
                             prefix,
                             suffix,

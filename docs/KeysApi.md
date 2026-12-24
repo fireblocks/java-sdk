@@ -11,7 +11,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getMpcKeysList
 
-> CompletableFuture<ApiResponse<GetMpcKeysResponse>> getMpcKeysList getMpcKeysList()
+> CompletableFuture<ApiResponse<GetMpcKeysResponse>> getMpcKeysList()
 
 Get list of mpc keys
 
@@ -84,7 +84,7 @@ No authorization required
 
 ## getMpcKeysListByUser
 
-> CompletableFuture<ApiResponse<GetMpcKeysResponse>> getMpcKeysListByUser getMpcKeysListByUser(userId)
+> CompletableFuture<ApiResponse<GetMpcKeysResponse>> getMpcKeysListByUser(userId)
 
 Get list of mpc keys by &#x60;userId&#x60;
 

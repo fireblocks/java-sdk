@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({TriggerOmnibusSweepRequest.JSON_PROPERTY_ADDRESSES_AMOUNTS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TriggerOmnibusSweepRequest {
     public static final String JSON_PROPERTY_ADDRESSES_AMOUNTS = "addressesAmounts";
     @jakarta.annotation.Nullable private List<OmnibusAddressAmount> addressesAmounts;
@@ -54,13 +54,13 @@ public class TriggerOmnibusSweepRequest {
      * @return addressesAmounts
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESSES_AMOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSES_AMOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<OmnibusAddressAmount> getAddressesAmounts() {
         return addressesAmounts;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSES_AMOUNTS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSES_AMOUNTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressesAmounts(
             @jakarta.annotation.Nullable List<OmnibusAddressAmount> addressesAmounts) {
@@ -99,10 +99,7 @@ public class TriggerOmnibusSweepRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -146,12 +143,14 @@ public class TriggerOmnibusSweepRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saddressesAmounts%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

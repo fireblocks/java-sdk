@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ArsConfigResponse {
     public static final String JSON_PROPERTY_ACTIVE = "active";
     @jakarta.annotation.Nullable private Boolean active;
@@ -51,13 +51,13 @@ public class ArsConfigResponse {
      * @return active
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getActive() {
         return active;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVE)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setActive(@jakarta.annotation.Nullable Boolean active) {
         this.active = active;
@@ -74,13 +74,13 @@ public class ArsConfigResponse {
      * @return lastUpdate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastUpdate() {
         return lastUpdate;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastUpdate(@jakarta.annotation.Nullable OffsetDateTime lastUpdate) {
         this.lastUpdate = lastUpdate;
@@ -120,10 +120,7 @@ public class ArsConfigResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -162,6 +159,7 @@ public class ArsConfigResponse {
         if (getActive() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactive%s=%s",
                             prefix,
                             suffix,
@@ -172,6 +170,7 @@ public class ArsConfigResponse {
         if (getLastUpdate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdate%s=%s",
                             prefix,
                             suffix,

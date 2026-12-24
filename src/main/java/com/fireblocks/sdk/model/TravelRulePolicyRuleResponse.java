@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRulePolicyRuleResponse {
     public static final String JSON_PROPERTY_SOURCE_TYPE = "sourceType";
     @jakarta.annotation.Nullable private String sourceType;
@@ -124,8 +124,7 @@ public class TravelRulePolicyRuleResponse {
     public TravelRulePolicyRuleResponse() {}
 
     @JsonCreator
-    public TravelRulePolicyRuleResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true) ActionEnum action) {
+    public TravelRulePolicyRuleResponse(@JsonProperty(JSON_PROPERTY_ACTION) ActionEnum action) {
         this.action = action;
     }
 
@@ -140,13 +139,13 @@ public class TravelRulePolicyRuleResponse {
      * @return sourceType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceType() {
         return sourceType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceType(@jakarta.annotation.Nullable String sourceType) {
         this.sourceType = sourceType;
@@ -164,13 +163,13 @@ public class TravelRulePolicyRuleResponse {
      * @return sourceSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceSubType() {
         return sourceSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceSubType(@jakarta.annotation.Nullable String sourceSubType) {
         this.sourceSubType = sourceSubType;
@@ -187,13 +186,13 @@ public class TravelRulePolicyRuleResponse {
      * @return destType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestType() {
         return destType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestType(@jakarta.annotation.Nullable String destType) {
         this.destType = destType;
@@ -211,13 +210,13 @@ public class TravelRulePolicyRuleResponse {
      * @return destSubType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestSubType() {
         return destSubType;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_SUB_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_DEST_SUB_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestSubType(@jakarta.annotation.Nullable String destSubType) {
         this.destSubType = destSubType;
@@ -235,13 +234,13 @@ public class TravelRulePolicyRuleResponse {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAddress() {
         return destAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
         this.destAddress = destAddress;
@@ -258,13 +257,13 @@ public class TravelRulePolicyRuleResponse {
      * @return sourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceId() {
         return sourceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceId(@jakarta.annotation.Nullable String sourceId) {
         this.sourceId = sourceId;
@@ -281,13 +280,13 @@ public class TravelRulePolicyRuleResponse {
      * @return destId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestId() {
         return destId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestId(@jakarta.annotation.Nullable String destId) {
         this.destId = destId;
@@ -304,13 +303,13 @@ public class TravelRulePolicyRuleResponse {
      * @return asset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAsset() {
         return asset;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAsset(@jakarta.annotation.Nullable String asset) {
         this.asset = asset;
@@ -327,13 +326,13 @@ public class TravelRulePolicyRuleResponse {
      * @return baseAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseAsset() {
         return baseAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAsset(@jakarta.annotation.Nullable String baseAsset) {
         this.baseAsset = baseAsset;
@@ -350,13 +349,13 @@ public class TravelRulePolicyRuleResponse {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable BigDecimal amount) {
         this.amount = amount;
@@ -374,13 +373,13 @@ public class TravelRulePolicyRuleResponse {
      * @return amountUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getAmountUSD() {
         return amountUSD;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountUSD(@jakarta.annotation.Nullable BigDecimal amountUSD) {
         this.amountUSD = amountUSD;
@@ -398,13 +397,13 @@ public class TravelRulePolicyRuleResponse {
      * @return networkProtocol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkProtocol() {
         return networkProtocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_PROTOCOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkProtocol(@jakarta.annotation.Nullable String networkProtocol) {
         this.networkProtocol = networkProtocol;
@@ -421,13 +420,13 @@ public class TravelRulePolicyRuleResponse {
      * @return operation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOperation() {
         return operation;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperation(@jakarta.annotation.Nullable String operation) {
         this.operation = operation;
@@ -444,13 +443,13 @@ public class TravelRulePolicyRuleResponse {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActionEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull ActionEnum action) {
         this.action = action;
@@ -530,10 +529,7 @@ public class TravelRulePolicyRuleResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -572,6 +568,7 @@ public class TravelRulePolicyRuleResponse {
         if (getSourceType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceType%s=%s",
                             prefix,
                             suffix,
@@ -582,6 +579,7 @@ public class TravelRulePolicyRuleResponse {
         if (getSourceSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceSubType%s=%s",
                             prefix,
                             suffix,
@@ -592,6 +590,7 @@ public class TravelRulePolicyRuleResponse {
         if (getDestType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestType%s=%s",
                             prefix,
                             suffix,
@@ -602,6 +601,7 @@ public class TravelRulePolicyRuleResponse {
         if (getDestSubType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestSubType%s=%s",
                             prefix,
                             suffix,
@@ -612,6 +612,7 @@ public class TravelRulePolicyRuleResponse {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -622,6 +623,7 @@ public class TravelRulePolicyRuleResponse {
         if (getSourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceId%s=%s",
                             prefix,
                             suffix,
@@ -632,6 +634,7 @@ public class TravelRulePolicyRuleResponse {
         if (getDestId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestId%s=%s",
                             prefix,
                             suffix,
@@ -642,6 +645,7 @@ public class TravelRulePolicyRuleResponse {
         if (getAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sasset%s=%s",
                             prefix,
                             suffix,
@@ -652,6 +656,7 @@ public class TravelRulePolicyRuleResponse {
         if (getBaseAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAsset%s=%s",
                             prefix,
                             suffix,
@@ -662,6 +667,7 @@ public class TravelRulePolicyRuleResponse {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -672,6 +678,7 @@ public class TravelRulePolicyRuleResponse {
         if (getAmountUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUSD%s=%s",
                             prefix,
                             suffix,
@@ -682,6 +689,7 @@ public class TravelRulePolicyRuleResponse {
         if (getNetworkProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkProtocol%s=%s",
                             prefix,
                             suffix,
@@ -692,6 +700,7 @@ public class TravelRulePolicyRuleResponse {
         if (getOperation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperation%s=%s",
                             prefix,
                             suffix,
@@ -702,6 +711,7 @@ public class TravelRulePolicyRuleResponse {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({WorkflowConfigurationId.JSON_PROPERTY_CONFIG_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WorkflowConfigurationId {
     public static final String JSON_PROPERTY_CONFIG_ID = "configId";
     @jakarta.annotation.Nonnull private String configId;
@@ -33,8 +33,7 @@ public class WorkflowConfigurationId {
     public WorkflowConfigurationId() {}
 
     @JsonCreator
-    public WorkflowConfigurationId(
-            @JsonProperty(value = JSON_PROPERTY_CONFIG_ID, required = true) String configId) {
+    public WorkflowConfigurationId(@JsonProperty(JSON_PROPERTY_CONFIG_ID) String configId) {
         this.configId = configId;
     }
 
@@ -49,13 +48,13 @@ public class WorkflowConfigurationId {
      * @return configId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONFIG_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONFIG_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getConfigId() {
         return configId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIG_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONFIG_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConfigId(@jakarta.annotation.Nonnull String configId) {
         this.configId = configId;
@@ -93,10 +92,7 @@ public class WorkflowConfigurationId {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class WorkflowConfigurationId {
         if (getConfigId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfigId%s=%s",
                             prefix,
                             suffix,

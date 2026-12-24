@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TransferConfigOperation {
     public static final String JSON_PROPERTY_OPERATION_ID = "operationId";
     @jakarta.annotation.Nonnull private String operationId;
@@ -52,12 +52,10 @@ public class TransferConfigOperation {
 
     @JsonCreator
     public TransferConfigOperation(
-            @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true) String operationId,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TransferOperationType type,
-            @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
-                    TransferOperationConfigParams params,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ConfigOperationStatus status) {
+            @JsonProperty(JSON_PROPERTY_OPERATION_ID) String operationId,
+            @JsonProperty(JSON_PROPERTY_TYPE) TransferOperationType type,
+            @JsonProperty(JSON_PROPERTY_PARAMS) TransferOperationConfigParams params,
+            @JsonProperty(JSON_PROPERTY_STATUS) ConfigOperationStatus status) {
         this.operationId = operationId;
         this.type = type;
         this.params = params;
@@ -75,13 +73,13 @@ public class TransferConfigOperation {
      * @return operationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOperationId() {
         return operationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperationId(@jakarta.annotation.Nonnull String operationId) {
         this.operationId = operationId;
@@ -98,13 +96,13 @@ public class TransferConfigOperation {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferOperationType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TransferOperationType type) {
         this.type = type;
@@ -122,13 +120,13 @@ public class TransferConfigOperation {
      * @return params
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferOperationConfigParams getParams() {
         return params;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setParams(@jakarta.annotation.Nonnull TransferOperationConfigParams params) {
         this.params = params;
@@ -146,13 +144,13 @@ public class TransferConfigOperation {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ConfigOperationStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ConfigOperationStatus status) {
         this.status = status;
@@ -170,13 +168,13 @@ public class TransferConfigOperation {
      * @return validationFailure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferValidationFailure getValidationFailure() {
         return validationFailure;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationFailure(
             @jakarta.annotation.Nullable TransferValidationFailure validationFailure) {
@@ -226,10 +224,7 @@ public class TransferConfigOperation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -268,6 +263,7 @@ public class TransferConfigOperation {
         if (getOperationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperationId%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +274,7 @@ public class TransferConfigOperation {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -293,6 +290,7 @@ public class TransferConfigOperation {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

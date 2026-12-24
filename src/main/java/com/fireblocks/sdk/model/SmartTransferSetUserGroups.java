@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SmartTransferSetUserGroups.JSON_PROPERTY_USER_GROUP_IDS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferSetUserGroups {
     public static final String JSON_PROPERTY_USER_GROUP_IDS = "userGroupIds";
     @jakarta.annotation.Nonnull private List<String> userGroupIds;
@@ -36,8 +36,7 @@ public class SmartTransferSetUserGroups {
 
     @JsonCreator
     public SmartTransferSetUserGroups(
-            @JsonProperty(value = JSON_PROPERTY_USER_GROUP_IDS, required = true)
-                    List<String> userGroupIds) {
+            @JsonProperty(JSON_PROPERTY_USER_GROUP_IDS) List<String> userGroupIds) {
         this.userGroupIds = userGroupIds;
     }
 
@@ -61,13 +60,13 @@ public class SmartTransferSetUserGroups {
      * @return userGroupIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_GROUP_IDS)
+    @JsonProperty(value = JSON_PROPERTY_USER_GROUP_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getUserGroupIds() {
         return userGroupIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_GROUP_IDS)
+    @JsonProperty(value = JSON_PROPERTY_USER_GROUP_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserGroupIds(@jakarta.annotation.Nonnull List<String> userGroupIds) {
         this.userGroupIds = userGroupIds;
@@ -105,10 +104,7 @@ public class SmartTransferSetUserGroups {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -148,13 +144,18 @@ public class SmartTransferSetUserGroups {
             for (int i = 0; i < getUserGroupIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%suserGroupIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getUserGroupIds().get(i)))));
             }

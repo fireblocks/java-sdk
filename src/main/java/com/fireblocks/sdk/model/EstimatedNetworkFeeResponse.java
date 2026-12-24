@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EstimatedNetworkFeeResponse {
     public static final String JSON_PROPERTY_LOW = "low";
     @jakarta.annotation.Nonnull private NetworkFee low;
@@ -43,9 +43,9 @@ public class EstimatedNetworkFeeResponse {
 
     @JsonCreator
     public EstimatedNetworkFeeResponse(
-            @JsonProperty(value = JSON_PROPERTY_LOW, required = true) NetworkFee low,
-            @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = true) NetworkFee medium,
-            @JsonProperty(value = JSON_PROPERTY_HIGH, required = true) NetworkFee high) {
+            @JsonProperty(JSON_PROPERTY_LOW) NetworkFee low,
+            @JsonProperty(JSON_PROPERTY_MEDIUM) NetworkFee medium,
+            @JsonProperty(JSON_PROPERTY_HIGH) NetworkFee high) {
         this.low = low;
         this.medium = medium;
         this.high = high;
@@ -62,13 +62,13 @@ public class EstimatedNetworkFeeResponse {
      * @return low
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LOW)
+    @JsonProperty(value = JSON_PROPERTY_LOW, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NetworkFee getLow() {
         return low;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOW)
+    @JsonProperty(value = JSON_PROPERTY_LOW, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLow(@jakarta.annotation.Nonnull NetworkFee low) {
         this.low = low;
@@ -85,13 +85,13 @@ public class EstimatedNetworkFeeResponse {
      * @return medium
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MEDIUM)
+    @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NetworkFee getMedium() {
         return medium;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEDIUM)
+    @JsonProperty(value = JSON_PROPERTY_MEDIUM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMedium(@jakarta.annotation.Nonnull NetworkFee medium) {
         this.medium = medium;
@@ -108,13 +108,13 @@ public class EstimatedNetworkFeeResponse {
      * @return high
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_HIGH)
+    @JsonProperty(value = JSON_PROPERTY_HIGH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NetworkFee getHigh() {
         return high;
     }
 
-    @JsonProperty(JSON_PROPERTY_HIGH)
+    @JsonProperty(value = JSON_PROPERTY_HIGH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setHigh(@jakarta.annotation.Nonnull NetworkFee high) {
         this.high = high;
@@ -156,10 +156,7 @@ public class EstimatedNetworkFeeResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

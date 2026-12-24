@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractsRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -78,12 +78,9 @@ public class ActiveContractsRequest {
 
     @JsonCreator
     public ActiveContractsRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
-                    BlockchainIdEnum blockchainId,
-            @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
-                    ActiveContractsRequestPayload payload) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID) BlockchainIdEnum blockchainId,
+            @JsonProperty(JSON_PROPERTY_PAYLOAD) ActiveContractsRequestPayload payload) {
         this.vaultAccountId = vaultAccountId;
         this.blockchainId = blockchainId;
         this.payload = payload;
@@ -101,13 +98,13 @@ public class ActiveContractsRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -125,13 +122,13 @@ public class ActiveContractsRequest {
      * @return blockchainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainIdEnum getBlockchainId() {
         return blockchainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainId(@jakarta.annotation.Nonnull BlockchainIdEnum blockchainId) {
         this.blockchainId = blockchainId;
@@ -149,13 +146,13 @@ public class ActiveContractsRequest {
      * @return payload
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractsRequestPayload getPayload() {
         return payload;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayload(@jakarta.annotation.Nonnull ActiveContractsRequestPayload payload) {
         this.payload = payload;
@@ -197,10 +194,7 @@ public class ActiveContractsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -239,6 +233,7 @@ public class ActiveContractsRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -249,6 +244,7 @@ public class ActiveContractsRequest {
         if (getBlockchainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainId%s=%s",
                             prefix,
                             suffix,

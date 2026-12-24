@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApprovalApiKey {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -106,14 +106,14 @@ public class ApprovalApiKey {
 
     @JsonCreator
     public ApprovalApiKey(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt,
-            @JsonProperty(value = JSON_PROPERTY_LAST_USED_AT, required = true) String lastUsedAt,
-            @JsonProperty(value = JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) String createdAt,
+            @JsonProperty(JSON_PROPERTY_LAST_USED_AT) String lastUsedAt,
+            @JsonProperty(JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY)
                     ApprovalApiPublicKey approvalApiPublicKey,
-            @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true) String userId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_USER_ID) String userId,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.id = id;
         this.name = name;
         this.createdAt = createdAt;
@@ -134,13 +134,13 @@ public class ApprovalApiKey {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -157,13 +157,13 @@ public class ApprovalApiKey {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -180,13 +180,13 @@ public class ApprovalApiKey {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
@@ -203,13 +203,13 @@ public class ApprovalApiKey {
      * @return lastUsedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_USED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_USED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLastUsedAt() {
         return lastUsedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_USED_AT)
+    @JsonProperty(value = JSON_PROPERTY_LAST_USED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastUsedAt(@jakarta.annotation.Nonnull String lastUsedAt) {
         this.lastUsedAt = lastUsedAt;
@@ -227,13 +227,13 @@ public class ApprovalApiKey {
      * @return approvalApiPublicKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ApprovalApiPublicKey getApprovalApiPublicKey() {
         return approvalApiPublicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_APPROVAL_API_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApprovalApiPublicKey(
             @jakarta.annotation.Nonnull ApprovalApiPublicKey approvalApiPublicKey) {
@@ -251,13 +251,13 @@ public class ApprovalApiKey {
      * @return userId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(@jakarta.annotation.Nonnull String userId) {
         this.userId = userId;
@@ -278,13 +278,13 @@ public class ApprovalApiKey {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -336,10 +336,7 @@ public class ApprovalApiKey {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -378,14 +375,18 @@ public class ApprovalApiKey {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -396,6 +397,7 @@ public class ApprovalApiKey {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -406,6 +408,7 @@ public class ApprovalApiKey {
         if (getLastUsedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUsedAt%s=%s",
                             prefix,
                             suffix,
@@ -423,6 +426,7 @@ public class ApprovalApiKey {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -433,6 +437,7 @@ public class ApprovalApiKey {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

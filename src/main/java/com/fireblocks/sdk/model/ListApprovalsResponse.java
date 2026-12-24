@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ListApprovalsResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<ApprovalRequestItem> data;
@@ -45,9 +45,7 @@ public class ListApprovalsResponse {
     public ListApprovalsResponse() {}
 
     @JsonCreator
-    public ListApprovalsResponse(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<ApprovalRequestItem> data) {
+    public ListApprovalsResponse(@JsonProperty(JSON_PROPERTY_DATA) List<ApprovalRequestItem> data) {
         this.data = data;
     }
 
@@ -70,13 +68,13 @@ public class ListApprovalsResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ApprovalRequestItem> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<ApprovalRequestItem> data) {
         this.data = data;
@@ -94,13 +92,13 @@ public class ListApprovalsResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNext() {
         return next;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNext(@jakarta.annotation.Nullable String next) {
         this.next = next;
@@ -118,13 +116,13 @@ public class ListApprovalsResponse {
      * @return prev
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrev() {
         return prev;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrev(@jakarta.annotation.Nullable String prev) {
         this.prev = prev;
@@ -166,10 +164,7 @@ public class ListApprovalsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,12 +208,14 @@ public class ListApprovalsResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -231,6 +228,7 @@ public class ListApprovalsResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,
@@ -241,6 +239,7 @@ public class ListApprovalsResponse {
         if (getPrev() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprev%s=%s",
                             prefix,
                             suffix,

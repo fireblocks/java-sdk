@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({GetConnectedAccountsCredentialsPublicKeyResponse.JSON_PROPERTY_PUBLIC_KEY})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetConnectedAccountsCredentialsPublicKeyResponse {
     public static final String JSON_PROPERTY_PUBLIC_KEY = "publicKey";
     @jakarta.annotation.Nonnull private String publicKey;
@@ -34,7 +34,7 @@ public class GetConnectedAccountsCredentialsPublicKeyResponse {
 
     @JsonCreator
     public GetConnectedAccountsCredentialsPublicKeyResponse(
-            @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true) String publicKey) {
+            @JsonProperty(JSON_PROPERTY_PUBLIC_KEY) String publicKey) {
         this.publicKey = publicKey;
     }
 
@@ -50,13 +50,13 @@ public class GetConnectedAccountsCredentialsPublicKeyResponse {
      * @return publicKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPublicKey() {
         return publicKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PUBLIC_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PUBLIC_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPublicKey(@jakarta.annotation.Nonnull String publicKey) {
         this.publicKey = publicKey;
@@ -99,10 +99,7 @@ public class GetConnectedAccountsCredentialsPublicKeyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -141,6 +138,7 @@ public class GetConnectedAccountsCredentialsPublicKeyResponse {
         if (getPublicKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spublicKey%s=%s",
                             prefix,
                             suffix,

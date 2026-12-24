@@ -41,7 +41,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetActionResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -149,22 +149,17 @@ public class GetActionResponse {
 
     @JsonCreator
     public GetActionResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true) String userId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
-                    ProviderIdEnum providerId,
-            @JsonProperty(value = JSON_PROPERTY_ACTION_TYPE, required = true)
-                    ActionTypeEnum actionType,
-            @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
-                    String opportunityId,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) String createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) String updatedAt,
-            @JsonProperty(value = JSON_PROPERTY_RECORDS, required = true)
-                    List<ActionRecord> records) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_USER_ID) String userId,
+            @JsonProperty(JSON_PROPERTY_STATUS) String status,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) ProviderIdEnum providerId,
+            @JsonProperty(JSON_PROPERTY_ACTION_TYPE) ActionTypeEnum actionType,
+            @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID) String opportunityId,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) String createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) String updatedAt,
+            @JsonProperty(JSON_PROPERTY_RECORDS) List<ActionRecord> records) {
         this.id = id;
         this.vaultAccountId = vaultAccountId;
         this.userId = userId;
@@ -189,13 +184,13 @@ public class GetActionResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -212,13 +207,13 @@ public class GetActionResponse {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -235,13 +230,13 @@ public class GetActionResponse {
      * @return userId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(@jakarta.annotation.Nonnull String userId) {
         this.userId = userId;
@@ -258,13 +253,13 @@ public class GetActionResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -281,13 +276,13 @@ public class GetActionResponse {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ProviderIdEnum getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull ProviderIdEnum providerId) {
         this.providerId = providerId;
@@ -304,13 +299,13 @@ public class GetActionResponse {
      * @return actionType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACTION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActionTypeEnum getActionType() {
         return actionType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ACTION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setActionType(@jakarta.annotation.Nonnull ActionTypeEnum actionType) {
         this.actionType = actionType;
@@ -327,13 +322,13 @@ public class GetActionResponse {
      * @return opportunityId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOpportunityId() {
         return opportunityId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOpportunityId(@jakarta.annotation.Nonnull String opportunityId) {
         this.opportunityId = opportunityId;
@@ -350,13 +345,13 @@ public class GetActionResponse {
      * @return positionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POSITION_ID)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPositionId() {
         return positionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSITION_ID)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPositionId(@jakarta.annotation.Nullable String positionId) {
         this.positionId = positionId;
@@ -373,13 +368,13 @@ public class GetActionResponse {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -396,13 +391,13 @@ public class GetActionResponse {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull String createdAt) {
         this.createdAt = createdAt;
@@ -419,13 +414,13 @@ public class GetActionResponse {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull String updatedAt) {
         this.updatedAt = updatedAt;
@@ -450,13 +445,13 @@ public class GetActionResponse {
      * @return records
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RECORDS)
+    @JsonProperty(value = JSON_PROPERTY_RECORDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ActionRecord> getRecords() {
         return records;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECORDS)
+    @JsonProperty(value = JSON_PROPERTY_RECORDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRecords(@jakarta.annotation.Nonnull List<ActionRecord> records) {
         this.records = records;
@@ -528,10 +523,7 @@ public class GetActionResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -570,14 +562,18 @@ public class GetActionResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `vaultAccountId` to the URL query string
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -588,6 +584,7 @@ public class GetActionResponse {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -598,6 +595,7 @@ public class GetActionResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -608,6 +606,7 @@ public class GetActionResponse {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -618,6 +617,7 @@ public class GetActionResponse {
         if (getActionType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactionType%s=%s",
                             prefix,
                             suffix,
@@ -628,6 +628,7 @@ public class GetActionResponse {
         if (getOpportunityId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sopportunityId%s=%s",
                             prefix,
                             suffix,
@@ -638,6 +639,7 @@ public class GetActionResponse {
         if (getPositionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spositionId%s=%s",
                             prefix,
                             suffix,
@@ -648,6 +650,7 @@ public class GetActionResponse {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -658,6 +661,7 @@ public class GetActionResponse {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -668,6 +672,7 @@ public class GetActionResponse {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -683,12 +688,14 @@ public class GetActionResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srecords%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetNetworkIdDiscoverabilityRequest.JSON_PROPERTY_IS_DISCOVERABLE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetNetworkIdDiscoverabilityRequest {
     public static final String JSON_PROPERTY_IS_DISCOVERABLE = "isDiscoverable";
     @jakarta.annotation.Nonnull private Boolean isDiscoverable;
@@ -34,8 +34,7 @@ public class SetNetworkIdDiscoverabilityRequest {
 
     @JsonCreator
     public SetNetworkIdDiscoverabilityRequest(
-            @JsonProperty(value = JSON_PROPERTY_IS_DISCOVERABLE, required = true)
-                    Boolean isDiscoverable) {
+            @JsonProperty(JSON_PROPERTY_IS_DISCOVERABLE) Boolean isDiscoverable) {
         this.isDiscoverable = isDiscoverable;
     }
 
@@ -51,13 +50,13 @@ public class SetNetworkIdDiscoverabilityRequest {
      * @return isDiscoverable
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_DISCOVERABLE)
+    @JsonProperty(value = JSON_PROPERTY_IS_DISCOVERABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsDiscoverable() {
         return isDiscoverable;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DISCOVERABLE)
+    @JsonProperty(value = JSON_PROPERTY_IS_DISCOVERABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsDiscoverable(@jakarta.annotation.Nonnull Boolean isDiscoverable) {
         this.isDiscoverable = isDiscoverable;
@@ -97,10 +96,7 @@ public class SetNetworkIdDiscoverabilityRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -139,6 +135,7 @@ public class SetNetworkIdDiscoverabilityRequest {
         if (getIsDiscoverable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDiscoverable%s=%s",
                             prefix,
                             suffix,

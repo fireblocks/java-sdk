@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddCosignerRequest;
 import com.fireblocks.sdk.model.AddCosignerResponse;
@@ -29,11 +30,11 @@ import com.fireblocks.sdk.model.UpdateCallbackHandlerResponse;
 import java.math.BigDecimal;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for CosignersApi */
-@Ignore
+@Disabled
 public class CosignersApiTest {
 
     private final CosignersApi api = new CosignersApi();
@@ -44,37 +45,49 @@ public class CosignersApiTest {
      * <p>Add a new cosigner. The cosigner will be pending pairing until the API user is manually
      * paired (see &#x60;pairCosignerApiUser&#x60;). Endpoint Permission: Admin and Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addCosignerTest() {
+    public void addCosignerTest() throws ApiException {
         AddCosignerRequest addCosignerRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddCosignerResponse>> response =
                 api.addCosigner(addCosignerRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get cosigner
      *
      * <p>Get a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCosignerTest() {
+    public void getCosignerTest() throws ApiException {
         UUID cosignerId = null;
         CompletableFuture<ApiResponse<Cosigner>> response = api.getCosigner(cosignerId);
+
+        // TODO: test validations
     }
 
     /**
      * Get API user
      *
      * <p>Get an API user by ID. Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCosignerApiUserTest() {
+    public void getCosignerApiUserTest() throws ApiException {
         UUID cosignerId = null;
         String apiUserId = null;
         CompletableFuture<ApiResponse<CosignerApiUser>> response =
                 api.getCosignerApiUser(cosignerId, apiUserId);
+
+        // TODO: test validations
     }
 
     /**
@@ -82,14 +95,18 @@ public class CosignersApiTest {
      *
      * <p>Get the status of an asynchronous request Endpoint Permission: Admin and Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCosignerApiUserRequestStatusTest() {
+    public void getCosignerApiUserRequestStatusTest() throws ApiException {
         UUID cosignerId = null;
         String apiUserId = null;
         String requestId = null;
         CompletableFuture<ApiResponse<Status>> response =
                 api.getCosignerApiUserRequestStatus(cosignerId, apiUserId, requestId);
+
+        // TODO: test validations
     }
 
     /**
@@ -97,70 +114,90 @@ public class CosignersApiTest {
      *
      * <p>Get all cosigner paired API users (paginated). Endpoint Permission: Admin and Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCosignerApiUsersTest() {
+    public void getCosignerApiUsersTest() throws ApiException {
         UUID cosignerId = null;
         String order = null;
         String pageCursor = null;
         BigDecimal pageSize = null;
         CompletableFuture<ApiResponse<ApiUsersPaginatedResponse>> response =
                 api.getCosignerApiUsers(cosignerId, order, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
      * Get all cosigners
      *
      * <p>Get all workspace cosigners (paginated). Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCosignersTest() {
+    public void getCosignersTest() throws ApiException {
         String order = null;
         String pageCursor = null;
         BigDecimal pageSize = null;
         CompletableFuture<ApiResponse<CosignersPaginatedResponse>> response =
                 api.getCosigners(order, pageCursor, pageSize);
+
+        // TODO: test validations
     }
 
     /**
      * Pair API user
      *
      * <p>Pair an API user to a cosigner Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void pairCosignerApiUserTest() {
+    public void pairCosignerApiUserTest() throws ApiException {
         PairApiUserRequest pairApiUserRequest = null;
         UUID cosignerId = null;
         String apiUserId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<PairApiUserResponse>> response =
                 api.pairCosignerApiUser(pairApiUserRequest, cosignerId, apiUserId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Rename cosigner
      *
      * <p>Rename a cosigner by ID. Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void renameCosignerTest() {
+    public void renameCosignerTest() throws ApiException {
         RenameCosigner renameCosigner = null;
         UUID cosignerId = null;
         CompletableFuture<ApiResponse<Cosigner>> response =
                 api.renameCosigner(renameCosigner, cosignerId);
+
+        // TODO: test validations
     }
 
     /**
      * Unpair API user
      *
      * <p>Unpair an API user from a cosigner Endpoint Permission: Admin and Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void unpairCosignerApiUserTest() {
+    public void unpairCosignerApiUserTest() throws ApiException {
         UUID cosignerId = null;
         String apiUserId = null;
         CompletableFuture<ApiResponse<CosignerApiUser>> response =
                 api.unpairCosignerApiUser(cosignerId, apiUserId);
+
+        // TODO: test validations
     }
 
     /**
@@ -168,14 +205,18 @@ public class CosignersApiTest {
      *
      * <p>Update the callback handler of an API user Endpoint Permission: Admin and Non-Signing
      * Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateCosignerApiUserCallbackHandlerTest() {
+    public void updateCosignerApiUserCallbackHandlerTest() throws ApiException {
         UpdateCallbackHandlerRequest updateCallbackHandlerRequest = null;
         UUID cosignerId = null;
         String apiUserId = null;
         CompletableFuture<ApiResponse<UpdateCallbackHandlerResponse>> response =
                 api.updateCosignerApiUserCallbackHandler(
                         updateCallbackHandlerRequest, cosignerId, apiUserId);
+
+        // TODO: test validations
     }
 }

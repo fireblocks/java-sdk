@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CipsDestination {
     /** The transfer rail type for the destination */
     public enum TypeEnum {
@@ -76,8 +76,8 @@ public class CipsDestination {
 
     @JsonCreator
     public CipsDestination(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) CipsAddress address) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_ADDRESS) CipsAddress address) {
         this.type = type;
         this.address = address;
     }
@@ -93,13 +93,13 @@ public class CipsDestination {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -116,13 +116,13 @@ public class CipsDestination {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public CipsAddress getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull CipsAddress address) {
         this.address = address;
@@ -139,13 +139,13 @@ public class CipsDestination {
      * @return referenceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getReferenceId() {
         return referenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_REFERENCE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReferenceId(@jakarta.annotation.Nullable String referenceId) {
         this.referenceId = referenceId;
@@ -187,10 +187,7 @@ public class CipsDestination {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -229,6 +226,7 @@ public class CipsDestination {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +242,7 @@ public class CipsDestination {
         if (getReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sreferenceId%s=%s",
                             prefix,
                             suffix,

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConvertAssetsRequest {
     public static final String JSON_PROPERTY_SRC_ASSET = "srcAsset";
     @jakarta.annotation.Nonnull private String srcAsset;
@@ -45,9 +45,9 @@ public class ConvertAssetsRequest {
 
     @JsonCreator
     public ConvertAssetsRequest(
-            @JsonProperty(value = JSON_PROPERTY_SRC_ASSET, required = true) String srcAsset,
-            @JsonProperty(value = JSON_PROPERTY_DEST_ASSET, required = true) String destAsset,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) BigDecimal amount) {
+            @JsonProperty(JSON_PROPERTY_SRC_ASSET) String srcAsset,
+            @JsonProperty(JSON_PROPERTY_DEST_ASSET) String destAsset,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) BigDecimal amount) {
         this.srcAsset = srcAsset;
         this.destAsset = destAsset;
         this.amount = amount;
@@ -65,13 +65,13 @@ public class ConvertAssetsRequest {
      * @return srcAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SRC_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSrcAsset() {
         return srcAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_SRC_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_SRC_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSrcAsset(@jakarta.annotation.Nonnull String srcAsset) {
         this.srcAsset = srcAsset;
@@ -89,13 +89,13 @@ public class ConvertAssetsRequest {
      * @return destAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEST_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDestAsset() {
         return destAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestAsset(@jakarta.annotation.Nonnull String destAsset) {
         this.destAsset = destAsset;
@@ -112,13 +112,13 @@ public class ConvertAssetsRequest {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull BigDecimal amount) {
         this.amount = amount;
@@ -160,10 +160,7 @@ public class ConvertAssetsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -202,6 +199,7 @@ public class ConvertAssetsRequest {
         if (getSrcAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssrcAsset%s=%s",
                             prefix,
                             suffix,
@@ -212,6 +210,7 @@ public class ConvertAssetsRequest {
         if (getDestAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAsset%s=%s",
                             prefix,
                             suffix,
@@ -222,6 +221,7 @@ public class ConvertAssetsRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

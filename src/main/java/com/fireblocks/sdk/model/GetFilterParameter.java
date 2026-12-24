@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetFilterParameter {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -69,13 +69,13 @@ public class GetFilterParameter {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -92,13 +92,13 @@ public class GetFilterParameter {
      * @return userId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserId(@jakarta.annotation.Nullable String userId) {
         this.userId = userId;
@@ -116,13 +116,13 @@ public class GetFilterParameter {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountId(@jakarta.annotation.Nullable BigDecimal vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -140,13 +140,13 @@ public class GetFilterParameter {
      * @return connectionMethod
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONNECTION_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTION_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getConnectionMethod() {
         return connectionMethod;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONNECTION_METHOD)
+    @JsonProperty(value = JSON_PROPERTY_CONNECTION_METHOD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConnectionMethod(@jakarta.annotation.Nullable String connectionMethod) {
         this.connectionMethod = connectionMethod;
@@ -163,13 +163,13 @@ public class GetFilterParameter {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable String feeLevel) {
         this.feeLevel = feeLevel;
@@ -186,13 +186,13 @@ public class GetFilterParameter {
      * @return appUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APP_URL)
+    @JsonProperty(value = JSON_PROPERTY_APP_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAppUrl() {
         return appUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_APP_URL)
+    @JsonProperty(value = JSON_PROPERTY_APP_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAppUrl(@jakarta.annotation.Nullable String appUrl) {
         this.appUrl = appUrl;
@@ -209,13 +209,13 @@ public class GetFilterParameter {
      * @return appName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APP_NAME)
+    @JsonProperty(value = JSON_PROPERTY_APP_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAppName() {
         return appName;
     }
 
-    @JsonProperty(JSON_PROPERTY_APP_NAME)
+    @JsonProperty(value = JSON_PROPERTY_APP_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAppName(@jakarta.annotation.Nullable String appName) {
         this.appName = appName;
@@ -266,10 +266,7 @@ public class GetFilterParameter {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -308,14 +305,18 @@ public class GetFilterParameter {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `userId` to the URL query string
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -326,6 +327,7 @@ public class GetFilterParameter {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -336,6 +338,7 @@ public class GetFilterParameter {
         if (getConnectionMethod() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconnectionMethod%s=%s",
                             prefix,
                             suffix,
@@ -346,6 +349,7 @@ public class GetFilterParameter {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -356,6 +360,7 @@ public class GetFilterParameter {
         if (getAppUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sappUrl%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +371,7 @@ public class GetFilterParameter {
         if (getAppName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sappName%s=%s",
                             prefix,
                             suffix,

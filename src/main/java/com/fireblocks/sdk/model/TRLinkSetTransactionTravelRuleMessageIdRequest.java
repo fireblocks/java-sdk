@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkSetTransactionTravelRuleMessageIdRequest {
     public static final String JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID = "travelRuleMessageId";
     @jakarta.annotation.Nullable private String travelRuleMessageId;
@@ -36,8 +36,7 @@ public class TRLinkSetTransactionTravelRuleMessageIdRequest {
 
     @JsonCreator
     public TRLinkSetTransactionTravelRuleMessageIdRequest(
-            @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = true)
-                    String travelRuleMessageId) {
+            @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID) String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
     }
 
@@ -53,13 +52,13 @@ public class TRLinkSetTransactionTravelRuleMessageIdRequest {
      * @return travelRuleMessageId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTravelRuleMessageId() {
         return travelRuleMessageId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTravelRuleMessageId(@jakarta.annotation.Nullable String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
@@ -103,10 +102,7 @@ public class TRLinkSetTransactionTravelRuleMessageIdRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -145,6 +141,7 @@ public class TRLinkSetTransactionTravelRuleMessageIdRequest {
         if (getTravelRuleMessageId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessageId%s=%s",
                             prefix,
                             suffix,

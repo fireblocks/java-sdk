@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -30,6 +31,8 @@ import com.fireblocks.sdk.model.TokenOwnershipSpamUpdatePayload;
 import com.fireblocks.sdk.model.TokenOwnershipStatusUpdatePayload;
 import com.fireblocks.sdk.model.TokenResponse;
 import com.fireblocks.sdk.model.UpdateTokenOwnershipStatusDto;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -40,6 +43,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -51,19 +55,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NftsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public NftsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public NftsApi(ApiClient apiClient) {
@@ -86,11 +111,22 @@ public class NftsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -126,21 +162,90 @@ public class NftsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * List token data by ID Returns the requested token data.
      *
      * @param id NFT ID (required)
      * @return CompletableFuture&lt;ApiResponse&lt;TokenResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<TokenResponse>> getNFT(String id) {
+    public CompletableFuture<ApiResponse<TokenResponse>> getNFT(
+            @jakarta.annotation.Nonnull String id) {
+        return getNFT(id, null);
+    }
+
+    /**
+     * List token data by ID Returns the requested token data.
+     *
+     * @param id NFT ID (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TokenResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TokenResponse>> getNFT(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getNFTRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(getNFTRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getNFTRequestBuilder(id);
+                                            return getNFTRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -151,7 +256,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -169,17 +279,39 @@ public class NftsApi {
                                             getApiException("getNFT", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TokenResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TokenResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TokenResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TokenResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TokenResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TokenResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -197,7 +329,9 @@ public class NftsApi {
         }
     }
 
-    private HttpRequest.Builder getNFTRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getNFTRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getNFT", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -213,11 +347,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List tokens by IDs Returns the requested tokens data.
      *
@@ -226,24 +364,59 @@ public class NftsApi {
      * @param pageCursor Page cursor to fetch (optional)
      * @param pageSize Items per page (max 100) (optional)
      * @param sort Sort by param, it can be one param or a list of params separated by comma
-     *     (optional
+     *     (optional)
      * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
      *     descending (optional, default to ASC)
      * @return CompletableFuture&lt;ApiResponse&lt;GetNFTsResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetNFTsResponse>> getNFTs(
-            String ids, String pageCursor, BigDecimal pageSize, List<String> sort, String order) {
+            @jakarta.annotation.Nonnull String ids,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order) {
+        return getNFTs(ids, pageCursor, pageSize, sort, order, null);
+    }
+
+    /**
+     * List tokens by IDs Returns the requested tokens data.
+     *
+     * @param ids A comma separated list of NFT IDs. Up to 100 are allowed in a single request.
+     *     (required)
+     * @param pageCursor Page cursor to fetch (optional)
+     * @param pageSize Items per page (max 100) (optional)
+     * @param sort Sort by param, it can be one param or a list of params separated by comma
+     *     (optional)
+     * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
+     *     descending (optional, default to ASC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetNFTsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetNFTsResponse>> getNFTs(
+            @jakarta.annotation.Nonnull String ids,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getNFTsRequestBuilder(ids, pageCursor, pageSize, sort, order))
+                                    getNFTsRequestBuilder(
+                                            ids, pageCursor, pageSize, sort, order, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getNFTsRequestBuilder(
-                                                    ids, pageCursor, pageSize, sort, order);
+                                                    ids,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sort,
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -254,7 +427,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -272,17 +450,39 @@ public class NftsApi {
                                             getApiException("getNFTs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetNFTsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetNFTsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetNFTsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetNFTsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetNFTsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetNFTsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -301,7 +501,12 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder getNFTsRequestBuilder(
-            String ids, String pageCursor, BigDecimal pageSize, List<String> sort, String order)
+            @jakarta.annotation.Nonnull String ids,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getNFTs", "ids", ids);
 
@@ -341,11 +546,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List all owned tokens (paginated) Returns all tokens and their data in your workspace.
      *
@@ -366,7 +575,7 @@ public class NftsApi {
      * @param pageCursor Page cursor to fetch (optional)
      * @param pageSize Items per page (max 100) (optional)
      * @param sort Sort by param, it can be one param or a list of params separated by comma
-     *     (optional
+     *     (optional)
      * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
      *     descending (optional, default to ASC)
      * @param status Token ownership status (optional, default to LISTED)
@@ -378,20 +587,86 @@ public class NftsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetOwnershipTokensResponse>> getOwnershipTokens(
-            String blockchainDescriptor,
-            String vaultAccountIds,
-            String ncwId,
-            String ncwAccountIds,
-            String walletType,
-            String ids,
-            String collectionIds,
-            String pageCursor,
-            BigDecimal pageSize,
-            List<String> sort,
-            String order,
-            String status,
-            String search,
-            String spam) {
+            @jakarta.annotation.Nullable String blockchainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountIds,
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String ncwAccountIds,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String ids,
+            @jakarta.annotation.Nullable String collectionIds,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String spam) {
+        return getOwnershipTokens(
+                blockchainDescriptor,
+                vaultAccountIds,
+                ncwId,
+                ncwAccountIds,
+                walletType,
+                ids,
+                collectionIds,
+                pageCursor,
+                pageSize,
+                sort,
+                order,
+                status,
+                search,
+                spam,
+                null);
+    }
+
+    /**
+     * List all owned tokens (paginated) Returns all tokens and their data in your workspace.
+     *
+     * @param blockchainDescriptor Blockchain descriptor filter (optional)
+     * @param vaultAccountIds A comma separated list of Vault Account IDs. Up to 100 are allowed in
+     *     a single request. This field will be ignored when walletType&#x3D;END_USER_WALLET or
+     *     ncwId is provided. (optional)
+     * @param ncwId Tenant&#39;s Non-Custodial Wallet ID (optional)
+     * @param ncwAccountIds A comma separated list of Non-Custodial account IDs. Up to 100 are
+     *     allowed in a single request. This field will be ignored when
+     *     walletType&#x3D;VAULT_ACCOUNT or ncwId is not provided. (optional)
+     * @param walletType Wallet type, it can be &#x60;VAULT_ACCOUNT&#x60; or
+     *     &#x60;END_USER_WALLET&#x60; (optional, default to VAULT_ACCOUNT)
+     * @param ids A comma separated list of NFT IDs. Up to 100 are allowed in a single request.
+     *     (optional)
+     * @param collectionIds A comma separated list of collection IDs. Up to 100 are allowed in a
+     *     single request. (optional)
+     * @param pageCursor Page cursor to fetch (optional)
+     * @param pageSize Items per page (max 100) (optional)
+     * @param sort Sort by param, it can be one param or a list of params separated by comma
+     *     (optional)
+     * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
+     *     descending (optional, default to ASC)
+     * @param status Token ownership status (optional, default to LISTED)
+     * @param search Search owned tokens and their collections. Possible criteria for search: token
+     *     name and id within the contract/collection, collection name, blockchain descriptor and
+     *     name. (optional)
+     * @param spam Token ownership spam status. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetOwnershipTokensResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetOwnershipTokensResponse>> getOwnershipTokens(
+            @jakarta.annotation.Nullable String blockchainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountIds,
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String ncwAccountIds,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String ids,
+            @jakarta.annotation.Nullable String collectionIds,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String spam,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -410,7 +685,8 @@ public class NftsApi {
                                             order,
                                             status,
                                             search,
-                                            spam))
+                                            spam,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -428,7 +704,8 @@ public class NftsApi {
                                                     order,
                                                     status,
                                                     search,
-                                                    spam);
+                                                    spam,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -439,7 +716,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -458,17 +740,39 @@ public class NftsApi {
                                                     "getOwnershipTokens", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetOwnershipTokensResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetOwnershipTokensResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetOwnershipTokensResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetOwnershipTokensResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetOwnershipTokensResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetOwnershipTokensResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -489,20 +793,21 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder getOwnershipTokensRequestBuilder(
-            String blockchainDescriptor,
-            String vaultAccountIds,
-            String ncwId,
-            String ncwAccountIds,
-            String walletType,
-            String ids,
-            String collectionIds,
-            String pageCursor,
-            BigDecimal pageSize,
-            List<String> sort,
-            String order,
-            String status,
-            String search,
-            String spam)
+            @jakarta.annotation.Nullable String blockchainDescriptor,
+            @jakarta.annotation.Nullable String vaultAccountIds,
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String ncwAccountIds,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String ids,
+            @jakarta.annotation.Nullable String collectionIds,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String spam,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -560,11 +865,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List owned collections (paginated) Returns all collections in your workspace
      *
@@ -576,7 +885,7 @@ public class NftsApi {
      * @param pageCursor Page cursor to fetch (optional)
      * @param pageSize Items per page (max 100) (optional)
      * @param sort Sort by param, it can be one param or a list of params separated by comma
-     *     (optional
+     *     (optional)
      * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
      *     descending (optional, default to ASC)
      * @param status Token ownership status (optional, default to LISTED)
@@ -584,14 +893,47 @@ public class NftsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListOwnedCollectionsResponse>> listOwnedCollections(
-            String ncwId,
-            String walletType,
-            String search,
-            String pageCursor,
-            BigDecimal pageSize,
-            List<String> sort,
-            String order,
-            String status) {
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status) {
+        return listOwnedCollections(
+                ncwId, walletType, search, pageCursor, pageSize, sort, order, status, null);
+    }
+
+    /**
+     * List owned collections (paginated) Returns all collections in your workspace
+     *
+     * @param ncwId Tenant&#39;s Non-Custodial Wallet ID (optional)
+     * @param walletType Wallet type, it can be &#x60;VAULT_ACCOUNT&#x60; or
+     *     &#x60;END_USER_WALLET&#x60; (optional, default to VAULT_ACCOUNT)
+     * @param search Search owned collections. Possible criteria for search: collection name,
+     *     collection contract address. (optional)
+     * @param pageCursor Page cursor to fetch (optional)
+     * @param pageSize Items per page (max 100) (optional)
+     * @param sort Sort by param, it can be one param or a list of params separated by comma
+     *     (optional)
+     * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
+     *     descending (optional, default to ASC)
+     * @param status Token ownership status (optional, default to LISTED)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListOwnedCollectionsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListOwnedCollectionsResponse>> listOwnedCollections(
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -604,7 +946,8 @@ public class NftsApi {
                                             pageSize,
                                             sort,
                                             order,
-                                            status))
+                                            status,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -616,7 +959,8 @@ public class NftsApi {
                                                     pageSize,
                                                     sort,
                                                     order,
-                                                    status);
+                                                    status,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -627,7 +971,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -646,17 +995,39 @@ public class NftsApi {
                                                     "listOwnedCollections", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListOwnedCollectionsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListOwnedCollectionsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListOwnedCollectionsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListOwnedCollectionsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListOwnedCollectionsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListOwnedCollectionsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -677,14 +1048,15 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder listOwnedCollectionsRequestBuilder(
-            String ncwId,
-            String walletType,
-            String search,
-            String pageCursor,
-            BigDecimal pageSize,
-            List<String> sort,
-            String order,
-            String status)
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -729,11 +1101,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List all distinct owned tokens (paginated) Returns all owned distinct tokens (for your
      * tenant) and their data in your workspace.
@@ -744,7 +1120,7 @@ public class NftsApi {
      * @param pageCursor Page cursor to fetch (optional)
      * @param pageSize Items per page (max 100) (optional)
      * @param sort Sort by param, it can be one param or a list of params separated by comma
-     *     (optional
+     *     (optional)
      * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
      *     descending (optional, default to ASC)
      * @param status Token ownership status (optional, default to LISTED)
@@ -754,15 +1130,50 @@ public class NftsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ListOwnedTokensResponse>> listOwnedTokens(
-            String ncwId,
-            String walletType,
-            String pageCursor,
-            BigDecimal pageSize,
-            List<String> sort,
-            String order,
-            String status,
-            String search,
-            String spam) {
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String spam) {
+        return listOwnedTokens(
+                ncwId, walletType, pageCursor, pageSize, sort, order, status, search, spam, null);
+    }
+
+    /**
+     * List all distinct owned tokens (paginated) Returns all owned distinct tokens (for your
+     * tenant) and their data in your workspace.
+     *
+     * @param ncwId Tenant&#39;s Non-Custodial Wallet ID (optional)
+     * @param walletType Wallet type, it can be &#x60;VAULT_ACCOUNT&#x60; or
+     *     &#x60;END_USER_WALLET&#x60; (optional, default to VAULT_ACCOUNT)
+     * @param pageCursor Page cursor to fetch (optional)
+     * @param pageSize Items per page (max 100) (optional)
+     * @param sort Sort by param, it can be one param or a list of params separated by comma
+     *     (optional)
+     * @param order Order direction, it can be &#x60;ASC&#x60; for ascending or &#x60;DESC&#x60; for
+     *     descending (optional, default to ASC)
+     * @param status Token ownership status (optional, default to LISTED)
+     * @param search Search owned tokens by token name (optional)
+     * @param spam Token ownership spam status. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ListOwnedTokensResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ListOwnedTokensResponse>> listOwnedTokens(
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String spam,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -776,7 +1187,8 @@ public class NftsApi {
                                             order,
                                             status,
                                             search,
-                                            spam))
+                                            spam,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -789,7 +1201,8 @@ public class NftsApi {
                                                     order,
                                                     status,
                                                     search,
-                                                    spam);
+                                                    spam,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -800,7 +1213,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -818,17 +1236,39 @@ public class NftsApi {
                                             getApiException("listOwnedTokens", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ListOwnedTokensResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ListOwnedTokensResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ListOwnedTokensResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ListOwnedTokensResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ListOwnedTokensResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ListOwnedTokensResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -849,15 +1289,16 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder listOwnedTokensRequestBuilder(
-            String ncwId,
-            String walletType,
-            String pageCursor,
-            BigDecimal pageSize,
-            List<String> sort,
-            String order,
-            String status,
-            String search,
-            String spam)
+            @jakarta.annotation.Nullable String ncwId,
+            @jakarta.annotation.Nullable String walletType,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable List<String> sort,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String status,
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable String spam,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -904,11 +1345,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Refresh token metadata Updates the latest token metadata.
      *
@@ -922,18 +1367,41 @@ public class NftsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> refreshNFTMetadata(
-            String id, UUID xEndUserWalletId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return refreshNFTMetadata(id, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Refresh token metadata Updates the latest token metadata.
+     *
+     * @param id NFT ID (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> refreshNFTMetadata(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     refreshNFTMetadataRequestBuilder(
-                                            id, xEndUserWalletId, idempotencyKey))
+                                            id, xEndUserWalletId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return refreshNFTMetadataRequestBuilder(
-                                                    id, xEndUserWalletId, idempotencyKey);
+                                                    id, xEndUserWalletId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -944,7 +1412,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -962,11 +1435,26 @@ public class NftsApi {
                                             getApiException(
                                                     "refreshNFTMetadata", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -981,7 +1469,11 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder refreshNFTMetadataRequestBuilder(
-            String id, UUID xEndUserWalletId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("refreshNFTMetadata", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1003,11 +1495,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Refresh vault account tokens Updates all tokens and balances per blockchain and vault
      * account. Learn more about Fireblocks NFT management in the following
@@ -1023,20 +1519,49 @@ public class NftsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> updateOwnershipTokens(
-            String blockchainDescriptor, String vaultAccountId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String blockchainDescriptor,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateOwnershipTokens(blockchainDescriptor, vaultAccountId, idempotencyKey, null);
+    }
+
+    /**
+     * Refresh vault account tokens Updates all tokens and balances per blockchain and vault
+     * account. Learn more about Fireblocks NFT management in the following
+     * [guide](https://developers.fireblocks.com/reference/deploy-an-nft-collection). Endpoint
+     * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @param blockchainDescriptor Blockchain descriptor filter (required)
+     * @param vaultAccountId Vault account filter (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> updateOwnershipTokens(
+            @jakarta.annotation.Nonnull String blockchainDescriptor,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     updateOwnershipTokensRequestBuilder(
-                                            blockchainDescriptor, vaultAccountId, idempotencyKey))
+                                            blockchainDescriptor,
+                                            vaultAccountId,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateOwnershipTokensRequestBuilder(
                                                     blockchainDescriptor,
                                                     vaultAccountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1047,7 +1572,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1065,11 +1595,26 @@ public class NftsApi {
                                             getApiException(
                                                     "updateOwnershipTokens", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1084,7 +1629,10 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder updateOwnershipTokensRequestBuilder(
-            String blockchainDescriptor, String vaultAccountId, String idempotencyKey)
+            @jakarta.annotation.Nonnull String blockchainDescriptor,
+            @jakarta.annotation.Nonnull String vaultAccountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "updateOwnershipTokens", "blockchainDescriptor", blockchainDescriptor);
@@ -1125,11 +1673,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update token ownership status Updates token status for a tenant, in all tenant vaults.
      *
@@ -1144,10 +1696,34 @@ public class NftsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> updateTokenOwnershipStatus(
-            UpdateTokenOwnershipStatusDto updateTokenOwnershipStatusDto,
-            String id,
-            UUID xEndUserWalletId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull UpdateTokenOwnershipStatusDto updateTokenOwnershipStatusDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTokenOwnershipStatus(
+                updateTokenOwnershipStatusDto, id, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Update token ownership status Updates token status for a tenant, in all tenant vaults.
+     *
+     * @param updateTokenOwnershipStatusDto (required)
+     * @param id NFT ID (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> updateTokenOwnershipStatus(
+            @jakarta.annotation.Nonnull UpdateTokenOwnershipStatusDto updateTokenOwnershipStatusDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1156,7 +1732,8 @@ public class NftsApi {
                                             updateTokenOwnershipStatusDto,
                                             id,
                                             xEndUserWalletId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1164,7 +1741,8 @@ public class NftsApi {
                                                     updateTokenOwnershipStatusDto,
                                                     id,
                                                     xEndUserWalletId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1175,7 +1753,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1194,11 +1777,26 @@ public class NftsApi {
                                                     "updateTokenOwnershipStatus",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1213,10 +1811,11 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder updateTokenOwnershipStatusRequestBuilder(
-            UpdateTokenOwnershipStatusDto updateTokenOwnershipStatusDto,
-            String id,
-            UUID xEndUserWalletId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull UpdateTokenOwnershipStatusDto updateTokenOwnershipStatusDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateTokenOwnershipStatus",
@@ -1252,11 +1851,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update tokens ownership spam property Updates tokens spam property for a tenant&#39;s token
      * ownerships, in all tenant vaults.
@@ -1271,9 +1874,34 @@ public class NftsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> updateTokensOwnershipSpam(
-            List<TokenOwnershipSpamUpdatePayload> tokenOwnershipSpamUpdatePayload,
-            UUID xEndUserWalletId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    List<TokenOwnershipSpamUpdatePayload> tokenOwnershipSpamUpdatePayload,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTokensOwnershipSpam(
+                tokenOwnershipSpamUpdatePayload, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Update tokens ownership spam property Updates tokens spam property for a tenant&#39;s token
+     * ownerships, in all tenant vaults.
+     *
+     * @param tokenOwnershipSpamUpdatePayload (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> updateTokensOwnershipSpam(
+            @jakarta.annotation.Nonnull
+                    List<TokenOwnershipSpamUpdatePayload> tokenOwnershipSpamUpdatePayload,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1281,14 +1909,16 @@ public class NftsApi {
                                     updateTokensOwnershipSpamRequestBuilder(
                                             tokenOwnershipSpamUpdatePayload,
                                             xEndUserWalletId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateTokensOwnershipSpamRequestBuilder(
                                                     tokenOwnershipSpamUpdatePayload,
                                                     xEndUserWalletId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1299,7 +1929,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1317,11 +1952,26 @@ public class NftsApi {
                                             getApiException(
                                                     "updateTokensOwnershipSpam", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1336,9 +1986,11 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder updateTokensOwnershipSpamRequestBuilder(
-            List<TokenOwnershipSpamUpdatePayload> tokenOwnershipSpamUpdatePayload,
-            UUID xEndUserWalletId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    List<TokenOwnershipSpamUpdatePayload> tokenOwnershipSpamUpdatePayload,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateTokensOwnershipSpam",
@@ -1371,11 +2023,15 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update tokens ownership status Updates tokens status for a tenant, in all tenant vaults.
      *
@@ -1389,9 +2045,33 @@ public class NftsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> updateTokensOwnershipStatus(
-            List<TokenOwnershipStatusUpdatePayload> tokenOwnershipStatusUpdatePayload,
-            UUID xEndUserWalletId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    List<TokenOwnershipStatusUpdatePayload> tokenOwnershipStatusUpdatePayload,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTokensOwnershipStatus(
+                tokenOwnershipStatusUpdatePayload, xEndUserWalletId, idempotencyKey, null);
+    }
+
+    /**
+     * Update tokens ownership status Updates tokens status for a tenant, in all tenant vaults.
+     *
+     * @param tokenOwnershipStatusUpdatePayload (required)
+     * @param xEndUserWalletId Unique ID of the End-User wallet to the API request. Required for
+     *     end-user wallet operations. (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> updateTokensOwnershipStatus(
+            @jakarta.annotation.Nonnull
+                    List<TokenOwnershipStatusUpdatePayload> tokenOwnershipStatusUpdatePayload,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1399,14 +2079,16 @@ public class NftsApi {
                                     updateTokensOwnershipStatusRequestBuilder(
                                             tokenOwnershipStatusUpdatePayload,
                                             xEndUserWalletId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateTokensOwnershipStatusRequestBuilder(
                                                     tokenOwnershipStatusUpdatePayload,
                                                     xEndUserWalletId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1417,7 +2099,12 @@ public class NftsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1436,11 +2123,26 @@ public class NftsApi {
                                                     "updateTokensOwnershipStatus",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1455,9 +2157,11 @@ public class NftsApi {
     }
 
     private HttpRequest.Builder updateTokensOwnershipStatusRequestBuilder(
-            List<TokenOwnershipStatusUpdatePayload> tokenOwnershipStatusUpdatePayload,
-            UUID xEndUserWalletId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    List<TokenOwnershipStatusUpdatePayload> tokenOwnershipStatusUpdatePayload,
+            @jakarta.annotation.Nullable UUID xEndUserWalletId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateTokensOwnershipStatus",
@@ -1490,6 +2194,9 @@ public class NftsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddExchangeAccountRequest;
 import com.fireblocks.sdk.model.AddExchangeAccountResponse;
@@ -26,11 +27,11 @@ import com.fireblocks.sdk.model.GetPagedExchangeAccountsResponse;
 import com.fireblocks.sdk.model.InternalTransferResponse;
 import java.math.BigDecimal;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ExchangeAccountsApi */
-@Ignore
+@Disabled
 public class ExchangeAccountsApiTest {
 
     private final ExchangeAccountsApi api = new ExchangeAccountsApi();
@@ -45,13 +46,17 @@ public class ExchangeAccountsApiTest {
      * &#x60;COINHAKO&#x60;, &#x60;BULLISH&#x60;, &#x60;BITGET&#x60;, and &#x60;LUNO&#x60; To add an
      * exchange account, please use the following
      * [guide](https://developers.fireblocks.com/docs/add-an-exchange-account).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addExchangeAccountTest() {
+    public void addExchangeAccountTest() throws ApiException {
         AddExchangeAccountRequest addExchangeAccountRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<AddExchangeAccountResponse>> response =
                 api.addExchangeAccount(addExchangeAccountRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -62,50 +67,66 @@ public class ExchangeAccountsApiTest {
      * Fireblocks Exchange Connectivity in the following
      * [guide](https://developers.fireblocks.com/docs/connect-to-exchanges-and-fiat-providers).
      * Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void convertAssetsTest() {
+    public void convertAssetsTest() throws ApiException {
         String exchangeAccountId = null;
         ConvertAssetsRequest convertAssetsRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ConvertAssetsResponse>> response =
                 api.convertAssets(exchangeAccountId, convertAssetsRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get a specific exchange account
      *
      * <p>Returns an exchange account by ID. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getExchangeAccountTest() {
+    public void getExchangeAccountTest() throws ApiException {
         String exchangeAccountId = null;
         CompletableFuture<ApiResponse<ExchangeAccount>> response =
                 api.getExchangeAccount(exchangeAccountId);
+
+        // TODO: test validations
     }
 
     /**
      * Get an asset for an exchange account
      *
      * <p>Returns an asset for an exchange account. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getExchangeAccountAssetTest() {
+    public void getExchangeAccountAssetTest() throws ApiException {
         String exchangeAccountId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<ExchangeAsset>> response =
                 api.getExchangeAccountAsset(exchangeAccountId, assetId);
+
+        // TODO: test validations
     }
 
     /**
      * Get public key to encrypt exchange credentials
      *
      * <p>Return public key
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getExchangeAccountsCredentialsPublicKeyTest() {
+    public void getExchangeAccountsCredentialsPublicKeyTest() throws ApiException {
         CompletableFuture<ApiResponse<GetExchangeAccountsCredentialsPublicKeyResponse>> response =
                 api.getExchangeAccountsCredentialsPublicKey();
+
+        // TODO: test validations
     }
 
     /**
@@ -113,14 +134,18 @@ public class ExchangeAccountsApiTest {
      *
      * <p>Returns a list of the connected exchange accounts in your workspace. Endpoint Permission:
      * Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getPagedExchangeAccountsTest() {
+    public void getPagedExchangeAccountsTest() throws ApiException {
         BigDecimal limit = null;
         String before = null;
         String after = null;
         CompletableFuture<ApiResponse<GetPagedExchangeAccountsResponse>> response =
                 api.getPagedExchangeAccounts(limit, before, after);
+
+        // TODO: test validations
     }
 
     /**
@@ -130,14 +155,18 @@ public class ExchangeAccountsApiTest {
      * Fireblocks Exchange Connectivity in the following
      * [guide](https://developers.fireblocks.com/docs/connect-to-exchanges-and-fiat-providers).
      * Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void internalTransferTest() {
+    public void internalTransferTest() throws ApiException {
         String exchangeAccountId = null;
         CreateInternalTransferRequest createInternalTransferRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<InternalTransferResponse>> response =
                 api.internalTransfer(
                         exchangeAccountId, createInternalTransferRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

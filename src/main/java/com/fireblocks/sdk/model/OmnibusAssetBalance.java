@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OmnibusAssetBalance {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -52,11 +52,11 @@ public class OmnibusAssetBalance {
 
     @JsonCreator
     public OmnibusAssetBalance(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true) String total,
-            @JsonProperty(value = JSON_PROPERTY_PENDING, required = true) String pending,
-            @JsonProperty(value = JSON_PROPERTY_FROZEN, required = true) String frozen,
-            @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = true) String available) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_TOTAL) String total,
+            @JsonProperty(JSON_PROPERTY_PENDING) String pending,
+            @JsonProperty(JSON_PROPERTY_FROZEN) String frozen,
+            @JsonProperty(JSON_PROPERTY_AVAILABLE) String available) {
         this.id = id;
         this.total = total;
         this.pending = pending;
@@ -75,13 +75,13 @@ public class OmnibusAssetBalance {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -98,13 +98,13 @@ public class OmnibusAssetBalance {
      * @return total
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotal(@jakarta.annotation.Nonnull String total) {
         this.total = total;
@@ -121,13 +121,13 @@ public class OmnibusAssetBalance {
      * @return pending
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPending() {
         return pending;
     }
 
-    @JsonProperty(JSON_PROPERTY_PENDING)
+    @JsonProperty(value = JSON_PROPERTY_PENDING, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPending(@jakarta.annotation.Nonnull String pending) {
         this.pending = pending;
@@ -144,13 +144,13 @@ public class OmnibusAssetBalance {
      * @return frozen
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFrozen() {
         return frozen;
     }
 
-    @JsonProperty(JSON_PROPERTY_FROZEN)
+    @JsonProperty(value = JSON_PROPERTY_FROZEN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFrozen(@jakarta.annotation.Nonnull String frozen) {
         this.frozen = frozen;
@@ -167,13 +167,13 @@ public class OmnibusAssetBalance {
      * @return available
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAvailable() {
         return available;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAvailable(@jakarta.annotation.Nonnull String available) {
         this.available = available;
@@ -219,10 +219,7 @@ public class OmnibusAssetBalance {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -261,14 +258,18 @@ public class OmnibusAssetBalance {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `total` to the URL query string
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,
@@ -279,6 +280,7 @@ public class OmnibusAssetBalance {
         if (getPending() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spending%s=%s",
                             prefix,
                             suffix,
@@ -289,6 +291,7 @@ public class OmnibusAssetBalance {
         if (getFrozen() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfrozen%s=%s",
                             prefix,
                             suffix,
@@ -299,6 +302,7 @@ public class OmnibusAssetBalance {
         if (getAvailable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%savailable%s=%s",
                             prefix,
                             suffix,

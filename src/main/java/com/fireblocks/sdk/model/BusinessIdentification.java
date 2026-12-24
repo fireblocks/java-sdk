@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BusinessIdentification {
     public static final String JSON_PROPERTY_EXTERNAL_REFERENCE_ID = "externalReferenceId";
     @jakarta.annotation.Nonnull private String externalReferenceId;
@@ -74,17 +74,13 @@ public class BusinessIdentification {
 
     @JsonCreator
     public BusinessIdentification(
-            @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REFERENCE_ID, required = true)
-                    String externalReferenceId,
-            @JsonProperty(value = JSON_PROPERTY_ENTITY_TYPE, required = true)
-                    BusinessEntityTypeEnum entityType,
-            @JsonProperty(value = JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE, required = true)
+            @JsonProperty(JSON_PROPERTY_EXTERNAL_REFERENCE_ID) String externalReferenceId,
+            @JsonProperty(JSON_PROPERTY_ENTITY_TYPE) BusinessEntityTypeEnum entityType,
+            @JsonProperty(JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE)
                     ParticipantRelationshipType participantRelationshipType,
-            @JsonProperty(value = JSON_PROPERTY_BUSINESS_NAME, required = true) String businessName,
-            @JsonProperty(value = JSON_PROPERTY_REGISTRATION_NUMBER, required = true)
-                    String registrationNumber,
-            @JsonProperty(value = JSON_PROPERTY_POSTAL_ADDRESS, required = true)
-                    PostalAddress postalAddress) {
+            @JsonProperty(JSON_PROPERTY_BUSINESS_NAME) String businessName,
+            @JsonProperty(JSON_PROPERTY_REGISTRATION_NUMBER) String registrationNumber,
+            @JsonProperty(JSON_PROPERTY_POSTAL_ADDRESS) PostalAddress postalAddress) {
         this.externalReferenceId = externalReferenceId;
         this.entityType = entityType;
         this.participantRelationshipType = participantRelationshipType;
@@ -105,13 +101,13 @@ public class BusinessIdentification {
      * @return externalReferenceId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REFERENCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExternalReferenceId() {
         return externalReferenceId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REFERENCE_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REFERENCE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExternalReferenceId(@jakarta.annotation.Nonnull String externalReferenceId) {
         this.externalReferenceId = externalReferenceId;
@@ -129,13 +125,13 @@ public class BusinessIdentification {
      * @return entityType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENTITY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BusinessEntityTypeEnum getEntityType() {
         return entityType;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENTITY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_ENTITY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEntityType(@jakarta.annotation.Nonnull BusinessEntityTypeEnum entityType) {
         this.entityType = entityType;
@@ -153,13 +149,13 @@ public class BusinessIdentification {
      * @return participantRelationshipType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ParticipantRelationshipType getParticipantRelationshipType() {
         return participantRelationshipType;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANT_RELATIONSHIP_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setParticipantRelationshipType(
             @jakarta.annotation.Nonnull ParticipantRelationshipType participantRelationshipType) {
@@ -177,13 +173,13 @@ public class BusinessIdentification {
      * @return businessName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BUSINESS_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BUSINESS_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBusinessName() {
         return businessName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BUSINESS_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BUSINESS_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBusinessName(@jakarta.annotation.Nonnull String businessName) {
         this.businessName = businessName;
@@ -201,13 +197,13 @@ public class BusinessIdentification {
      * @return registrationNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REGISTRATION_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRATION_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRegistrationNumber() {
         return registrationNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_REGISTRATION_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRATION_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRegistrationNumber(@jakarta.annotation.Nonnull String registrationNumber) {
         this.registrationNumber = registrationNumber;
@@ -225,13 +221,13 @@ public class BusinessIdentification {
      * @return postalAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POSTAL_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PostalAddress getPostalAddress() {
         return postalAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSTAL_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_POSTAL_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPostalAddress(@jakarta.annotation.Nonnull PostalAddress postalAddress) {
         this.postalAddress = postalAddress;
@@ -248,13 +244,13 @@ public class BusinessIdentification {
      * @return email
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEmail(@jakarta.annotation.Nullable String email) {
         this.email = email;
@@ -271,13 +267,13 @@ public class BusinessIdentification {
      * @return phone
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPhone() {
         return phone;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPhone(@jakarta.annotation.Nullable String phone) {
         this.phone = phone;
@@ -295,13 +291,13 @@ public class BusinessIdentification {
      * @return dateOfRegistration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATE_OF_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public LocalDate getDateOfRegistration() {
         return dateOfRegistration;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_OF_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_DATE_OF_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDateOfRegistration(@jakarta.annotation.Nullable LocalDate dateOfRegistration) {
         this.dateOfRegistration = dateOfRegistration;
@@ -319,13 +315,13 @@ public class BusinessIdentification {
      * @return countryOfRegistration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCountryOfRegistration() {
         return countryOfRegistration;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY_OF_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY_OF_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCountryOfRegistration(
             @jakarta.annotation.Nullable String countryOfRegistration) {
@@ -407,10 +403,7 @@ public class BusinessIdentification {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -449,6 +442,7 @@ public class BusinessIdentification {
         if (getExternalReferenceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalReferenceId%s=%s",
                             prefix,
                             suffix,
@@ -460,6 +454,7 @@ public class BusinessIdentification {
         if (getEntityType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sentityType%s=%s",
                             prefix,
                             suffix,
@@ -470,6 +465,7 @@ public class BusinessIdentification {
         if (getParticipantRelationshipType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sparticipantRelationshipType%s=%s",
                             prefix,
                             suffix,
@@ -481,6 +477,7 @@ public class BusinessIdentification {
         if (getBusinessName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbusinessName%s=%s",
                             prefix,
                             suffix,
@@ -491,6 +488,7 @@ public class BusinessIdentification {
         if (getRegistrationNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sregistrationNumber%s=%s",
                             prefix,
                             suffix,
@@ -506,6 +504,7 @@ public class BusinessIdentification {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -516,6 +515,7 @@ public class BusinessIdentification {
         if (getPhone() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sphone%s=%s",
                             prefix,
                             suffix,
@@ -526,6 +526,7 @@ public class BusinessIdentification {
         if (getDateOfRegistration() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateOfRegistration%s=%s",
                             prefix,
                             suffix,
@@ -536,6 +537,7 @@ public class BusinessIdentification {
         if (getCountryOfRegistration() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountryOfRegistration%s=%s",
                             prefix,
                             suffix,

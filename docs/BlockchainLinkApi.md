@@ -18,7 +18,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## activateBlockchainLinkChain
 
-> CompletableFuture<ApiResponse<ActivateBlockchainResponse>> activateBlockchainLinkChain activateBlockchainLinkChain(blockchainId, idempotencyKey)
+> CompletableFuture<ApiResponse<ActivateBlockchainResponse>> activateBlockchainLinkChain(blockchainId, idempotencyKey)
 
 Activate a blockchain (triggers activation workflow)
 
@@ -97,7 +97,7 @@ No authorization required
 
 ## createBlockchainLinkChain
 
-> CompletableFuture<ApiResponse<CreateBlockchainResponse>> createBlockchainLinkChain createBlockchainLinkChain(createBlockchainRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateBlockchainResponse>> createBlockchainLinkChain(createBlockchainRequest, idempotencyKey)
 
 Create a new blockchain
 
@@ -176,7 +176,7 @@ No authorization required
 
 ## deleteBlockchainLinkChain
 
-> CompletableFuture<ApiResponse<Void>> deleteBlockchainLinkChain deleteBlockchainLinkChain(blockchainId)
+> CompletableFuture<ApiResponse<Void>> deleteBlockchainLinkChain(blockchainId)
 
 Delete a blockchain
 
@@ -252,7 +252,7 @@ No authorization required
 
 ## getBlockchainLinkBillingInfo
 
-> CompletableFuture<ApiResponse<GetBillingInfoResponse>> getBlockchainLinkBillingInfo getBlockchainLinkBillingInfo()
+> CompletableFuture<ApiResponse<GetBillingInfoResponse>> getBlockchainLinkBillingInfo()
 
 Get tenant billing info
 
@@ -325,7 +325,7 @@ No authorization required
 
 ## getBlockchainLinkChain
 
-> CompletableFuture<ApiResponse<GetBlockchainByIdResponse>> getBlockchainLinkChain getBlockchainLinkChain(blockchainId)
+> CompletableFuture<ApiResponse<GetBlockchainByIdResponse>> getBlockchainLinkChain(blockchainId)
 
 Get a blockchain by ID
 
@@ -402,7 +402,7 @@ No authorization required
 
 ## getBlockchainLinkTestWalletAddress
 
-> CompletableFuture<ApiResponse<GetTestWalletAddressResponse>> getBlockchainLinkTestWalletAddress getBlockchainLinkTestWalletAddress()
+> CompletableFuture<ApiResponse<GetTestWalletAddressResponse>> getBlockchainLinkTestWalletAddress()
 
 Get the test wallet address
 
@@ -475,7 +475,7 @@ No authorization required
 
 ## listBlockchainLinkChains
 
-> CompletableFuture<ApiResponse<ListBlockchainsResponse2>> listBlockchainLinkChains listBlockchainLinkChains(pageCursor, pageSize, search, status, blockchainEnv, sortBy, order, statusExclude)
+> CompletableFuture<ApiResponse<ListBlockchainsResponse2>> listBlockchainLinkChains(pageCursor, pageSize, search, status, blockchainEnv, sortBy, order, statusExclude)
 
 List blockchains with pagination and filtering
 
@@ -566,7 +566,7 @@ No authorization required
 
 ## triggerBlockchainLinkValidation
 
-> CompletableFuture<ApiResponse<TriggerValidationFlowResponse>> triggerBlockchainLinkValidation triggerBlockchainLinkValidation(blockchainId, idempotencyKey)
+> CompletableFuture<ApiResponse<TriggerValidationFlowResponse>> triggerBlockchainLinkValidation(blockchainId, idempotencyKey)
 
 Trigger validation workflow
 
@@ -645,7 +645,7 @@ No authorization required
 
 ## updateBlockchainLinkChain
 
-> CompletableFuture<ApiResponse<UpdateBlockchainResponse>> updateBlockchainLinkChain updateBlockchainLinkChain(blockchainDeclaredProperties, blockchainId, idempotencyKey)
+> CompletableFuture<ApiResponse<UpdateBlockchainResponse>> updateBlockchainLinkChain(blockchainDeclaredProperties, blockchainId, idempotencyKey)
 
 Update a blockchain
 

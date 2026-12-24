@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -32,13 +34,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(
         using =
                 AdditionalInfoRequestAdditionalInfo.AdditionalInfoRequestAdditionalInfoDeserializer
@@ -82,267 +85,52 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             super(vc);
         }
 
+        /**
+         * Reads one oneOf candidate. Required properties are enforced here only, so a payload that
+         * lacks a candidate's required properties does not match it; outside oneOf resolution,
+         * models accept a missing required property as null.
+         */
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, Class<T> type) throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, com.fasterxml.jackson.core.type.TypeReference<T> type)
+                throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static com.fasterxml.jackson.databind.ObjectReader strictReader(
+                com.fasterxml.jackson.core.ObjectCodec codec) {
+            com.fasterxml.jackson.databind.ObjectReader reader;
+            if (codec instanceof com.fasterxml.jackson.databind.ObjectReader) {
+                reader = (com.fasterxml.jackson.databind.ObjectReader) codec;
+            } else if (codec instanceof com.fasterxml.jackson.databind.ObjectMapper) {
+                reader = ((com.fasterxml.jackson.databind.ObjectMapper) codec).reader();
+            } else {
+                return null;
+            }
+            return reader.with(
+                    com.fasterxml.jackson.databind.DeserializationFeature
+                            .FAIL_ON_MISSING_CREATOR_PROPERTIES);
+        }
+
         @Override
         public AdditionalInfoRequestAdditionalInfo deserialize(
                 JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
             Object deserialized = null;
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.traverse(jp.getCodec()).nextToken();
-            // deserialize AbaPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (AbaPaymentInfo.class.equals(Integer.class)
-                        || AbaPaymentInfo.class.equals(Long.class)
-                        || AbaPaymentInfo.class.equals(Float.class)
-                        || AbaPaymentInfo.class.equals(Double.class)
-                        || AbaPaymentInfo.class.equals(Boolean.class)
-                        || AbaPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((AbaPaymentInfo.class.equals(Integer.class)
-                                                || AbaPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((AbaPaymentInfo.class.equals(Float.class)
-                                                || AbaPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (AbaPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (AbaPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(AbaPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'AbaPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'AbaPaymentInfo'", e);
-            }
-
-            // deserialize AchPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (AchPaymentInfo.class.equals(Integer.class)
-                        || AchPaymentInfo.class.equals(Long.class)
-                        || AchPaymentInfo.class.equals(Float.class)
-                        || AchPaymentInfo.class.equals(Double.class)
-                        || AchPaymentInfo.class.equals(Boolean.class)
-                        || AchPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((AchPaymentInfo.class.equals(Integer.class)
-                                                || AchPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((AchPaymentInfo.class.equals(Float.class)
-                                                || AchPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (AchPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (AchPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(AchPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'AchPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'AchPaymentInfo'", e);
-            }
-
-            // deserialize ChapsPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (ChapsPaymentInfo.class.equals(Integer.class)
-                        || ChapsPaymentInfo.class.equals(Long.class)
-                        || ChapsPaymentInfo.class.equals(Float.class)
-                        || ChapsPaymentInfo.class.equals(Double.class)
-                        || ChapsPaymentInfo.class.equals(Boolean.class)
-                        || ChapsPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((ChapsPaymentInfo.class.equals(Integer.class)
-                                                || ChapsPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((ChapsPaymentInfo.class.equals(Float.class)
-                                                || ChapsPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (ChapsPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (ChapsPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(ChapsPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'ChapsPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'ChapsPaymentInfo'", e);
-            }
-
-            // deserialize CipsPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (CipsPaymentInfo.class.equals(Integer.class)
-                        || CipsPaymentInfo.class.equals(Long.class)
-                        || CipsPaymentInfo.class.equals(Float.class)
-                        || CipsPaymentInfo.class.equals(Double.class)
-                        || CipsPaymentInfo.class.equals(Boolean.class)
-                        || CipsPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((CipsPaymentInfo.class.equals(Integer.class)
-                                                || CipsPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((CipsPaymentInfo.class.equals(Float.class)
-                                                || CipsPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (CipsPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (CipsPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(CipsPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'CipsPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'CipsPaymentInfo'", e);
-            }
-
-            // deserialize FpsHkPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (FpsHkPaymentInfo.class.equals(Integer.class)
-                        || FpsHkPaymentInfo.class.equals(Long.class)
-                        || FpsHkPaymentInfo.class.equals(Float.class)
-                        || FpsHkPaymentInfo.class.equals(Double.class)
-                        || FpsHkPaymentInfo.class.equals(Boolean.class)
-                        || FpsHkPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((FpsHkPaymentInfo.class.equals(Integer.class)
-                                                || FpsHkPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((FpsHkPaymentInfo.class.equals(Float.class)
-                                                || FpsHkPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (FpsHkPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (FpsHkPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(FpsHkPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'FpsHkPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'FpsHkPaymentInfo'", e);
-            }
-
-            // deserialize FpsUkPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (FpsUkPaymentInfo.class.equals(Integer.class)
-                        || FpsUkPaymentInfo.class.equals(Long.class)
-                        || FpsUkPaymentInfo.class.equals(Float.class)
-                        || FpsUkPaymentInfo.class.equals(Double.class)
-                        || FpsUkPaymentInfo.class.equals(Boolean.class)
-                        || FpsUkPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((FpsUkPaymentInfo.class.equals(Integer.class)
-                                                || FpsUkPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((FpsUkPaymentInfo.class.equals(Float.class)
-                                                || FpsUkPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (FpsUkPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (FpsUkPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(FpsUkPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'FpsUkPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'FpsUkPaymentInfo'", e);
-            }
-
             // deserialize IbanPaymentInfo
             try {
                 boolean attemptParsing = true;
@@ -373,7 +161,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(IbanPaymentInfo.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, IbanPaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -385,301 +173,136 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'IbanPaymentInfo'", e);
             }
 
-            // deserialize InstaPayPaymentInfo
+            // deserialize AbaPaymentInfo
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (InstaPayPaymentInfo.class.equals(Integer.class)
-                        || InstaPayPaymentInfo.class.equals(Long.class)
-                        || InstaPayPaymentInfo.class.equals(Float.class)
-                        || InstaPayPaymentInfo.class.equals(Double.class)
-                        || InstaPayPaymentInfo.class.equals(Boolean.class)
-                        || InstaPayPaymentInfo.class.equals(String.class)) {
+                if (AbaPaymentInfo.class.equals(Integer.class)
+                        || AbaPaymentInfo.class.equals(Long.class)
+                        || AbaPaymentInfo.class.equals(Float.class)
+                        || AbaPaymentInfo.class.equals(Double.class)
+                        || AbaPaymentInfo.class.equals(Boolean.class)
+                        || AbaPaymentInfo.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((InstaPayPaymentInfo.class.equals(Integer.class)
-                                                || InstaPayPaymentInfo.class.equals(Long.class))
+                                ((AbaPaymentInfo.class.equals(Integer.class)
+                                                || AbaPaymentInfo.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((InstaPayPaymentInfo.class.equals(Float.class)
-                                                || InstaPayPaymentInfo.class.equals(Double.class))
+                                ((AbaPaymentInfo.class.equals(Float.class)
+                                                || AbaPaymentInfo.class.equals(Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (InstaPayPaymentInfo.class.equals(Boolean.class)
+                                (AbaPaymentInfo.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (InstaPayPaymentInfo.class.equals(String.class)
+                                (AbaPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, AbaPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'AbaPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'AbaPaymentInfo'", e);
+            }
+
+            // deserialize SpeiBasicPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (SpeiBasicPaymentInfo.class.equals(Integer.class)
+                        || SpeiBasicPaymentInfo.class.equals(Long.class)
+                        || SpeiBasicPaymentInfo.class.equals(Float.class)
+                        || SpeiBasicPaymentInfo.class.equals(Double.class)
+                        || SpeiBasicPaymentInfo.class.equals(Boolean.class)
+                        || SpeiBasicPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((SpeiBasicPaymentInfo.class.equals(Integer.class)
+                                                || SpeiBasicPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((SpeiBasicPaymentInfo.class.equals(Float.class)
+                                                || SpeiBasicPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (SpeiBasicPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (SpeiBasicPaymentInfo.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(InstaPayPaymentInfo.class);
+                            readRequiringCreatorProperties(jp, tree, SpeiBasicPaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'InstaPayPaymentInfo'");
+                    log.log(Level.FINER, "Input data matches schema 'SpeiBasicPaymentInfo'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'InstaPayPaymentInfo'", e);
+                log.log(Level.FINER, "Input data does not match schema 'SpeiBasicPaymentInfo'", e);
             }
 
-            // deserialize InteracPaymentInfo
+            // deserialize SpeiAdvancedPaymentInfo
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (InteracPaymentInfo.class.equals(Integer.class)
-                        || InteracPaymentInfo.class.equals(Long.class)
-                        || InteracPaymentInfo.class.equals(Float.class)
-                        || InteracPaymentInfo.class.equals(Double.class)
-                        || InteracPaymentInfo.class.equals(Boolean.class)
-                        || InteracPaymentInfo.class.equals(String.class)) {
+                if (SpeiAdvancedPaymentInfo.class.equals(Integer.class)
+                        || SpeiAdvancedPaymentInfo.class.equals(Long.class)
+                        || SpeiAdvancedPaymentInfo.class.equals(Float.class)
+                        || SpeiAdvancedPaymentInfo.class.equals(Double.class)
+                        || SpeiAdvancedPaymentInfo.class.equals(Boolean.class)
+                        || SpeiAdvancedPaymentInfo.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((InteracPaymentInfo.class.equals(Integer.class)
-                                                || InteracPaymentInfo.class.equals(Long.class))
+                                ((SpeiAdvancedPaymentInfo.class.equals(Integer.class)
+                                                || SpeiAdvancedPaymentInfo.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((InteracPaymentInfo.class.equals(Float.class)
-                                                || InteracPaymentInfo.class.equals(Double.class))
+                                ((SpeiAdvancedPaymentInfo.class.equals(Float.class)
+                                                || SpeiAdvancedPaymentInfo.class.equals(
+                                                        Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (InteracPaymentInfo.class.equals(Boolean.class)
+                                (SpeiAdvancedPaymentInfo.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (InteracPaymentInfo.class.equals(String.class)
+                                (SpeiAdvancedPaymentInfo.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(InteracPaymentInfo.class);
+                            readRequiringCreatorProperties(jp, tree, SpeiAdvancedPaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'InteracPaymentInfo'");
+                    log.log(Level.FINER, "Input data matches schema 'SpeiAdvancedPaymentInfo'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'InteracPaymentInfo'", e);
-            }
-
-            // deserialize LbtPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (LbtPaymentInfo.class.equals(Integer.class)
-                        || LbtPaymentInfo.class.equals(Long.class)
-                        || LbtPaymentInfo.class.equals(Float.class)
-                        || LbtPaymentInfo.class.equals(Double.class)
-                        || LbtPaymentInfo.class.equals(Boolean.class)
-                        || LbtPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((LbtPaymentInfo.class.equals(Integer.class)
-                                                || LbtPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((LbtPaymentInfo.class.equals(Float.class)
-                                                || LbtPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (LbtPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (LbtPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(LbtPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'LbtPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'LbtPaymentInfo'", e);
-            }
-
-            // deserialize MomoPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (MomoPaymentInfo.class.equals(Integer.class)
-                        || MomoPaymentInfo.class.equals(Long.class)
-                        || MomoPaymentInfo.class.equals(Float.class)
-                        || MomoPaymentInfo.class.equals(Double.class)
-                        || MomoPaymentInfo.class.equals(Boolean.class)
-                        || MomoPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((MomoPaymentInfo.class.equals(Integer.class)
-                                                || MomoPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((MomoPaymentInfo.class.equals(Float.class)
-                                                || MomoPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (MomoPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (MomoPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(MomoPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'MomoPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'MomoPaymentInfo'", e);
-            }
-
-            // deserialize NequiPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (NequiPaymentInfo.class.equals(Integer.class)
-                        || NequiPaymentInfo.class.equals(Long.class)
-                        || NequiPaymentInfo.class.equals(Float.class)
-                        || NequiPaymentInfo.class.equals(Double.class)
-                        || NequiPaymentInfo.class.equals(Boolean.class)
-                        || NequiPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((NequiPaymentInfo.class.equals(Integer.class)
-                                                || NequiPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((NequiPaymentInfo.class.equals(Float.class)
-                                                || NequiPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (NequiPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (NequiPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(NequiPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'NequiPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'NequiPaymentInfo'", e);
-            }
-
-            // deserialize PayidPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (PayidPaymentInfo.class.equals(Integer.class)
-                        || PayidPaymentInfo.class.equals(Long.class)
-                        || PayidPaymentInfo.class.equals(Float.class)
-                        || PayidPaymentInfo.class.equals(Double.class)
-                        || PayidPaymentInfo.class.equals(Boolean.class)
-                        || PayidPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((PayidPaymentInfo.class.equals(Integer.class)
-                                                || PayidPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((PayidPaymentInfo.class.equals(Float.class)
-                                                || PayidPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (PayidPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (PayidPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(PayidPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'PayidPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'PayidPaymentInfo'", e);
-            }
-
-            // deserialize PesonetPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (PesonetPaymentInfo.class.equals(Integer.class)
-                        || PesonetPaymentInfo.class.equals(Long.class)
-                        || PesonetPaymentInfo.class.equals(Float.class)
-                        || PesonetPaymentInfo.class.equals(Double.class)
-                        || PesonetPaymentInfo.class.equals(Boolean.class)
-                        || PesonetPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((PesonetPaymentInfo.class.equals(Integer.class)
-                                                || PesonetPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((PesonetPaymentInfo.class.equals(Float.class)
-                                                || PesonetPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (PesonetPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (PesonetPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(PesonetPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'PesonetPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'PesonetPaymentInfo'", e);
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'SpeiAdvancedPaymentInfo'",
+                        e);
             }
 
             // deserialize PixPaymentInfo
@@ -712,7 +335,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(PixPaymentInfo.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, PixPaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -754,7 +377,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                     }
                 }
                 if (attemptParsing) {
-                    deserialized = tree.traverse(jp.getCodec()).readValueAs(SepaPaymentInfo.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, SepaPaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -766,94 +389,46 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'SepaPaymentInfo'", e);
             }
 
-            // deserialize SpeiAdvancedPaymentInfo
+            // deserialize AchPaymentInfo
             try {
                 boolean attemptParsing = true;
                 // ensure that we respect type coercion as set on the client ObjectMapper
-                if (SpeiAdvancedPaymentInfo.class.equals(Integer.class)
-                        || SpeiAdvancedPaymentInfo.class.equals(Long.class)
-                        || SpeiAdvancedPaymentInfo.class.equals(Float.class)
-                        || SpeiAdvancedPaymentInfo.class.equals(Double.class)
-                        || SpeiAdvancedPaymentInfo.class.equals(Boolean.class)
-                        || SpeiAdvancedPaymentInfo.class.equals(String.class)) {
+                if (AchPaymentInfo.class.equals(Integer.class)
+                        || AchPaymentInfo.class.equals(Long.class)
+                        || AchPaymentInfo.class.equals(Float.class)
+                        || AchPaymentInfo.class.equals(Double.class)
+                        || AchPaymentInfo.class.equals(Boolean.class)
+                        || AchPaymentInfo.class.equals(String.class)) {
                     attemptParsing = typeCoercion;
                     if (!attemptParsing) {
                         attemptParsing |=
-                                ((SpeiAdvancedPaymentInfo.class.equals(Integer.class)
-                                                || SpeiAdvancedPaymentInfo.class.equals(Long.class))
+                                ((AchPaymentInfo.class.equals(Integer.class)
+                                                || AchPaymentInfo.class.equals(Long.class))
                                         && token == JsonToken.VALUE_NUMBER_INT);
                         attemptParsing |=
-                                ((SpeiAdvancedPaymentInfo.class.equals(Float.class)
-                                                || SpeiAdvancedPaymentInfo.class.equals(
-                                                        Double.class))
+                                ((AchPaymentInfo.class.equals(Float.class)
+                                                || AchPaymentInfo.class.equals(Double.class))
                                         && token == JsonToken.VALUE_NUMBER_FLOAT);
                         attemptParsing |=
-                                (SpeiAdvancedPaymentInfo.class.equals(Boolean.class)
+                                (AchPaymentInfo.class.equals(Boolean.class)
                                         && (token == JsonToken.VALUE_FALSE
                                                 || token == JsonToken.VALUE_TRUE));
                         attemptParsing |=
-                                (SpeiAdvancedPaymentInfo.class.equals(String.class)
+                                (AchPaymentInfo.class.equals(String.class)
                                         && token == JsonToken.VALUE_STRING);
                     }
                 }
                 if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(SpeiAdvancedPaymentInfo.class);
+                    deserialized = readRequiringCreatorProperties(jp, tree, AchPaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
                     match++;
-                    log.log(Level.FINER, "Input data matches schema 'SpeiAdvancedPaymentInfo'");
+                    log.log(Level.FINER, "Input data matches schema 'AchPaymentInfo'");
                 }
             } catch (Exception e) {
                 // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'SpeiAdvancedPaymentInfo'",
-                        e);
-            }
-
-            // deserialize SpeiBasicPaymentInfo
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (SpeiBasicPaymentInfo.class.equals(Integer.class)
-                        || SpeiBasicPaymentInfo.class.equals(Long.class)
-                        || SpeiBasicPaymentInfo.class.equals(Float.class)
-                        || SpeiBasicPaymentInfo.class.equals(Double.class)
-                        || SpeiBasicPaymentInfo.class.equals(Boolean.class)
-                        || SpeiBasicPaymentInfo.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((SpeiBasicPaymentInfo.class.equals(Integer.class)
-                                                || SpeiBasicPaymentInfo.class.equals(Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((SpeiBasicPaymentInfo.class.equals(Float.class)
-                                                || SpeiBasicPaymentInfo.class.equals(Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (SpeiBasicPaymentInfo.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (SpeiBasicPaymentInfo.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(SpeiBasicPaymentInfo.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(Level.FINER, "Input data matches schema 'SpeiBasicPaymentInfo'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(Level.FINER, "Input data does not match schema 'SpeiBasicPaymentInfo'", e);
+                log.log(Level.FINER, "Input data does not match schema 'AchPaymentInfo'", e);
             }
 
             // deserialize UsWirePaymentInfo
@@ -887,7 +462,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec()).readValueAs(UsWirePaymentInfo.class);
+                            readRequiringCreatorProperties(jp, tree, UsWirePaymentInfo.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -899,6 +474,514 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
                 log.log(Level.FINER, "Input data does not match schema 'UsWirePaymentInfo'", e);
             }
 
+            // deserialize FedwirePaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (FedwirePaymentInfo.class.equals(Integer.class)
+                        || FedwirePaymentInfo.class.equals(Long.class)
+                        || FedwirePaymentInfo.class.equals(Float.class)
+                        || FedwirePaymentInfo.class.equals(Double.class)
+                        || FedwirePaymentInfo.class.equals(Boolean.class)
+                        || FedwirePaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((FedwirePaymentInfo.class.equals(Integer.class)
+                                                || FedwirePaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((FedwirePaymentInfo.class.equals(Float.class)
+                                                || FedwirePaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (FedwirePaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (FedwirePaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, FedwirePaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'FedwirePaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'FedwirePaymentInfo'", e);
+            }
+
+            // deserialize MomoPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (MomoPaymentInfo.class.equals(Integer.class)
+                        || MomoPaymentInfo.class.equals(Long.class)
+                        || MomoPaymentInfo.class.equals(Float.class)
+                        || MomoPaymentInfo.class.equals(Double.class)
+                        || MomoPaymentInfo.class.equals(Boolean.class)
+                        || MomoPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((MomoPaymentInfo.class.equals(Integer.class)
+                                                || MomoPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((MomoPaymentInfo.class.equals(Float.class)
+                                                || MomoPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (MomoPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (MomoPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, MomoPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'MomoPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'MomoPaymentInfo'", e);
+            }
+
+            // deserialize LbtPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (LbtPaymentInfo.class.equals(Integer.class)
+                        || LbtPaymentInfo.class.equals(Long.class)
+                        || LbtPaymentInfo.class.equals(Float.class)
+                        || LbtPaymentInfo.class.equals(Double.class)
+                        || LbtPaymentInfo.class.equals(Boolean.class)
+                        || LbtPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((LbtPaymentInfo.class.equals(Integer.class)
+                                                || LbtPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((LbtPaymentInfo.class.equals(Float.class)
+                                                || LbtPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (LbtPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (LbtPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, LbtPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'LbtPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'LbtPaymentInfo'", e);
+            }
+
+            // deserialize InteracPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (InteracPaymentInfo.class.equals(Integer.class)
+                        || InteracPaymentInfo.class.equals(Long.class)
+                        || InteracPaymentInfo.class.equals(Float.class)
+                        || InteracPaymentInfo.class.equals(Double.class)
+                        || InteracPaymentInfo.class.equals(Boolean.class)
+                        || InteracPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((InteracPaymentInfo.class.equals(Integer.class)
+                                                || InteracPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((InteracPaymentInfo.class.equals(Float.class)
+                                                || InteracPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (InteracPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (InteracPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, InteracPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'InteracPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'InteracPaymentInfo'", e);
+            }
+
+            // deserialize PayidPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (PayidPaymentInfo.class.equals(Integer.class)
+                        || PayidPaymentInfo.class.equals(Long.class)
+                        || PayidPaymentInfo.class.equals(Float.class)
+                        || PayidPaymentInfo.class.equals(Double.class)
+                        || PayidPaymentInfo.class.equals(Boolean.class)
+                        || PayidPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((PayidPaymentInfo.class.equals(Integer.class)
+                                                || PayidPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((PayidPaymentInfo.class.equals(Float.class)
+                                                || PayidPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (PayidPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (PayidPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, PayidPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'PayidPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'PayidPaymentInfo'", e);
+            }
+
+            // deserialize ChapsPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (ChapsPaymentInfo.class.equals(Integer.class)
+                        || ChapsPaymentInfo.class.equals(Long.class)
+                        || ChapsPaymentInfo.class.equals(Float.class)
+                        || ChapsPaymentInfo.class.equals(Double.class)
+                        || ChapsPaymentInfo.class.equals(Boolean.class)
+                        || ChapsPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((ChapsPaymentInfo.class.equals(Integer.class)
+                                                || ChapsPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((ChapsPaymentInfo.class.equals(Float.class)
+                                                || ChapsPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (ChapsPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (ChapsPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, ChapsPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'ChapsPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'ChapsPaymentInfo'", e);
+            }
+
+            // deserialize CipsPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (CipsPaymentInfo.class.equals(Integer.class)
+                        || CipsPaymentInfo.class.equals(Long.class)
+                        || CipsPaymentInfo.class.equals(Float.class)
+                        || CipsPaymentInfo.class.equals(Double.class)
+                        || CipsPaymentInfo.class.equals(Boolean.class)
+                        || CipsPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((CipsPaymentInfo.class.equals(Integer.class)
+                                                || CipsPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((CipsPaymentInfo.class.equals(Float.class)
+                                                || CipsPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (CipsPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (CipsPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, CipsPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'CipsPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'CipsPaymentInfo'", e);
+            }
+
+            // deserialize NequiPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (NequiPaymentInfo.class.equals(Integer.class)
+                        || NequiPaymentInfo.class.equals(Long.class)
+                        || NequiPaymentInfo.class.equals(Float.class)
+                        || NequiPaymentInfo.class.equals(Double.class)
+                        || NequiPaymentInfo.class.equals(Boolean.class)
+                        || NequiPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((NequiPaymentInfo.class.equals(Integer.class)
+                                                || NequiPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((NequiPaymentInfo.class.equals(Float.class)
+                                                || NequiPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (NequiPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (NequiPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, NequiPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'NequiPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'NequiPaymentInfo'", e);
+            }
+
+            // deserialize FpsUkPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (FpsUkPaymentInfo.class.equals(Integer.class)
+                        || FpsUkPaymentInfo.class.equals(Long.class)
+                        || FpsUkPaymentInfo.class.equals(Float.class)
+                        || FpsUkPaymentInfo.class.equals(Double.class)
+                        || FpsUkPaymentInfo.class.equals(Boolean.class)
+                        || FpsUkPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((FpsUkPaymentInfo.class.equals(Integer.class)
+                                                || FpsUkPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((FpsUkPaymentInfo.class.equals(Float.class)
+                                                || FpsUkPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (FpsUkPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (FpsUkPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, FpsUkPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'FpsUkPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'FpsUkPaymentInfo'", e);
+            }
+
+            // deserialize FpsHkPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (FpsHkPaymentInfo.class.equals(Integer.class)
+                        || FpsHkPaymentInfo.class.equals(Long.class)
+                        || FpsHkPaymentInfo.class.equals(Float.class)
+                        || FpsHkPaymentInfo.class.equals(Double.class)
+                        || FpsHkPaymentInfo.class.equals(Boolean.class)
+                        || FpsHkPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((FpsHkPaymentInfo.class.equals(Integer.class)
+                                                || FpsHkPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((FpsHkPaymentInfo.class.equals(Float.class)
+                                                || FpsHkPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (FpsHkPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (FpsHkPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized = readRequiringCreatorProperties(jp, tree, FpsHkPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'FpsHkPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'FpsHkPaymentInfo'", e);
+            }
+
+            // deserialize InstaPayPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (InstaPayPaymentInfo.class.equals(Integer.class)
+                        || InstaPayPaymentInfo.class.equals(Long.class)
+                        || InstaPayPaymentInfo.class.equals(Float.class)
+                        || InstaPayPaymentInfo.class.equals(Double.class)
+                        || InstaPayPaymentInfo.class.equals(Boolean.class)
+                        || InstaPayPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((InstaPayPaymentInfo.class.equals(Integer.class)
+                                                || InstaPayPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((InstaPayPaymentInfo.class.equals(Float.class)
+                                                || InstaPayPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (InstaPayPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (InstaPayPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, InstaPayPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'InstaPayPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'InstaPayPaymentInfo'", e);
+            }
+
+            // deserialize PesonetPaymentInfo
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (PesonetPaymentInfo.class.equals(Integer.class)
+                        || PesonetPaymentInfo.class.equals(Long.class)
+                        || PesonetPaymentInfo.class.equals(Float.class)
+                        || PesonetPaymentInfo.class.equals(Double.class)
+                        || PesonetPaymentInfo.class.equals(Boolean.class)
+                        || PesonetPaymentInfo.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((PesonetPaymentInfo.class.equals(Integer.class)
+                                                || PesonetPaymentInfo.class.equals(Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((PesonetPaymentInfo.class.equals(Float.class)
+                                                || PesonetPaymentInfo.class.equals(Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (PesonetPaymentInfo.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (PesonetPaymentInfo.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(jp, tree, PesonetPaymentInfo.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(Level.FINER, "Input data matches schema 'PesonetPaymentInfo'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(Level.FINER, "Input data does not match schema 'PesonetPaymentInfo'", e);
+            }
+
             if (match == 1) {
                 AdditionalInfoRequestAdditionalInfo ret = new AdditionalInfoRequestAdditionalInfo();
                 ret.setActualInstance(deserialized);
@@ -906,9 +989,19 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             }
             throw new IOException(
                     String.format(
+                            java.util.Locale.ROOT,
                             "Failed deserialization for AdditionalInfoRequestAdditionalInfo: %d"
                                     + " classes match result, expected 1",
                             match));
+        }
+
+        /**
+         * A required property of this type that is absent from the payload deserializes as null. An
+         * explicit null is still handled by getNullValue.
+         */
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -926,122 +1019,188 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
     public AdditionalInfoRequestAdditionalInfo() {
         super("oneOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public AdditionalInfoRequestAdditionalInfo(AbaPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public AdditionalInfoRequestAdditionalInfo putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
     }
 
-    public AdditionalInfoRequestAdditionalInfo(AchPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
     }
 
-    public AdditionalInfoRequestAdditionalInfo(ChapsPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
-    public AdditionalInfoRequestAdditionalInfo(CipsPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /** Return true if this AdditionalInfoRequest_additionalInfo object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(
+                        this.additionalProperties,
+                        ((AdditionalInfoRequestAdditionalInfo) o).additionalProperties);
     }
 
-    public AdditionalInfoRequestAdditionalInfo(FpsHkPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(FpsUkPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
     }
 
     public AdditionalInfoRequestAdditionalInfo(IbanPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
+        this();
         setActualInstance(o);
     }
 
-    public AdditionalInfoRequestAdditionalInfo(InstaPayPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(InteracPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(LbtPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(MomoPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(NequiPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(PayidPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(PesonetPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(PixPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(SepaPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
-    }
-
-    public AdditionalInfoRequestAdditionalInfo(SpeiAdvancedPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
+    public AdditionalInfoRequestAdditionalInfo(AbaPaymentInfo o) {
+        this();
         setActualInstance(o);
     }
 
     public AdditionalInfoRequestAdditionalInfo(SpeiBasicPaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(SpeiAdvancedPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(PixPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(SepaPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(AchPaymentInfo o) {
+        this();
         setActualInstance(o);
     }
 
     public AdditionalInfoRequestAdditionalInfo(UsWirePaymentInfo o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(FedwirePaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(MomoPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(LbtPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(InteracPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(PayidPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(ChapsPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(CipsPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(NequiPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(FpsUkPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(FpsHkPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(InstaPayPaymentInfo o) {
+        this();
+        setActualInstance(o);
+    }
+
+    public AdditionalInfoRequestAdditionalInfo(PesonetPaymentInfo o) {
+        this();
         setActualInstance(o);
     }
 
     static {
-        schemas.put("AbaPaymentInfo", AbaPaymentInfo.class);
-        schemas.put("AchPaymentInfo", AchPaymentInfo.class);
-        schemas.put("ChapsPaymentInfo", ChapsPaymentInfo.class);
-        schemas.put("CipsPaymentInfo", CipsPaymentInfo.class);
-        schemas.put("FpsHkPaymentInfo", FpsHkPaymentInfo.class);
-        schemas.put("FpsUkPaymentInfo", FpsUkPaymentInfo.class);
         schemas.put("IbanPaymentInfo", IbanPaymentInfo.class);
-        schemas.put("InstaPayPaymentInfo", InstaPayPaymentInfo.class);
-        schemas.put("InteracPaymentInfo", InteracPaymentInfo.class);
-        schemas.put("LbtPaymentInfo", LbtPaymentInfo.class);
-        schemas.put("MomoPaymentInfo", MomoPaymentInfo.class);
-        schemas.put("NequiPaymentInfo", NequiPaymentInfo.class);
-        schemas.put("PayidPaymentInfo", PayidPaymentInfo.class);
-        schemas.put("PesonetPaymentInfo", PesonetPaymentInfo.class);
+        schemas.put("AbaPaymentInfo", AbaPaymentInfo.class);
+        schemas.put("SpeiBasicPaymentInfo", SpeiBasicPaymentInfo.class);
+        schemas.put("SpeiAdvancedPaymentInfo", SpeiAdvancedPaymentInfo.class);
         schemas.put("PixPaymentInfo", PixPaymentInfo.class);
         schemas.put("SepaPaymentInfo", SepaPaymentInfo.class);
-        schemas.put("SpeiAdvancedPaymentInfo", SpeiAdvancedPaymentInfo.class);
-        schemas.put("SpeiBasicPaymentInfo", SpeiBasicPaymentInfo.class);
+        schemas.put("AchPaymentInfo", AchPaymentInfo.class);
         schemas.put("UsWirePaymentInfo", UsWirePaymentInfo.class);
+        schemas.put("FedwirePaymentInfo", FedwirePaymentInfo.class);
+        schemas.put("MomoPaymentInfo", MomoPaymentInfo.class);
+        schemas.put("LbtPaymentInfo", LbtPaymentInfo.class);
+        schemas.put("InteracPaymentInfo", InteracPaymentInfo.class);
+        schemas.put("PayidPaymentInfo", PayidPaymentInfo.class);
+        schemas.put("ChapsPaymentInfo", ChapsPaymentInfo.class);
+        schemas.put("CipsPaymentInfo", CipsPaymentInfo.class);
+        schemas.put("NequiPaymentInfo", NequiPaymentInfo.class);
+        schemas.put("FpsUkPaymentInfo", FpsUkPaymentInfo.class);
+        schemas.put("FpsHkPaymentInfo", FpsHkPaymentInfo.class);
+        schemas.put("InstaPayPaymentInfo", InstaPayPaymentInfo.class);
+        schemas.put("PesonetPaymentInfo", PesonetPaymentInfo.class);
         JSON.registerDescendants(
                 AdditionalInfoRequestAdditionalInfo.class, Collections.unmodifiableMap(schemas));
     }
@@ -1054,82 +1213,32 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check the instance parameter is valid
      * against the oneOf child schemas: AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo,
-     * CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo, InstaPayPaymentInfo,
-     * InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo,
-     * PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo,
-     * SpeiBasicPaymentInfo, UsWirePaymentInfo
+     * CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo,
+     * InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo,
+     * PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo,
+     * SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo
      *
      * <p>It could be an instance of the 'oneOf' schemas. The oneOf child schemas may themselves be
      * a composed schema (allOf, anyOf, oneOf).
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (JSON.isInstanceOf(AbaPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(AchPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(ChapsPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(CipsPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(FpsHkPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(FpsUkPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
         if (JSON.isInstanceOf(IbanPaymentInfo.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(InstaPayPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(AbaPaymentInfo.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(InteracPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(SpeiBasicPaymentInfo.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (JSON.isInstanceOf(LbtPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(MomoPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(NequiPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(PayidPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(PesonetPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(SpeiAdvancedPaymentInfo.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -1144,12 +1253,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             return;
         }
 
-        if (JSON.isInstanceOf(SpeiAdvancedPaymentInfo.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(SpeiBasicPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+        if (JSON.isInstanceOf(AchPaymentInfo.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -1159,24 +1263,84 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             return;
         }
 
+        if (JSON.isInstanceOf(FedwirePaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(MomoPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(LbtPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(InteracPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(PayidPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(ChapsPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(CipsPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(NequiPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(FpsUkPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(FpsHkPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(InstaPayPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(PesonetPaymentInfo.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
         throw new RuntimeException(
                 "Invalid instance type. Must be AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo,"
-                    + " CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo,"
-                    + " InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo,"
-                    + " NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo,"
-                    + " SepaPaymentInfo, SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo,"
-                    + " UsWirePaymentInfo");
+                    + " CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo,"
+                    + " IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo,"
+                    + " MomoPaymentInfo, NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo,"
+                    + " PixPaymentInfo, SepaPaymentInfo, SpeiAdvancedPaymentInfo,"
+                    + " SpeiBasicPaymentInfo, UsWirePaymentInfo");
     }
 
     /**
      * Get the actual instance, which can be the following: AbaPaymentInfo, AchPaymentInfo,
-     * ChapsPaymentInfo, CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo,
-     * InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo, NequiPaymentInfo,
-     * PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo,
+     * ChapsPaymentInfo, CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo,
+     * IbanPaymentInfo, InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo,
+     * NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo,
      * SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo
      *
      * @return The actual instance (AbaPaymentInfo, AchPaymentInfo, ChapsPaymentInfo,
-     *     CipsPaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo,
+     *     CipsPaymentInfo, FedwirePaymentInfo, FpsHkPaymentInfo, FpsUkPaymentInfo, IbanPaymentInfo,
      *     InstaPayPaymentInfo, InteracPaymentInfo, LbtPaymentInfo, MomoPaymentInfo,
      *     NequiPaymentInfo, PayidPaymentInfo, PesonetPaymentInfo, PixPaymentInfo, SepaPaymentInfo,
      *     SpeiAdvancedPaymentInfo, SpeiBasicPaymentInfo, UsWirePaymentInfo)
@@ -1184,72 +1348,6 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
     @Override
     public Object getActualInstance() {
         return super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `AbaPaymentInfo`. If the actual instance is not `AbaPaymentInfo`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `AbaPaymentInfo`
-     * @throws ClassCastException if the instance is not `AbaPaymentInfo`
-     */
-    public AbaPaymentInfo getAbaPaymentInfo() throws ClassCastException {
-        return (AbaPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `AchPaymentInfo`. If the actual instance is not `AchPaymentInfo`,
-     * the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `AchPaymentInfo`
-     * @throws ClassCastException if the instance is not `AchPaymentInfo`
-     */
-    public AchPaymentInfo getAchPaymentInfo() throws ClassCastException {
-        return (AchPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `ChapsPaymentInfo`. If the actual instance is not
-     * `ChapsPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `ChapsPaymentInfo`
-     * @throws ClassCastException if the instance is not `ChapsPaymentInfo`
-     */
-    public ChapsPaymentInfo getChapsPaymentInfo() throws ClassCastException {
-        return (ChapsPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `CipsPaymentInfo`. If the actual instance is not
-     * `CipsPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `CipsPaymentInfo`
-     * @throws ClassCastException if the instance is not `CipsPaymentInfo`
-     */
-    public CipsPaymentInfo getCipsPaymentInfo() throws ClassCastException {
-        return (CipsPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `FpsHkPaymentInfo`. If the actual instance is not
-     * `FpsHkPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `FpsHkPaymentInfo`
-     * @throws ClassCastException if the instance is not `FpsHkPaymentInfo`
-     */
-    public FpsHkPaymentInfo getFpsHkPaymentInfo() throws ClassCastException {
-        return (FpsHkPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `FpsUkPaymentInfo`. If the actual instance is not
-     * `FpsUkPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `FpsUkPaymentInfo`
-     * @throws ClassCastException if the instance is not `FpsUkPaymentInfo`
-     */
-    public FpsUkPaymentInfo getFpsUkPaymentInfo() throws ClassCastException {
-        return (FpsUkPaymentInfo) super.getActualInstance();
     }
 
     /**
@@ -1264,80 +1362,36 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `InstaPayPaymentInfo`. If the actual instance is not
-     * `InstaPayPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `InstaPayPaymentInfo`
-     * @throws ClassCastException if the instance is not `InstaPayPaymentInfo`
-     */
-    public InstaPayPaymentInfo getInstaPayPaymentInfo() throws ClassCastException {
-        return (InstaPayPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `InteracPaymentInfo`. If the actual instance is not
-     * `InteracPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `InteracPaymentInfo`
-     * @throws ClassCastException if the instance is not `InteracPaymentInfo`
-     */
-    public InteracPaymentInfo getInteracPaymentInfo() throws ClassCastException {
-        return (InteracPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `LbtPaymentInfo`. If the actual instance is not `LbtPaymentInfo`,
+     * Get the actual instance of `AbaPaymentInfo`. If the actual instance is not `AbaPaymentInfo`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `LbtPaymentInfo`
-     * @throws ClassCastException if the instance is not `LbtPaymentInfo`
+     * @return The actual instance of `AbaPaymentInfo`
+     * @throws ClassCastException if the instance is not `AbaPaymentInfo`
      */
-    public LbtPaymentInfo getLbtPaymentInfo() throws ClassCastException {
-        return (LbtPaymentInfo) super.getActualInstance();
+    public AbaPaymentInfo getAbaPaymentInfo() throws ClassCastException {
+        return (AbaPaymentInfo) super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `MomoPaymentInfo`. If the actual instance is not
-     * `MomoPaymentInfo`, the ClassCastException will be thrown.
+     * Get the actual instance of `SpeiBasicPaymentInfo`. If the actual instance is not
+     * `SpeiBasicPaymentInfo`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `MomoPaymentInfo`
-     * @throws ClassCastException if the instance is not `MomoPaymentInfo`
+     * @return The actual instance of `SpeiBasicPaymentInfo`
+     * @throws ClassCastException if the instance is not `SpeiBasicPaymentInfo`
      */
-    public MomoPaymentInfo getMomoPaymentInfo() throws ClassCastException {
-        return (MomoPaymentInfo) super.getActualInstance();
+    public SpeiBasicPaymentInfo getSpeiBasicPaymentInfo() throws ClassCastException {
+        return (SpeiBasicPaymentInfo) super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `NequiPaymentInfo`. If the actual instance is not
-     * `NequiPaymentInfo`, the ClassCastException will be thrown.
+     * Get the actual instance of `SpeiAdvancedPaymentInfo`. If the actual instance is not
+     * `SpeiAdvancedPaymentInfo`, the ClassCastException will be thrown.
      *
-     * @return The actual instance of `NequiPaymentInfo`
-     * @throws ClassCastException if the instance is not `NequiPaymentInfo`
+     * @return The actual instance of `SpeiAdvancedPaymentInfo`
+     * @throws ClassCastException if the instance is not `SpeiAdvancedPaymentInfo`
      */
-    public NequiPaymentInfo getNequiPaymentInfo() throws ClassCastException {
-        return (NequiPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `PayidPaymentInfo`. If the actual instance is not
-     * `PayidPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `PayidPaymentInfo`
-     * @throws ClassCastException if the instance is not `PayidPaymentInfo`
-     */
-    public PayidPaymentInfo getPayidPaymentInfo() throws ClassCastException {
-        return (PayidPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `PesonetPaymentInfo`. If the actual instance is not
-     * `PesonetPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `PesonetPaymentInfo`
-     * @throws ClassCastException if the instance is not `PesonetPaymentInfo`
-     */
-    public PesonetPaymentInfo getPesonetPaymentInfo() throws ClassCastException {
-        return (PesonetPaymentInfo) super.getActualInstance();
+    public SpeiAdvancedPaymentInfo getSpeiAdvancedPaymentInfo() throws ClassCastException {
+        return (SpeiAdvancedPaymentInfo) super.getActualInstance();
     }
 
     /**
@@ -1363,25 +1417,14 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `SpeiAdvancedPaymentInfo`. If the actual instance is not
-     * `SpeiAdvancedPaymentInfo`, the ClassCastException will be thrown.
+     * Get the actual instance of `AchPaymentInfo`. If the actual instance is not `AchPaymentInfo`,
+     * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpeiAdvancedPaymentInfo`
-     * @throws ClassCastException if the instance is not `SpeiAdvancedPaymentInfo`
+     * @return The actual instance of `AchPaymentInfo`
+     * @throws ClassCastException if the instance is not `AchPaymentInfo`
      */
-    public SpeiAdvancedPaymentInfo getSpeiAdvancedPaymentInfo() throws ClassCastException {
-        return (SpeiAdvancedPaymentInfo) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `SpeiBasicPaymentInfo`. If the actual instance is not
-     * `SpeiBasicPaymentInfo`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `SpeiBasicPaymentInfo`
-     * @throws ClassCastException if the instance is not `SpeiBasicPaymentInfo`
-     */
-    public SpeiBasicPaymentInfo getSpeiBasicPaymentInfo() throws ClassCastException {
-        return (SpeiBasicPaymentInfo) super.getActualInstance();
+    public AchPaymentInfo getAchPaymentInfo() throws ClassCastException {
+        return (AchPaymentInfo) super.getActualInstance();
     }
 
     /**
@@ -1393,6 +1436,138 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
      */
     public UsWirePaymentInfo getUsWirePaymentInfo() throws ClassCastException {
         return (UsWirePaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FedwirePaymentInfo`. If the actual instance is not
+     * `FedwirePaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FedwirePaymentInfo`
+     * @throws ClassCastException if the instance is not `FedwirePaymentInfo`
+     */
+    public FedwirePaymentInfo getFedwirePaymentInfo() throws ClassCastException {
+        return (FedwirePaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `MomoPaymentInfo`. If the actual instance is not
+     * `MomoPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `MomoPaymentInfo`
+     * @throws ClassCastException if the instance is not `MomoPaymentInfo`
+     */
+    public MomoPaymentInfo getMomoPaymentInfo() throws ClassCastException {
+        return (MomoPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `LbtPaymentInfo`. If the actual instance is not `LbtPaymentInfo`,
+     * the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `LbtPaymentInfo`
+     * @throws ClassCastException if the instance is not `LbtPaymentInfo`
+     */
+    public LbtPaymentInfo getLbtPaymentInfo() throws ClassCastException {
+        return (LbtPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `InteracPaymentInfo`. If the actual instance is not
+     * `InteracPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InteracPaymentInfo`
+     * @throws ClassCastException if the instance is not `InteracPaymentInfo`
+     */
+    public InteracPaymentInfo getInteracPaymentInfo() throws ClassCastException {
+        return (InteracPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PayidPaymentInfo`. If the actual instance is not
+     * `PayidPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PayidPaymentInfo`
+     * @throws ClassCastException if the instance is not `PayidPaymentInfo`
+     */
+    public PayidPaymentInfo getPayidPaymentInfo() throws ClassCastException {
+        return (PayidPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `ChapsPaymentInfo`. If the actual instance is not
+     * `ChapsPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ChapsPaymentInfo`
+     * @throws ClassCastException if the instance is not `ChapsPaymentInfo`
+     */
+    public ChapsPaymentInfo getChapsPaymentInfo() throws ClassCastException {
+        return (ChapsPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `CipsPaymentInfo`. If the actual instance is not
+     * `CipsPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `CipsPaymentInfo`
+     * @throws ClassCastException if the instance is not `CipsPaymentInfo`
+     */
+    public CipsPaymentInfo getCipsPaymentInfo() throws ClassCastException {
+        return (CipsPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `NequiPaymentInfo`. If the actual instance is not
+     * `NequiPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `NequiPaymentInfo`
+     * @throws ClassCastException if the instance is not `NequiPaymentInfo`
+     */
+    public NequiPaymentInfo getNequiPaymentInfo() throws ClassCastException {
+        return (NequiPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FpsUkPaymentInfo`. If the actual instance is not
+     * `FpsUkPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FpsUkPaymentInfo`
+     * @throws ClassCastException if the instance is not `FpsUkPaymentInfo`
+     */
+    public FpsUkPaymentInfo getFpsUkPaymentInfo() throws ClassCastException {
+        return (FpsUkPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `FpsHkPaymentInfo`. If the actual instance is not
+     * `FpsHkPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `FpsHkPaymentInfo`
+     * @throws ClassCastException if the instance is not `FpsHkPaymentInfo`
+     */
+    public FpsHkPaymentInfo getFpsHkPaymentInfo() throws ClassCastException {
+        return (FpsHkPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `InstaPayPaymentInfo`. If the actual instance is not
+     * `InstaPayPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `InstaPayPaymentInfo`
+     * @throws ClassCastException if the instance is not `InstaPayPaymentInfo`
+     */
+    public InstaPayPaymentInfo getInstaPayPaymentInfo() throws ClassCastException {
+        return (InstaPayPaymentInfo) super.getActualInstance();
+    }
+
+    /**
+     * Get the actual instance of `PesonetPaymentInfo`. If the actual instance is not
+     * `PesonetPaymentInfo`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `PesonetPaymentInfo`
+     * @throws ClassCastException if the instance is not `PesonetPaymentInfo`
+     */
+    public PesonetPaymentInfo getPesonetPaymentInfo() throws ClassCastException {
+        return (PesonetPaymentInfo) super.getActualInstance();
     }
 
     /**
@@ -1491,11 +1666,19 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             }
             return joiner.toString();
         }
+        if (getActualInstance() instanceof FedwirePaymentInfo) {
+            if (getActualInstance() != null) {
+                joiner.add(
+                        ((FedwirePaymentInfo) getActualInstance())
+                                .toUrlQueryString(prefix + "one_of_8" + suffix));
+            }
+            return joiner.toString();
+        }
         if (getActualInstance() instanceof MomoPaymentInfo) {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((MomoPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_8" + suffix));
+                                .toUrlQueryString(prefix + "one_of_9" + suffix));
             }
             return joiner.toString();
         }
@@ -1503,7 +1686,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((LbtPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_9" + suffix));
+                                .toUrlQueryString(prefix + "one_of_10" + suffix));
             }
             return joiner.toString();
         }
@@ -1511,7 +1694,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((InteracPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_10" + suffix));
+                                .toUrlQueryString(prefix + "one_of_11" + suffix));
             }
             return joiner.toString();
         }
@@ -1519,7 +1702,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((PayidPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_11" + suffix));
+                                .toUrlQueryString(prefix + "one_of_12" + suffix));
             }
             return joiner.toString();
         }
@@ -1527,7 +1710,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((ChapsPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_12" + suffix));
+                                .toUrlQueryString(prefix + "one_of_13" + suffix));
             }
             return joiner.toString();
         }
@@ -1535,7 +1718,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((CipsPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_13" + suffix));
+                                .toUrlQueryString(prefix + "one_of_14" + suffix));
             }
             return joiner.toString();
         }
@@ -1543,7 +1726,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((NequiPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_14" + suffix));
+                                .toUrlQueryString(prefix + "one_of_15" + suffix));
             }
             return joiner.toString();
         }
@@ -1551,7 +1734,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((FpsUkPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_15" + suffix));
+                                .toUrlQueryString(prefix + "one_of_16" + suffix));
             }
             return joiner.toString();
         }
@@ -1559,7 +1742,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((FpsHkPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_16" + suffix));
+                                .toUrlQueryString(prefix + "one_of_17" + suffix));
             }
             return joiner.toString();
         }
@@ -1567,7 +1750,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((InstaPayPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_17" + suffix));
+                                .toUrlQueryString(prefix + "one_of_18" + suffix));
             }
             return joiner.toString();
         }
@@ -1575,7 +1758,7 @@ public class AdditionalInfoRequestAdditionalInfo extends AbstractOpenApiSchema {
             if (getActualInstance() != null) {
                 joiner.add(
                         ((PesonetPaymentInfo) getActualInstance())
-                                .toUrlQueryString(prefix + "one_of_18" + suffix));
+                                .toUrlQueryString(prefix + "one_of_19" + suffix));
             }
             return joiner.toString();
         }

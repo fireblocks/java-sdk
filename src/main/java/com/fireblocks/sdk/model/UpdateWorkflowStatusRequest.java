@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({UpdateWorkflowStatusRequest.JSON_PROPERTY_STATUS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateWorkflowStatusRequest {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private WorkflowStatusEnum status;
@@ -34,8 +34,7 @@ public class UpdateWorkflowStatusRequest {
 
     @JsonCreator
     public UpdateWorkflowStatusRequest(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    WorkflowStatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_STATUS) WorkflowStatusEnum status) {
         this.status = status;
     }
 
@@ -51,13 +50,13 @@ public class UpdateWorkflowStatusRequest {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public WorkflowStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull WorkflowStatusEnum status) {
         this.status = status;
@@ -95,10 +94,7 @@ public class UpdateWorkflowStatusRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -137,6 +133,7 @@ public class UpdateWorkflowStatusRequest {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

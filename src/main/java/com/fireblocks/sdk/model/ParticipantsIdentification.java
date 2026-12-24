@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ParticipantsIdentification {
     public static final String JSON_PROPERTY_ORIGINATOR = "originator";
     @jakarta.annotation.Nullable private Identification originator;
@@ -48,13 +48,13 @@ public class ParticipantsIdentification {
      * @return originator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Identification getOriginator() {
         return originator;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOriginator(@jakarta.annotation.Nullable Identification originator) {
         this.originator = originator;
@@ -72,13 +72,13 @@ public class ParticipantsIdentification {
      * @return beneficiary
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Identification getBeneficiary() {
         return beneficiary;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiary(@jakarta.annotation.Nullable Identification beneficiary) {
         this.beneficiary = beneficiary;
@@ -118,10 +118,7 @@ public class ParticipantsIdentification {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

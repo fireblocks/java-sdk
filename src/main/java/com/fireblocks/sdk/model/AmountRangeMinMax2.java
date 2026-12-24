@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AmountRangeMinMax2.JSON_PROPERTY_MIN, AmountRangeMinMax2.JSON_PROPERTY_MAX})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountRangeMinMax2 {
     public static final String JSON_PROPERTY_MIN = "min";
     @jakarta.annotation.Nonnull private String min;
@@ -36,8 +36,7 @@ public class AmountRangeMinMax2 {
     public AmountRangeMinMax2() {}
 
     @JsonCreator
-    public AmountRangeMinMax2(
-            @JsonProperty(value = JSON_PROPERTY_MIN, required = true) String min) {
+    public AmountRangeMinMax2(@JsonProperty(JSON_PROPERTY_MIN) String min) {
         this.min = min;
     }
 
@@ -52,13 +51,13 @@ public class AmountRangeMinMax2 {
      * @return min
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MIN)
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMin() {
         return min;
     }
 
-    @JsonProperty(JSON_PROPERTY_MIN)
+    @JsonProperty(value = JSON_PROPERTY_MIN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMin(@jakarta.annotation.Nonnull String min) {
         this.min = min;
@@ -75,13 +74,13 @@ public class AmountRangeMinMax2 {
      * @return max
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX)
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMax() {
         return max;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX)
+    @JsonProperty(value = JSON_PROPERTY_MAX, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMax(@jakarta.annotation.Nullable String max) {
         this.max = max;
@@ -121,10 +120,7 @@ public class AmountRangeMinMax2 {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -163,6 +159,7 @@ public class AmountRangeMinMax2 {
         if (getMin() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smin%s=%s",
                             prefix,
                             suffix,
@@ -173,6 +170,7 @@ public class AmountRangeMinMax2 {
         if (getMax() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smax%s=%s",
                             prefix,
                             suffix,

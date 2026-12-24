@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PayidAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -84,10 +84,9 @@ public class PayidAddress {
 
     @JsonCreator
     public PayidAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_VALUE, required = true) String value,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_VALUE) String value,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type) {
         this.accountHolder = accountHolder;
         this.value = value;
         this.type = type;
@@ -105,13 +104,13 @@ public class PayidAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -128,13 +127,13 @@ public class PayidAddress {
      * @return value
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValue() {
         return value;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValue(@jakarta.annotation.Nonnull String value) {
         this.value = value;
@@ -151,13 +150,13 @@ public class PayidAddress {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -174,13 +173,13 @@ public class PayidAddress {
      * @return bsb
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BSB)
+    @JsonProperty(value = JSON_PROPERTY_BSB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBsb() {
         return bsb;
     }
 
-    @JsonProperty(JSON_PROPERTY_BSB)
+    @JsonProperty(value = JSON_PROPERTY_BSB, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBsb(@jakarta.annotation.Nullable String bsb) {
         this.bsb = bsb;
@@ -197,13 +196,13 @@ public class PayidAddress {
      * @return accountNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountNumber(@jakarta.annotation.Nullable String accountNumber) {
         this.accountNumber = accountNumber;
@@ -249,10 +248,7 @@ public class PayidAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -296,6 +292,7 @@ public class PayidAddress {
         if (getValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalue%s=%s",
                             prefix,
                             suffix,
@@ -306,6 +303,7 @@ public class PayidAddress {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -316,6 +314,7 @@ public class PayidAddress {
         if (getBsb() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbsb%s=%s",
                             prefix,
                             suffix,
@@ -326,6 +325,7 @@ public class PayidAddress {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,

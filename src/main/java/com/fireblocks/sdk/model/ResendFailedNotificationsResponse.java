@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ResendFailedNotificationsResponse.JSON_PROPERTY_TOTAL})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendFailedNotificationsResponse {
     public static final String JSON_PROPERTY_TOTAL = "total";
     @jakarta.annotation.Nullable private BigDecimal total;
@@ -43,13 +43,13 @@ public class ResendFailedNotificationsResponse {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable BigDecimal total) {
         this.total = total;
@@ -88,10 +88,7 @@ public class ResendFailedNotificationsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -130,6 +127,7 @@ public class ResendFailedNotificationsResponse {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,

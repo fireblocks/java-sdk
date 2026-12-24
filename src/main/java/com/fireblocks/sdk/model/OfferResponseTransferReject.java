@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({OfferResponseTransferReject.JSON_PROPERTY_RESPONSE_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OfferResponseTransferReject {
     /**
      * How you are answering the offer — one of the offer transaction&#39;s
@@ -71,8 +71,7 @@ public class OfferResponseTransferReject {
 
     @JsonCreator
     public OfferResponseTransferReject(
-            @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
-                    ResponseTypeEnum responseType) {
+            @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE) ResponseTypeEnum responseType) {
         this.responseType = responseType;
     }
 
@@ -91,13 +90,13 @@ public class OfferResponseTransferReject {
      * @return responseType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ResponseTypeEnum getResponseType() {
         return responseType;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESPONSE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_RESPONSE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResponseType(@jakarta.annotation.Nonnull ResponseTypeEnum responseType) {
         this.responseType = responseType;
@@ -135,10 +134,7 @@ public class OfferResponseTransferReject {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -177,6 +173,7 @@ public class OfferResponseTransferReject {
         if (getResponseType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresponseType%s=%s",
                             prefix,
                             suffix,

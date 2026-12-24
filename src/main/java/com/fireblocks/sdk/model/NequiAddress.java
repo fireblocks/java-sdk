@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({NequiAddress.JSON_PROPERTY_PHONE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NequiAddress {
     public static final String JSON_PROPERTY_PHONE = "phone";
     @jakarta.annotation.Nonnull private String phone;
@@ -33,7 +33,7 @@ public class NequiAddress {
     public NequiAddress() {}
 
     @JsonCreator
-    public NequiAddress(@JsonProperty(value = JSON_PROPERTY_PHONE, required = true) String phone) {
+    public NequiAddress(@JsonProperty(JSON_PROPERTY_PHONE) String phone) {
         this.phone = phone;
     }
 
@@ -48,13 +48,13 @@ public class NequiAddress {
      * @return phone
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPhone() {
         return phone;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHONE)
+    @JsonProperty(value = JSON_PROPERTY_PHONE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPhone(@jakarta.annotation.Nonnull String phone) {
         this.phone = phone;
@@ -92,10 +92,7 @@ public class NequiAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -134,6 +131,7 @@ public class NequiAddress {
         if (getPhone() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sphone%s=%s",
                             prefix,
                             suffix,

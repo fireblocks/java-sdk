@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AccessRegistryCurrentStateResponse;
 import com.fireblocks.sdk.model.AccessRegistrySummaryResponse;
@@ -59,11 +60,11 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for TokenizationApi */
-@Ignore
+@Disabled
 public class TokenizationApiTest {
 
     private final TokenizationApi api = new TokenizationApi();
@@ -72,14 +73,18 @@ public class TokenizationApiTest {
      * Burn tokens
      *
      * <p>Burn tokens in a collection
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void burnCollectionTokenTest() {
+    public void burnCollectionTokenTest() throws ApiException {
         CollectionBurnRequestDto collectionBurnRequestDto = null;
         String id = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CollectionBurnResponseDto>> response =
                 api.burnCollectionToken(collectionBurnRequestDto, id, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -87,13 +92,17 @@ public class TokenizationApiTest {
      *
      * <p>Create a new collection and link it as a token. Endpoint Permission: Owner, Admin,
      * Non-Signing Admin, Signer, and Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createNewCollectionTest() {
+    public void createNewCollectionTest() throws ApiException {
         CollectionDeployRequestDto collectionDeployRequestDto = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CollectionLinkDto>> response =
                 api.createNewCollection(collectionDeployRequestDto, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -101,13 +110,17 @@ public class TokenizationApiTest {
      *
      * <p>Remove LayerZero adapters by deactivating and unlinking them. This endpoint revokes roles
      * and deactivates the specified adapter contracts.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deactivateAndUnlinkAdaptersTest() {
+    public void deactivateAndUnlinkAdaptersTest() throws ApiException {
         RemoveLayerZeroAdaptersRequest removeLayerZeroAdaptersRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RemoveLayerZeroAdaptersResponse>> response =
                 api.deactivateAndUnlinkAdapters(removeLayerZeroAdaptersRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -115,37 +128,49 @@ public class TokenizationApiTest {
      *
      * <p>Deploy LayerZero adapters for multichain token bridging functionality. This endpoint
      * creates adapter contracts that enable cross-chain token transfers.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deployAndLinkAdaptersTest() {
+    public void deployAndLinkAdaptersTest() throws ApiException {
         DeployLayerZeroAdaptersRequest deployLayerZeroAdaptersRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<List<AdapterProcessingResult>>> response =
                 api.deployAndLinkAdapters(deployLayerZeroAdaptersRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get collection token details
      *
      * <p>Get collection token details by id
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void fetchCollectionTokenDetailsTest() {
+    public void fetchCollectionTokenDetailsTest() throws ApiException {
         String id = null;
         String tokenId = null;
         CompletableFuture<ApiResponse<CollectionLinkDto>> response =
                 api.fetchCollectionTokenDetails(id, tokenId);
+
+        // TODO: test validations
     }
 
     /**
      * Get a collection by id
      *
      * <p>Get a collection by id
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getCollectionByIdTest() {
+    public void getCollectionByIdTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<CollectionLinkDto>> response = api.getCollectionById(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -154,13 +179,17 @@ public class TokenizationApiTest {
      * <p>Get a deterministic address for contract deployment. The address is derived from the
      * contract&#39;s bytecode and provided salt. This endpoint is used to get the address of a
      * contract that will be deployed in the future.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getDeployableAddressTest() {
+    public void getDeployableAddressTest() throws ApiException {
         GetDeployableAddressRequest getDeployableAddressRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<DeployableAddressResponse>> response =
                 api.getDeployableAddress(getDeployableAddressRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -168,13 +197,17 @@ public class TokenizationApiTest {
      *
      * <p>Retrieve the DVN (Data Verification Network) configuration for a specific adapter. Returns
      * DVN configurations for channels between the source adapter and its peers.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLayerZeroDvnConfigTest() {
+    public void getLayerZeroDvnConfigTest() throws ApiException {
         UUID adapterTokenLinkId = null;
         UUID peerAdapterTokenLinkId = null;
         CompletableFuture<ApiResponse<GetLayerZeroDvnConfigResponse>> response =
                 api.getLayerZeroDvnConfig(adapterTokenLinkId, peerAdapterTokenLinkId);
+
+        // TODO: test validations
     }
 
     /**
@@ -182,12 +215,16 @@ public class TokenizationApiTest {
      *
      * <p>Retrieve the LayerZero peers configured for a specific adapter. Returns information about
      * peer relationships for cross-chain communication.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLayerZeroPeersTest() {
+    public void getLayerZeroPeersTest() throws ApiException {
         UUID adapterTokenLinkId = null;
         CompletableFuture<ApiResponse<GetLayerZeroPeersResponse>> response =
                 api.getLayerZeroPeers(adapterTokenLinkId);
+
+        // TODO: test validations
     }
 
     /**
@@ -195,25 +232,33 @@ public class TokenizationApiTest {
      *
      * <p>Get collections (paginated). Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLinkedCollectionsTest() {
+    public void getLinkedCollectionsTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         Object status = null;
         CompletableFuture<ApiResponse<GetLinkedCollectionsPaginatedResponse>> response =
                 api.getLinkedCollections(pageCursor, pageSize, status);
+
+        // TODO: test validations
     }
 
     /**
      * Return a linked token
      *
      * <p>Return a linked token, with its status and metadata.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLinkedTokenTest() {
+    public void getLinkedTokenTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<TokenLinkDto>> response = api.getLinkedToken(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -272,9 +317,11 @@ public class TokenizationApiTest {
      * the lookup. For an access registry, use the access registry address as the contract address.
      * Its token link ID is the &#x60;{id}&#x60; for the
      * &#x60;/tokenization/access_registries/{id}&#x60; endpoints.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLinkedTokensTest() {
+    public void getLinkedTokensTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         Object status = null;
@@ -282,25 +329,33 @@ public class TokenizationApiTest {
         List<String> search = null;
         CompletableFuture<ApiResponse<TokensPaginatedResponse>> response =
                 api.getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search);
+
+        // TODO: test validations
     }
 
     /**
      * Get the total count of linked tokens
      *
      * <p>Get the total count of linked tokens
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getLinkedTokensCountTest() {
+    public void getLinkedTokensCountTest() throws ApiException {
         CompletableFuture<ApiResponse<LinkedTokensCount>> response = api.getLinkedTokensCount();
+
+        // TODO: test validations
     }
 
     /**
      * Get current state of addresses in an access registry
      *
      * <p>Returns the currently active addresses in the access registry (added but not removed).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenAccessRegistryAddressesTest() {
+    public void getTokenAccessRegistryAddressesTest() throws ApiException {
         String id = null;
         String pageCursor = null;
         Integer pageSize = null;
@@ -308,31 +363,41 @@ public class TokenizationApiTest {
         String order = null;
         CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse>> response =
                 api.getTokenAccessRegistryAddresses(id, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get summary of an access registry
      *
      * <p>Returns a summary of the current state of the access registry.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenAccessRegistrySummaryTest() {
+    public void getTokenAccessRegistrySummaryTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>> response =
                 api.getTokenAccessRegistrySummary(id);
+
+        // TODO: test validations
     }
 
     /**
      * Get the latest balance for a specific account
      *
      * <p>Returns the latest token balance for the specified account address.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenBalanceForAccountTest() {
+    public void getTokenBalanceForAccountTest() throws ApiException {
         String id = null;
         String accountAddress = null;
         CompletableFuture<ApiResponse<AddressBalanceItemDto>> response =
                 api.getTokenBalanceForAccount(id, accountAddress);
+
+        // TODO: test validations
     }
 
     /**
@@ -340,9 +405,11 @@ public class TokenizationApiTest {
      *
      * <p>Returns paginated balance history for the specified account address with optional
      * time-range filtering.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenBalanceHistoryTest() {
+    public void getTokenBalanceHistoryTest() throws ApiException {
         String id = null;
         String accountAddress = null;
         OffsetDateTime startDate = null;
@@ -363,15 +430,19 @@ public class TokenizationApiTest {
                         pageSize,
                         sortBy,
                         order);
+
+        // TODO: test validations
     }
 
     /**
      * Get latest balances for all holders of a token
      *
      * <p>Returns the latest balance for each unique address holding this token.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenBalancesTest() {
+    public void getTokenBalancesTest() throws ApiException {
         String id = null;
         String pageCursor = null;
         Integer pageSize = null;
@@ -379,18 +450,24 @@ public class TokenizationApiTest {
         String order = null;
         CompletableFuture<ApiResponse<AddressBalancePagedResponse>> response =
                 api.getTokenBalances(id, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get onchain summary for a token
      *
      * <p>Returns the total number of unique holders and the total supply for the token contract.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenContractSummaryTest() {
+    public void getTokenContractSummaryTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<TokenContractSummaryResponse>> response =
                 api.getTokenContractSummary(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -403,9 +480,11 @@ public class TokenizationApiTest {
      * Events are sorted by &#x60;blockTimestamp&#x60; in descending order (newest first) by
      * default; set &#x60;order&#x3D;ASC&#x60; for oldest first. Each page returns up to 100 events;
      * set &#x60;pageSize&#x60; to return fewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenEventsTest() {
+    public void getTokenEventsTest() throws ApiException {
         String id = null;
         OffsetDateTime startDate = null;
         OffsetDateTime endDate = null;
@@ -415,17 +494,23 @@ public class TokenizationApiTest {
         String order = null;
         CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> response =
                 api.getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
      * Get active RBAC roles for a token
      *
      * <p>Returns a list of currently active roles for the token contract.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenRbacTest() {
+    public void getTokenRbacTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<ActiveRolesResponse>> response = api.getTokenRbac(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -433,9 +518,11 @@ public class TokenizationApiTest {
      *
      * <p>Returns paginated total supply history for the token contract with optional time-range
      * filtering and binning.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenTotalSupplyTest() {
+    public void getTokenTotalSupplyTest() throws ApiException {
         String id = null;
         OffsetDateTime startDate = null;
         OffsetDateTime endDate = null;
@@ -447,6 +534,8 @@ public class TokenizationApiTest {
         CompletableFuture<ApiResponse<TotalSupplyPagedResponse>> response =
                 api.getTokenTotalSupply(
                         id, startDate, endDate, interval, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -454,9 +543,11 @@ public class TokenizationApiTest {
      *
      * <p>Returns a paginated list of onchain transactions for the token contract, optionally
      * filtered by date range.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenTransactionsTest() {
+    public void getTokenTransactionsTest() throws ApiException {
         String id = null;
         OffsetDateTime startDate = null;
         OffsetDateTime endDate = null;
@@ -467,6 +558,8 @@ public class TokenizationApiTest {
         CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse>> response =
                 api.getTokenTransactions(
                         id, startDate, endDate, pageCursor, pageSize, sortBy, order);
+
+        // TODO: test validations
     }
 
     /**
@@ -474,9 +567,11 @@ public class TokenizationApiTest {
      *
      * <p>Returns a paginated list of ERC20 transfer events for the token contract, optionally
      * filtered by date range.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTokenTransfersTest() {
+    public void getTokenTransfersTest() throws ApiException {
         String id = null;
         OffsetDateTime startDate = null;
         OffsetDateTime endDate = null;
@@ -497,6 +592,8 @@ public class TokenizationApiTest {
                         order,
                         sender,
                         receiver);
+
+        // TODO: test validations
     }
 
     /**
@@ -508,53 +605,69 @@ public class TokenizationApiTest {
      * to the workspace without deploying a contract. Returns the token link with status
      * \&quot;PENDING\&quot; until the token is deployed or \&quot;SUCCESS\&quot; if no deployment
      * is needed. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, and Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void issueNewTokenTest() {
+    public void issueNewTokenTest() throws ApiException {
         CreateTokenRequestDto createTokenRequestDto = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TokenLinkDto>> response =
                 api.issueNewToken(createTokenRequestDto, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Issue a token on one or more blockchains
      *
      * <p>Facilitates the creation of a new token on one or more blockchains.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void issueTokenMultiChainTest() {
+    public void issueTokenMultiChainTest() throws ApiException {
         CreateMultichainTokenRequest createMultichainTokenRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<List<TokenLinkDto>>> response =
                 api.issueTokenMultiChain(createMultichainTokenRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Link a contract
      *
      * <p>Link an a contract
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void linkTest() {
+    public void linkTest() throws ApiException {
         TokenLinkRequestDto tokenLinkRequestDto = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TokenLinkDto>> response =
                 api.link(tokenLinkRequestDto, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Mint tokens
      *
      * <p>Mint tokens and upload metadata
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void mintCollectionTokenTest() {
+    public void mintCollectionTokenTest() throws ApiException {
         CollectionMintRequestDto collectionMintRequestDto = null;
         String id = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CollectionMintResponseDto>> response =
                 api.mintCollectionToken(collectionMintRequestDto, id, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -562,15 +675,19 @@ public class TokenizationApiTest {
      *
      * <p>Reissue a multichain token. This endpoint allows you to reissue a token on one or more
      * blockchains. The token must be initially issued using the issueTokenMultiChain endpoint.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void reIssueTokenMultiChainTest() {
+    public void reIssueTokenMultiChainTest() throws ApiException {
         ReissueMultichainTokenRequest reissueMultichainTokenRequest = null;
         String tokenLinkId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<List<TokenLinkDto>>> response =
                 api.reIssueTokenMultiChain(
                         reissueMultichainTokenRequest, tokenLinkId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -578,13 +695,17 @@ public class TokenizationApiTest {
      *
      * <p>Remove LayerZero peers to disconnect adapter contracts. This endpoint removes peer
      * relationships between LayerZero adapters.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeLayerZeroPeersTest() {
+    public void removeLayerZeroPeersTest() throws ApiException {
         RemoveLayerZeroPeersRequest removeLayerZeroPeersRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RemoveLayerZeroPeersResponse>> response =
                 api.removeLayerZeroPeers(removeLayerZeroPeersRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -592,13 +713,17 @@ public class TokenizationApiTest {
      *
      * <p>Configure DVN settings for LayerZero adapters. This endpoint sets up the DVN configuration
      * for message verification between source and destination adapters.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setLayerZeroDvnConfigTest() {
+    public void setLayerZeroDvnConfigTest() throws ApiException {
         SetLayerZeroDvnConfigRequest setLayerZeroDvnConfigRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SetLayerZeroDvnConfigResponse>> response =
                 api.setLayerZeroDvnConfig(setLayerZeroDvnConfigRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -608,13 +733,17 @@ public class TokenizationApiTest {
      * creates peer relationships that enable cross-chain communication. It sets the destination
      * adapter as a peer of the source adapter. If &#x60;bidirectional&#x60; is true, it also sets
      * the source adapter as a peer of the destination adapter(s).
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setLayerZeroPeersTest() {
+    public void setLayerZeroPeersTest() throws ApiException {
         SetLayerZeroPeersRequest setLayerZeroPeersRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SetLayerZeroPeersResponse>> response =
                 api.setLayerZeroPeers(setLayerZeroPeersRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -622,24 +751,32 @@ public class TokenizationApiTest {
      *
      * <p>Unlink a token. The token will be unlinked from the workspace. The token will not be
      * deleted on chain nor the refId, only the link to the workspace will be removed.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void unlinkTest() {
+    public void unlinkTest() throws ApiException {
         String id = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.unlink(id);
+
+        // TODO: test validations
     }
 
     /**
      * Delete a collection link
      *
      * <p>Delete a collection link
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void unlinkCollectionTest() {
+    public void unlinkCollectionTest() throws ApiException {
         String id = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.unlinkCollection(id);
+
+        // TODO: test validations
     }
 
     /**
@@ -647,12 +784,16 @@ public class TokenizationApiTest {
      *
      * <p>Validate the LayerZero channel configuration between adapters. This endpoint checks if the
      * channel configuration is correct and returns any validation errors.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void validateLayerZeroChannelConfigTest() {
+    public void validateLayerZeroChannelConfigTest() throws ApiException {
         UUID adapterTokenLinkId = null;
         UUID peerAdapterTokenLinkId = null;
         CompletableFuture<ApiResponse<ValidateLayerZeroChannelResponse>> response =
                 api.validateLayerZeroChannelConfig(adapterTokenLinkId, peerAdapterTokenLinkId);
+
+        // TODO: test validations
     }
 }

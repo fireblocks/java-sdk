@@ -13,14 +13,15 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.Workspace;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for WorkspaceApi */
-@Ignore
+@Disabled
 public class WorkspaceApiTest {
 
     private final WorkspaceApi api = new WorkspaceApi();
@@ -34,21 +35,29 @@ public class WorkspaceApiTest {
      * Support. **NOTE:** - This operation can only be performed by the workspace Admins - Your
      * workspace continues to receive incoming transfers during this time. Endpoint Permission:
      * Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void freezeWorkspaceTest() {
+    public void freezeWorkspaceTest() throws ApiException {
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.freezeWorkspace(idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Get workspace
      *
      * <p>Returns the workspace ID and name for the authenticated user.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWorkspaceTest() {
+    public void getWorkspaceTest() throws ApiException {
         CompletableFuture<ApiResponse<Workspace>> response = api.getWorkspace();
+
+        // TODO: test validations
     }
 }

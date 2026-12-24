@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TimeBasedTrigger {
     public static final String JSON_PROPERTY_INTERVAL_VALUE = "intervalValue";
     @jakarta.annotation.Nonnull private Integer intervalValue;
@@ -80,12 +80,9 @@ public class TimeBasedTrigger {
 
     @JsonCreator
     public TimeBasedTrigger(
-            @JsonProperty(value = JSON_PROPERTY_INTERVAL_VALUE, required = true)
-                    Integer intervalValue,
-            @JsonProperty(value = JSON_PROPERTY_INTERVAL_UNIT, required = true)
-                    IntervalUnitEnum intervalUnit,
-            @JsonProperty(value = JSON_PROPERTY_BALANCE_THRESHOLD, required = true)
-                    String balanceThreshold) {
+            @JsonProperty(JSON_PROPERTY_INTERVAL_VALUE) Integer intervalValue,
+            @JsonProperty(JSON_PROPERTY_INTERVAL_UNIT) IntervalUnitEnum intervalUnit,
+            @JsonProperty(JSON_PROPERTY_BALANCE_THRESHOLD) String balanceThreshold) {
         this.intervalValue = intervalValue;
         this.intervalUnit = intervalUnit;
         this.balanceThreshold = balanceThreshold;
@@ -102,13 +99,13 @@ public class TimeBasedTrigger {
      * @return intervalValue
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INTERVAL_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_INTERVAL_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getIntervalValue() {
         return intervalValue;
     }
 
-    @JsonProperty(JSON_PROPERTY_INTERVAL_VALUE)
+    @JsonProperty(value = JSON_PROPERTY_INTERVAL_VALUE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIntervalValue(@jakarta.annotation.Nonnull Integer intervalValue) {
         this.intervalValue = intervalValue;
@@ -126,13 +123,13 @@ public class TimeBasedTrigger {
      * @return intervalUnit
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INTERVAL_UNIT)
+    @JsonProperty(value = JSON_PROPERTY_INTERVAL_UNIT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public IntervalUnitEnum getIntervalUnit() {
         return intervalUnit;
     }
 
-    @JsonProperty(JSON_PROPERTY_INTERVAL_UNIT)
+    @JsonProperty(value = JSON_PROPERTY_INTERVAL_UNIT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIntervalUnit(@jakarta.annotation.Nonnull IntervalUnitEnum intervalUnit) {
         this.intervalUnit = intervalUnit;
@@ -150,13 +147,13 @@ public class TimeBasedTrigger {
      * @return balanceThreshold
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BALANCE_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBalanceThreshold() {
         return balanceThreshold;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE_THRESHOLD)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE_THRESHOLD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBalanceThreshold(@jakarta.annotation.Nonnull String balanceThreshold) {
         this.balanceThreshold = balanceThreshold;
@@ -198,10 +195,7 @@ public class TimeBasedTrigger {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -240,6 +234,7 @@ public class TimeBasedTrigger {
         if (getIntervalValue() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sintervalValue%s=%s",
                             prefix,
                             suffix,
@@ -250,6 +245,7 @@ public class TimeBasedTrigger {
         if (getIntervalUnit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sintervalUnit%s=%s",
                             prefix,
                             suffix,
@@ -260,6 +256,7 @@ public class TimeBasedTrigger {
         if (getBalanceThreshold() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalanceThreshold%s=%s",
                             prefix,
                             suffix,

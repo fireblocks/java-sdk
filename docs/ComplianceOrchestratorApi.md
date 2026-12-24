@@ -13,7 +13,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getScreeningResult
 
-> CompletableFuture<ApiResponse<GetScreeningResultResponse>> getScreeningResult getScreeningResult(screeningId)
+> CompletableFuture<ApiResponse<GetScreeningResultResponse>> getScreeningResult(screeningId)
 
 Get a Compliance Orchestrator screening&#39;s result
 
@@ -92,7 +92,7 @@ No authorization required
 
 ## getWorkflow
 
-> CompletableFuture<ApiResponse<GetWorkflowResponse>> getWorkflow getWorkflow(workflowId)
+> CompletableFuture<ApiResponse<GetWorkflowResponse>> getWorkflow(workflowId)
 
 Get a Compliance Orchestrator workflow
 
@@ -171,7 +171,7 @@ No authorization required
 
 ## triggerScreening
 
-> CompletableFuture<ApiResponse<TriggerScreeningResponse>> triggerScreening triggerScreening(triggerScreeningRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<TriggerScreeningResponse>> triggerScreening(triggerScreeningRequest, idempotencyKey)
 
 Trigger a Compliance Orchestrator screening
 
@@ -253,7 +253,7 @@ No authorization required
 
 ## updateWorkflowStatus
 
-> CompletableFuture<ApiResponse<UpdateWorkflowStatusResponse>> updateWorkflowStatus updateWorkflowStatus(updateWorkflowStatusRequest, workflowId, idempotencyKey)
+> CompletableFuture<ApiResponse<UpdateWorkflowStatusResponse>> updateWorkflowStatus(updateWorkflowStatusRequest, workflowId, idempotencyKey)
 
 Update a Compliance Orchestrator workflow&#39;s status
 

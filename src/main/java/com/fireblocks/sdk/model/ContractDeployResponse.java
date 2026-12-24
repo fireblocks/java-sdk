@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ContractDeployResponse.JSON_PROPERTY_TX_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractDeployResponse {
     public static final String JSON_PROPERTY_TX_ID = "txId";
     @jakarta.annotation.Nonnull private String txId;
@@ -33,8 +33,7 @@ public class ContractDeployResponse {
     public ContractDeployResponse() {}
 
     @JsonCreator
-    public ContractDeployResponse(
-            @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true) String txId) {
+    public ContractDeployResponse(@JsonProperty(JSON_PROPERTY_TX_ID) String txId) {
         this.txId = txId;
     }
 
@@ -49,13 +48,13 @@ public class ContractDeployResponse {
      * @return txId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxId() {
         return txId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TX_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxId(@jakarta.annotation.Nonnull String txId) {
         this.txId = txId;
@@ -93,10 +92,7 @@ public class ContractDeployResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class ContractDeployResponse {
         if (getTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxId%s=%s",
                             prefix,
                             suffix,

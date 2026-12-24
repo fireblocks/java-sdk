@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CancelTransactionResponse;
 import com.fireblocks.sdk.model.CreateTransactionResponse;
@@ -32,11 +33,11 @@ import com.fireblocks.sdk.model.ValidateAddressResponse;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for TransactionsApi */
-@Ignore
+@Disabled
 public class TransactionsApiTest {
 
     private final TransactionsApi api = new TransactionsApi();
@@ -47,14 +48,18 @@ public class TransactionsApiTest {
      * <p>Cancels a transaction by Fireblocks Transaction ID. Can be used only for transactions that
      * did not get to the BROADCASTING state. Endpoint Permission: Admin, Non-Signing Admin, Signer,
      * Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void cancelTransactionTest() {
+    public void cancelTransactionTest() throws ApiException {
         String txId = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CancelTransactionResponse>> response =
                 api.cancelTransaction(txId, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -65,14 +70,18 @@ public class TransactionsApiTest {
      * &#x60;assetId&#x60;, &#x60;source&#x60;, &#x60;destination&#x60; and &#x60;amount&#x60;. -
      * For Contract Calls, the required parameters are: &#x60;operation.CONTRACT_CALL&#x60;,
      * &#x60;assetId&#x60; (Base Asset), &#x60;source&#x60;,
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createTransactionTest() {
+    public void createTransactionTest() throws ApiException {
         TransactionRequest transactionRequest = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateTransactionResponse>> response =
                 api.createTransaction(transactionRequest, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -80,15 +89,19 @@ public class TransactionsApiTest {
      *
      * <p>Drops a stuck ETH (EVM) transaction and creates a replacement transaction with 0 amount.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void dropTransactionTest() {
+    public void dropTransactionTest() throws ApiException {
         String txId = null;
         DropTransactionRequest dropTransactionRequest = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<DropTransactionResponse>> response =
                 api.dropTransaction(txId, dropTransactionRequest, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -109,12 +122,16 @@ public class TransactionsApiTest {
      * the &#x60;networkFee&#x60; parameter. Learn more about Fireblocks Fee Management in the
      * following [guide](https://developers.fireblocks.com/reference/estimate-transaction-fee).
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void estimateNetworkFeeTest() {
+    public void estimateNetworkFeeTest() throws ApiException {
         String assetId = null;
         CompletableFuture<ApiResponse<EstimatedNetworkFeeResponse>> response =
                 api.estimateNetworkFee(assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -129,13 +146,17 @@ public class TransactionsApiTest {
      * Fee Management in the following
      * [guide](https://developers.fireblocks.com/reference/estimate-transaction-fee). Endpoint
      * Permission: Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void estimateTransactionFeeTest() {
+    public void estimateTransactionFeeTest() throws ApiException {
         TransactionRequest transactionRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EstimatedTransactionFeeResponse>> response =
                 api.estimateTransactionFee(transactionRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -145,14 +166,18 @@ public class TransactionsApiTest {
      * should be quarantined. For account based assets - the entire amount of the transaction is
      * frozen For UTXO based assets - all UTXOs of the specified transaction are frozen Endpoint
      * Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void freezeTransactionTest() {
+    public void freezeTransactionTest() throws ApiException {
         String txId = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<FreezeTransactionResponse>> response =
                 api.freezeTransaction(txId, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -160,11 +185,15 @@ public class TransactionsApiTest {
      *
      * <p>Get a specific transaction data by Fireblocks Transaction ID Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTransactionTest() {
+    public void getTransactionTest() throws ApiException {
         String txId = null;
         CompletableFuture<ApiResponse<TransactionResponse>> response = api.getTransaction(txId);
+
+        // TODO: test validations
     }
 
     /**
@@ -172,12 +201,16 @@ public class TransactionsApiTest {
      *
      * <p>Returns transaction by external transaction ID. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTransactionByExternalIdTest() {
+    public void getTransactionByExternalIdTest() throws ApiException {
         String externalTxId = null;
         CompletableFuture<ApiResponse<TransactionResponse>> response =
                 api.getTransactionByExternalId(externalTxId);
+
+        // TODO: test validations
     }
 
     /**
@@ -185,9 +218,11 @@ public class TransactionsApiTest {
      *
      * <p>Get the transaction history for your workspace. **Endpoint Permissions:** Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getTransactionsTest() {
+    public void getTransactionsTest() throws ApiException {
         String next = null;
         String prev = null;
         String before = null;
@@ -222,6 +257,8 @@ public class TransactionsApiTest {
                         txHash,
                         sourceWalletId,
                         destWalletId);
+
+        // TODO: test validations
     }
 
     /**
@@ -229,15 +266,19 @@ public class TransactionsApiTest {
      *
      * <p>Overrides the required number of confirmations for transaction completion by transaction
      * hash. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setConfirmationThresholdByTransactionHashTest() {
+    public void setConfirmationThresholdByTransactionHashTest() throws ApiException {
         String txHash = null;
         SetConfirmationsThresholdRequest setConfirmationsThresholdRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>> response =
                 api.setConfirmationThresholdByTransactionHash(
                         txHash, setConfirmationsThresholdRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -245,15 +286,19 @@ public class TransactionsApiTest {
      *
      * <p>Overrides the required number of confirmations for transaction completion Fireblocks
      * Transaction ID. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setTransactionConfirmationThresholdTest() {
+    public void setTransactionConfirmationThresholdTest() throws ApiException {
         String txId = null;
         SetConfirmationsThresholdRequest setConfirmationsThresholdRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<SetConfirmationsThresholdResponse>> response =
                 api.setTransactionConfirmationThreshold(
                         txId, setConfirmationsThresholdRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -261,14 +306,18 @@ public class TransactionsApiTest {
      *
      * <p>Unfreezes a transaction by Fireblocks Transaction ID and makes the transaction available
      * again. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void unfreezeTransactionTest() {
+    public void unfreezeTransactionTest() throws ApiException {
         String txId = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UnfreezeTransactionResponse>> response =
                 api.unfreezeTransaction(txId, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -283,14 +332,18 @@ public class TransactionsApiTest {
      * change output to spend. If it did not, the boost is refused with
      * UTXO_BOOST_STATUS_NO_CHANGE_OUTPUT. Fees are in satoshi. **Note:** This endpoint is in Early
      * Availability (EA). Endpoint Permission: Admin, Non-Signing Admin, Signer, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void utxoBoostTransactionTest() {
+    public void utxoBoostTransactionTest() throws ApiException {
         String txId = null;
         UtxoBoostTransactionRequest utxoBoostTransactionRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UtxoBoostTransactionResponse>> response =
                 api.utxoBoostTransaction(txId, utxoBoostTransactionRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -298,12 +351,16 @@ public class TransactionsApiTest {
      *
      * <p>Checks if an address is valid and active (for XRP, DOT, XLM, and EOS). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void validateAddressTest() {
+    public void validateAddressTest() throws ApiException {
         String assetId = null;
         String address = null;
         CompletableFuture<ApiResponse<ValidateAddressResponse>> response =
                 api.validateAddress(assetId, address);
+
+        // TODO: test validations
     }
 }

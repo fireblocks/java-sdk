@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NetworkRecord {
     public static final String JSON_PROPERTY_SOURCE = "source";
     @jakarta.annotation.Nullable private SourceTransferPeerPathResponse source;
@@ -85,13 +85,13 @@ public class NetworkRecord {
      * @return source
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SourceTransferPeerPathResponse getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSource(@jakarta.annotation.Nullable SourceTransferPeerPathResponse source) {
         this.source = source;
@@ -109,13 +109,13 @@ public class NetworkRecord {
      * @return destination
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DestinationTransferPeerPathResponse getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestination(
             @jakarta.annotation.Nullable DestinationTransferPeerPathResponse destination) {
@@ -133,13 +133,13 @@ public class NetworkRecord {
      * @return txHash
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTxHash(@jakarta.annotation.Nullable String txHash) {
         this.txHash = txHash;
@@ -156,13 +156,13 @@ public class NetworkRecord {
      * @return networkFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkFee() {
         return networkFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_FEE)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkFee(@jakarta.annotation.Nullable String networkFee) {
         this.networkFee = networkFee;
@@ -179,13 +179,13 @@ public class NetworkRecord {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -202,13 +202,13 @@ public class NetworkRecord {
      * @return netAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NET_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_NET_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetAmount() {
         return netAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_NET_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_NET_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetAmount(@jakarta.annotation.Nullable String netAmount) {
         this.netAmount = netAmount;
@@ -225,13 +225,13 @@ public class NetworkRecord {
      * @return isDropped
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_DROPPED)
+    @JsonProperty(value = JSON_PROPERTY_IS_DROPPED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsDropped() {
         return isDropped;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DROPPED)
+    @JsonProperty(value = JSON_PROPERTY_IS_DROPPED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsDropped(@jakarta.annotation.Nullable Boolean isDropped) {
         this.isDropped = isDropped;
@@ -248,13 +248,13 @@ public class NetworkRecord {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable String type) {
         this.type = type;
@@ -272,13 +272,13 @@ public class NetworkRecord {
      * @return destinationAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestinationAddress() {
         return destinationAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestinationAddress(@jakarta.annotation.Nullable String destinationAddress) {
         this.destinationAddress = destinationAddress;
@@ -295,13 +295,13 @@ public class NetworkRecord {
      * @return amountUSD
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmountUSD() {
         return amountUSD;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_U_S_D)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_U_S_D, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmountUSD(@jakarta.annotation.Nullable String amountUSD) {
         this.amountUSD = amountUSD;
@@ -318,13 +318,13 @@ public class NetworkRecord {
      * @return rewardInfo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REWARD_INFO)
+    @JsonProperty(value = JSON_PROPERTY_REWARD_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RewardInfo getRewardInfo() {
         return rewardInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARD_INFO)
+    @JsonProperty(value = JSON_PROPERTY_REWARD_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRewardInfo(@jakarta.annotation.Nullable RewardInfo rewardInfo) {
         this.rewardInfo = rewardInfo;
@@ -395,10 +395,7 @@ public class NetworkRecord {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -447,6 +444,7 @@ public class NetworkRecord {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,
@@ -457,6 +455,7 @@ public class NetworkRecord {
         if (getNetworkFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkFee%s=%s",
                             prefix,
                             suffix,
@@ -467,6 +466,7 @@ public class NetworkRecord {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -477,6 +477,7 @@ public class NetworkRecord {
         if (getNetAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetAmount%s=%s",
                             prefix,
                             suffix,
@@ -487,6 +488,7 @@ public class NetworkRecord {
         if (getIsDropped() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDropped%s=%s",
                             prefix,
                             suffix,
@@ -497,6 +499,7 @@ public class NetworkRecord {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -507,6 +510,7 @@ public class NetworkRecord {
         if (getDestinationAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestinationAddress%s=%s",
                             prefix,
                             suffix,
@@ -517,6 +521,7 @@ public class NetworkRecord {
         if (getAmountUSD() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountUSD%s=%s",
                             prefix,
                             suffix,

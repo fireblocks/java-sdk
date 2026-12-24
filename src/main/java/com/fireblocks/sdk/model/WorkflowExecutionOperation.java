@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -32,13 +34,14 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonDeserialize(using = WorkflowExecutionOperation.WorkflowExecutionOperationDeserializer.class)
 @JsonSerialize(using = WorkflowExecutionOperation.WorkflowExecutionOperationSerializer.class)
 public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
@@ -72,116 +75,51 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
             super(vc);
         }
 
+        /**
+         * Reads one oneOf candidate. Required properties are enforced here only, so a payload that
+         * lacks a candidate's required properties does not match it; outside oneOf resolution,
+         * models accept a missing required property as null.
+         */
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, Class<T> type) throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static <T> T readRequiringCreatorProperties(
+                JsonParser jp, JsonNode tree, com.fasterxml.jackson.core.type.TypeReference<T> type)
+                throws IOException {
+            com.fasterxml.jackson.databind.ObjectReader reader = strictReader(jp.getCodec());
+            return reader == null
+                    ? tree.traverse(jp.getCodec()).readValueAs(type)
+                    : reader.forType(type).readValue(tree);
+        }
+
+        private static com.fasterxml.jackson.databind.ObjectReader strictReader(
+                com.fasterxml.jackson.core.ObjectCodec codec) {
+            com.fasterxml.jackson.databind.ObjectReader reader;
+            if (codec instanceof com.fasterxml.jackson.databind.ObjectReader) {
+                reader = (com.fasterxml.jackson.databind.ObjectReader) codec;
+            } else if (codec instanceof com.fasterxml.jackson.databind.ObjectMapper) {
+                reader = ((com.fasterxml.jackson.databind.ObjectMapper) codec).reader();
+            } else {
+                return null;
+            }
+            return reader.with(
+                    com.fasterxml.jackson.databind.DeserializationFeature
+                            .FAIL_ON_MISSING_CREATOR_PROPERTIES);
+        }
+
         @Override
         public WorkflowExecutionOperation deserialize(JsonParser jp, DeserializationContext ctxt)
                 throws IOException, JsonProcessingException {
-            JsonNode tree = jp.readValueAsTree();
+            JsonNode tree = ctxt.readTree(jp);
             Object deserialized = null;
             boolean typeCoercion = ctxt.isEnabled(MapperFeature.ALLOW_COERCION_OF_SCALARS);
             int match = 0;
             JsonToken token = tree.traverse(jp.getCodec()).nextToken();
-            // deserialize ExecutionConversionOperation
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (ExecutionConversionOperation.class.equals(Integer.class)
-                        || ExecutionConversionOperation.class.equals(Long.class)
-                        || ExecutionConversionOperation.class.equals(Float.class)
-                        || ExecutionConversionOperation.class.equals(Double.class)
-                        || ExecutionConversionOperation.class.equals(Boolean.class)
-                        || ExecutionConversionOperation.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((ExecutionConversionOperation.class.equals(Integer.class)
-                                                || ExecutionConversionOperation.class.equals(
-                                                        Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((ExecutionConversionOperation.class.equals(Float.class)
-                                                || ExecutionConversionOperation.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (ExecutionConversionOperation.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (ExecutionConversionOperation.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(ExecutionConversionOperation.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(
-                            Level.FINER,
-                            "Input data matches schema 'ExecutionConversionOperation'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'ExecutionConversionOperation'",
-                        e);
-            }
-
-            // deserialize ExecutionDisbursementOperation
-            try {
-                boolean attemptParsing = true;
-                // ensure that we respect type coercion as set on the client ObjectMapper
-                if (ExecutionDisbursementOperation.class.equals(Integer.class)
-                        || ExecutionDisbursementOperation.class.equals(Long.class)
-                        || ExecutionDisbursementOperation.class.equals(Float.class)
-                        || ExecutionDisbursementOperation.class.equals(Double.class)
-                        || ExecutionDisbursementOperation.class.equals(Boolean.class)
-                        || ExecutionDisbursementOperation.class.equals(String.class)) {
-                    attemptParsing = typeCoercion;
-                    if (!attemptParsing) {
-                        attemptParsing |=
-                                ((ExecutionDisbursementOperation.class.equals(Integer.class)
-                                                || ExecutionDisbursementOperation.class.equals(
-                                                        Long.class))
-                                        && token == JsonToken.VALUE_NUMBER_INT);
-                        attemptParsing |=
-                                ((ExecutionDisbursementOperation.class.equals(Float.class)
-                                                || ExecutionDisbursementOperation.class.equals(
-                                                        Double.class))
-                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
-                        attemptParsing |=
-                                (ExecutionDisbursementOperation.class.equals(Boolean.class)
-                                        && (token == JsonToken.VALUE_FALSE
-                                                || token == JsonToken.VALUE_TRUE));
-                        attemptParsing |=
-                                (ExecutionDisbursementOperation.class.equals(String.class)
-                                        && token == JsonToken.VALUE_STRING);
-                    }
-                }
-                if (attemptParsing) {
-                    deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(ExecutionDisbursementOperation.class);
-                    // TODO: there is no validation against JSON schema constraints
-                    // (min, max, enum, pattern...), this does not perform a strict JSON
-                    // validation, which means the 'match' count may be higher than it should be.
-                    match++;
-                    log.log(
-                            Level.FINER,
-                            "Input data matches schema 'ExecutionDisbursementOperation'");
-                }
-            } catch (Exception e) {
-                // deserialization failed, continue
-                log.log(
-                        Level.FINER,
-                        "Input data does not match schema 'ExecutionDisbursementOperation'",
-                        e);
-            }
-
             // deserialize ExecutionScreeningOperation
             try {
                 boolean attemptParsing = true;
@@ -215,8 +153,8 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(ExecutionScreeningOperation.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, ExecutionScreeningOperation.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -228,6 +166,57 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
                 log.log(
                         Level.FINER,
                         "Input data does not match schema 'ExecutionScreeningOperation'",
+                        e);
+            }
+
+            // deserialize ExecutionConversionOperation
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (ExecutionConversionOperation.class.equals(Integer.class)
+                        || ExecutionConversionOperation.class.equals(Long.class)
+                        || ExecutionConversionOperation.class.equals(Float.class)
+                        || ExecutionConversionOperation.class.equals(Double.class)
+                        || ExecutionConversionOperation.class.equals(Boolean.class)
+                        || ExecutionConversionOperation.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((ExecutionConversionOperation.class.equals(Integer.class)
+                                                || ExecutionConversionOperation.class.equals(
+                                                        Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((ExecutionConversionOperation.class.equals(Float.class)
+                                                || ExecutionConversionOperation.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (ExecutionConversionOperation.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (ExecutionConversionOperation.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(
+                                    jp, tree, ExecutionConversionOperation.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(
+                            Level.FINER,
+                            "Input data matches schema 'ExecutionConversionOperation'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'ExecutionConversionOperation'",
                         e);
             }
 
@@ -264,8 +253,8 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
                 }
                 if (attemptParsing) {
                     deserialized =
-                            tree.traverse(jp.getCodec())
-                                    .readValueAs(ExecutionTransferOperation.class);
+                            readRequiringCreatorProperties(
+                                    jp, tree, ExecutionTransferOperation.class);
                     // TODO: there is no validation against JSON schema constraints
                     // (min, max, enum, pattern...), this does not perform a strict JSON
                     // validation, which means the 'match' count may be higher than it should be.
@@ -280,6 +269,57 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
                         e);
             }
 
+            // deserialize ExecutionDisbursementOperation
+            try {
+                boolean attemptParsing = true;
+                // ensure that we respect type coercion as set on the client ObjectMapper
+                if (ExecutionDisbursementOperation.class.equals(Integer.class)
+                        || ExecutionDisbursementOperation.class.equals(Long.class)
+                        || ExecutionDisbursementOperation.class.equals(Float.class)
+                        || ExecutionDisbursementOperation.class.equals(Double.class)
+                        || ExecutionDisbursementOperation.class.equals(Boolean.class)
+                        || ExecutionDisbursementOperation.class.equals(String.class)) {
+                    attemptParsing = typeCoercion;
+                    if (!attemptParsing) {
+                        attemptParsing |=
+                                ((ExecutionDisbursementOperation.class.equals(Integer.class)
+                                                || ExecutionDisbursementOperation.class.equals(
+                                                        Long.class))
+                                        && token == JsonToken.VALUE_NUMBER_INT);
+                        attemptParsing |=
+                                ((ExecutionDisbursementOperation.class.equals(Float.class)
+                                                || ExecutionDisbursementOperation.class.equals(
+                                                        Double.class))
+                                        && token == JsonToken.VALUE_NUMBER_FLOAT);
+                        attemptParsing |=
+                                (ExecutionDisbursementOperation.class.equals(Boolean.class)
+                                        && (token == JsonToken.VALUE_FALSE
+                                                || token == JsonToken.VALUE_TRUE));
+                        attemptParsing |=
+                                (ExecutionDisbursementOperation.class.equals(String.class)
+                                        && token == JsonToken.VALUE_STRING);
+                    }
+                }
+                if (attemptParsing) {
+                    deserialized =
+                            readRequiringCreatorProperties(
+                                    jp, tree, ExecutionDisbursementOperation.class);
+                    // TODO: there is no validation against JSON schema constraints
+                    // (min, max, enum, pattern...), this does not perform a strict JSON
+                    // validation, which means the 'match' count may be higher than it should be.
+                    match++;
+                    log.log(
+                            Level.FINER,
+                            "Input data matches schema 'ExecutionDisbursementOperation'");
+                }
+            } catch (Exception e) {
+                // deserialization failed, continue
+                log.log(
+                        Level.FINER,
+                        "Input data does not match schema 'ExecutionDisbursementOperation'",
+                        e);
+            }
+
             if (match == 1) {
                 WorkflowExecutionOperation ret = new WorkflowExecutionOperation();
                 ret.setActualInstance(deserialized);
@@ -287,9 +327,19 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
             }
             throw new IOException(
                     String.format(
+                            java.util.Locale.ROOT,
                             "Failed deserialization for WorkflowExecutionOperation: %d classes"
                                     + " match result, expected 1",
                             match));
+        }
+
+        /**
+         * A required property of this type that is absent from the payload deserializes as null. An
+         * explicit null is still handled by getNullValue.
+         */
+        @Override
+        public Object getAbsentValue(DeserializationContext ctxt) {
+            return null;
         }
 
         /** Handle deserialization of the 'null' value. */
@@ -307,32 +357,92 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
     public WorkflowExecutionOperation() {
         super("oneOf", Boolean.FALSE);
     }
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
 
-    public WorkflowExecutionOperation(ExecutionConversionOperation o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public WorkflowExecutionOperation putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
     }
 
-    public WorkflowExecutionOperation(ExecutionDisbursementOperation o) {
-        super("oneOf", Boolean.FALSE);
-        setActualInstance(o);
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
+    }
+
+    /** Return true if this WorkflowExecutionOperation object is equal to o. */
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o)
+                && Objects.equals(
+                        this.additionalProperties,
+                        ((WorkflowExecutionOperation) o).additionalProperties);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                getActualInstance(), isNullable(), getSchemaType(), additionalProperties);
     }
 
     public WorkflowExecutionOperation(ExecutionScreeningOperation o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public WorkflowExecutionOperation(ExecutionConversionOperation o) {
+        this();
         setActualInstance(o);
     }
 
     public WorkflowExecutionOperation(ExecutionTransferOperation o) {
-        super("oneOf", Boolean.FALSE);
+        this();
+        setActualInstance(o);
+    }
+
+    public WorkflowExecutionOperation(ExecutionDisbursementOperation o) {
+        this();
         setActualInstance(o);
     }
 
     static {
-        schemas.put("ExecutionConversionOperation", ExecutionConversionOperation.class);
-        schemas.put("ExecutionDisbursementOperation", ExecutionDisbursementOperation.class);
         schemas.put("ExecutionScreeningOperation", ExecutionScreeningOperation.class);
+        schemas.put("ExecutionConversionOperation", ExecutionConversionOperation.class);
         schemas.put("ExecutionTransferOperation", ExecutionTransferOperation.class);
+        schemas.put("ExecutionDisbursementOperation", ExecutionDisbursementOperation.class);
         JSON.registerDescendants(
                 WorkflowExecutionOperation.class, Collections.unmodifiableMap(schemas));
     }
@@ -353,25 +463,25 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
     @Override
     public void setActualInstance(Object instance) {
         if (JSON.isInstanceOf(
-                ExecutionConversionOperation.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(
-                ExecutionDisbursementOperation.class, instance, new HashSet<Class<?>>())) {
-            super.setActualInstance(instance);
-            return;
-        }
-
-        if (JSON.isInstanceOf(
                 ExecutionScreeningOperation.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
 
         if (JSON.isInstanceOf(
+                ExecutionConversionOperation.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(
                 ExecutionTransferOperation.class, instance, new HashSet<Class<?>>())) {
+            super.setActualInstance(instance);
+            return;
+        }
+
+        if (JSON.isInstanceOf(
+                ExecutionDisbursementOperation.class, instance, new HashSet<Class<?>>())) {
             super.setActualInstance(instance);
             return;
         }
@@ -395,6 +505,17 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `ExecutionScreeningOperation`. If the actual instance is not
+     * `ExecutionScreeningOperation`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExecutionScreeningOperation`
+     * @throws ClassCastException if the instance is not `ExecutionScreeningOperation`
+     */
+    public ExecutionScreeningOperation getExecutionScreeningOperation() throws ClassCastException {
+        return (ExecutionScreeningOperation) super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `ExecutionConversionOperation`. If the actual instance is not
      * `ExecutionConversionOperation`, the ClassCastException will be thrown.
      *
@@ -407,6 +528,17 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
     }
 
     /**
+     * Get the actual instance of `ExecutionTransferOperation`. If the actual instance is not
+     * `ExecutionTransferOperation`, the ClassCastException will be thrown.
+     *
+     * @return The actual instance of `ExecutionTransferOperation`
+     * @throws ClassCastException if the instance is not `ExecutionTransferOperation`
+     */
+    public ExecutionTransferOperation getExecutionTransferOperation() throws ClassCastException {
+        return (ExecutionTransferOperation) super.getActualInstance();
+    }
+
+    /**
      * Get the actual instance of `ExecutionDisbursementOperation`. If the actual instance is not
      * `ExecutionDisbursementOperation`, the ClassCastException will be thrown.
      *
@@ -416,28 +548,6 @@ public class WorkflowExecutionOperation extends AbstractOpenApiSchema {
     public ExecutionDisbursementOperation getExecutionDisbursementOperation()
             throws ClassCastException {
         return (ExecutionDisbursementOperation) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `ExecutionScreeningOperation`. If the actual instance is not
-     * `ExecutionScreeningOperation`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `ExecutionScreeningOperation`
-     * @throws ClassCastException if the instance is not `ExecutionScreeningOperation`
-     */
-    public ExecutionScreeningOperation getExecutionScreeningOperation() throws ClassCastException {
-        return (ExecutionScreeningOperation) super.getActualInstance();
-    }
-
-    /**
-     * Get the actual instance of `ExecutionTransferOperation`. If the actual instance is not
-     * `ExecutionTransferOperation`, the ClassCastException will be thrown.
-     *
-     * @return The actual instance of `ExecutionTransferOperation`
-     * @throws ClassCastException if the instance is not `ExecutionTransferOperation`
-     */
-    public ExecutionTransferOperation getExecutionTransferOperation() throws ClassCastException {
-        return (ExecutionTransferOperation) super.getActualInstance();
     }
 
     /**

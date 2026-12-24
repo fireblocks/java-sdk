@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RegisterLegalEntityRequest {
     public static final String JSON_PROPERTY_LEI = "lei";
     @jakarta.annotation.Nonnull private String lei;
@@ -45,8 +45,7 @@ public class RegisterLegalEntityRequest {
     public RegisterLegalEntityRequest() {}
 
     @JsonCreator
-    public RegisterLegalEntityRequest(
-            @JsonProperty(value = JSON_PROPERTY_LEI, required = true) String lei) {
+    public RegisterLegalEntityRequest(@JsonProperty(JSON_PROPERTY_LEI) String lei) {
         this.lei = lei;
     }
 
@@ -62,13 +61,13 @@ public class RegisterLegalEntityRequest {
      * @return lei
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLei() {
         return lei;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLei(@jakarta.annotation.Nonnull String lei) {
         this.lei = lei;
@@ -95,13 +94,13 @@ public class RegisterLegalEntityRequest {
      * @return travelRuleProviders
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleProvider> getTravelRuleProviders() {
         return travelRuleProviders;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_PROVIDERS)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_PROVIDERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleProviders(
             @jakarta.annotation.Nullable List<TravelRuleProvider> travelRuleProviders) {
@@ -120,13 +119,13 @@ public class RegisterLegalEntityRequest {
      * @return travelRuleContactEmail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleContactEmail() {
         return travelRuleContactEmail;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_CONTACT_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleContactEmail(
             @jakarta.annotation.Nullable String travelRuleContactEmail) {
@@ -176,10 +175,7 @@ public class RegisterLegalEntityRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -218,6 +214,7 @@ public class RegisterLegalEntityRequest {
         if (getLei() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slei%s=%s",
                             prefix,
                             suffix,
@@ -230,13 +227,18 @@ public class RegisterLegalEntityRequest {
                 if (getTravelRuleProviders().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stravelRuleProviders%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getTravelRuleProviders().get(i)))));
@@ -248,6 +250,7 @@ public class RegisterLegalEntityRequest {
         if (getTravelRuleContactEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleContactEmail%s=%s",
                             prefix,
                             suffix,

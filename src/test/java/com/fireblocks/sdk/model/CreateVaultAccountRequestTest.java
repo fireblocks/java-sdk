@@ -60,4 +60,10 @@ class CreateVaultAccountRequestTest {
     void autoAssignTest() {
         // TODO: test autoAssign
     }
+
+    /** Test the property 'tagIds' */
+    @Test
+    void tagIdsTest() {
+        // TODO: test tagIds
+    }
 }

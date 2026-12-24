@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AllowListPayload.JSON_PROPERTY_WALLETS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AllowListPayload {
     public static final String JSON_PROPERTY_WALLETS = "wallets";
     @jakarta.annotation.Nonnull private List<String> wallets;
@@ -35,8 +35,7 @@ public class AllowListPayload {
     public AllowListPayload() {}
 
     @JsonCreator
-    public AllowListPayload(
-            @JsonProperty(value = JSON_PROPERTY_WALLETS, required = true) List<String> wallets) {
+    public AllowListPayload(@JsonProperty(JSON_PROPERTY_WALLETS) List<String> wallets) {
         this.wallets = wallets;
     }
 
@@ -59,13 +58,13 @@ public class AllowListPayload {
      * @return wallets
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WALLETS)
+    @JsonProperty(value = JSON_PROPERTY_WALLETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getWallets() {
         return wallets;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLETS)
+    @JsonProperty(value = JSON_PROPERTY_WALLETS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWallets(@jakarta.annotation.Nonnull List<String> wallets) {
         this.wallets = wallets;
@@ -103,10 +102,7 @@ public class AllowListPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -146,13 +142,18 @@ public class AllowListPayload {
             for (int i = 0; i < getWallets().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%swallets%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getWallets().get(i)))));
             }
         }

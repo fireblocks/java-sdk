@@ -31,11 +31,12 @@ import java.util.StringJoiner;
     WriteCallFunctionDto.JSON_PROPERTY_FEE,
     WriteCallFunctionDto.JSON_PROPERTY_NOTE,
     WriteCallFunctionDto.JSON_PROPERTY_USE_GASLESS,
+    WriteCallFunctionDto.JSON_PROPERTY_EXTERNAL_TX_ID,
     WriteCallFunctionDto.JSON_PROPERTY_EXTERNAL_ID
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WriteCallFunctionDto {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -95,6 +96,9 @@ public class WriteCallFunctionDto {
     public static final String JSON_PROPERTY_USE_GASLESS = "useGasless";
     @jakarta.annotation.Nullable private Boolean useGasless;
 
+    public static final String JSON_PROPERTY_EXTERNAL_TX_ID = "externalTxId";
+    @jakarta.annotation.Nullable private String externalTxId;
+
     public static final String JSON_PROPERTY_EXTERNAL_ID = "externalId";
     @jakarta.annotation.Nullable private String externalId;
 
@@ -102,10 +106,8 @@ public class WriteCallFunctionDto {
 
     @JsonCreator
     public WriteCallFunctionDto(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_ABI_FUNCTION, required = true)
-                    WriteCallFunctionDtoAbiFunction abiFunction) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_ABI_FUNCTION) WriteCallFunctionDtoAbiFunction abiFunction) {
         this.vaultAccountId = vaultAccountId;
         this.abiFunction = abiFunction;
     }
@@ -121,13 +123,13 @@ public class WriteCallFunctionDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -145,13 +147,13 @@ public class WriteCallFunctionDto {
      * @return abiFunction
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABI_FUNCTION)
+    @JsonProperty(value = JSON_PROPERTY_ABI_FUNCTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public WriteCallFunctionDtoAbiFunction getAbiFunction() {
         return abiFunction;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI_FUNCTION)
+    @JsonProperty(value = JSON_PROPERTY_ABI_FUNCTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbiFunction(
             @jakarta.annotation.Nonnull WriteCallFunctionDtoAbiFunction abiFunction) {
@@ -169,13 +171,13 @@ public class WriteCallFunctionDto {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -192,13 +194,13 @@ public class WriteCallFunctionDto {
      * @return feeLevel
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public FeeLevelEnum getFeeLevel() {
         return feeLevel;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_LEVEL)
+    @JsonProperty(value = JSON_PROPERTY_FEE_LEVEL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeeLevel(@jakarta.annotation.Nullable FeeLevelEnum feeLevel) {
         this.feeLevel = feeLevel;
@@ -216,13 +218,13 @@ public class WriteCallFunctionDto {
      * @return fee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFee() {
         return fee;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFee(@jakarta.annotation.Nullable String fee) {
         this.fee = fee;
@@ -240,13 +242,13 @@ public class WriteCallFunctionDto {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -265,16 +267,40 @@ public class WriteCallFunctionDto {
      * @return useGasless
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getUseGasless() {
         return useGasless;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE_GASLESS)
+    @JsonProperty(value = JSON_PROPERTY_USE_GASLESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUseGasless(@jakarta.annotation.Nullable Boolean useGasless) {
         this.useGasless = useGasless;
+    }
+
+    public WriteCallFunctionDto externalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
+        return this;
+    }
+
+    /**
+     * External id that can be used to identify the transaction in your system. The unique
+     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     *
+     * @return externalTxId
+     */
+    @jakarta.annotation.Nullable
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public String getExternalTxId() {
+        return externalTxId;
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_TX_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public void setExternalTxId(@jakarta.annotation.Nullable String externalTxId) {
+        this.externalTxId = externalTxId;
     }
 
     public WriteCallFunctionDto externalId(@jakarta.annotation.Nullable String externalId) {
@@ -283,19 +309,21 @@ public class WriteCallFunctionDto {
     }
 
     /**
-     * External id that can be used to identify the transaction in your system. The unique
-     * identifier of the transaction outside of Fireblocks with max length of 255 characters
+     * Deprecated - Replaced by &#x60;externalTxId&#x60;. If both are sent, &#x60;externalTxId&#x60;
+     * is used.
      *
      * @return externalId
+     * @deprecated
      */
+    @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalId(@jakarta.annotation.Nullable String externalId) {
         this.externalId = externalId;
@@ -318,13 +346,22 @@ public class WriteCallFunctionDto {
                 && Objects.equals(this.fee, writeCallFunctionDto.fee)
                 && Objects.equals(this.note, writeCallFunctionDto.note)
                 && Objects.equals(this.useGasless, writeCallFunctionDto.useGasless)
+                && Objects.equals(this.externalTxId, writeCallFunctionDto.externalTxId)
                 && Objects.equals(this.externalId, writeCallFunctionDto.externalId);
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                vaultAccountId, abiFunction, amount, feeLevel, fee, note, useGasless, externalId);
+                vaultAccountId,
+                abiFunction,
+                amount,
+                feeLevel,
+                fee,
+                note,
+                useGasless,
+                externalTxId,
+                externalId);
     }
 
     @Override
@@ -338,6 +375,7 @@ public class WriteCallFunctionDto {
         sb.append("    fee: ").append(toIndentedString(fee)).append("\n");
         sb.append("    note: ").append(toIndentedString(note)).append("\n");
         sb.append("    useGasless: ").append(toIndentedString(useGasless)).append("\n");
+        sb.append("    externalTxId: ").append(toIndentedString(externalTxId)).append("\n");
         sb.append("    externalId: ").append(toIndentedString(externalId)).append("\n");
         sb.append("}");
         return sb.toString();
@@ -348,10 +386,7 @@ public class WriteCallFunctionDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -390,6 +425,7 @@ public class WriteCallFunctionDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -405,6 +441,7 @@ public class WriteCallFunctionDto {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -415,6 +452,7 @@ public class WriteCallFunctionDto {
         if (getFeeLevel() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeLevel%s=%s",
                             prefix,
                             suffix,
@@ -425,6 +463,7 @@ public class WriteCallFunctionDto {
         if (getFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfee%s=%s",
                             prefix,
                             suffix,
@@ -435,6 +474,7 @@ public class WriteCallFunctionDto {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -445,16 +485,29 @@ public class WriteCallFunctionDto {
         if (getUseGasless() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suseGasless%s=%s",
                             prefix,
                             suffix,
                             ApiClient.urlEncode(ApiClient.valueToString(getUseGasless()))));
         }
 
+        // add `externalTxId` to the URL query string
+        if (getExternalTxId() != null) {
+            joiner.add(
+                    String.format(
+                            java.util.Locale.ROOT,
+                            "%sexternalTxId%s=%s",
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getExternalTxId()))));
+        }
+
         // add `externalId` to the URL query string
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,

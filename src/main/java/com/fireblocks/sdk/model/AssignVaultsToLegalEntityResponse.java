@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AssignVaultsToLegalEntityResponse.JSON_PROPERTY_ASSIGNED_COUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssignVaultsToLegalEntityResponse {
     public static final String JSON_PROPERTY_ASSIGNED_COUNT = "assignedCount";
     @jakarta.annotation.Nonnull private Integer assignedCount;
@@ -34,8 +34,7 @@ public class AssignVaultsToLegalEntityResponse {
 
     @JsonCreator
     public AssignVaultsToLegalEntityResponse(
-            @JsonProperty(value = JSON_PROPERTY_ASSIGNED_COUNT, required = true)
-                    Integer assignedCount) {
+            @JsonProperty(JSON_PROPERTY_ASSIGNED_COUNT) Integer assignedCount) {
         this.assignedCount = assignedCount;
     }
 
@@ -51,13 +50,13 @@ public class AssignVaultsToLegalEntityResponse {
      * @return assignedCount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSIGNED_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_ASSIGNED_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getAssignedCount() {
         return assignedCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSIGNED_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_ASSIGNED_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssignedCount(@jakarta.annotation.Nonnull Integer assignedCount) {
         this.assignedCount = assignedCount;
@@ -96,10 +95,7 @@ public class AssignVaultsToLegalEntityResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -138,6 +134,7 @@ public class AssignVaultsToLegalEntityResponse {
         if (getAssignedCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassignedCount%s=%s",
                             prefix,
                             suffix,

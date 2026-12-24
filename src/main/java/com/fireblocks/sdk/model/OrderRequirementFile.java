@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OrderRequirementFile {
     public static final String JSON_PROPERTY_FILE_KEY = "fileKey";
     @jakarta.annotation.Nonnull private String fileKey;
@@ -46,9 +46,9 @@ public class OrderRequirementFile {
 
     @JsonCreator
     public OrderRequirementFile(
-            @JsonProperty(value = JSON_PROPERTY_FILE_KEY, required = true) String fileKey,
-            @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true) String description,
-            @JsonProperty(value = JSON_PROPERTY_ALLOWED_FILE_TYPES, required = true)
+            @JsonProperty(JSON_PROPERTY_FILE_KEY) String fileKey,
+            @JsonProperty(JSON_PROPERTY_DESCRIPTION) String description,
+            @JsonProperty(JSON_PROPERTY_ALLOWED_FILE_TYPES)
                     List<OrderRequirementAllowedFileType> allowedFileTypes) {
         this.fileKey = fileKey;
         this.description = description;
@@ -66,13 +66,13 @@ public class OrderRequirementFile {
      * @return fileKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FILE_KEY)
+    @JsonProperty(value = JSON_PROPERTY_FILE_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getFileKey() {
         return fileKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_FILE_KEY)
+    @JsonProperty(value = JSON_PROPERTY_FILE_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFileKey(@jakarta.annotation.Nonnull String fileKey) {
         this.fileKey = fileKey;
@@ -89,13 +89,13 @@ public class OrderRequirementFile {
      * @return description
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDescription(@jakarta.annotation.Nonnull String description) {
         this.description = description;
@@ -122,13 +122,13 @@ public class OrderRequirementFile {
      * @return allowedFileTypes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALLOWED_FILE_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ALLOWED_FILE_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<OrderRequirementAllowedFileType> getAllowedFileTypes() {
         return allowedFileTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALLOWED_FILE_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ALLOWED_FILE_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAllowedFileTypes(
             @jakarta.annotation.Nonnull List<OrderRequirementAllowedFileType> allowedFileTypes) {
@@ -171,10 +171,7 @@ public class OrderRequirementFile {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +210,7 @@ public class OrderRequirementFile {
         if (getFileKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfileKey%s=%s",
                             prefix,
                             suffix,
@@ -223,6 +221,7 @@ public class OrderRequirementFile {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -235,13 +234,18 @@ public class OrderRequirementFile {
                 if (getAllowedFileTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sallowedFileTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getAllowedFileTypes().get(i)))));

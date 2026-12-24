@@ -46,7 +46,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Position {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -196,30 +196,22 @@ public class Position {
 
     @JsonCreator
     public Position(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATOR_NAME, required = true)
-                    String validatorName,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true) String providerName,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
-                    String chainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = true)
-                    String rewardsAmount,
-            @JsonProperty(value = JSON_PROPERTY_DATE_CREATED, required = true)
-                    OffsetDateTime dateCreated,
-            @JsonProperty(value = JSON_PROPERTY_DATE_UPDATED, required = true)
-                    OffsetDateTime dateUpdated,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATOR_ADDRESS, required = true)
-                    String validatorAddress,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
-                    StakingProvider providerId,
-            @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_VALIDATOR_NAME) String validatorName,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_NAME) String providerName,
+            @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR) String chainDescriptor,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT) String rewardsAmount,
+            @JsonProperty(JSON_PROPERTY_DATE_CREATED) OffsetDateTime dateCreated,
+            @JsonProperty(JSON_PROPERTY_DATE_UPDATED) OffsetDateTime dateUpdated,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_VALIDATOR_ADDRESS) String validatorAddress,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) StakingProvider providerId,
+            @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
                     List<AvailableActionsEnum> availableActions,
-            @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true) Boolean inProgress,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO, required = true)
+            @JsonProperty(JSON_PROPERTY_IN_PROGRESS) Boolean inProgress,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO)
                     DelegationBlockchainPositionInfo blockchainPositionInfo) {
         this.id = id;
         this.vaultAccountId = vaultAccountId;
@@ -249,13 +241,13 @@ public class Position {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -272,13 +264,13 @@ public class Position {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -295,13 +287,13 @@ public class Position {
      * @return validatorName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_NAME)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValidatorName() {
         return validatorName;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_NAME)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidatorName(@jakarta.annotation.Nonnull String validatorName) {
         this.validatorName = validatorName;
@@ -318,13 +310,13 @@ public class Position {
      * @return providerName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderName() {
         return providerName;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderName(@jakarta.annotation.Nonnull String providerName) {
         this.providerName = providerName;
@@ -341,13 +333,13 @@ public class Position {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainDescriptor(@jakarta.annotation.Nonnull String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -366,13 +358,13 @@ public class Position {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -391,13 +383,13 @@ public class Position {
      * @return rewardsAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRewardsAmount() {
         return rewardsAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRewardsAmount(@jakarta.annotation.Nullable String rewardsAmount) {
         this.rewardsAmount = rewardsAmount;
@@ -414,13 +406,13 @@ public class Position {
      * @return dateCreated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_CREATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getDateCreated() {
         return dateCreated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_CREATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateCreated(@jakarta.annotation.Nonnull OffsetDateTime dateCreated) {
         this.dateCreated = dateCreated;
@@ -437,13 +429,13 @@ public class Position {
      * @return dateUpdated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getDateUpdated() {
         return dateUpdated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateUpdated(@jakarta.annotation.Nonnull OffsetDateTime dateUpdated) {
         this.dateUpdated = dateUpdated;
@@ -460,13 +452,13 @@ public class Position {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -483,13 +475,13 @@ public class Position {
      * @return validatorAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValidatorAddress() {
         return validatorAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidatorAddress(@jakarta.annotation.Nonnull String validatorAddress) {
         this.validatorAddress = validatorAddress;
@@ -506,13 +498,13 @@ public class Position {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StakingProvider getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull StakingProvider providerId) {
         this.providerId = providerId;
@@ -539,13 +531,13 @@ public class Position {
      * @return availableActions
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AvailableActionsEnum> getAvailableActions() {
         return availableActions;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAvailableActions(
             @jakarta.annotation.Nonnull List<AvailableActionsEnum> availableActions) {
@@ -563,13 +555,13 @@ public class Position {
      * @return inProgress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getInProgress() {
         return inProgress;
     }
 
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInProgress(@jakarta.annotation.Nonnull Boolean inProgress) {
         this.inProgress = inProgress;
@@ -587,13 +579,13 @@ public class Position {
      * @return inProgressTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getInProgressTxId() {
         return inProgressTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInProgressTxId(@jakarta.annotation.Nullable String inProgressTxId) {
         this.inProgressTxId = inProgressTxId;
@@ -611,13 +603,13 @@ public class Position {
      * @return blockchainPositionInfo
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DelegationBlockchainPositionInfo getBlockchainPositionInfo() {
         return blockchainPositionInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainPositionInfo(
             @jakarta.annotation.Nonnull DelegationBlockchainPositionInfo blockchainPositionInfo) {
@@ -704,10 +696,7 @@ public class Position {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -746,14 +735,18 @@ public class Position {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `vaultAccountId` to the URL query string
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -764,6 +757,7 @@ public class Position {
         if (getValidatorName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidatorName%s=%s",
                             prefix,
                             suffix,
@@ -774,6 +768,7 @@ public class Position {
         if (getProviderName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderName%s=%s",
                             prefix,
                             suffix,
@@ -784,6 +779,7 @@ public class Position {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -794,6 +790,7 @@ public class Position {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -804,6 +801,7 @@ public class Position {
         if (getRewardsAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srewardsAmount%s=%s",
                             prefix,
                             suffix,
@@ -814,6 +812,7 @@ public class Position {
         if (getDateCreated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateCreated%s=%s",
                             prefix,
                             suffix,
@@ -824,6 +823,7 @@ public class Position {
         if (getDateUpdated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateUpdated%s=%s",
                             prefix,
                             suffix,
@@ -834,6 +834,7 @@ public class Position {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -844,6 +845,7 @@ public class Position {
         if (getValidatorAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidatorAddress%s=%s",
                             prefix,
                             suffix,
@@ -854,6 +856,7 @@ public class Position {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -865,13 +868,18 @@ public class Position {
             for (int i = 0; i < getAvailableActions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%savailableActions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAvailableActions().get(i)))));
             }
@@ -881,6 +889,7 @@ public class Position {
         if (getInProgress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinProgress%s=%s",
                             prefix,
                             suffix,
@@ -891,6 +900,7 @@ public class Position {
         if (getInProgressTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinProgressTxId%s=%s",
                             prefix,
                             suffix,

@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Rate {
     public static final String JSON_PROPERTY_VIA = "via";
     @jakarta.annotation.Nonnull private AccessTypeResponse via;
@@ -60,11 +60,10 @@ public class Rate {
 
     @JsonCreator
     public Rate(
-            @JsonProperty(value = JSON_PROPERTY_VIA, required = true) AccessTypeResponse via,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId,
-            @JsonProperty(value = JSON_PROPERTY_RATE, required = true) String rate) {
+            @JsonProperty(JSON_PROPERTY_VIA) AccessTypeResponse via,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId,
+            @JsonProperty(JSON_PROPERTY_RATE) String rate) {
         this.via = via;
         this.baseAssetId = baseAssetId;
         this.quoteAssetId = quoteAssetId;
@@ -82,13 +81,13 @@ public class Rate {
      * @return via
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccessTypeResponse getVia() {
         return via;
     }
 
-    @JsonProperty(JSON_PROPERTY_VIA)
+    @JsonProperty(value = JSON_PROPERTY_VIA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVia(@jakarta.annotation.Nonnull AccessTypeResponse via) {
         this.via = via;
@@ -105,13 +104,13 @@ public class Rate {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -128,13 +127,13 @@ public class Rate {
      * @return baseAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getBaseAssetRail() {
         return baseAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetRail(@jakarta.annotation.Nullable TransferRail baseAssetRail) {
         this.baseAssetRail = baseAssetRail;
@@ -151,13 +150,13 @@ public class Rate {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -174,13 +173,13 @@ public class Rate {
      * @return quoteAssetRail
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransferRail getQuoteAssetRail() {
         return quoteAssetRail;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_RAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQuoteAssetRail(@jakarta.annotation.Nullable TransferRail quoteAssetRail) {
         this.quoteAssetRail = quoteAssetRail;
@@ -199,13 +198,13 @@ public class Rate {
      * @return rate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RATE)
+    @JsonProperty(value = JSON_PROPERTY_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRate() {
         return rate;
     }
 
-    @JsonProperty(JSON_PROPERTY_RATE)
+    @JsonProperty(value = JSON_PROPERTY_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRate(@jakarta.annotation.Nonnull String rate) {
         this.rate = rate;
@@ -222,13 +221,13 @@ public class Rate {
      * @return side
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Side getSide() {
         return side;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIDE)
+    @JsonProperty(value = JSON_PROPERTY_SIDE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSide(@jakarta.annotation.Nullable Side side) {
         this.side = side;
@@ -279,10 +278,7 @@ public class Rate {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -326,6 +322,7 @@ public class Rate {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -336,6 +333,7 @@ public class Rate {
         if (getBaseAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -346,6 +344,7 @@ public class Rate {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -356,6 +355,7 @@ public class Rate {
         if (getQuoteAssetRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetRail%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +366,7 @@ public class Rate {
         if (getRate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srate%s=%s",
                             prefix,
                             suffix,
@@ -376,6 +377,7 @@ public class Rate {
         if (getSide() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sside%s=%s",
                             prefix,
                             suffix,

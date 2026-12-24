@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ByorkVerdictResponse {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private ByorkVerdictResponseStatusEnum status;
@@ -40,9 +40,8 @@ public class ByorkVerdictResponse {
 
     @JsonCreator
     public ByorkVerdictResponse(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ByorkVerdictResponseStatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message) {
+            @JsonProperty(JSON_PROPERTY_STATUS) ByorkVerdictResponseStatusEnum status,
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message) {
         this.status = status;
         this.message = message;
     }
@@ -59,13 +58,13 @@ public class ByorkVerdictResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ByorkVerdictResponseStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ByorkVerdictResponseStatusEnum status) {
         this.status = status;
@@ -82,13 +81,13 @@ public class ByorkVerdictResponse {
      * @return message
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nonnull String message) {
         this.message = message;
@@ -128,10 +127,7 @@ public class ByorkVerdictResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +166,7 @@ public class ByorkVerdictResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -180,6 +177,7 @@ public class ByorkVerdictResponse {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,

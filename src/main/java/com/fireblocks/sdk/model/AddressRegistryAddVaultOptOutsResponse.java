@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddressRegistryAddVaultOptOutsResponse.JSON_PROPERTY_ACCEPTED_COUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryAddVaultOptOutsResponse {
     public static final String JSON_PROPERTY_ACCEPTED_COUNT = "acceptedCount";
     @jakarta.annotation.Nonnull private Integer acceptedCount;
@@ -34,8 +34,7 @@ public class AddressRegistryAddVaultOptOutsResponse {
 
     @JsonCreator
     public AddressRegistryAddVaultOptOutsResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACCEPTED_COUNT, required = true)
-                    Integer acceptedCount) {
+            @JsonProperty(JSON_PROPERTY_ACCEPTED_COUNT) Integer acceptedCount) {
         this.acceptedCount = acceptedCount;
     }
 
@@ -52,13 +51,13 @@ public class AddressRegistryAddVaultOptOutsResponse {
      * @return acceptedCount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCEPTED_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_ACCEPTED_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getAcceptedCount() {
         return acceptedCount;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCEPTED_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_ACCEPTED_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAcceptedCount(@jakarta.annotation.Nonnull Integer acceptedCount) {
         this.acceptedCount = acceptedCount;
@@ -98,10 +97,7 @@ public class AddressRegistryAddVaultOptOutsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -140,6 +136,7 @@ public class AddressRegistryAddVaultOptOutsResponse {
         if (getAcceptedCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sacceptedCount%s=%s",
                             prefix,
                             suffix,

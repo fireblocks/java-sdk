@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkRequiredActionData {
     public static final String JSON_PROPERTY_BENEFICIARY_REQUIRED_FIELDS =
             "beneficiaryRequiredFields";
@@ -66,13 +66,13 @@ public class TRLinkRequiredActionData {
      * @return beneficiaryRequiredFields
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_REQUIRED_FIELDS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_REQUIRED_FIELDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TRLinkRequiredField> getBeneficiaryRequiredFields() {
         return beneficiaryRequiredFields;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_REQUIRED_FIELDS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_REQUIRED_FIELDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryRequiredFields(
             @jakarta.annotation.Nullable List<TRLinkRequiredField> beneficiaryRequiredFields) {
@@ -100,13 +100,13 @@ public class TRLinkRequiredActionData {
      * @return originatorRequiredFields
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_REQUIRED_FIELDS)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_REQUIRED_FIELDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TRLinkRequiredField> getOriginatorRequiredFields() {
         return originatorRequiredFields;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_REQUIRED_FIELDS)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_REQUIRED_FIELDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOriginatorRequiredFields(
             @jakarta.annotation.Nullable List<TRLinkRequiredField> originatorRequiredFields) {
@@ -155,10 +155,7 @@ public class TRLinkRequiredActionData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -202,12 +199,14 @@ public class TRLinkRequiredActionData {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sbeneficiaryRequiredFields%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -225,12 +224,14 @@ public class TRLinkRequiredActionData {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%soriginatorRequiredFields%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

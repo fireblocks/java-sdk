@@ -47,7 +47,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Delegation {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -107,32 +107,23 @@ public class Delegation {
 
     @JsonCreator
     public Delegation(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATOR_NAME, required = true)
-                    String validatorName,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true) String providerName,
-            @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
-                    String chainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount,
-            @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = true)
-                    String rewardsAmount,
-            @JsonProperty(value = JSON_PROPERTY_DATE_CREATED, required = true)
-                    OffsetDateTime dateCreated,
-            @JsonProperty(value = JSON_PROPERTY_DATE_UPDATED, required = true)
-                    OffsetDateTime dateUpdated,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status,
-            @JsonProperty(value = JSON_PROPERTY_RELATED_TRANSACTIONS, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_VALIDATOR_NAME) String validatorName,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_NAME) String providerName,
+            @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR) String chainDescriptor,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount,
+            @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT) String rewardsAmount,
+            @JsonProperty(JSON_PROPERTY_DATE_CREATED) OffsetDateTime dateCreated,
+            @JsonProperty(JSON_PROPERTY_DATE_UPDATED) OffsetDateTime dateUpdated,
+            @JsonProperty(JSON_PROPERTY_STATUS) String status,
+            @JsonProperty(JSON_PROPERTY_RELATED_TRANSACTIONS)
                     List<RelatedTransaction> relatedTransactions,
-            @JsonProperty(value = JSON_PROPERTY_VALIDATOR_ADDRESS, required = true)
-                    String validatorAddress,
-            @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
-                    StakingProvider providerId,
-            @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
-                    List<String> availableActions,
-            @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true) Boolean inProgress,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO, required = true)
+            @JsonProperty(JSON_PROPERTY_VALIDATOR_ADDRESS) String validatorAddress,
+            @JsonProperty(JSON_PROPERTY_PROVIDER_ID) StakingProvider providerId,
+            @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS) List<String> availableActions,
+            @JsonProperty(JSON_PROPERTY_IN_PROGRESS) Boolean inProgress,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO)
                     DelegationBlockchainPositionInfo blockchainPositionInfo) {
         this.id = id;
         this.vaultAccountId = vaultAccountId;
@@ -163,13 +154,13 @@ public class Delegation {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -186,13 +177,13 @@ public class Delegation {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -209,13 +200,13 @@ public class Delegation {
      * @return validatorName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_NAME)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValidatorName() {
         return validatorName;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_NAME)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidatorName(@jakarta.annotation.Nonnull String validatorName) {
         this.validatorName = validatorName;
@@ -232,13 +223,13 @@ public class Delegation {
      * @return providerName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProviderName() {
         return providerName;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderName(@jakarta.annotation.Nonnull String providerName) {
         this.providerName = providerName;
@@ -255,13 +246,13 @@ public class Delegation {
      * @return chainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChainDescriptor() {
         return chainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChainDescriptor(@jakarta.annotation.Nonnull String chainDescriptor) {
         this.chainDescriptor = chainDescriptor;
@@ -280,13 +271,13 @@ public class Delegation {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -305,13 +296,13 @@ public class Delegation {
      * @return rewardsAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRewardsAmount() {
         return rewardsAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_REWARDS_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_REWARDS_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRewardsAmount(@jakarta.annotation.Nullable String rewardsAmount) {
         this.rewardsAmount = rewardsAmount;
@@ -328,13 +319,13 @@ public class Delegation {
      * @return dateCreated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_CREATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getDateCreated() {
         return dateCreated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_CREATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateCreated(@jakarta.annotation.Nonnull OffsetDateTime dateCreated) {
         this.dateCreated = dateCreated;
@@ -351,13 +342,13 @@ public class Delegation {
      * @return dateUpdated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getDateUpdated() {
         return dateUpdated;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateUpdated(@jakarta.annotation.Nonnull OffsetDateTime dateUpdated) {
         this.dateUpdated = dateUpdated;
@@ -374,13 +365,13 @@ public class Delegation {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -408,13 +399,13 @@ public class Delegation {
      * @return relatedTransactions
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RELATED_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_RELATED_TRANSACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<RelatedTransaction> getRelatedTransactions() {
         return relatedTransactions;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELATED_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_RELATED_TRANSACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRelatedTransactions(
             @jakarta.annotation.Nonnull List<RelatedTransaction> relatedTransactions) {
@@ -432,13 +423,13 @@ public class Delegation {
      * @return validatorAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getValidatorAddress() {
         return validatorAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATOR_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATOR_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setValidatorAddress(@jakarta.annotation.Nonnull String validatorAddress) {
         this.validatorAddress = validatorAddress;
@@ -455,13 +446,13 @@ public class Delegation {
      * @return providerId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StakingProvider getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProviderId(@jakarta.annotation.Nonnull StakingProvider providerId) {
         this.providerId = providerId;
@@ -487,13 +478,13 @@ public class Delegation {
      * @return availableActions
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getAvailableActions() {
         return availableActions;
     }
 
-    @JsonProperty(JSON_PROPERTY_AVAILABLE_ACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_AVAILABLE_ACTIONS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAvailableActions(@jakarta.annotation.Nonnull List<String> availableActions) {
         this.availableActions = availableActions;
@@ -510,13 +501,13 @@ public class Delegation {
      * @return inProgress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getInProgress() {
         return inProgress;
     }
 
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInProgress(@jakarta.annotation.Nonnull Boolean inProgress) {
         this.inProgress = inProgress;
@@ -534,13 +525,13 @@ public class Delegation {
      * @return inProgressTxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getInProgressTxId() {
         return inProgressTxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_IN_PROGRESS_TX_ID)
+    @JsonProperty(value = JSON_PROPERTY_IN_PROGRESS_TX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInProgressTxId(@jakarta.annotation.Nullable String inProgressTxId) {
         this.inProgressTxId = inProgressTxId;
@@ -558,13 +549,13 @@ public class Delegation {
      * @return blockchainPositionInfo
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DelegationBlockchainPositionInfo getBlockchainPositionInfo() {
         return blockchainPositionInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_POSITION_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainPositionInfo(
             @jakarta.annotation.Nonnull DelegationBlockchainPositionInfo blockchainPositionInfo) {
@@ -591,13 +582,13 @@ public class Delegation {
      * @return relatedRequests
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RELATED_REQUESTS)
+    @JsonProperty(value = JSON_PROPERTY_RELATED_REQUESTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<RelatedRequest> getRelatedRequests() {
         return relatedRequests;
     }
 
-    @JsonProperty(JSON_PROPERTY_RELATED_REQUESTS)
+    @JsonProperty(value = JSON_PROPERTY_RELATED_REQUESTS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRelatedRequests(
             @jakarta.annotation.Nullable List<RelatedRequest> relatedRequests) {
@@ -692,10 +683,7 @@ public class Delegation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -734,14 +722,18 @@ public class Delegation {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `vaultAccountId` to the URL query string
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -752,6 +744,7 @@ public class Delegation {
         if (getValidatorName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidatorName%s=%s",
                             prefix,
                             suffix,
@@ -762,6 +755,7 @@ public class Delegation {
         if (getProviderName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderName%s=%s",
                             prefix,
                             suffix,
@@ -772,6 +766,7 @@ public class Delegation {
         if (getChainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -782,6 +777,7 @@ public class Delegation {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -792,6 +788,7 @@ public class Delegation {
         if (getRewardsAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srewardsAmount%s=%s",
                             prefix,
                             suffix,
@@ -802,6 +799,7 @@ public class Delegation {
         if (getDateCreated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateCreated%s=%s",
                             prefix,
                             suffix,
@@ -812,6 +810,7 @@ public class Delegation {
         if (getDateUpdated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateUpdated%s=%s",
                             prefix,
                             suffix,
@@ -822,6 +821,7 @@ public class Delegation {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -837,12 +837,14 @@ public class Delegation {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srelatedTransactions%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -855,6 +857,7 @@ public class Delegation {
         if (getValidatorAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalidatorAddress%s=%s",
                             prefix,
                             suffix,
@@ -865,6 +868,7 @@ public class Delegation {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -876,13 +880,18 @@ public class Delegation {
             for (int i = 0; i < getAvailableActions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%savailableActions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAvailableActions().get(i)))));
             }
@@ -892,6 +901,7 @@ public class Delegation {
         if (getInProgress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinProgress%s=%s",
                             prefix,
                             suffix,
@@ -902,6 +912,7 @@ public class Delegation {
         if (getInProgressTxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinProgressTxId%s=%s",
                             prefix,
                             suffix,
@@ -924,12 +935,14 @@ public class Delegation {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srelatedRequests%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
     public static final String JSON_PROPERTY_ALGORITHM_NAME = "algorithmName";
     @jakarta.annotation.Nonnull private EmbeddedWalletAlgoritm algorithmName;
@@ -44,10 +44,9 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
 
     @JsonCreator
     public EmbeddedWalletDeviceKeySetupResponseSetupStatusInner(
-            @JsonProperty(value = JSON_PROPERTY_ALGORITHM_NAME, required = true)
-                    EmbeddedWalletAlgoritm algorithmName,
-            @JsonProperty(value = JSON_PROPERTY_CONFIRMED, required = true) Boolean confirmed,
-            @JsonProperty(value = JSON_PROPERTY_BACKED_UP, required = true) Boolean backedUp) {
+            @JsonProperty(JSON_PROPERTY_ALGORITHM_NAME) EmbeddedWalletAlgoritm algorithmName,
+            @JsonProperty(JSON_PROPERTY_CONFIRMED) Boolean confirmed,
+            @JsonProperty(JSON_PROPERTY_BACKED_UP) Boolean backedUp) {
         this.algorithmName = algorithmName;
         this.confirmed = confirmed;
         this.backedUp = backedUp;
@@ -65,13 +64,13 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
      * @return algorithmName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALGORITHM_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public EmbeddedWalletAlgoritm getAlgorithmName() {
         return algorithmName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlgorithmName(@jakarta.annotation.Nonnull EmbeddedWalletAlgoritm algorithmName) {
         this.algorithmName = algorithmName;
@@ -89,13 +88,13 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
      * @return confirmed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONFIRMED)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getConfirmed() {
         return confirmed;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIRMED)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setConfirmed(@jakarta.annotation.Nonnull Boolean confirmed) {
         this.confirmed = confirmed;
@@ -113,13 +112,13 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
      * @return backedUp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BACKED_UP)
+    @JsonProperty(value = JSON_PROPERTY_BACKED_UP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getBackedUp() {
         return backedUp;
     }
 
-    @JsonProperty(JSON_PROPERTY_BACKED_UP)
+    @JsonProperty(value = JSON_PROPERTY_BACKED_UP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBackedUp(@jakarta.annotation.Nonnull Boolean backedUp) {
         this.backedUp = backedUp;
@@ -172,10 +171,7 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -219,6 +215,7 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
         if (getConfirmed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfirmed%s=%s",
                             prefix,
                             suffix,
@@ -229,6 +226,7 @@ public class EmbeddedWalletDeviceKeySetupResponseSetupStatusInner {
         if (getBackedUp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbackedUp%s=%s",
                             prefix,
                             suffix,

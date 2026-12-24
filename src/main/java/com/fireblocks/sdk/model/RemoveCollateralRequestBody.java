@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RemoveCollateralRequestBody {
     public static final String JSON_PROPERTY_TRANSACTION_REQUEST = "transactionRequest";
     @jakarta.annotation.Nullable private TransactionRequest transactionRequest;
@@ -49,13 +49,13 @@ public class RemoveCollateralRequestBody {
      * @return transactionRequest
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TransactionRequest getTransactionRequest() {
         return transactionRequest;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_REQUEST)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_REQUEST, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransactionRequest(
             @jakarta.annotation.Nullable TransactionRequest transactionRequest) {
@@ -74,13 +74,13 @@ public class RemoveCollateralRequestBody {
      * @return isDstCollateral
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_DST_COLLATERAL)
+    @JsonProperty(value = JSON_PROPERTY_IS_DST_COLLATERAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsDstCollateral() {
         return isDstCollateral;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DST_COLLATERAL)
+    @JsonProperty(value = JSON_PROPERTY_IS_DST_COLLATERAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsDstCollateral(@jakarta.annotation.Nullable Boolean isDstCollateral) {
         this.isDstCollateral = isDstCollateral;
@@ -124,10 +124,7 @@ public class RemoveCollateralRequestBody {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -173,6 +170,7 @@ public class RemoveCollateralRequestBody {
         if (getIsDstCollateral() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDstCollateral%s=%s",
                             prefix,
                             suffix,

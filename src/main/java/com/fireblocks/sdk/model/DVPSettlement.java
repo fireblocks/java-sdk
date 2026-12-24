@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DVPSettlement {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private DVPSettlementType type;
@@ -44,11 +44,9 @@ public class DVPSettlement {
 
     @JsonCreator
     public DVPSettlement(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) DVPSettlementType type,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE_ACCOUNT, required = true)
-                    SettlementSourceAccount sourceAccount,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION_ACCOUNT, required = true)
-                    AccountReference destinationAccount) {
+            @JsonProperty(JSON_PROPERTY_TYPE) DVPSettlementType type,
+            @JsonProperty(JSON_PROPERTY_SOURCE_ACCOUNT) SettlementSourceAccount sourceAccount,
+            @JsonProperty(JSON_PROPERTY_DESTINATION_ACCOUNT) AccountReference destinationAccount) {
         this.type = type;
         this.sourceAccount = sourceAccount;
         this.destinationAccount = destinationAccount;
@@ -65,13 +63,13 @@ public class DVPSettlement {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DVPSettlementType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull DVPSettlementType type) {
         this.type = type;
@@ -89,13 +87,13 @@ public class DVPSettlement {
      * @return sourceAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SettlementSourceAccount getSourceAccount() {
         return sourceAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSourceAccount(
             @jakarta.annotation.Nonnull SettlementSourceAccount sourceAccount) {
@@ -114,13 +112,13 @@ public class DVPSettlement {
      * @return destinationAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountReference getDestinationAccount() {
         return destinationAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationAccount(
             @jakarta.annotation.Nonnull AccountReference destinationAccount) {
@@ -165,10 +163,7 @@ public class DVPSettlement {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -207,6 +202,7 @@ public class DVPSettlement {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

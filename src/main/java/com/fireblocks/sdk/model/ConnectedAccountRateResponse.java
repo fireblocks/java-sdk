@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedAccountRateResponse {
     public static final String JSON_PROPERTY_ACCOUNT_ID = "accountId";
     @jakarta.annotation.Nonnull private String accountId;
@@ -48,11 +48,10 @@ public class ConnectedAccountRateResponse {
 
     @JsonCreator
     public ConnectedAccountRateResponse(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true) String accountId,
-            @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true) String baseAssetId,
-            @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
-                    String quoteAssetId,
-            @JsonProperty(value = JSON_PROPERTY_RATE, required = true) String rate) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ID) String accountId,
+            @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID) String baseAssetId,
+            @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID) String quoteAssetId,
+            @JsonProperty(JSON_PROPERTY_RATE) String rate) {
         this.accountId = accountId;
         this.baseAssetId = baseAssetId;
         this.quoteAssetId = quoteAssetId;
@@ -70,13 +69,13 @@ public class ConnectedAccountRateResponse {
      * @return accountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountId() {
         return accountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountId(@jakarta.annotation.Nonnull String accountId) {
         this.accountId = accountId;
@@ -94,13 +93,13 @@ public class ConnectedAccountRateResponse {
      * @return baseAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBaseAssetId(@jakarta.annotation.Nonnull String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -118,13 +117,13 @@ public class ConnectedAccountRateResponse {
      * @return quoteAssetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getQuoteAssetId() {
         return quoteAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_QUOTE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_QUOTE_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setQuoteAssetId(@jakarta.annotation.Nonnull String quoteAssetId) {
         this.quoteAssetId = quoteAssetId;
@@ -141,13 +140,13 @@ public class ConnectedAccountRateResponse {
      * @return rate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RATE)
+    @JsonProperty(value = JSON_PROPERTY_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRate() {
         return rate;
     }
 
-    @JsonProperty(JSON_PROPERTY_RATE)
+    @JsonProperty(value = JSON_PROPERTY_RATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRate(@jakarta.annotation.Nonnull String rate) {
         this.rate = rate;
@@ -192,10 +191,7 @@ public class ConnectedAccountRateResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -234,6 +230,7 @@ public class ConnectedAccountRateResponse {
         if (getAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountId%s=%s",
                             prefix,
                             suffix,
@@ -244,6 +241,7 @@ public class ConnectedAccountRateResponse {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,
@@ -254,6 +252,7 @@ public class ConnectedAccountRateResponse {
         if (getQuoteAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%squoteAssetId%s=%s",
                             prefix,
                             suffix,
@@ -264,6 +263,7 @@ public class ConnectedAccountRateResponse {
         if (getRate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srate%s=%s",
                             prefix,
                             suffix,

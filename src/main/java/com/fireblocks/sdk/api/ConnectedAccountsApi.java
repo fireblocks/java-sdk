@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -37,6 +38,8 @@ import com.fireblocks.sdk.model.RenameConnectedAccountRequest;
 import com.fireblocks.sdk.model.RenameConnectedAccountResponse;
 import com.fireblocks.sdk.model.UpdateConnectedAccountCredentialsRequest;
 import com.fireblocks.sdk.model.UpdateConnectedAccountCredentialsResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -46,6 +49,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -56,19 +60,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConnectedAccountsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ConnectedAccountsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ConnectedAccountsApi(ApiClient apiClient) {
@@ -91,11 +116,22 @@ public class ConnectedAccountsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -131,6 +167,61 @@ public class ConnectedAccountsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Add a connected account Creates a new connected account for the authenticated tenant. The
      * &#x60;creds&#x60; field must be a Base64-encoded RSA-encrypted credential blob. Use &#x60;GET
      * /connected_accounts/credentials/public_key&#x60; to retrieve the public key for encryption.
@@ -145,18 +236,43 @@ public class ConnectedAccountsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddConnectedAccountResponse>> addConnectedAccount(
-            AddConnectedAccountRequest addConnectedAccountRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull AddConnectedAccountRequest addConnectedAccountRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return addConnectedAccount(addConnectedAccountRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Add a connected account Creates a new connected account for the authenticated tenant. The
+     * &#x60;creds&#x60; field must be a Base64-encoded RSA-encrypted credential blob. Use &#x60;GET
+     * /connected_accounts/credentials/public_key&#x60; to retrieve the public key for encryption.
+     * The &#x60;providerType&#x60; is derived server-side from the &#x60;providerId&#x60; — callers
+     * do not supply it. Endpoint Permission: Editor, Admin, Non-Signing Admin.
+     *
+     * @param addConnectedAccountRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddConnectedAccountResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddConnectedAccountResponse>> addConnectedAccount(
+            @jakarta.annotation.Nonnull AddConnectedAccountRequest addConnectedAccountRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     addConnectedAccountRequestBuilder(
-                                            addConnectedAccountRequest, idempotencyKey))
+                                            addConnectedAccountRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return addConnectedAccountRequestBuilder(
-                                                    addConnectedAccountRequest, idempotencyKey);
+                                                    addConnectedAccountRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -167,7 +283,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -186,17 +307,39 @@ public class ConnectedAccountsApi {
                                                     "addConnectedAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddConnectedAccountResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddConnectedAccountResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AddConnectedAccountResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddConnectedAccountResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddConnectedAccountResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AddConnectedAccountResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -217,7 +360,9 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder addConnectedAccountRequestBuilder(
-            AddConnectedAccountRequest addConnectedAccountRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull AddConnectedAccountRequest addConnectedAccountRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "addConnectedAccount", "addConnectedAccountRequest", addConnectedAccountRequest);
@@ -245,11 +390,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Disconnect connected account Disconnect a connected account by ID.
      *
@@ -257,17 +406,31 @@ public class ConnectedAccountsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> disconnectConnectedAccount(String accountId) {
+    public CompletableFuture<ApiResponse<Void>> disconnectConnectedAccount(
+            @jakarta.annotation.Nonnull String accountId) {
+        return disconnectConnectedAccount(accountId, null);
+    }
+
+    /**
+     * Disconnect connected account Disconnect a connected account by ID.
+     *
+     * @param accountId The ID of the account to disconnect. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> disconnectConnectedAccount(
+            @jakarta.annotation.Nonnull String accountId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    disconnectConnectedAccountRequestBuilder(accountId))
+                                    disconnectConnectedAccountRequestBuilder(accountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return disconnectConnectedAccountRequestBuilder(
-                                                    accountId);
+                                                    accountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -278,7 +441,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -297,11 +465,26 @@ public class ConnectedAccountsApi {
                                                     "disconnectConnectedAccount",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -315,7 +498,8 @@ public class ConnectedAccountsApi {
         }
     }
 
-    private HttpRequest.Builder disconnectConnectedAccountRequestBuilder(String accountId)
+    private HttpRequest.Builder disconnectConnectedAccountRequestBuilder(
+            @jakarta.annotation.Nonnull String accountId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "disconnectConnectedAccount", "accountId", accountId);
@@ -334,11 +518,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get connected account Retrieve detailed information about a specific connected account by ID.
      *
@@ -347,16 +535,30 @@ public class ConnectedAccountsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ConnectedSingleAccountResponse>> getConnectedAccount(
-            String accountId) {
+            @jakarta.annotation.Nonnull String accountId) {
+        return getConnectedAccount(accountId, null);
+    }
+
+    /**
+     * Get connected account Retrieve detailed information about a specific connected account by ID.
+     *
+     * @param accountId The ID of the account to fetch. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ConnectedSingleAccountResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ConnectedSingleAccountResponse>> getConnectedAccount(
+            @jakarta.annotation.Nonnull String accountId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getConnectedAccountRequestBuilder(accountId))
+                                    getConnectedAccountRequestBuilder(accountId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getConnectedAccountRequestBuilder(accountId);
+                                            return getConnectedAccountRequestBuilder(
+                                                    accountId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -367,7 +569,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -386,17 +593,39 @@ public class ConnectedAccountsApi {
                                                     "getConnectedAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ConnectedSingleAccountResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ConnectedSingleAccountResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ConnectedSingleAccountResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ConnectedSingleAccountResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ConnectedSingleAccountResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ConnectedSingleAccountResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -416,7 +645,8 @@ public class ConnectedAccountsApi {
         }
     }
 
-    private HttpRequest.Builder getConnectedAccountRequestBuilder(String accountId)
+    private HttpRequest.Builder getConnectedAccountRequestBuilder(
+            @jakarta.annotation.Nonnull String accountId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getConnectedAccount", "accountId", accountId);
 
@@ -434,11 +664,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get allowlist for connected account Retrieves the address allowlist for a specified connected
      * account. **Note:** Currently supports CoinbaseExchange/Binance accounts only.
@@ -459,14 +693,48 @@ public class ConnectedAccountsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AllowlistResponse>> getConnectedAccountAllowlist(
-            String accountId,
-            AllowlistEntryStatus status,
-            String assetId,
-            String networkId,
-            String address,
-            String pageCursor,
-            Integer pageSize,
-            String order) {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable AllowlistEntryStatus status,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String networkId,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String order) {
+        return getConnectedAccountAllowlist(
+                accountId, status, assetId, networkId, address, pageCursor, pageSize, order, null);
+    }
+
+    /**
+     * Get allowlist for connected account Retrieves the address allowlist for a specified connected
+     * account. **Note:** Currently supports CoinbaseExchange/Binance accounts only.
+     *
+     * @param accountId The connected account identifier (required)
+     * @param status Filter by allowlist entry status (optional)
+     * @param assetId Filter by Fireblocks asset ID. See [List
+     *     assets](https://developers.fireblocks.com/reference/listassets) for the canonical list of
+     *     Fireblocks asset IDs. (optional)
+     * @param networkId Filter by Fireblocks network ID. See [List
+     *     blockchains](https://developers.fireblocks.com/reference/listblockchains) for the
+     *     canonical list of Fireblocks blockchain identifiers. (optional)
+     * @param address Filter by specific address (optional)
+     * @param pageCursor Pagination cursor for next page (optional)
+     * @param pageSize Maximum number of entries to return (optional)
+     * @param order Sort order (ASC or DESC). (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AllowlistResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AllowlistResponse>> getConnectedAccountAllowlist(
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable AllowlistEntryStatus status,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String networkId,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -479,7 +747,8 @@ public class ConnectedAccountsApi {
                                             address,
                                             pageCursor,
                                             pageSize,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -491,7 +760,8 @@ public class ConnectedAccountsApi {
                                                     address,
                                                     pageCursor,
                                                     pageSize,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -502,7 +772,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -522,17 +797,39 @@ public class ConnectedAccountsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AllowlistResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AllowlistResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AllowlistResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AllowlistResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AllowlistResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AllowlistResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -551,14 +848,15 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder getConnectedAccountAllowlistRequestBuilder(
-            String accountId,
-            AllowlistEntryStatus status,
-            String assetId,
-            String networkId,
-            String address,
-            String pageCursor,
-            Integer pageSize,
-            String order)
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable AllowlistEntryStatus status,
+            @jakarta.annotation.Nullable String assetId,
+            @jakarta.annotation.Nullable String networkId,
+            @jakarta.annotation.Nullable String address,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getConnectedAccountAllowlist", "accountId", accountId);
@@ -605,11 +903,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a single allowlist entry for a connected account Retrieves a single allowlist entry by
      * its Fireblocks identifier for a specified connected account. **Note:** Currently supports
@@ -621,18 +923,37 @@ public class ConnectedAccountsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AllowlistEntryResponse>> getConnectedAccountAllowlistEntry(
-            String accountId, String allowlistId) {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nonnull String allowlistId) {
+        return getConnectedAccountAllowlistEntry(accountId, allowlistId, null);
+    }
+
+    /**
+     * Get a single allowlist entry for a connected account Retrieves a single allowlist entry by
+     * its Fireblocks identifier for a specified connected account. **Note:** Currently supports
+     * CoinbaseExchange/Binance accounts only.
+     *
+     * @param accountId The connected account identifier (required)
+     * @param allowlistId The Fireblocks allowlist entry identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AllowlistEntryResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AllowlistEntryResponse>> getConnectedAccountAllowlistEntry(
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nonnull String allowlistId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getConnectedAccountAllowlistEntryRequestBuilder(
-                                            accountId, allowlistId))
+                                            accountId, allowlistId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getConnectedAccountAllowlistEntryRequestBuilder(
-                                                    accountId, allowlistId);
+                                                    accountId, allowlistId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -643,7 +964,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -663,17 +989,39 @@ public class ConnectedAccountsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AllowlistEntryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AllowlistEntryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AllowlistEntryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AllowlistEntryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AllowlistEntryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AllowlistEntryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -694,7 +1042,10 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder getConnectedAccountAllowlistEntryRequestBuilder(
-            String accountId, String allowlistId) throws ApiException {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nonnull String allowlistId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getConnectedAccountAllowlistEntry", "accountId", accountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -715,11 +1066,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get balances for an account Retrieve current asset balances for a specific connected account
      * as a flat list (one row per &#x60;assetId&#x60;, &#x60;balanceType&#x60;).
@@ -731,18 +1086,41 @@ public class ConnectedAccountsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ConnectedAccountBalancesResponse>>
-            getConnectedAccountBalances(String accountId, Integer pageSize, String pageCursor) {
+            getConnectedAccountBalances(
+                    @jakarta.annotation.Nonnull String accountId,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable String pageCursor) {
+        return getConnectedAccountBalances(accountId, pageSize, pageCursor, null);
+    }
+
+    /**
+     * Get balances for an account Retrieve current asset balances for a specific connected account
+     * as a flat list (one row per &#x60;assetId&#x60;, &#x60;balanceType&#x60;).
+     *
+     * @param accountId The ID of the account to fetch balances for. (required)
+     * @param pageSize Page size for pagination. (optional)
+     * @param pageCursor Page cursor for pagination. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ConnectedAccountBalancesResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ConnectedAccountBalancesResponse>>
+            getConnectedAccountBalances(
+                    @jakarta.annotation.Nonnull String accountId,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getConnectedAccountBalancesRequestBuilder(
-                                            accountId, pageSize, pageCursor))
+                                            accountId, pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getConnectedAccountBalancesRequestBuilder(
-                                                    accountId, pageSize, pageCursor);
+                                                    accountId, pageSize, pageCursor, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -753,7 +1131,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -773,17 +1156,40 @@ public class ConnectedAccountsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ConnectedAccountBalancesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ConnectedAccountBalancesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ConnectedAccountBalancesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ConnectedAccountBalancesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ConnectedAccountBalancesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ConnectedAccountBalancesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -804,7 +1210,11 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder getConnectedAccountBalancesRequestBuilder(
-            String accountId, Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getConnectedAccountBalances", "accountId", accountId);
 
@@ -840,11 +1250,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get exchange rates for an account Retrieve current exchange rates for converting between
      * specific assets in a connected account.
@@ -856,18 +1270,39 @@ public class ConnectedAccountsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ConnectedAccountRateResponse>> getConnectedAccountRates(
-            String accountId, String baseAssetId, String quoteAssetId) {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String quoteAssetId) {
+        return getConnectedAccountRates(accountId, baseAssetId, quoteAssetId, null);
+    }
+
+    /**
+     * Get exchange rates for an account Retrieve current exchange rates for converting between
+     * specific assets in a connected account.
+     *
+     * @param accountId The ID of the account to fetch rates for. (required)
+     * @param baseAssetId The ID of the asset to fetch rates for. (required)
+     * @param quoteAssetId The ID of the asset to get the rates nominally. (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ConnectedAccountRateResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ConnectedAccountRateResponse>> getConnectedAccountRates(
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String quoteAssetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getConnectedAccountRatesRequestBuilder(
-                                            accountId, baseAssetId, quoteAssetId))
+                                            accountId, baseAssetId, quoteAssetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getConnectedAccountRatesRequestBuilder(
-                                                    accountId, baseAssetId, quoteAssetId);
+                                                    accountId, baseAssetId, quoteAssetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -878,7 +1313,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -897,17 +1337,39 @@ public class ConnectedAccountsApi {
                                                     "getConnectedAccountRates", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ConnectedAccountRateResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ConnectedAccountRateResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ConnectedAccountRateResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ConnectedAccountRateResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ConnectedAccountRateResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ConnectedAccountRateResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -928,7 +1390,11 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder getConnectedAccountRatesRequestBuilder(
-            String accountId, String baseAssetId, String quoteAssetId) throws ApiException {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nonnull String baseAssetId,
+            @jakarta.annotation.Nonnull String quoteAssetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getConnectedAccountRates", "accountId", accountId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -968,11 +1434,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get supported trading pairs for an account Retrieve all asset trading pairs supported by a
      * specific connected account, including the pair type (&#x60;quote&#x60;, &#x60;market&#x60;,
@@ -985,18 +1455,42 @@ public class ConnectedAccountsApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ConnectedAccountTradingPairsResponse>>
-            getConnectedAccountTradingPairs(String accountId, Integer pageSize, String pageCursor) {
+            getConnectedAccountTradingPairs(
+                    @jakarta.annotation.Nonnull String accountId,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable String pageCursor) {
+        return getConnectedAccountTradingPairs(accountId, pageSize, pageCursor, null);
+    }
+
+    /**
+     * Get supported trading pairs for an account Retrieve all asset trading pairs supported by a
+     * specific connected account, including the pair type (&#x60;quote&#x60;, &#x60;market&#x60;,
+     * &#x60;onOffRamp&#x60;).
+     *
+     * @param accountId The ID of the account to fetch supported pairs for. (required)
+     * @param pageSize Page size for pagination. (optional, default to 100)
+     * @param pageCursor Page cursor for pagination. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ConnectedAccountTradingPairsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ConnectedAccountTradingPairsResponse>>
+            getConnectedAccountTradingPairs(
+                    @jakarta.annotation.Nonnull String accountId,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getConnectedAccountTradingPairsRequestBuilder(
-                                            accountId, pageSize, pageCursor))
+                                            accountId, pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getConnectedAccountTradingPairsRequestBuilder(
-                                                    accountId, pageSize, pageCursor);
+                                                    accountId, pageSize, pageCursor, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1007,7 +1501,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1027,17 +1526,41 @@ public class ConnectedAccountsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ConnectedAccountTradingPairsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ConnectedAccountTradingPairsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ConnectedAccountTradingPairsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ConnectedAccountTradingPairsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ConnectedAccountTradingPairsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        ConnectedAccountTradingPairsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1059,7 +1582,11 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder getConnectedAccountTradingPairsRequestBuilder(
-            String accountId, Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getConnectedAccountTradingPairs", "accountId", accountId);
 
@@ -1095,11 +1622,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get connected accounts Returns all connected accounts.
      *
@@ -1111,18 +1642,39 @@ public class ConnectedAccountsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ConnectedAccountsResponse>> getConnectedAccounts(
-            Boolean mainAccounts, Integer pageSize, String pageCursor) {
+            @jakarta.annotation.Nullable Boolean mainAccounts,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return getConnectedAccounts(mainAccounts, pageSize, pageCursor, null);
+    }
+
+    /**
+     * Get connected accounts Returns all connected accounts.
+     *
+     * @param mainAccounts Whether to include only main accounts in the response. (optional, default
+     *     to false)
+     * @param pageSize Page size for pagination. (optional)
+     * @param pageCursor Page cursor for pagination. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ConnectedAccountsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ConnectedAccountsResponse>> getConnectedAccounts(
+            @jakarta.annotation.Nullable Boolean mainAccounts,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getConnectedAccountsRequestBuilder(
-                                            mainAccounts, pageSize, pageCursor))
+                                            mainAccounts, pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getConnectedAccountsRequestBuilder(
-                                                    mainAccounts, pageSize, pageCursor);
+                                                    mainAccounts, pageSize, pageCursor, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1133,7 +1685,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1152,17 +1709,39 @@ public class ConnectedAccountsApi {
                                                     "getConnectedAccounts", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ConnectedAccountsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ConnectedAccountsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ConnectedAccountsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ConnectedAccountsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ConnectedAccountsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ConnectedAccountsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1183,7 +1762,11 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder getConnectedAccountsRequestBuilder(
-            Boolean mainAccounts, Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nullable Boolean mainAccounts,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1217,11 +1800,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get public key to encrypt connected account credentials Returns the RSA public key used to
      * encrypt the &#x60;creds&#x60; field before calling &#x60;POST /connected_accounts&#x60;. The
@@ -1234,15 +1821,32 @@ public class ConnectedAccountsApi {
      */
     public CompletableFuture<ApiResponse<GetConnectedAccountsCredentialsPublicKeyResponse>>
             getConnectedAccountsCredentialsPublicKey() {
+        return getConnectedAccountsCredentialsPublicKey(null);
+    }
+
+    /**
+     * Get public key to encrypt connected account credentials Returns the RSA public key used to
+     * encrypt the &#x60;creds&#x60; field before calling &#x60;POST /connected_accounts&#x60;. The
+     * key is a singleton resource scoped to the connected-accounts credentials domain — there is
+     * one per tenant context.
+     *
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;GetConnectedAccountsCredentialsPublicKeyResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetConnectedAccountsCredentialsPublicKeyResponse>>
+            getConnectedAccountsCredentialsPublicKey(Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getConnectedAccountsCredentialsPublicKeyRequestBuilder())
+                                    getConnectedAccountsCredentialsPublicKeyRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getConnectedAccountsCredentialsPublicKeyRequestBuilder();
+                                            return getConnectedAccountsCredentialsPublicKeyRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1253,7 +1857,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1273,18 +1882,42 @@ public class ConnectedAccountsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    GetConnectedAccountsCredentialsPublicKeyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetConnectedAccountsCredentialsPublicKeyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            GetConnectedAccountsCredentialsPublicKeyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetConnectedAccountsCredentialsPublicKeyResponse
+                                                responseValue =
+                                                        responseBody.isBlank()
+                                                                ? null
+                                                                : memberVarObjectMapper.readValue(
+                                                                        responseBody,
+                                                                        new TypeReference<
+                                                                                GetConnectedAccountsCredentialsPublicKeyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        GetConnectedAccountsCredentialsPublicKeyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1305,8 +1938,8 @@ public class ConnectedAccountsApi {
         }
     }
 
-    private HttpRequest.Builder getConnectedAccountsCredentialsPublicKeyRequestBuilder()
-            throws ApiException {
+    private HttpRequest.Builder getConnectedAccountsCredentialsPublicKeyRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1320,11 +1953,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Rename Connected Account Rename a connected account by account ID.
      *
@@ -1337,9 +1974,30 @@ public class ConnectedAccountsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RenameConnectedAccountResponse>> renameConnectedAccount(
-            RenameConnectedAccountRequest renameConnectedAccountRequest,
-            String accountId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull RenameConnectedAccountRequest renameConnectedAccountRequest,
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return renameConnectedAccount(
+                renameConnectedAccountRequest, accountId, idempotencyKey, null);
+    }
+
+    /**
+     * Rename Connected Account Rename a connected account by account ID.
+     *
+     * @param renameConnectedAccountRequest (required)
+     * @param accountId The unique identifier of the connected account (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RenameConnectedAccountResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RenameConnectedAccountResponse>> renameConnectedAccount(
+            @jakarta.annotation.Nonnull RenameConnectedAccountRequest renameConnectedAccountRequest,
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1347,14 +2005,16 @@ public class ConnectedAccountsApi {
                                     renameConnectedAccountRequestBuilder(
                                             renameConnectedAccountRequest,
                                             accountId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return renameConnectedAccountRequestBuilder(
                                                     renameConnectedAccountRequest,
                                                     accountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1365,7 +2025,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1384,17 +2049,39 @@ public class ConnectedAccountsApi {
                                                     "renameConnectedAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RenameConnectedAccountResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RenameConnectedAccountResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RenameConnectedAccountResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RenameConnectedAccountResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RenameConnectedAccountResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RenameConnectedAccountResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1415,9 +2102,10 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder renameConnectedAccountRequestBuilder(
-            RenameConnectedAccountRequest renameConnectedAccountRequest,
-            String accountId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull RenameConnectedAccountRequest renameConnectedAccountRequest,
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "renameConnectedAccount",
@@ -1451,11 +2139,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Sync allowlist for connected account Triggers an on-demand sync from the exchange, bypassing
      * the cache and fetching live data immediately. **Rate limit:** 1 request per minute per
@@ -1469,18 +2161,39 @@ public class ConnectedAccountsApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> syncConnectedAccountAllowlist(
-            String accountId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return syncConnectedAccountAllowlist(accountId, idempotencyKey, null);
+    }
+
+    /**
+     * Sync allowlist for connected account Triggers an on-demand sync from the exchange, bypassing
+     * the cache and fetching live data immediately. **Rate limit:** 1 request per minute per
+     * connected account. **Note:** Currently supports CoinbaseExchange/Binance accounts only.
+     *
+     * @param accountId The connected account identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> syncConnectedAccountAllowlist(
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     syncConnectedAccountAllowlistRequestBuilder(
-                                            accountId, idempotencyKey))
+                                            accountId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return syncConnectedAccountAllowlistRequestBuilder(
-                                                    accountId, idempotencyKey);
+                                                    accountId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1491,7 +2204,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1510,11 +2228,26 @@ public class ConnectedAccountsApi {
                                                     "syncConnectedAccountAllowlist",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1529,7 +2262,10 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder syncConnectedAccountAllowlistRequestBuilder(
-            String accountId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "syncConnectedAccountAllowlist", "accountId", accountId);
 
@@ -1550,11 +2286,15 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update connected account credentials Replace the API credentials (secret + API key) of a
      * connected account. Credentials belong to an API key, which can back a single account or an
@@ -1579,10 +2319,46 @@ public class ConnectedAccountsApi {
      */
     public CompletableFuture<ApiResponse<UpdateConnectedAccountCredentialsResponse>>
             updateConnectedAccountCredentials(
-                    UpdateConnectedAccountCredentialsRequest
-                            updateConnectedAccountCredentialsRequest,
-                    String accountId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            UpdateConnectedAccountCredentialsRequest
+                                    updateConnectedAccountCredentialsRequest,
+                    @jakarta.annotation.Nonnull String accountId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateConnectedAccountCredentials(
+                updateConnectedAccountCredentialsRequest, accountId, idempotencyKey, null);
+    }
+
+    /**
+     * Update connected account credentials Replace the API credentials (secret + API key) of a
+     * connected account. Credentials belong to an API key, which can back a single account or an
+     * entire hierarchy. Updating them affects all accounts sharing that key, so the endpoint
+     * returns an array of modified accounts. The &#x60;creds&#x60; field must be a Base64-encoded
+     * RSA-encrypted credential blob; use &#x60;GET /connected_accounts/credentials/public_key&#x60;
+     * to retrieve the public key for encryption. Both &#x60;creds&#x60; and &#x60;apiKey&#x60; are
+     * mandatory. Validation against the exchange is synchronous, but the update itself is **pending
+     * mobile approval** — the existing credentials stay live until the change is approved, so none
+     * of the affected accounts are disconnected in the meantime. Endpoint Permission: Admin,
+     * Non-Signing Admin.
+     *
+     * @param updateConnectedAccountCredentialsRequest (required)
+     * @param accountId The unique identifier of the connected account whose API key credentials are
+     *     being replaced. (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;UpdateConnectedAccountCredentialsResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<UpdateConnectedAccountCredentialsResponse>>
+            updateConnectedAccountCredentials(
+                    @jakarta.annotation.Nonnull
+                            UpdateConnectedAccountCredentialsRequest
+                                    updateConnectedAccountCredentialsRequest,
+                    @jakarta.annotation.Nonnull String accountId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1590,14 +2366,16 @@ public class ConnectedAccountsApi {
                                     updateConnectedAccountCredentialsRequestBuilder(
                                             updateConnectedAccountCredentialsRequest,
                                             accountId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateConnectedAccountCredentialsRequestBuilder(
                                                     updateConnectedAccountCredentialsRequest,
                                                     accountId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1608,7 +2386,12 @@ public class ConnectedAccountsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1628,18 +2411,41 @@ public class ConnectedAccountsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    UpdateConnectedAccountCredentialsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            UpdateConnectedAccountCredentialsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            UpdateConnectedAccountCredentialsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        UpdateConnectedAccountCredentialsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        UpdateConnectedAccountCredentialsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        UpdateConnectedAccountCredentialsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1661,9 +2467,12 @@ public class ConnectedAccountsApi {
     }
 
     private HttpRequest.Builder updateConnectedAccountCredentialsRequestBuilder(
-            UpdateConnectedAccountCredentialsRequest updateConnectedAccountCredentialsRequest,
-            String accountId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    UpdateConnectedAccountCredentialsRequest
+                            updateConnectedAccountCredentialsRequest,
+            @jakarta.annotation.Nonnull String accountId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateConnectedAccountCredentials",
@@ -1698,6 +2507,9 @@ public class ConnectedAccountsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

@@ -15,14 +15,17 @@ package com.fireblocks.sdk.model;
 
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /**
  * Additional protocol / operation specific key-value parameters: For UTXO-based blockchain input
@@ -60,255 +63,377 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
-public class ExtraParameters extends HashMap<String, Object> {
+        comments = "Generator version: 7.28.0")
+public class ExtraParameters {
     public static final String JSON_PROPERTY_NODE_CONTROLS = "nodeControls";
-    @jakarta.annotation.Nullable private Map<String, Object> nodeControls;
+    private JsonNullable<Map<String, Object>> nodeControls =
+            JsonNullable.<Map<String, Object>>undefined();
 
     public static final String JSON_PROPERTY_RAW_MESSAGE_DATA = "rawMessageData";
-    @jakarta.annotation.Nullable private Map<String, Object> rawMessageData;
+    private JsonNullable<Map<String, Object>> rawMessageData =
+            JsonNullable.<Map<String, Object>>undefined();
 
     public static final String JSON_PROPERTY_CONTRACT_CALL_DATA = "contractCallData";
-    @jakarta.annotation.Nullable private String contractCallData;
+    private JsonNullable<String> contractCallData = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_PROGRAM_CALL_DATA = "programCallData";
-    @jakarta.annotation.Nullable private String programCallData;
+    private JsonNullable<String> programCallData = JsonNullable.<String>undefined();
 
     public static final String JSON_PROPERTY_SOROBAN_CALL_DATA = "sorobanCallData";
-    @jakarta.annotation.Nullable private SorobanCallData sorobanCallData;
+    private JsonNullable<SorobanCallData> sorobanCallData =
+            JsonNullable.<SorobanCallData>undefined();
 
     public static final String JSON_PROPERTY_INPUTS_SELECTION = "inputsSelection";
-    @jakarta.annotation.Nullable private Map<String, Object> inputsSelection;
+    private JsonNullable<Map<String, Object>> inputsSelection =
+            JsonNullable.<Map<String, Object>>undefined();
 
     public static final String JSON_PROPERTY_ALLOW_BASE_ASSET_ADDRESS = "allowBaseAssetAddress";
-    @jakarta.annotation.Nullable private Boolean allowBaseAssetAddress;
+    private JsonNullable<Boolean> allowBaseAssetAddress = JsonNullable.<Boolean>undefined();
 
     public static final String JSON_PROPERTY_PII_DATA = "piiData";
-    @jakarta.annotation.Nullable private Map<String, Object> piiData;
+    private JsonNullable<Map<String, Object>> piiData =
+            JsonNullable.<Map<String, Object>>undefined();
 
     public ExtraParameters() {}
 
     public ExtraParameters nodeControls(
             @jakarta.annotation.Nullable Map<String, Object> nodeControls) {
-        this.nodeControls = nodeControls;
+        this.nodeControls = JsonNullable.<Map<String, Object>>of(nodeControls);
         return this;
     }
 
     public ExtraParameters putNodeControlsItem(String key, Object nodeControlsItem) {
-        if (this.nodeControls == null) {
-            this.nodeControls = new HashMap<>();
+        if (this.nodeControls == null
+                || !this.nodeControls.isPresent()
+                || this.nodeControls.get() == null) {
+            this.nodeControls = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.nodeControls.put(key, nodeControlsItem);
+        try {
+            this.nodeControls.get().put(key, nodeControlsItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
     /**
-     * Get nodeControls
+     * Configure special node requirements. For routing transactions to a custom node: Set
+     * &#x60;type&#x60; to &#x60;NODE_ROUTER&#x60; and &#x60;tag&#x60; to the pre-configured tag
+     * value. **For MEV protection:** Set only the &#x60;type&#x60; property to &#x60;MEV&#x60; (tag
+     * is not required at this stage). **Note:** This is a premium feature that should be enabled in
+     * your workspace. Please contact your Customer Success Manager/Fireblocks Support for more
+     * info.
      *
      * @return nodeControls
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NODE_CONTROLS)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getNodeControls() {
+        return nodeControls.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NODE_CONTROLS, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getNodeControls_JsonNullable() {
         return nodeControls;
     }
 
     @JsonProperty(JSON_PROPERTY_NODE_CONTROLS)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNodeControls(@jakarta.annotation.Nullable Map<String, Object> nodeControls) {
+    public void setNodeControls_JsonNullable(JsonNullable<Map<String, Object>> nodeControls) {
         this.nodeControls = nodeControls;
+    }
+
+    public void setNodeControls(@jakarta.annotation.Nullable Map<String, Object> nodeControls) {
+        this.nodeControls = JsonNullable.<Map<String, Object>>of(nodeControls);
     }
 
     public ExtraParameters rawMessageData(
             @jakarta.annotation.Nullable Map<String, Object> rawMessageData) {
-        this.rawMessageData = rawMessageData;
+        this.rawMessageData = JsonNullable.<Map<String, Object>>of(rawMessageData);
         return this;
     }
 
     public ExtraParameters putRawMessageDataItem(String key, Object rawMessageDataItem) {
-        if (this.rawMessageData == null) {
-            this.rawMessageData = new HashMap<>();
+        if (this.rawMessageData == null
+                || !this.rawMessageData.isPresent()
+                || this.rawMessageData.get() == null) {
+            this.rawMessageData = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.rawMessageData.put(key, rawMessageDataItem);
+        try {
+            this.rawMessageData.get().put(key, rawMessageDataItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
     /**
-     * Get rawMessageData
+     * Object containing messages for raw signing and the algorithm to be used. The value should be
+     * set to the [raw message data
+     * structure.](https://developers.fireblocks.com/reference/raw-signing-objects#rawmessagedata) A
+     * single &#x60;RAW&#x60; transaction may contain at most **250** messages in
+     * &#x60;messages&#x60; by default. Requests exceeding the limit are rejected with HTTP 400
+     * (error code &#x60;1409&#x60;). The limit may differ per workspace; contact Fireblocks Support
+     * if you need a different limit.
      *
      * @return rawMessageData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RAW_MESSAGE_DATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getRawMessageData() {
+        return rawMessageData.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_RAW_MESSAGE_DATA, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getRawMessageData_JsonNullable() {
         return rawMessageData;
     }
 
     @JsonProperty(JSON_PROPERTY_RAW_MESSAGE_DATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-    public void setRawMessageData(@jakarta.annotation.Nullable Map<String, Object> rawMessageData) {
+    public void setRawMessageData_JsonNullable(JsonNullable<Map<String, Object>> rawMessageData) {
         this.rawMessageData = rawMessageData;
     }
 
+    public void setRawMessageData(@jakarta.annotation.Nullable Map<String, Object> rawMessageData) {
+        this.rawMessageData = JsonNullable.<Map<String, Object>>of(rawMessageData);
+    }
+
     public ExtraParameters contractCallData(@jakarta.annotation.Nullable String contractCallData) {
-        this.contractCallData = contractCallData;
+        this.contractCallData = JsonNullable.<String>of(contractCallData);
         return this;
     }
 
     /**
-     * Get contractCallData
+     * Hex encoded contract call data as a string. For &#x60;CONTRACT_CALL&#x60; operations, the
+     * value should be set to the Ethereum smart contract Application Binary Interface (ABI)
+     * payload. The Fireblocks [development
+     * libraries](https://developers.fireblocks.com/docs/ethereum-development#convenience-libraries)
+     * are recommended for building contract call transactions.
      *
      * @return contractCallData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONTRACT_CALL_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getContractCallData() {
+        return contractCallData.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_CALL_DATA, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getContractCallData_JsonNullable() {
         return contractCallData;
     }
 
     @JsonProperty(JSON_PROPERTY_CONTRACT_CALL_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setContractCallData(@jakarta.annotation.Nullable String contractCallData) {
+    public void setContractCallData_JsonNullable(JsonNullable<String> contractCallData) {
         this.contractCallData = contractCallData;
     }
 
+    public void setContractCallData(@jakarta.annotation.Nullable String contractCallData) {
+        this.contractCallData = JsonNullable.<String>of(contractCallData);
+    }
+
     public ExtraParameters programCallData(@jakarta.annotation.Nullable String programCallData) {
-        this.programCallData = programCallData;
+        this.programCallData = JsonNullable.<String>of(programCallData);
         return this;
     }
 
     /**
-     * Get programCallData
+     * BASE64 encoded Solana unsigned serialized transaction object.
      *
      * @return programCallData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROGRAM_CALL_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getProgramCallData() {
+        return programCallData.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PROGRAM_CALL_DATA, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getProgramCallData_JsonNullable() {
         return programCallData;
     }
 
     @JsonProperty(JSON_PROPERTY_PROGRAM_CALL_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setProgramCallData(@jakarta.annotation.Nullable String programCallData) {
+    public void setProgramCallData_JsonNullable(JsonNullable<String> programCallData) {
         this.programCallData = programCallData;
+    }
+
+    public void setProgramCallData(@jakarta.annotation.Nullable String programCallData) {
+        this.programCallData = JsonNullable.<String>of(programCallData);
     }
 
     public ExtraParameters sorobanCallData(
             @jakarta.annotation.Nullable SorobanCallData sorobanCallData) {
-        this.sorobanCallData = sorobanCallData;
+        this.sorobanCallData = JsonNullable.<SorobanCallData>of(sorobanCallData);
         return this;
     }
 
     /**
-     * Get sorobanCallData
+     * For &#x60;SOROBAN_CALL&#x60; operations, the Soroban contract invocation to execute. Contains
+     * a base64 encoded, unsigned Stellar &#x60;TransactionEnvelope&#x60; in
+     * &#x60;envelopeXdr&#x60;.
      *
      * @return sorobanCallData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOROBAN_CALL_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public SorobanCallData getSorobanCallData() {
+        return sorobanCallData.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_SOROBAN_CALL_DATA, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<SorobanCallData> getSorobanCallData_JsonNullable() {
         return sorobanCallData;
     }
 
     @JsonProperty(JSON_PROPERTY_SOROBAN_CALL_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setSorobanCallData(@jakarta.annotation.Nullable SorobanCallData sorobanCallData) {
+    public void setSorobanCallData_JsonNullable(JsonNullable<SorobanCallData> sorobanCallData) {
         this.sorobanCallData = sorobanCallData;
+    }
+
+    public void setSorobanCallData(@jakarta.annotation.Nullable SorobanCallData sorobanCallData) {
+        this.sorobanCallData = JsonNullable.<SorobanCallData>of(sorobanCallData);
     }
 
     public ExtraParameters inputsSelection(
             @jakarta.annotation.Nullable Map<String, Object> inputsSelection) {
-        this.inputsSelection = inputsSelection;
+        this.inputsSelection = JsonNullable.<Map<String, Object>>of(inputsSelection);
         return this;
     }
 
     public ExtraParameters putInputsSelectionItem(String key, Object inputsSelectionItem) {
-        if (this.inputsSelection == null) {
-            this.inputsSelection = new HashMap<>();
+        if (this.inputsSelection == null
+                || !this.inputsSelection.isPresent()
+                || this.inputsSelection.get() == null) {
+            this.inputsSelection = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.inputsSelection.put(key, inputsSelectionItem);
+        try {
+            this.inputsSelection.get().put(key, inputsSelectionItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
     /**
-     * Get inputsSelection
+     * For UTXO based blockchains, selections of inputs for the transaction. The value should be set
+     * to the [input selection
+     * structure.](https://developers.fireblocks.com/reference/transaction-objects#inputsselection)
+     * The inputs can be retrieved from the [Retrieve Unspent Inputs
+     * endpoint.](https://developers.fireblocks.com/reference/get_vault-accounts-vaultaccountid-assetid-unspent-inputs)
      *
      * @return inputsSelection
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INPUTS_SELECTION)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getInputsSelection() {
+        return inputsSelection.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_INPUTS_SELECTION, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getInputsSelection_JsonNullable() {
         return inputsSelection;
     }
 
     @JsonProperty(JSON_PROPERTY_INPUTS_SELECTION)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public void setInputsSelection_JsonNullable(JsonNullable<Map<String, Object>> inputsSelection) {
+        this.inputsSelection = inputsSelection;
+    }
+
     public void setInputsSelection(
             @jakarta.annotation.Nullable Map<String, Object> inputsSelection) {
-        this.inputsSelection = inputsSelection;
+        this.inputsSelection = JsonNullable.<Map<String, Object>>of(inputsSelection);
     }
 
     public ExtraParameters allowBaseAssetAddress(
             @jakarta.annotation.Nullable Boolean allowBaseAssetAddress) {
-        this.allowBaseAssetAddress = allowBaseAssetAddress;
+        this.allowBaseAssetAddress = JsonNullable.<Boolean>of(allowBaseAssetAddress);
         return this;
     }
 
     /**
-     * Get allowBaseAssetAddress
+     * Transfers to unmanaged wallets only. When true, if the destination doesn&#39;t have a
+     * whitelisted address for the requested asset, we&#39;ll use the destination&#39;s whitelisted
+     * address of the base asset (e.g., use the ETH address for an ERC-20). If the requested
+     * asset&#39;s whitelisted address exists, it is used. **Note:** This is a premium feature that
+     * should be enabled in your workspace. Please contact your Customer Success Manager or
+     * Fireblocks Support for more information.
      *
      * @return allowBaseAssetAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ALLOW_BASE_ASSET_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Boolean getAllowBaseAssetAddress() {
+        return allowBaseAssetAddress.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_ALLOW_BASE_ASSET_ADDRESS, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Boolean> getAllowBaseAssetAddress_JsonNullable() {
         return allowBaseAssetAddress;
     }
 
     @JsonProperty(JSON_PROPERTY_ALLOW_BASE_ASSET_ADDRESS)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setAllowBaseAssetAddress(
-            @jakarta.annotation.Nullable Boolean allowBaseAssetAddress) {
+    public void setAllowBaseAssetAddress_JsonNullable(JsonNullable<Boolean> allowBaseAssetAddress) {
         this.allowBaseAssetAddress = allowBaseAssetAddress;
     }
 
+    public void setAllowBaseAssetAddress(
+            @jakarta.annotation.Nullable Boolean allowBaseAssetAddress) {
+        this.allowBaseAssetAddress = JsonNullable.<Boolean>of(allowBaseAssetAddress);
+    }
+
     public ExtraParameters piiData(@jakarta.annotation.Nullable Map<String, Object> piiData) {
-        this.piiData = piiData;
+        this.piiData = JsonNullable.<Map<String, Object>>of(piiData);
         return this;
     }
 
     public ExtraParameters putPiiDataItem(String key, Object piiDataItem) {
-        if (this.piiData == null) {
-            this.piiData = new HashMap<>();
+        if (this.piiData == null || !this.piiData.isPresent() || this.piiData.get() == null) {
+            this.piiData = JsonNullable.<Map<String, Object>>of(new HashMap<>());
         }
-        this.piiData.put(key, piiDataItem);
+        try {
+            this.piiData.get().put(key, piiDataItem);
+        } catch (java.util.NoSuchElementException e) {
+            // this can never happen, as we make sure above that the value is present
+        }
         return this;
     }
 
     /**
-     * Get piiData
+     * For exchange compliance (e.g., Binance) and Travel Rule purposes, contains a custom JSON
+     * structure with Personally Identifiable Information (PII) relevant to the transaction. This
+     * data must be fully encrypted by the sender before being submitted to the Fireblocks API. The
+     * recommended encryption method is hybrid encryption using AES-256-GCM for the payload and
+     * RSA-OAEP for key exchange, with the recipient exchange&#39;s public key. [Learn
+     * more](https://developers.fireblocks.com/docs/a-developers-guide-to-constructing-encrypted-pii-messages-for-binance-via-fireblocks)
      *
      * @return piiData
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PII_DATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public Map<String, Object> getPiiData() {
+        return piiData.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PII_DATA, required = false)
+    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<Map<String, Object>> getPiiData_JsonNullable() {
         return piiData;
     }
 
     @JsonProperty(JSON_PROPERTY_PII_DATA)
-    @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
-    public void setPiiData(@jakarta.annotation.Nullable Map<String, Object> piiData) {
+    public void setPiiData_JsonNullable(JsonNullable<Map<String, Object>> piiData) {
         this.piiData = piiData;
+    }
+
+    public void setPiiData(@jakarta.annotation.Nullable Map<String, Object> piiData) {
+        this.piiData = JsonNullable.<Map<String, Object>>of(piiData);
     }
 
     /**
@@ -367,38 +492,51 @@ public class ExtraParameters extends HashMap<String, Object> {
             return false;
         }
         ExtraParameters extraParameters = (ExtraParameters) o;
-        return Objects.equals(this.nodeControls, extraParameters.nodeControls)
-                && Objects.equals(this.rawMessageData, extraParameters.rawMessageData)
-                && Objects.equals(this.contractCallData, extraParameters.contractCallData)
-                && Objects.equals(this.programCallData, extraParameters.programCallData)
-                && Objects.equals(this.sorobanCallData, extraParameters.sorobanCallData)
-                && Objects.equals(this.inputsSelection, extraParameters.inputsSelection)
-                && Objects.equals(this.allowBaseAssetAddress, extraParameters.allowBaseAssetAddress)
-                && Objects.equals(this.piiData, extraParameters.piiData)
-                && Objects.equals(this.additionalProperties, extraParameters.additionalProperties)
-                && super.equals(o);
+        return equalsNullable(this.nodeControls, extraParameters.nodeControls)
+                && equalsNullable(this.rawMessageData, extraParameters.rawMessageData)
+                && equalsNullable(this.contractCallData, extraParameters.contractCallData)
+                && equalsNullable(this.programCallData, extraParameters.programCallData)
+                && equalsNullable(this.sorobanCallData, extraParameters.sorobanCallData)
+                && equalsNullable(this.inputsSelection, extraParameters.inputsSelection)
+                && equalsNullable(this.allowBaseAssetAddress, extraParameters.allowBaseAssetAddress)
+                && equalsNullable(this.piiData, extraParameters.piiData)
+                && Objects.equals(this.additionalProperties, extraParameters.additionalProperties);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
         return Objects.hash(
-                nodeControls,
-                rawMessageData,
-                contractCallData,
-                programCallData,
-                sorobanCallData,
-                inputsSelection,
-                allowBaseAssetAddress,
-                piiData,
-                super.hashCode(),
+                hashCodeNullable(nodeControls),
+                hashCodeNullable(rawMessageData),
+                hashCodeNullable(contractCallData),
+                hashCodeNullable(programCallData),
+                hashCodeNullable(sorobanCallData),
+                hashCodeNullable(inputsSelection),
+                hashCodeNullable(allowBaseAssetAddress),
+                hashCodeNullable(piiData),
                 additionalProperties);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append("class ExtraParameters {\n");
-        sb.append("    ").append(toIndentedString(super.toString())).append("\n");
         sb.append("    nodeControls: ").append(toIndentedString(nodeControls)).append("\n");
         sb.append("    rawMessageData: ").append(toIndentedString(rawMessageData)).append("\n");
         sb.append("    contractCallData: ").append(toIndentedString(contractCallData)).append("\n");
@@ -421,10 +559,7 @@ public class ExtraParameters extends HashMap<String, Object> {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -464,13 +599,18 @@ public class ExtraParameters extends HashMap<String, Object> {
             for (String _key : getNodeControls().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%snodeControls%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getNodeControls().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getNodeControls().get(_key)))));
@@ -482,13 +622,18 @@ public class ExtraParameters extends HashMap<String, Object> {
             for (String _key : getRawMessageData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%srawMessageData%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getRawMessageData().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getRawMessageData().get(_key)))));
@@ -499,6 +644,7 @@ public class ExtraParameters extends HashMap<String, Object> {
         if (getContractCallData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractCallData%s=%s",
                             prefix,
                             suffix,
@@ -509,6 +655,7 @@ public class ExtraParameters extends HashMap<String, Object> {
         if (getProgramCallData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprogramCallData%s=%s",
                             prefix,
                             suffix,
@@ -525,13 +672,18 @@ public class ExtraParameters extends HashMap<String, Object> {
             for (String _key : getInputsSelection().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sinputsSelection%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getInputsSelection().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getInputsSelection().get(_key)))));
@@ -542,6 +694,7 @@ public class ExtraParameters extends HashMap<String, Object> {
         if (getAllowBaseAssetAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sallowBaseAssetAddress%s=%s",
                             prefix,
                             suffix,
@@ -554,13 +707,18 @@ public class ExtraParameters extends HashMap<String, Object> {
             for (String _key : getPiiData().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%spiiData%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getPiiData().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getPiiData().get(_key)))));

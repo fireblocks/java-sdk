@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -36,6 +37,8 @@ import com.fireblocks.sdk.model.ModifySigningKeyDto;
 import com.fireblocks.sdk.model.ModifyValidationKeyDto;
 import com.fireblocks.sdk.model.SigningKeyDto;
 import com.fireblocks.sdk.model.ValidationKeyDto;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -46,6 +49,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -56,19 +60,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class KeyLinkApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public KeyLinkApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public KeyLinkApi(ApiClient apiClient) {
@@ -91,11 +116,22 @@ public class KeyLinkApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -131,6 +167,61 @@ public class KeyLinkApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Register signing keys in bulk Accepts a set of signing keys certified by a single validation
      * key and queues them for registration in the background. Returns a job id to poll. A workspace
      * can have one bulk registration at a time; submitting another while one is QUEUED or
@@ -149,18 +240,45 @@ public class KeyLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateBulkSigningKeysResponse>> createBulkSigningKeys(
-            CreateBulkSigningKeys createBulkSigningKeys, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateBulkSigningKeys createBulkSigningKeys,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createBulkSigningKeys(createBulkSigningKeys, idempotencyKey, null);
+    }
+
+    /**
+     * Register signing keys in bulk Accepts a set of signing keys certified by a single validation
+     * key and queues them for registration in the background. Returns a job id to poll. A workspace
+     * can have one bulk registration at a time; submitting another while one is QUEUED or
+     * IN_PROGRESS is rejected with 409. Bulk registrations from different workspaces share a
+     * limited number of slots, so a job may wait QUEUED behind another workspace&#39;s before it
+     * starts. Keys already registered in the workspace are recognized and skipped, so resubmitting
+     * the same request after a failure is safe and only processes what is missing. Every key must
+     * carry its own proof of ownership; a bulk registration has no interactive step in which one
+     * can arrive later.
+     *
+     * @param createBulkSigningKeys (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateBulkSigningKeysResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateBulkSigningKeysResponse>> createBulkSigningKeys(
+            @jakarta.annotation.Nonnull CreateBulkSigningKeys createBulkSigningKeys,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createBulkSigningKeysRequestBuilder(
-                                            createBulkSigningKeys, idempotencyKey))
+                                            createBulkSigningKeys, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createBulkSigningKeysRequestBuilder(
-                                                    createBulkSigningKeys, idempotencyKey);
+                                                    createBulkSigningKeys, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -171,7 +289,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -190,17 +313,39 @@ public class KeyLinkApi {
                                                     "createBulkSigningKeys", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateBulkSigningKeysResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateBulkSigningKeysResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateBulkSigningKeysResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateBulkSigningKeysResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateBulkSigningKeysResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateBulkSigningKeysResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -221,7 +366,9 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder createBulkSigningKeysRequestBuilder(
-            CreateBulkSigningKeys createBulkSigningKeys, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateBulkSigningKeys createBulkSigningKeys,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createBulkSigningKeys", "createBulkSigningKeys", createBulkSigningKeys);
@@ -249,11 +396,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Add a new signing key Adds a new signing key to the workspace. The added key will be linked
      * to the specific Fireblocks agent user ID. The same user will receive the proof of ownership
@@ -267,18 +418,39 @@ public class KeyLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SigningKeyDto>> createSigningKey(
-            CreateSigningKeyDto createSigningKeyDto, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateSigningKeyDto createSigningKeyDto,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createSigningKey(createSigningKeyDto, idempotencyKey, null);
+    }
+
+    /**
+     * Add a new signing key Adds a new signing key to the workspace. The added key will be linked
+     * to the specific Fireblocks agent user ID. The same user will receive the proof of ownership
+     * message to be signed, and upon successful proof, the key will become enabled.
+     *
+     * @param createSigningKeyDto (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SigningKeyDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SigningKeyDto>> createSigningKey(
+            @jakarta.annotation.Nonnull CreateSigningKeyDto createSigningKeyDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createSigningKeyRequestBuilder(
-                                            createSigningKeyDto, idempotencyKey))
+                                            createSigningKeyDto, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createSigningKeyRequestBuilder(
-                                                    createSigningKeyDto, idempotencyKey);
+                                                    createSigningKeyDto, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -289,7 +461,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -307,17 +484,39 @@ public class KeyLinkApi {
                                             getApiException("createSigningKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SigningKeyDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SigningKeyDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SigningKeyDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SigningKeyDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SigningKeyDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SigningKeyDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -336,7 +535,10 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder createSigningKeyRequestBuilder(
-            CreateSigningKeyDto createSigningKeyDto, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateSigningKeyDto createSigningKeyDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "createSigningKey", "createSigningKeyDto", createSigningKeyDto);
 
@@ -362,11 +564,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Add a new validation key Adds a new validation key used to validate signing keys. The new
      * validation key will undergo an approval process by the workspace quorum.
@@ -379,18 +585,40 @@ public class KeyLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateValidationKeyResponseDto>> createValidationKey(
-            CreateValidationKeyDto createValidationKeyDto, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateValidationKeyDto createValidationKeyDto,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createValidationKey(createValidationKeyDto, idempotencyKey, null);
+    }
+
+    /**
+     * Add a new validation key Adds a new validation key used to validate signing keys. The new
+     * validation key will undergo an approval process by the workspace quorum.
+     *
+     * @param createValidationKeyDto (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateValidationKeyResponseDto&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateValidationKeyResponseDto>> createValidationKey(
+            @jakarta.annotation.Nonnull CreateValidationKeyDto createValidationKeyDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createValidationKeyRequestBuilder(
-                                            createValidationKeyDto, idempotencyKey))
+                                            createValidationKeyDto, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createValidationKeyRequestBuilder(
-                                                    createValidationKeyDto, idempotencyKey);
+                                                    createValidationKeyDto,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -401,7 +629,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -420,17 +653,39 @@ public class KeyLinkApi {
                                                     "createValidationKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateValidationKeyResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateValidationKeyResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateValidationKeyResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateValidationKeyResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateValidationKeyResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateValidationKeyResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -451,7 +706,9 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder createValidationKeyRequestBuilder(
-            CreateValidationKeyDto createValidationKeyDto, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateValidationKeyDto createValidationKeyDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createValidationKey", "createValidationKeyDto", createValidationKeyDto);
@@ -479,11 +736,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Disables a validation key DEPRECATED - Please use &#x60;POST
      * /key_link/validation_keys/{keyId}/revoke&#x60; instead. Allows disabling validation key even
@@ -498,18 +759,40 @@ public class KeyLinkApi {
      */
     @Deprecated
     public CompletableFuture<ApiResponse<ValidationKeyDto>> disableValidationKey(
-            ModifyValidationKeyDto modifyValidationKeyDto, String keyId) {
+            @jakarta.annotation.Nonnull ModifyValidationKeyDto modifyValidationKeyDto,
+            @jakarta.annotation.Nonnull String keyId) {
+        return disableValidationKey(modifyValidationKeyDto, keyId, null);
+    }
+
+    /**
+     * Disables a validation key DEPRECATED - Please use &#x60;POST
+     * /key_link/validation_keys/{keyId}/revoke&#x60; instead. Allows disabling validation key even
+     * if it has not expired yet. It is not allowed to enable the validation key back. Another key
+     * has to be used for future validations.
+     *
+     * @param modifyValidationKeyDto (required)
+     * @param keyId The unique identifier for the validation key provided by Fireblocks (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ValidationKeyDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
+     */
+    @Deprecated
+    public CompletableFuture<ApiResponse<ValidationKeyDto>> disableValidationKey(
+            @jakarta.annotation.Nonnull ModifyValidationKeyDto modifyValidationKeyDto,
+            @jakarta.annotation.Nonnull String keyId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     disableValidationKeyRequestBuilder(
-                                            modifyValidationKeyDto, keyId))
+                                            modifyValidationKeyDto, keyId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return disableValidationKeyRequestBuilder(
-                                                    modifyValidationKeyDto, keyId);
+                                                    modifyValidationKeyDto, keyId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -520,7 +803,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -539,17 +827,39 @@ public class KeyLinkApi {
                                                     "disableValidationKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ValidationKeyDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ValidationKeyDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ValidationKeyDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ValidationKeyDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ValidationKeyDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ValidationKeyDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -568,7 +878,10 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder disableValidationKeyRequestBuilder(
-            ModifyValidationKeyDto modifyValidationKeyDto, String keyId) throws ApiException {
+            @jakarta.annotation.Nonnull ModifyValidationKeyDto modifyValidationKeyDto,
+            @jakarta.annotation.Nonnull String keyId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "disableValidationKey", "modifyValidationKeyDto", modifyValidationKeyDto);
         ValidationUtils.assertParamExistsAndNotEmpty("disableValidationKey", "keyId", keyId);
@@ -595,11 +908,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a bulk registration job Returns the progress and outcome of a bulk registration job.
      * &#x60;created + alreadyRegistered&#x60; reaching &#x60;total&#x60; means every submitted key
@@ -609,16 +926,33 @@ public class KeyLinkApi {
      * @return CompletableFuture&lt;ApiResponse&lt;BulkSigningKeyJob&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<BulkSigningKeyJob>> getBulkSigningKeysJob(String jobId) {
+    public CompletableFuture<ApiResponse<BulkSigningKeyJob>> getBulkSigningKeysJob(
+            @jakarta.annotation.Nonnull String jobId) {
+        return getBulkSigningKeysJob(jobId, null);
+    }
+
+    /**
+     * Get a bulk registration job Returns the progress and outcome of a bulk registration job.
+     * &#x60;created + alreadyRegistered&#x60; reaching &#x60;total&#x60; means every submitted key
+     * is present.
+     *
+     * @param jobId The id of the bulk registration job (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;BulkSigningKeyJob&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<BulkSigningKeyJob>> getBulkSigningKeysJob(
+            @jakarta.annotation.Nonnull String jobId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getBulkSigningKeysJobRequestBuilder(jobId))
+                                    getBulkSigningKeysJobRequestBuilder(jobId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getBulkSigningKeysJobRequestBuilder(jobId);
+                                            return getBulkSigningKeysJobRequestBuilder(
+                                                    jobId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -629,7 +963,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -648,17 +987,39 @@ public class KeyLinkApi {
                                                     "getBulkSigningKeysJob", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<BulkSigningKeyJob>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            BulkSigningKeyJob>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<BulkSigningKeyJob>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        BulkSigningKeyJob responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        BulkSigningKeyJob>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<BulkSigningKeyJob>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -676,7 +1037,8 @@ public class KeyLinkApi {
         }
     }
 
-    private HttpRequest.Builder getBulkSigningKeysJobRequestBuilder(String jobId)
+    private HttpRequest.Builder getBulkSigningKeysJobRequestBuilder(
+            @jakarta.annotation.Nonnull String jobId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getBulkSigningKeysJob", "jobId", jobId);
 
@@ -694,11 +1056,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get bulk registration jobs Returns the workspace&#39;s bulk registration jobs, newest first,
      * a page at a time.
@@ -709,17 +1075,36 @@ public class KeyLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetBulkSigningKeysJobsResponse>> getBulkSigningKeysJobs(
-            String pageCursor, Integer pageSize) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize) {
+        return getBulkSigningKeysJobs(pageCursor, pageSize, null);
+    }
+
+    /**
+     * Get bulk registration jobs Returns the workspace&#39;s bulk registration jobs, newest first,
+     * a page at a time.
+     *
+     * @param pageCursor Cursor to the next page (optional)
+     * @param pageSize Amount of results to return in the next page (optional, default to 10)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetBulkSigningKeysJobsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetBulkSigningKeysJobsResponse>> getBulkSigningKeysJobs(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getBulkSigningKeysJobsRequestBuilder(pageCursor, pageSize))
+                                    getBulkSigningKeysJobsRequestBuilder(
+                                            pageCursor, pageSize, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getBulkSigningKeysJobsRequestBuilder(
-                                                    pageCursor, pageSize);
+                                                    pageCursor, pageSize, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -730,7 +1115,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -749,17 +1139,39 @@ public class KeyLinkApi {
                                                     "getBulkSigningKeysJobs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetBulkSigningKeysJobsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetBulkSigningKeysJobsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetBulkSigningKeysJobsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetBulkSigningKeysJobsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetBulkSigningKeysJobsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetBulkSigningKeysJobsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -780,7 +1192,10 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder getBulkSigningKeysJobsRequestBuilder(
-            String pageCursor, Integer pageSize) throws ApiException {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -812,11 +1227,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a signing key by &#x60;keyId&#x60; Returns a signing key if it exists, identified by the
      * specified &#x60;keyId&#x60;.
@@ -825,15 +1244,31 @@ public class KeyLinkApi {
      * @return CompletableFuture&lt;ApiResponse&lt;SigningKeyDto&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<SigningKeyDto>> getSigningKey(String keyId) {
+    public CompletableFuture<ApiResponse<SigningKeyDto>> getSigningKey(
+            @jakarta.annotation.Nonnull String keyId) {
+        return getSigningKey(keyId, null);
+    }
+
+    /**
+     * Get a signing key by &#x60;keyId&#x60; Returns a signing key if it exists, identified by the
+     * specified &#x60;keyId&#x60;.
+     *
+     * @param keyId The unique identifier for the signing key provided by Fireblocks (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SigningKeyDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SigningKeyDto>> getSigningKey(
+            @jakarta.annotation.Nonnull String keyId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getSigningKeyRequestBuilder(keyId))
+                            ? CompletableFuture.completedFuture(
+                                    getSigningKeyRequestBuilder(keyId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getSigningKeyRequestBuilder(keyId);
+                                            return getSigningKeyRequestBuilder(keyId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -844,7 +1279,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -862,17 +1302,39 @@ public class KeyLinkApi {
                                             getApiException("getSigningKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SigningKeyDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SigningKeyDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SigningKeyDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SigningKeyDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SigningKeyDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SigningKeyDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -890,7 +1352,9 @@ public class KeyLinkApi {
         }
     }
 
-    private HttpRequest.Builder getSigningKeyRequestBuilder(String keyId) throws ApiException {
+    private HttpRequest.Builder getSigningKeyRequestBuilder(
+            @jakarta.annotation.Nonnull String keyId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getSigningKey", "keyId", keyId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -907,11 +1371,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get list of signing keys Returns the list of signing keys in the workspace
      *
@@ -932,17 +1400,65 @@ public class KeyLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetSigningKeyResponseDto>> getSigningKeysList(
-            String pageCursor,
-            BigDecimal pageSize,
-            String sortBy,
-            String order,
-            BigDecimal vaultAccountId,
-            String agentUserId,
-            String algorithm,
-            Boolean enabled,
-            Boolean available,
-            Boolean isAssigned,
-            String keyPrefix) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable BigDecimal vaultAccountId,
+            @jakarta.annotation.Nullable String agentUserId,
+            @jakarta.annotation.Nullable String algorithm,
+            @jakarta.annotation.Nullable Boolean enabled,
+            @jakarta.annotation.Nullable Boolean available,
+            @jakarta.annotation.Nullable Boolean isAssigned,
+            @jakarta.annotation.Nullable String keyPrefix) {
+        return getSigningKeysList(
+                pageCursor,
+                pageSize,
+                sortBy,
+                order,
+                vaultAccountId,
+                agentUserId,
+                algorithm,
+                enabled,
+                available,
+                isAssigned,
+                keyPrefix,
+                null);
+    }
+
+    /**
+     * Get list of signing keys Returns the list of signing keys in the workspace
+     *
+     * @param pageCursor Cursor to the next page (optional)
+     * @param pageSize Amount of results to return in the next page (optional, default to 10)
+     * @param sortBy Field(s) to use for sorting (optional, default to createdAt)
+     * @param order Is the order ascending or descending (optional, default to ASC)
+     * @param vaultAccountId Return keys assigned to a specific vault (optional)
+     * @param agentUserId Return keys associated with a specific agent user (optional)
+     * @param algorithm Return only keys with a specific algorithm (optional)
+     * @param enabled Return keys that have been proof of ownership (optional)
+     * @param available Return keys that are proof of ownership but not assigned. Available filter
+     *     can be used only when vaultAccountId and enabled filters are not set (optional)
+     * @param isAssigned Return keys that are assigned to a vault account (optional)
+     * @param keyPrefix A case-insensitive prefix filter that matches records where either keyId or
+     *     signingDeviceKeyID starts with the specified value. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetSigningKeyResponseDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetSigningKeyResponseDto>> getSigningKeysList(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable BigDecimal vaultAccountId,
+            @jakarta.annotation.Nullable String agentUserId,
+            @jakarta.annotation.Nullable String algorithm,
+            @jakarta.annotation.Nullable Boolean enabled,
+            @jakarta.annotation.Nullable Boolean available,
+            @jakarta.annotation.Nullable Boolean isAssigned,
+            @jakarta.annotation.Nullable String keyPrefix,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -958,7 +1474,8 @@ public class KeyLinkApi {
                                             enabled,
                                             available,
                                             isAssigned,
-                                            keyPrefix))
+                                            keyPrefix,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -973,7 +1490,8 @@ public class KeyLinkApi {
                                                     enabled,
                                                     available,
                                                     isAssigned,
-                                                    keyPrefix);
+                                                    keyPrefix,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -984,7 +1502,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1003,17 +1526,39 @@ public class KeyLinkApi {
                                                     "getSigningKeysList", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetSigningKeyResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetSigningKeyResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetSigningKeyResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetSigningKeyResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetSigningKeyResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetSigningKeyResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1034,17 +1579,18 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder getSigningKeysListRequestBuilder(
-            String pageCursor,
-            BigDecimal pageSize,
-            String sortBy,
-            String order,
-            BigDecimal vaultAccountId,
-            String agentUserId,
-            String algorithm,
-            Boolean enabled,
-            Boolean available,
-            Boolean isAssigned,
-            String keyPrefix)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable BigDecimal vaultAccountId,
+            @jakarta.annotation.Nullable String agentUserId,
+            @jakarta.annotation.Nullable String algorithm,
+            @jakarta.annotation.Nullable Boolean enabled,
+            @jakarta.annotation.Nullable Boolean available,
+            @jakarta.annotation.Nullable Boolean isAssigned,
+            @jakarta.annotation.Nullable String keyPrefix,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1095,11 +1641,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a validation key by &#x60;keyId&#x60; Returns a validation key if it exists, identified
      * by the specified &#x60;keyId&#x60;.
@@ -1108,16 +1658,31 @@ public class KeyLinkApi {
      * @return CompletableFuture&lt;ApiResponse&lt;ValidationKeyDto&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<ValidationKeyDto>> getValidationKey(String keyId) {
+    public CompletableFuture<ApiResponse<ValidationKeyDto>> getValidationKey(
+            @jakarta.annotation.Nonnull String keyId) {
+        return getValidationKey(keyId, null);
+    }
+
+    /**
+     * Get a validation key by &#x60;keyId&#x60; Returns a validation key if it exists, identified
+     * by the specified &#x60;keyId&#x60;.
+     *
+     * @param keyId (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ValidationKeyDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ValidationKeyDto>> getValidationKey(
+            @jakarta.annotation.Nonnull String keyId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getValidationKeyRequestBuilder(keyId))
+                                    getValidationKeyRequestBuilder(keyId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getValidationKeyRequestBuilder(keyId);
+                                            return getValidationKeyRequestBuilder(keyId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1128,7 +1693,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1146,17 +1716,39 @@ public class KeyLinkApi {
                                             getApiException("getValidationKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ValidationKeyDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ValidationKeyDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ValidationKeyDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ValidationKeyDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ValidationKeyDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ValidationKeyDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1174,7 +1766,9 @@ public class KeyLinkApi {
         }
     }
 
-    private HttpRequest.Builder getValidationKeyRequestBuilder(String keyId) throws ApiException {
+    private HttpRequest.Builder getValidationKeyRequestBuilder(
+            @jakarta.annotation.Nonnull String keyId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getValidationKey", "keyId", keyId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1191,11 +1785,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get list of registered validation keys Returns the list of validation keys in the workspace.
      * By default, revoked keys are filtered out. Use &#x60;includeRevoked&#x3D;true&#x60; to show
@@ -1211,17 +1809,47 @@ public class KeyLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetValidationKeyResponseDto>> getValidationKeysList(
-            String pageCursor,
-            BigDecimal pageSize,
-            String sortBy,
-            String order,
-            Boolean includeRevoked) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable Boolean includeRevoked) {
+        return getValidationKeysList(pageCursor, pageSize, sortBy, order, includeRevoked, null);
+    }
+
+    /**
+     * Get list of registered validation keys Returns the list of validation keys in the workspace.
+     * By default, revoked keys are filtered out. Use &#x60;includeRevoked&#x3D;true&#x60; to show
+     * all keys.
+     *
+     * @param pageCursor Cursor to the next page (optional)
+     * @param pageSize Amount of results to return in the next page (optional, default to 10)
+     * @param sortBy Field(s) to use for sorting (optional, default to createdAt)
+     * @param order Is the order ascending or descending (optional, default to ASC)
+     * @param includeRevoked Include revoked validation keys in the response (optional, default to
+     *     false)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetValidationKeyResponseDto&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetValidationKeyResponseDto>> getValidationKeysList(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable Boolean includeRevoked,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getValidationKeysListRequestBuilder(
-                                            pageCursor, pageSize, sortBy, order, includeRevoked))
+                                            pageCursor,
+                                            pageSize,
+                                            sortBy,
+                                            order,
+                                            includeRevoked,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1230,7 +1858,8 @@ public class KeyLinkApi {
                                                     pageSize,
                                                     sortBy,
                                                     order,
-                                                    includeRevoked);
+                                                    includeRevoked,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1241,7 +1870,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1260,17 +1894,39 @@ public class KeyLinkApi {
                                                     "getValidationKeysList", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetValidationKeyResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetValidationKeyResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetValidationKeyResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetValidationKeyResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetValidationKeyResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetValidationKeyResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1291,11 +1947,12 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder getValidationKeysListRequestBuilder(
-            String pageCursor,
-            BigDecimal pageSize,
-            String sortBy,
-            String order,
-            Boolean includeRevoked)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable Boolean includeRevoked,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1334,11 +1991,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Revokes a validation key Revokes a validation key, making it permanently unusable for
      * validation. Once revoked, a key cannot be un-revoked. Another key has to be used for future
@@ -1352,17 +2013,39 @@ public class KeyLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ValidationKeyDto>> revokeValidationKey(
-            String keyId, String idempotencyKey) {
+            @jakarta.annotation.Nonnull String keyId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return revokeValidationKey(keyId, idempotencyKey, null);
+    }
+
+    /**
+     * Revokes a validation key Revokes a validation key, making it permanently unusable for
+     * validation. Once revoked, a key cannot be un-revoked. Another key has to be used for future
+     * validations.
+     *
+     * @param keyId The unique identifier for the validation key provided by Fireblocks (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ValidationKeyDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ValidationKeyDto>> revokeValidationKey(
+            @jakarta.annotation.Nonnull String keyId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    revokeValidationKeyRequestBuilder(keyId, idempotencyKey))
+                                    revokeValidationKeyRequestBuilder(
+                                            keyId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return revokeValidationKeyRequestBuilder(
-                                                    keyId, idempotencyKey);
+                                                    keyId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1373,7 +2056,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1392,17 +2080,39 @@ public class KeyLinkApi {
                                                     "revokeValidationKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ValidationKeyDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ValidationKeyDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ValidationKeyDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ValidationKeyDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ValidationKeyDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ValidationKeyDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1421,7 +2131,10 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder revokeValidationKeyRequestBuilder(
-            String keyId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull String keyId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("revokeValidationKey", "keyId", keyId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1441,11 +2154,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set agent user id Can modify existing signing key id if the key is not enabled. The change
      * done in background and will be visible once applied. If key is already enabled (after proof
@@ -1457,17 +2174,37 @@ public class KeyLinkApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> setAgentId(
-            ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto, String keyId) {
+            @jakarta.annotation.Nonnull ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto,
+            @jakarta.annotation.Nonnull String keyId) {
+        return setAgentId(modifySigningKeyAgentIdDto, keyId, null);
+    }
+
+    /**
+     * Set agent user id Can modify existing signing key id if the key is not enabled. The change
+     * done in background and will be visible once applied. If key is already enabled (after proof
+     * of ownership) the user cannot be changed.
+     *
+     * @param modifySigningKeyAgentIdDto (required)
+     * @param keyId The unique identifier for the signing key provided by Fireblocks (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> setAgentId(
+            @jakarta.annotation.Nonnull ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto,
+            @jakarta.annotation.Nonnull String keyId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    setAgentIdRequestBuilder(modifySigningKeyAgentIdDto, keyId))
+                                    setAgentIdRequestBuilder(
+                                            modifySigningKeyAgentIdDto, keyId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setAgentIdRequestBuilder(
-                                                    modifySigningKeyAgentIdDto, keyId);
+                                                    modifySigningKeyAgentIdDto, keyId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1478,7 +2215,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1495,11 +2237,26 @@ public class KeyLinkApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("setAgentId", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1514,7 +2271,9 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder setAgentIdRequestBuilder(
-            ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto, String keyId)
+            @jakarta.annotation.Nonnull ModifySigningKeyAgentIdDto modifySigningKeyAgentIdDto,
+            @jakarta.annotation.Nonnull String keyId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setAgentId", "modifySigningKeyAgentIdDto", modifySigningKeyAgentIdDto);
@@ -1542,11 +2301,15 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Modify the signing keyId Allows assigning the signing key to a vault account, if it
      * hasn&#39;t been assigned to any other vault accounts yet.
@@ -1557,17 +2320,36 @@ public class KeyLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SigningKeyDto>> updateSigningKey(
-            ModifySigningKeyDto modifySigningKeyDto, String keyId) {
+            @jakarta.annotation.Nonnull ModifySigningKeyDto modifySigningKeyDto,
+            @jakarta.annotation.Nonnull String keyId) {
+        return updateSigningKey(modifySigningKeyDto, keyId, null);
+    }
+
+    /**
+     * Modify the signing keyId Allows assigning the signing key to a vault account, if it
+     * hasn&#39;t been assigned to any other vault accounts yet.
+     *
+     * @param modifySigningKeyDto (required)
+     * @param keyId The unique identifier for the signing key provided by Fireblocks (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SigningKeyDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SigningKeyDto>> updateSigningKey(
+            @jakarta.annotation.Nonnull ModifySigningKeyDto modifySigningKeyDto,
+            @jakarta.annotation.Nonnull String keyId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    updateSigningKeyRequestBuilder(modifySigningKeyDto, keyId))
+                                    updateSigningKeyRequestBuilder(
+                                            modifySigningKeyDto, keyId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateSigningKeyRequestBuilder(
-                                                    modifySigningKeyDto, keyId);
+                                                    modifySigningKeyDto, keyId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1578,7 +2360,12 @@ public class KeyLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1596,17 +2383,39 @@ public class KeyLinkApi {
                                             getApiException("updateSigningKey", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SigningKeyDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SigningKeyDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SigningKeyDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SigningKeyDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SigningKeyDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SigningKeyDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1625,7 +2434,10 @@ public class KeyLinkApi {
     }
 
     private HttpRequest.Builder updateSigningKeyRequestBuilder(
-            ModifySigningKeyDto modifySigningKeyDto, String keyId) throws ApiException {
+            @jakarta.annotation.Nonnull ModifySigningKeyDto modifySigningKeyDto,
+            @jakarta.annotation.Nonnull String keyId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateSigningKey", "modifySigningKeyDto", modifySigningKeyDto);
         ValidationUtils.assertParamExistsAndNotEmpty("updateSigningKey", "keyId", keyId);
@@ -1651,6 +2463,9 @@ public class KeyLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

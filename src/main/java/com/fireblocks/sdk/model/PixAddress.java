@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class PixAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -100,10 +100,9 @@ public class PixAddress {
 
     @JsonCreator
     public PixAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_PIX_KEY, required = true) String pixKey,
-            @JsonProperty(value = JSON_PROPERTY_KEY_TYPE, required = true) KeyTypeEnum keyType) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_PIX_KEY) String pixKey,
+            @JsonProperty(JSON_PROPERTY_KEY_TYPE) KeyTypeEnum keyType) {
         this.accountHolder = accountHolder;
         this.pixKey = pixKey;
         this.keyType = keyType;
@@ -121,13 +120,13 @@ public class PixAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -144,13 +143,13 @@ public class PixAddress {
      * @return pixKey
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PIX_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PIX_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPixKey() {
         return pixKey;
     }
 
-    @JsonProperty(JSON_PROPERTY_PIX_KEY)
+    @JsonProperty(value = JSON_PROPERTY_PIX_KEY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPixKey(@jakarta.annotation.Nonnull String pixKey) {
         this.pixKey = pixKey;
@@ -167,13 +166,13 @@ public class PixAddress {
      * @return keyType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_KEY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public KeyTypeEnum getKeyType() {
         return keyType;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_KEY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyType(@jakarta.annotation.Nonnull KeyTypeEnum keyType) {
         this.keyType = keyType;
@@ -190,13 +189,13 @@ public class PixAddress {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -213,13 +212,13 @@ public class PixAddress {
      * @return bankCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankCode() {
         return bankCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankCode(@jakarta.annotation.Nullable String bankCode) {
         this.bankCode = bankCode;
@@ -236,13 +235,13 @@ public class PixAddress {
      * @return qrCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_QR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_QR_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getQrCode() {
         return qrCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_QR_CODE)
+    @JsonProperty(value = JSON_PROPERTY_QR_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setQrCode(@jakarta.annotation.Nullable String qrCode) {
         this.qrCode = qrCode;
@@ -259,13 +258,13 @@ public class PixAddress {
      * @return expirationDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRATION_DATE)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRATION_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExpirationDate() {
         return expirationDate;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRATION_DATE)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRATION_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpirationDate(@jakarta.annotation.Nullable String expirationDate) {
         this.expirationDate = expirationDate;
@@ -316,10 +315,7 @@ public class PixAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -363,6 +359,7 @@ public class PixAddress {
         if (getPixKey() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spixKey%s=%s",
                             prefix,
                             suffix,
@@ -373,6 +370,7 @@ public class PixAddress {
         if (getKeyType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyType%s=%s",
                             prefix,
                             suffix,
@@ -383,6 +381,7 @@ public class PixAddress {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -393,6 +392,7 @@ public class PixAddress {
         if (getBankCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankCode%s=%s",
                             prefix,
                             suffix,
@@ -403,6 +403,7 @@ public class PixAddress {
         if (getQrCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sqrCode%s=%s",
                             prefix,
                             suffix,
@@ -413,6 +414,7 @@ public class PixAddress {
         if (getExpirationDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpirationDate%s=%s",
                             prefix,
                             suffix,

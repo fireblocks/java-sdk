@@ -14,15 +14,18 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** Screening metadata configuration */
 @JsonPropertyOrder({
@@ -40,7 +43,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningMetadataConfig {
     /** Direction of transaction */
     public enum DirectionEnum {
@@ -120,7 +123,7 @@ public class ScreeningMetadataConfig {
     }
 
     public static final String JSON_PROPERTY_PROVIDER = "provider";
-    @jakarta.annotation.Nullable private ProviderEnum provider;
+    private JsonNullable<ProviderEnum> provider = JsonNullable.<ProviderEnum>undefined();
 
     /** Risk rating threshold */
     public enum RiskRatingEnum {
@@ -277,20 +280,20 @@ public class ScreeningMetadataConfig {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DirectionEnum getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable DirectionEnum direction) {
         this.direction = direction;
     }
 
     public ScreeningMetadataConfig provider(@jakarta.annotation.Nullable ProviderEnum provider) {
-        this.provider = provider;
+        this.provider = JsonNullable.<ProviderEnum>of(provider);
         return this;
     }
 
@@ -300,16 +303,24 @@ public class ScreeningMetadataConfig {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public ProviderEnum getProvider() {
+        return provider.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<ProviderEnum> getProvider_JsonNullable() {
         return provider;
     }
 
     @JsonProperty(JSON_PROPERTY_PROVIDER)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setProvider(@jakarta.annotation.Nullable ProviderEnum provider) {
+    public void setProvider_JsonNullable(JsonNullable<ProviderEnum> provider) {
         this.provider = provider;
+    }
+
+    public void setProvider(@jakarta.annotation.Nullable ProviderEnum provider) {
+        this.provider = JsonNullable.<ProviderEnum>of(provider);
     }
 
     public ScreeningMetadataConfig riskRating(
@@ -324,13 +335,13 @@ public class ScreeningMetadataConfig {
      * @return riskRating
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RISK_RATING)
+    @JsonProperty(value = JSON_PROPERTY_RISK_RATING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public RiskRatingEnum getRiskRating() {
         return riskRating;
     }
 
-    @JsonProperty(JSON_PROPERTY_RISK_RATING)
+    @JsonProperty(value = JSON_PROPERTY_RISK_RATING, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRiskRating(@jakarta.annotation.Nullable RiskRatingEnum riskRating) {
         this.riskRating = riskRating;
@@ -347,13 +358,13 @@ public class ScreeningMetadataConfig {
      * @return riskScore
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RISK_SCORE)
+    @JsonProperty(value = JSON_PROPERTY_RISK_SCORE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRiskScore() {
         return riskScore;
     }
 
-    @JsonProperty(JSON_PROPERTY_RISK_SCORE)
+    @JsonProperty(value = JSON_PROPERTY_RISK_SCORE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRiskScore(@jakarta.annotation.Nullable String riskScore) {
         this.riskScore = riskScore;
@@ -371,13 +382,13 @@ public class ScreeningMetadataConfig {
      * @return exposureType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExposureTypeEnum getExposureType() {
         return exposureType;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExposureType(@jakarta.annotation.Nullable ExposureTypeEnum exposureType) {
         this.exposureType = exposureType;
@@ -402,13 +413,13 @@ public class ScreeningMetadataConfig {
      * @return category
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategory(@jakarta.annotation.Nullable List<String> category) {
         this.category = category;
@@ -433,13 +444,13 @@ public class ScreeningMetadataConfig {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable List<String> name) {
         this.name = name;
@@ -465,13 +476,13 @@ public class ScreeningMetadataConfig {
      * @return categoryId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY_ID)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getCategoryId() {
         return categoryId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY_ID)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategoryId(@jakarta.annotation.Nullable List<String> categoryId) {
         this.categoryId = categoryId;
@@ -488,13 +499,13 @@ public class ScreeningMetadataConfig {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable StatusEnum status) {
         this.status = status;
@@ -512,13 +523,13 @@ public class ScreeningMetadataConfig {
      * @return sourceAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSourceAddress() {
         return sourceAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSourceAddress(@jakarta.annotation.Nullable String sourceAddress) {
         this.sourceAddress = sourceAddress;
@@ -535,13 +546,13 @@ public class ScreeningMetadataConfig {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAddress() {
         return destAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
         this.destAddress = destAddress;
@@ -558,7 +569,7 @@ public class ScreeningMetadataConfig {
         }
         ScreeningMetadataConfig screeningMetadataConfig = (ScreeningMetadataConfig) o;
         return Objects.equals(this.direction, screeningMetadataConfig.direction)
-                && Objects.equals(this.provider, screeningMetadataConfig.provider)
+                && equalsNullable(this.provider, screeningMetadataConfig.provider)
                 && Objects.equals(this.riskRating, screeningMetadataConfig.riskRating)
                 && Objects.equals(this.riskScore, screeningMetadataConfig.riskScore)
                 && Objects.equals(this.exposureType, screeningMetadataConfig.exposureType)
@@ -570,11 +581,20 @@ public class ScreeningMetadataConfig {
                 && Objects.equals(this.destAddress, screeningMetadataConfig.destAddress);
     }
 
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
+    }
+
     @Override
     public int hashCode() {
         return Objects.hash(
                 direction,
-                provider,
+                hashCodeNullable(provider),
                 riskRating,
                 riskScore,
                 exposureType,
@@ -584,6 +604,13 @@ public class ScreeningMetadataConfig {
                 status,
                 sourceAddress,
                 destAddress);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -610,10 +637,7 @@ public class ScreeningMetadataConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -652,6 +676,7 @@ public class ScreeningMetadataConfig {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -662,6 +687,7 @@ public class ScreeningMetadataConfig {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -672,6 +698,7 @@ public class ScreeningMetadataConfig {
         if (getRiskRating() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sriskRating%s=%s",
                             prefix,
                             suffix,
@@ -682,6 +709,7 @@ public class ScreeningMetadataConfig {
         if (getRiskScore() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sriskScore%s=%s",
                             prefix,
                             suffix,
@@ -692,6 +720,7 @@ public class ScreeningMetadataConfig {
         if (getExposureType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexposureType%s=%s",
                             prefix,
                             suffix,
@@ -703,13 +732,18 @@ public class ScreeningMetadataConfig {
             for (int i = 0; i < getCategory().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scategory%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCategory().get(i)))));
             }
@@ -720,13 +754,18 @@ public class ScreeningMetadataConfig {
             for (int i = 0; i < getName().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sname%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getName().get(i)))));
             }
         }
@@ -736,13 +775,18 @@ public class ScreeningMetadataConfig {
             for (int i = 0; i < getCategoryId().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%scategoryId%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getCategoryId().get(i)))));
             }
@@ -752,6 +796,7 @@ public class ScreeningMetadataConfig {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -762,6 +807,7 @@ public class ScreeningMetadataConfig {
         if (getSourceAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceAddress%s=%s",
                             prefix,
                             suffix,
@@ -772,6 +818,7 @@ public class ScreeningMetadataConfig {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,

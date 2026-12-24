@@ -40,7 +40,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -166,10 +166,10 @@ public class TokenResponse {
 
     @JsonCreator
     public TokenResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true) String tokenId,
-            @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true) String standard,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_TOKEN_ID) String tokenId,
+            @JsonProperty(JSON_PROPERTY_STANDARD) String standard,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
                     BlockchainDescriptorEnum blockchainDescriptor) {
         this.id = id;
         this.tokenId = tokenId;
@@ -188,13 +188,13 @@ public class TokenResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -211,13 +211,13 @@ public class TokenResponse {
      * @return tokenId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTokenId() {
         return tokenId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTokenId(@jakarta.annotation.Nonnull String tokenId) {
         this.tokenId = tokenId;
@@ -234,13 +234,13 @@ public class TokenResponse {
      * @return standard
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStandard() {
         return standard;
     }
 
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStandard(@jakarta.annotation.Nonnull String standard) {
         this.standard = standard;
@@ -257,13 +257,13 @@ public class TokenResponse {
      * @return metadataURI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMetadataURI() {
         return metadataURI;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadataURI(@jakarta.annotation.Nullable String metadataURI) {
         this.metadataURI = metadataURI;
@@ -280,13 +280,13 @@ public class TokenResponse {
      * @return cachedMetadataURI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CACHED_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_CACHED_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCachedMetadataURI() {
         return cachedMetadataURI;
     }
 
-    @JsonProperty(JSON_PROPERTY_CACHED_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_CACHED_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCachedMetadataURI(@jakarta.annotation.Nullable String cachedMetadataURI) {
         this.cachedMetadataURI = cachedMetadataURI;
@@ -311,13 +311,13 @@ public class TokenResponse {
      * @return media
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<MediaEntityResponse> getMedia() {
         return media;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMedia(@jakarta.annotation.Nullable List<MediaEntityResponse> media) {
         this.media = media;
@@ -334,13 +334,13 @@ public class TokenResponse {
      * @return spam
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SPAM)
+    @JsonProperty(value = JSON_PROPERTY_SPAM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SpamTokenResponse getSpam() {
         return spam;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPAM)
+    @JsonProperty(value = JSON_PROPERTY_SPAM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSpam(@jakarta.annotation.Nullable SpamTokenResponse spam) {
         this.spam = spam;
@@ -358,13 +358,13 @@ public class TokenResponse {
      * @return collection
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COLLECTION)
+    @JsonProperty(value = JSON_PROPERTY_COLLECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TokenCollectionResponse getCollection() {
         return collection;
     }
 
-    @JsonProperty(JSON_PROPERTY_COLLECTION)
+    @JsonProperty(value = JSON_PROPERTY_COLLECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCollection(@jakarta.annotation.Nullable TokenCollectionResponse collection) {
         this.collection = collection;
@@ -382,13 +382,13 @@ public class TokenResponse {
      * @return blockchainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainDescriptorEnum getBlockchainDescriptor() {
         return blockchainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainDescriptor(
             @jakarta.annotation.Nonnull BlockchainDescriptorEnum blockchainDescriptor) {
@@ -406,13 +406,13 @@ public class TokenResponse {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -429,13 +429,13 @@ public class TokenResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -508,10 +508,7 @@ public class TokenResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -550,14 +547,18 @@ public class TokenResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `tokenId` to the URL query string
         if (getTokenId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stokenId%s=%s",
                             prefix,
                             suffix,
@@ -568,6 +569,7 @@ public class TokenResponse {
         if (getStandard() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstandard%s=%s",
                             prefix,
                             suffix,
@@ -578,6 +580,7 @@ public class TokenResponse {
         if (getMetadataURI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smetadataURI%s=%s",
                             prefix,
                             suffix,
@@ -588,6 +591,7 @@ public class TokenResponse {
         if (getCachedMetadataURI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scachedMetadataURI%s=%s",
                             prefix,
                             suffix,
@@ -603,12 +607,14 @@ public class TokenResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smedia%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -631,6 +637,7 @@ public class TokenResponse {
         if (getBlockchainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -642,6 +649,7 @@ public class TokenResponse {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -652,6 +660,7 @@ public class TokenResponse {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RotateWebhookOauthKeyResponse.JSON_PROPERTY_KID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RotateWebhookOauthKeyResponse {
     public static final String JSON_PROPERTY_KID = "kid";
     @jakarta.annotation.Nonnull private String kid;
@@ -36,8 +36,7 @@ public class RotateWebhookOauthKeyResponse {
     public RotateWebhookOauthKeyResponse() {}
 
     @JsonCreator
-    public RotateWebhookOauthKeyResponse(
-            @JsonProperty(value = JSON_PROPERTY_KID, required = true) String kid) {
+    public RotateWebhookOauthKeyResponse(@JsonProperty(JSON_PROPERTY_KID) String kid) {
         this.kid = kid;
     }
 
@@ -53,13 +52,13 @@ public class RotateWebhookOauthKeyResponse {
      * @return kid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KID)
+    @JsonProperty(value = JSON_PROPERTY_KID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKid() {
         return kid;
     }
 
-    @JsonProperty(JSON_PROPERTY_KID)
+    @JsonProperty(value = JSON_PROPERTY_KID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKid(@jakarta.annotation.Nonnull String kid) {
         this.kid = kid;
@@ -98,10 +97,7 @@ public class RotateWebhookOauthKeyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -140,6 +136,7 @@ public class RotateWebhookOauthKeyResponse {
         if (getKid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skid%s=%s",
                             prefix,
                             suffix,

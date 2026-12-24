@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EarnProvider {
     /** Stable protocol identifier (&#x60;MORPHO&#x60; or &#x60;AAVE&#x60;). */
     public enum ProviderIdEnum {
@@ -106,13 +106,13 @@ public class EarnProvider {
      * @return providerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ProviderIdEnum getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderId(@jakarta.annotation.Nullable ProviderIdEnum providerId) {
         this.providerId = providerId;
@@ -129,13 +129,13 @@ public class EarnProvider {
      * @return displayName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDisplayName(@jakarta.annotation.Nullable String displayName) {
         this.displayName = displayName;
@@ -152,13 +152,13 @@ public class EarnProvider {
      * @return logoUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOGO_URL)
+    @JsonProperty(value = JSON_PROPERTY_LOGO_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLogoUrl() {
         return logoUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOGO_URL)
+    @JsonProperty(value = JSON_PROPERTY_LOGO_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLogoUrl(@jakarta.annotation.Nullable String logoUrl) {
         this.logoUrl = logoUrl;
@@ -184,13 +184,13 @@ public class EarnProvider {
      * @return supportedChainIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_CHAIN_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Integer> getSupportedChainIds() {
         return supportedChainIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_CHAIN_IDS)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_CHAIN_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSupportedChainIds(@jakarta.annotation.Nullable List<Integer> supportedChainIds) {
         this.supportedChainIds = supportedChainIds;
@@ -208,13 +208,13 @@ public class EarnProvider {
      * @return isTermsApprovalRequired
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_TERMS_APPROVAL_REQUIRED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TERMS_APPROVAL_REQUIRED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsTermsApprovalRequired() {
         return isTermsApprovalRequired;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_TERMS_APPROVAL_REQUIRED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TERMS_APPROVAL_REQUIRED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsTermsApprovalRequired(
             @jakarta.annotation.Nullable Boolean isTermsApprovalRequired) {
@@ -232,13 +232,13 @@ public class EarnProvider {
      * @return termsOfServiceUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTermsOfServiceUrl() {
         return termsOfServiceUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_TERMS_OF_SERVICE_URL)
+    @JsonProperty(value = JSON_PROPERTY_TERMS_OF_SERVICE_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTermsOfServiceUrl(@jakarta.annotation.Nullable String termsOfServiceUrl) {
         this.termsOfServiceUrl = termsOfServiceUrl;
@@ -256,13 +256,13 @@ public class EarnProvider {
      * @return isTermsOfServiceApproved
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsTermsOfServiceApproved() {
         return isTermsOfServiceApproved;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED)
+    @JsonProperty(value = JSON_PROPERTY_IS_TERMS_OF_SERVICE_APPROVED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsTermsOfServiceApproved(
             @jakarta.annotation.Nullable Boolean isTermsOfServiceApproved) {
@@ -330,10 +330,7 @@ public class EarnProvider {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -372,6 +369,7 @@ public class EarnProvider {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -382,6 +380,7 @@ public class EarnProvider {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,
@@ -392,6 +391,7 @@ public class EarnProvider {
         if (getLogoUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slogoUrl%s=%s",
                             prefix,
                             suffix,
@@ -403,13 +403,18 @@ public class EarnProvider {
             for (int i = 0; i < getSupportedChainIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%ssupportedChainIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getSupportedChainIds().get(i)))));
             }
@@ -419,6 +424,7 @@ public class EarnProvider {
         if (getIsTermsApprovalRequired() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisTermsApprovalRequired%s=%s",
                             prefix,
                             suffix,
@@ -430,6 +436,7 @@ public class EarnProvider {
         if (getTermsOfServiceUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stermsOfServiceUrl%s=%s",
                             prefix,
                             suffix,
@@ -440,6 +447,7 @@ public class EarnProvider {
         if (getIsTermsOfServiceApproved() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisTermsOfServiceApproved%s=%s",
                             prefix,
                             suffix,

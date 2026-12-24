@@ -38,7 +38,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## assessTRLinkTravelRuleRequirement
 
-> CompletableFuture<ApiResponse<TRLinkAssessTravelRuleResponse>> assessTRLinkTravelRuleRequirement assessTRLinkTravelRuleRequirement(trLinkAssessTravelRuleRequest, customerIntegrationId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkAssessTravelRuleResponse>> assessTRLinkTravelRuleRequirement(trLinkAssessTravelRuleRequest, customerIntegrationId, idempotencyKey)
 
 Assess Travel Rule requirement
 
@@ -119,7 +119,7 @@ No authorization required
 
 ## cancelTRLinkTrm
 
-> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> cancelTRLinkTrm cancelTRLinkTrm(trLinkCancelTrmRequest, customerIntegrationId, trmId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> cancelTRLinkTrm(trLinkCancelTrmRequest, customerIntegrationId, trmId, idempotencyKey)
 
 Cancel Travel Rule Message
 
@@ -202,7 +202,7 @@ No authorization required
 
 ## connectTRLinkIntegration
 
-> CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>> connectTRLinkIntegration connectTRLinkIntegration(trLinkConnectIntegrationRequest, customerIntegrationId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>> connectTRLinkIntegration(trLinkConnectIntegrationRequest, customerIntegrationId, idempotencyKey)
 
 Connect customer integration
 
@@ -283,7 +283,7 @@ No authorization required
 
 ## createTRLinkCustomer
 
-> CompletableFuture<ApiResponse<TRLinkCustomerResponse>> createTRLinkCustomer createTRLinkCustomer(trLinkCreateCustomerRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkCustomerResponse>> createTRLinkCustomer(trLinkCreateCustomerRequest, idempotencyKey)
 
 Create customer
 
@@ -362,7 +362,7 @@ No authorization required
 
 ## createTRLinkIntegration
 
-> CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>> createTRLinkIntegration createTRLinkIntegration(trLinkCreateIntegrationRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>> createTRLinkIntegration(trLinkCreateIntegrationRequest, idempotencyKey)
 
 Create customer integration
 
@@ -441,7 +441,7 @@ No authorization required
 
 ## createTRLinkManualDecision
 
-> CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> createTRLinkManualDecision createTRLinkManualDecision(trLinkManualDecisionRequest, customerIntegrationId, txId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> createTRLinkManualDecision(trLinkManualDecisionRequest, customerIntegrationId, txId, idempotencyKey)
 
 Manual decision for missing TRM
 
@@ -527,7 +527,7 @@ No authorization required
 
 ## createTRLinkTrm
 
-> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> createTRLinkTrm createTRLinkTrm(trLinkCreateTrmRequest, customerIntegrationId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> createTRLinkTrm(trLinkCreateTrmRequest, customerIntegrationId, idempotencyKey)
 
 Create Travel Rule Message
 
@@ -608,7 +608,7 @@ No authorization required
 
 ## deleteTRLinkCustomer
 
-> CompletableFuture<ApiResponse<Void>> deleteTRLinkCustomer deleteTRLinkCustomer(customerId)
+> CompletableFuture<ApiResponse<Void>> deleteTRLinkCustomer(customerId)
 
 Delete customer
 
@@ -684,7 +684,7 @@ No authorization required
 
 ## disconnectTRLinkIntegration
 
-> CompletableFuture<ApiResponse<Void>> disconnectTRLinkIntegration disconnectTRLinkIntegration(customerIntegrationId)
+> CompletableFuture<ApiResponse<Void>> disconnectTRLinkIntegration(customerIntegrationId)
 
 Disconnect customer integration
 
@@ -760,7 +760,7 @@ No authorization required
 
 ## getTRLinkCustomerById
 
-> CompletableFuture<ApiResponse<TRLinkCustomerResponse>> getTRLinkCustomerById getTRLinkCustomerById(customerId)
+> CompletableFuture<ApiResponse<TRLinkCustomerResponse>> getTRLinkCustomerById(customerId)
 
 Get customer by ID
 
@@ -837,7 +837,7 @@ No authorization required
 
 ## getTRLinkCustomerIntegrationById
 
-> CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>> getTRLinkCustomerIntegrationById getTRLinkCustomerIntegrationById(customerId, customerIntegrationId)
+> CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>> getTRLinkCustomerIntegrationById(customerId, customerIntegrationId)
 
 Get customer integration by ID
 
@@ -916,7 +916,7 @@ No authorization required
 
 ## getTRLinkCustomerIntegrations
 
-> CompletableFuture<ApiResponse<List<TRLinkCustomerIntegrationResponse>>> getTRLinkCustomerIntegrations getTRLinkCustomerIntegrations(customerId)
+> CompletableFuture<ApiResponse<List<TRLinkCustomerIntegrationResponse>>> getTRLinkCustomerIntegrations(customerId)
 
 Get customer integrations
 
@@ -993,7 +993,7 @@ No authorization required
 
 ## getTRLinkCustomers
 
-> CompletableFuture<ApiResponse<List<TRLinkCustomerResponse>>> getTRLinkCustomers getTRLinkCustomers()
+> CompletableFuture<ApiResponse<List<TRLinkCustomerResponse>>> getTRLinkCustomers()
 
 Get all customers
 
@@ -1066,7 +1066,7 @@ No authorization required
 
 ## getTRLinkIntegrationPublicKey
 
-> CompletableFuture<ApiResponse<TRLinkPublicKeyResponse>> getTRLinkIntegrationPublicKey getTRLinkIntegrationPublicKey(customerIntegrationId)
+> CompletableFuture<ApiResponse<TRLinkPublicKeyResponse>> getTRLinkIntegrationPublicKey(customerIntegrationId)
 
 Get public key for PII encryption
 
@@ -1143,7 +1143,7 @@ No authorization required
 
 ## getTRLinkManualDecision
 
-> CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> getTRLinkManualDecision getTRLinkManualDecision(customerIntegrationId, txId)
+> CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> getTRLinkManualDecision(customerIntegrationId, txId)
 
 Get manual decision for missing TRM
 
@@ -1223,7 +1223,7 @@ No authorization required
 
 ## getTRLinkPartners
 
-> CompletableFuture<ApiResponse<List<TRLinkPartnerResponse>>> getTRLinkPartners getTRLinkPartners()
+> CompletableFuture<ApiResponse<List<TRLinkPartnerResponse>>> getTRLinkPartners()
 
 List available TRSupport partners
 
@@ -1296,7 +1296,7 @@ No authorization required
 
 ## getTRLinkPolicy
 
-> CompletableFuture<ApiResponse<TRLinkPolicyResponse>> getTRLinkPolicy getTRLinkPolicy()
+> CompletableFuture<ApiResponse<TRLinkPolicyResponse>> getTRLinkPolicy()
 
 Get TRLink policy
 
@@ -1369,7 +1369,7 @@ No authorization required
 
 ## getTRLinkSupportedAsset
 
-> CompletableFuture<ApiResponse<TRLinkGetSupportedAssetResponse>> getTRLinkSupportedAsset getTRLinkSupportedAsset(customerIntegrationId, assetId)
+> CompletableFuture<ApiResponse<TRLinkGetSupportedAssetResponse>> getTRLinkSupportedAsset(customerIntegrationId, assetId)
 
 Get supported asset by ID
 
@@ -1448,7 +1448,7 @@ No authorization required
 
 ## getTRLinkTrmById
 
-> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> getTRLinkTrmById getTRLinkTrmById(customerIntegrationId, trmId)
+> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> getTRLinkTrmById(customerIntegrationId, trmId)
 
 Get TRM by ID
 
@@ -1527,7 +1527,7 @@ No authorization required
 
 ## getTRLinkTrmRequiredActions
 
-> CompletableFuture<ApiResponse<TRLinkGetRequiredActionsResponse>> getTRLinkTrmRequiredActions getTRLinkTrmRequiredActions(customerIntegrationId, trmId)
+> CompletableFuture<ApiResponse<TRLinkGetRequiredActionsResponse>> getTRLinkTrmRequiredActions(customerIntegrationId, trmId)
 
 Get required actions for a TRM
 
@@ -1606,7 +1606,7 @@ No authorization required
 
 ## getTRLinkVaspById
 
-> CompletableFuture<ApiResponse<TRLinkVaspDto>> getTRLinkVaspById getTRLinkVaspById(customerIntegrationId, vaspId)
+> CompletableFuture<ApiResponse<TRLinkVaspDto>> getTRLinkVaspById(customerIntegrationId, vaspId)
 
 Get VASP by ID
 
@@ -1685,7 +1685,7 @@ No authorization required
 
 ## listTRLinkSupportedAssets
 
-> CompletableFuture<ApiResponse<TRLinkAssetsListPagedResponse>> listTRLinkSupportedAssets listTRLinkSupportedAssets(customerIntegrationId, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<TRLinkAssetsListPagedResponse>> listTRLinkSupportedAssets(customerIntegrationId, pageSize, pageCursor)
 
 List supported assets
 
@@ -1766,7 +1766,7 @@ No authorization required
 
 ## listTRLinkVasps
 
-> CompletableFuture<ApiResponse<TRLinkAPIPagedResponse>> listTRLinkVasps listTRLinkVasps(customerIntegrationId, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<TRLinkAPIPagedResponse>> listTRLinkVasps(customerIntegrationId, pageSize, pageCursor)
 
 List VASPs
 
@@ -1847,7 +1847,7 @@ No authorization required
 
 ## redirectTRLinkTrm
 
-> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> redirectTRLinkTrm redirectTRLinkTrm(trLinkRedirectTrmRequest, customerIntegrationId, trmId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> redirectTRLinkTrm(trLinkRedirectTrmRequest, customerIntegrationId, trmId, idempotencyKey)
 
 Redirect Travel Rule Message
 
@@ -1930,7 +1930,7 @@ No authorization required
 
 ## resolveActionTRLinkTrm
 
-> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> resolveActionTRLinkTrm resolveActionTRLinkTrm(trLinkResolveActionRequest, customerIntegrationId, trmId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> resolveActionTRLinkTrm(trLinkResolveActionRequest, customerIntegrationId, trmId, idempotencyKey)
 
 Resolve action for a TRM
 
@@ -2013,7 +2013,7 @@ No authorization required
 
 ## setTRLinkDestinationTravelRuleMessageId
 
-> CompletableFuture<ApiResponse<TRLinkSetDestinationTravelRuleMessageIdResponse>> setTRLinkDestinationTravelRuleMessageId setTRLinkDestinationTravelRuleMessageId(trLinkSetDestinationTravelRuleMessageIdRequest, txId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkSetDestinationTravelRuleMessageIdResponse>> setTRLinkDestinationTravelRuleMessageId(trLinkSetDestinationTravelRuleMessageIdRequest, txId, idempotencyKey)
 
 Set destination travel rule message ID
 
@@ -2094,7 +2094,7 @@ No authorization required
 
 ## setTRLinkTransactionTravelRuleMessageId
 
-> CompletableFuture<ApiResponse<TRLinkSetTransactionTravelRuleMessageIdResponse>> setTRLinkTransactionTravelRuleMessageId setTRLinkTransactionTravelRuleMessageId(trLinkSetTransactionTravelRuleMessageIdRequest, txId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkSetTransactionTravelRuleMessageIdResponse>> setTRLinkTransactionTravelRuleMessageId(trLinkSetTransactionTravelRuleMessageIdRequest, txId, idempotencyKey)
 
 Set transaction travel rule message ID
 
@@ -2175,7 +2175,7 @@ No authorization required
 
 ## testTRLinkIntegrationConnection
 
-> CompletableFuture<ApiResponse<TRLinkTestConnectionResponse>> testTRLinkIntegrationConnection testTRLinkIntegrationConnection(customerIntegrationId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkTestConnectionResponse>> testTRLinkIntegrationConnection(customerIntegrationId, idempotencyKey)
 
 Test connection
 
@@ -2254,7 +2254,7 @@ No authorization required
 
 ## updateTRLinkCustomer
 
-> CompletableFuture<ApiResponse<TRLinkCustomerResponse>> updateTRLinkCustomer updateTRLinkCustomer(trLinkUpdateCustomerRequest, customerId, idempotencyKey)
+> CompletableFuture<ApiResponse<TRLinkCustomerResponse>> updateTRLinkCustomer(trLinkUpdateCustomerRequest, customerId, idempotencyKey)
 
 Update customer
 

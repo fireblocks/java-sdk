@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createReport
 
-> CompletableFuture<ApiResponse<CreateReportResponse>> createReport createReport(createReportRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<CreateReportResponse>> createReport(createReportRequest, idempotencyKey)
 
 Create a report
 
@@ -92,7 +92,7 @@ No authorization required
 
 ## getReport
 
-> CompletableFuture<ApiResponse<ReportJobResponse>> getReport getReport(reportId)
+> CompletableFuture<ApiResponse<ReportJobResponse>> getReport(reportId)
 
 Get report status
 
@@ -169,7 +169,7 @@ No authorization required
 
 ## listReports
 
-> CompletableFuture<ApiResponse<ReportListResponse>> listReports listReports(pageCursor, pageSize, sortBy, order, status, reportType)
+> CompletableFuture<ApiResponse<ReportListResponse>> listReports(pageCursor, pageSize, sortBy, order, status, reportType)
 
 List reports
 

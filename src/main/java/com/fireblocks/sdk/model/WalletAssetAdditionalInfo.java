@@ -41,7 +41,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class WalletAssetAdditionalInfo {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME = "accountHolderGivenName";
     @jakarta.annotation.Nullable private String accountHolderGivenName;
@@ -105,13 +105,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nullable String accountHolderGivenName) {
@@ -130,13 +130,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderSurname(@jakarta.annotation.Nullable String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -154,13 +154,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderCity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderCity() {
         return accountHolderCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderCity(@jakarta.annotation.Nullable String accountHolderCity) {
         this.accountHolderCity = accountHolderCity;
@@ -178,13 +178,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderCountry
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderCountry() {
         return accountHolderCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderCountry(@jakarta.annotation.Nullable String accountHolderCountry) {
         this.accountHolderCountry = accountHolderCountry;
@@ -202,13 +202,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderAddress1
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderAddress1() {
         return accountHolderAddress1;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS1, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderAddress1(
             @jakarta.annotation.Nullable String accountHolderAddress1) {
@@ -227,13 +227,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderAddress2
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderAddress2() {
         return accountHolderAddress2;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS2, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderAddress2(
             @jakarta.annotation.Nullable String accountHolderAddress2) {
@@ -252,13 +252,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderDistrict
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderDistrict() {
         return accountHolderDistrict;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_DISTRICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderDistrict(
             @jakarta.annotation.Nullable String accountHolderDistrict) {
@@ -277,13 +277,13 @@ public class WalletAssetAdditionalInfo {
      * @return accountHolderPostalCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderPostalCode() {
         return accountHolderPostalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderPostalCode(
             @jakarta.annotation.Nullable String accountHolderPostalCode) {
@@ -302,13 +302,13 @@ public class WalletAssetAdditionalInfo {
      * @return abaRoutingNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ABA_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ROUTING_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAbaRoutingNumber() {
         return abaRoutingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABA_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ROUTING_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAbaRoutingNumber(@jakarta.annotation.Nullable String abaRoutingNumber) {
         this.abaRoutingNumber = abaRoutingNumber;
@@ -326,13 +326,13 @@ public class WalletAssetAdditionalInfo {
      * @return abaAccountNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ABA_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAbaAccountNumber() {
         return abaAccountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABA_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ABA_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAbaAccountNumber(@jakarta.annotation.Nullable String abaAccountNumber) {
         this.abaAccountNumber = abaAccountNumber;
@@ -349,13 +349,13 @@ public class WalletAssetAdditionalInfo {
      * @return abaCountry
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ABA_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ABA_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAbaCountry() {
         return abaCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABA_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ABA_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAbaCountry(@jakarta.annotation.Nullable String abaCountry) {
         this.abaCountry = abaCountry;
@@ -372,13 +372,13 @@ public class WalletAssetAdditionalInfo {
      * @return iban
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIban() {
         return iban;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIban(@jakarta.annotation.Nullable String iban) {
         this.iban = iban;
@@ -395,13 +395,13 @@ public class WalletAssetAdditionalInfo {
      * @return ibanCity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IBAN_CITY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIbanCity() {
         return ibanCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN_CITY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIbanCity(@jakarta.annotation.Nullable String ibanCity) {
         this.ibanCity = ibanCity;
@@ -418,13 +418,13 @@ public class WalletAssetAdditionalInfo {
      * @return ibanCountry
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IBAN_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getIbanCountry() {
         return ibanCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_IBAN_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIbanCountry(@jakarta.annotation.Nullable String ibanCountry) {
         this.ibanCountry = ibanCountry;
@@ -441,13 +441,13 @@ public class WalletAssetAdditionalInfo {
      * @return speiClabe
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SPEI_CLABE)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_CLABE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSpeiClabe() {
         return speiClabe;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPEI_CLABE)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_CLABE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSpeiClabe(@jakarta.annotation.Nullable String speiClabe) {
         this.speiClabe = speiClabe;
@@ -464,13 +464,13 @@ public class WalletAssetAdditionalInfo {
      * @return speiName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SPEI_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSpeiName() {
         return speiName;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPEI_NAME)
+    @JsonProperty(value = JSON_PROPERTY_SPEI_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSpeiName(@jakarta.annotation.Nullable String speiName) {
         this.speiName = speiName;
@@ -580,10 +580,7 @@ public class WalletAssetAdditionalInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -622,6 +619,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -633,6 +631,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -644,6 +643,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCity%s=%s",
                             prefix,
                             suffix,
@@ -654,6 +654,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCountry%s=%s",
                             prefix,
                             suffix,
@@ -665,6 +666,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderAddress1() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress1%s=%s",
                             prefix,
                             suffix,
@@ -676,6 +678,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderAddress2() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress2%s=%s",
                             prefix,
                             suffix,
@@ -687,6 +690,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderDistrict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderDistrict%s=%s",
                             prefix,
                             suffix,
@@ -698,6 +702,7 @@ public class WalletAssetAdditionalInfo {
         if (getAccountHolderPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderPostalCode%s=%s",
                             prefix,
                             suffix,
@@ -709,6 +714,7 @@ public class WalletAssetAdditionalInfo {
         if (getAbaRoutingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sabaRoutingNumber%s=%s",
                             prefix,
                             suffix,
@@ -719,6 +725,7 @@ public class WalletAssetAdditionalInfo {
         if (getAbaAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sabaAccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -729,6 +736,7 @@ public class WalletAssetAdditionalInfo {
         if (getAbaCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sabaCountry%s=%s",
                             prefix,
                             suffix,
@@ -739,6 +747,7 @@ public class WalletAssetAdditionalInfo {
         if (getIban() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siban%s=%s",
                             prefix,
                             suffix,
@@ -749,6 +758,7 @@ public class WalletAssetAdditionalInfo {
         if (getIbanCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sibanCity%s=%s",
                             prefix,
                             suffix,
@@ -759,6 +769,7 @@ public class WalletAssetAdditionalInfo {
         if (getIbanCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sibanCountry%s=%s",
                             prefix,
                             suffix,
@@ -769,6 +780,7 @@ public class WalletAssetAdditionalInfo {
         if (getSpeiClabe() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sspeiClabe%s=%s",
                             prefix,
                             suffix,
@@ -779,6 +791,7 @@ public class WalletAssetAdditionalInfo {
         if (getSpeiName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sspeiName%s=%s",
                             prefix,
                             suffix,

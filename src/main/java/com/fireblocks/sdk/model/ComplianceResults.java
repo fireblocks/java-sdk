@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ComplianceResults {
     public static final String JSON_PROPERTY_AML = "aml";
     @jakarta.annotation.Nullable private ComplianceScreeningResult aml;
@@ -70,13 +70,13 @@ public class ComplianceResults {
      * @return aml
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AML)
+    @JsonProperty(value = JSON_PROPERTY_AML, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ComplianceScreeningResult getAml() {
         return aml;
     }
 
-    @JsonProperty(JSON_PROPERTY_AML)
+    @JsonProperty(value = JSON_PROPERTY_AML, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAml(@jakarta.annotation.Nullable ComplianceScreeningResult aml) {
         this.aml = aml;
@@ -93,13 +93,13 @@ public class ComplianceResults {
      * @return tr
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TR)
+    @JsonProperty(value = JSON_PROPERTY_TR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ComplianceScreeningResult getTr() {
         return tr;
     }
 
-    @JsonProperty(JSON_PROPERTY_TR)
+    @JsonProperty(value = JSON_PROPERTY_TR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTr(@jakarta.annotation.Nullable ComplianceScreeningResult tr) {
         this.tr = tr;
@@ -125,13 +125,13 @@ public class ComplianceResults {
      * @return amlList
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AML_LIST)
+    @JsonProperty(value = JSON_PROPERTY_AML_LIST, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ComplianceScreeningResult> getAmlList() {
         return amlList;
     }
 
-    @JsonProperty(JSON_PROPERTY_AML_LIST)
+    @JsonProperty(value = JSON_PROPERTY_AML_LIST, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmlList(@jakarta.annotation.Nullable List<ComplianceScreeningResult> amlList) {
         this.amlList = amlList;
@@ -149,13 +149,13 @@ public class ComplianceResults {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ComplianceResultStatusesEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable ComplianceResultStatusesEnum status) {
         this.status = status;
@@ -173,13 +173,13 @@ public class ComplianceResults {
      * @return amlRegistration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AML_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_AML_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmlRegistrationResult getAmlRegistration() {
         return amlRegistration;
     }
 
-    @JsonProperty(JSON_PROPERTY_AML_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_AML_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmlRegistration(
             @jakarta.annotation.Nullable AmlRegistrationResult amlRegistration) {
@@ -198,13 +198,13 @@ public class ComplianceResults {
      * @return trlinkRegistration
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRLINK_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_TRLINK_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkRegistrationResult getTrlinkRegistration() {
         return trlinkRegistration;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRLINK_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_TRLINK_REGISTRATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTrlinkRegistration(
             @jakarta.annotation.Nullable TRLinkRegistrationResult trlinkRegistration) {
@@ -231,13 +231,13 @@ public class ComplianceResults {
      * @return trlinkDestinations
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRLINK_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_TRLINK_DESTINATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TRLinkResult> getTrlinkDestinations() {
         return trlinkDestinations;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRLINK_DESTINATIONS)
+    @JsonProperty(value = JSON_PROPERTY_TRLINK_DESTINATIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTrlinkDestinations(
             @jakarta.annotation.Nullable List<TRLinkResult> trlinkDestinations) {
@@ -293,10 +293,7 @@ public class ComplianceResults {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -350,12 +347,14 @@ public class ComplianceResults {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%samlList%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -368,6 +367,7 @@ public class ComplianceResults {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -395,12 +395,14 @@ public class ComplianceResults {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%strlinkDestinations%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

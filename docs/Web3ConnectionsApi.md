@@ -13,7 +13,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## create
 
-> CompletableFuture<ApiResponse<CreateConnectionResponse>> create create(createConnectionRequest, idempotencyKey, xEndUserWalletId)
+> CompletableFuture<ApiResponse<CreateConnectionResponse>> create(createConnectionRequest, idempotencyKey, xEndUserWalletId)
 
 Create a new Web3 connection.
 
@@ -95,7 +95,7 @@ No authorization required
 
 ## get
 
-> CompletableFuture<ApiResponse<GetConnectionsResponse>> get get(xEndUserWalletId, order, filter, sort, pageSize, next)
+> CompletableFuture<ApiResponse<GetConnectionsResponse>> get(xEndUserWalletId, order, filter, sort, pageSize, next)
 
 List all open Web3 connections.
 
@@ -183,7 +183,7 @@ No authorization required
 
 ## remove
 
-> CompletableFuture<ApiResponse<Void>> remove remove(id, xEndUserWalletId)
+> CompletableFuture<ApiResponse<Void>> remove(id, xEndUserWalletId)
 
 Remove an existing Web3 connection.
 
@@ -262,7 +262,7 @@ No authorization required
 
 ## submit
 
-> CompletableFuture<ApiResponse<Void>> submit submit(respondToConnectionRequest, id, idempotencyKey, xEndUserWalletId)
+> CompletableFuture<ApiResponse<Void>> submit(respondToConnectionRequest, id, idempotencyKey, xEndUserWalletId)
 
 Respond to a pending Web3 connection request.
 

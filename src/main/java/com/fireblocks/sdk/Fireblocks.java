@@ -67,6 +67,7 @@ public class Fireblocks {
     private GasStationsApi gasStations;
     private GenieApi genie;
     private InternalWalletsApi internalWallets;
+    private InvestApi invest;
     private KeyLinkApi keyLink;
     private KeysApi keys;
     private NetworkConnectionsApi networkConnections;
@@ -156,13 +157,13 @@ public class Fireblocks {
         apiClient.setRequestInterceptor(
                 request -> {
                     try {
-                        request.header("Authorization", "Bearer " + signJwt(request));
+                        request.setHeader("Authorization", "Bearer " + signJwt(request));
                     } catch (NoSuchAlgorithmException e) {
                         throw new RuntimeException(e);
                     }
-                    request.header("Content-Type", "application/json");
-                    request.header("User-Agent", userAgent);
-                    request.header("X-API-Key", apiKey);
+                    request.setHeader("Content-Type", "application/json");
+                    request.setHeader("User-Agent", userAgent);
+                    request.setHeader("X-API-Key", apiKey);
                 });
     }
 
@@ -287,7 +288,7 @@ public class Fireblocks {
                                     return bodySubscriber.getBody().toCompletableFuture().join();
                                 })
                         .orElse("")
-                        .getBytes();
+                        .getBytes(StandardCharsets.UTF_8);
         bytes = MessageDigest.getInstance("SHA-256").digest(bytes);
         String bodyHash = bytesToHex(bytes);
 
@@ -479,6 +480,13 @@ public class Fireblocks {
             internalWallets = new InternalWalletsApi(apiClient, signingExecutor);
         }
         return internalWallets;
+    }
+
+    public InvestApi invest() {
+        if (invest == null) {
+            invest = new InvestApi(apiClient, signingExecutor);
+        }
+        return invest;
     }
 
     public KeyLinkApi keyLink() {

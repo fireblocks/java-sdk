@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ConsoleUser {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -72,13 +72,13 @@ public class ConsoleUser {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -95,13 +95,13 @@ public class ConsoleUser {
      * @return firstName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FIRST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFirstName() {
         return firstName;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIRST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_FIRST_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFirstName(@jakarta.annotation.Nullable String firstName) {
         this.firstName = firstName;
@@ -118,13 +118,13 @@ public class ConsoleUser {
      * @return lastName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLastName() {
         return lastName;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LAST_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastName(@jakarta.annotation.Nullable String lastName) {
         this.lastName = lastName;
@@ -141,13 +141,13 @@ public class ConsoleUser {
      * @return email
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEmail() {
         return email;
     }
 
-    @JsonProperty(JSON_PROPERTY_EMAIL)
+    @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEmail(@jakarta.annotation.Nullable String email) {
         this.email = email;
@@ -164,13 +164,13 @@ public class ConsoleUser {
      * @return role
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UserRole getRole() {
         return role;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRole(@jakarta.annotation.Nullable UserRole role) {
         this.role = role;
@@ -187,13 +187,13 @@ public class ConsoleUser {
      * @return enabled
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEnabled(@jakarta.annotation.Nullable Boolean enabled) {
         this.enabled = enabled;
@@ -210,13 +210,13 @@ public class ConsoleUser {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UserStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable UserStatus status) {
         this.status = status;
@@ -233,13 +233,13 @@ public class ConsoleUser {
      * @return userType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_USER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UserType getUserType() {
         return userType;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_USER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserType(@jakarta.annotation.Nullable UserType userType) {
         this.userType = userType;
@@ -291,10 +291,7 @@ public class ConsoleUser {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -333,14 +330,18 @@ public class ConsoleUser {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `firstName` to the URL query string
         if (getFirstName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfirstName%s=%s",
                             prefix,
                             suffix,
@@ -351,6 +352,7 @@ public class ConsoleUser {
         if (getLastName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastName%s=%s",
                             prefix,
                             suffix,
@@ -361,6 +363,7 @@ public class ConsoleUser {
         if (getEmail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%semail%s=%s",
                             prefix,
                             suffix,
@@ -371,6 +374,7 @@ public class ConsoleUser {
         if (getRole() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srole%s=%s",
                             prefix,
                             suffix,
@@ -381,6 +385,7 @@ public class ConsoleUser {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,
@@ -391,6 +396,7 @@ public class ConsoleUser {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -401,6 +407,7 @@ public class ConsoleUser {
         if (getUserType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserType%s=%s",
                             prefix,
                             suffix,

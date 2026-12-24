@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementPercentageInstruction {
     public static final String JSON_PROPERTY_PAYEE_ACCOUNT = "payeeAccount";
     @jakarta.annotation.Nonnull private Destination payeeAccount;
@@ -44,10 +44,9 @@ public class DisbursementPercentageInstruction {
 
     @JsonCreator
     public DisbursementPercentageInstruction(
-            @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
-                    Destination payeeAccount,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_PERCENTAGE, required = true) String percentage) {
+            @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT) Destination payeeAccount,
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_PERCENTAGE) String percentage) {
         this.payeeAccount = payeeAccount;
         this.assetId = assetId;
         this.percentage = percentage;
@@ -65,13 +64,13 @@ public class DisbursementPercentageInstruction {
      * @return payeeAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Destination getPayeeAccount() {
         return payeeAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYEE_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYEE_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPayeeAccount(@jakarta.annotation.Nonnull Destination payeeAccount) {
         this.payeeAccount = payeeAccount;
@@ -88,13 +87,13 @@ public class DisbursementPercentageInstruction {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -112,13 +111,13 @@ public class DisbursementPercentageInstruction {
      * @return percentage
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PERCENTAGE)
+    @JsonProperty(value = JSON_PROPERTY_PERCENTAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPercentage() {
         return percentage;
     }
 
-    @JsonProperty(JSON_PROPERTY_PERCENTAGE)
+    @JsonProperty(value = JSON_PROPERTY_PERCENTAGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPercentage(@jakarta.annotation.Nonnull String percentage) {
         this.percentage = percentage;
@@ -161,10 +160,7 @@ public class DisbursementPercentageInstruction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -208,6 +204,7 @@ public class DisbursementPercentageInstruction {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -218,6 +215,7 @@ public class DisbursementPercentageInstruction {
         if (getPercentage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spercentage%s=%s",
                             prefix,
                             suffix,

@@ -13,14 +13,15 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetWorkspaceStatusResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for WorkspaceStatusApi */
-@Ignore
+@Disabled
 public class WorkspaceStatusApiTest {
 
     private final WorkspaceStatusApi api = new WorkspaceStatusApi();
@@ -31,10 +32,14 @@ public class WorkspaceStatusApiTest {
      * <p>Returns current workspace status. **Note**: - Please note that this endpoint is available
      * only for API keys with Admin/Non Signing Admin permissions. Endpoint Permission: Admin,
      * Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getWorkspaceStatusTest() {
+    public void getWorkspaceStatusTest() throws ApiException {
         CompletableFuture<ApiResponse<GetWorkspaceStatusResponse>> response =
                 api.getWorkspaceStatus();
+
+        // TODO: test validations
     }
 }

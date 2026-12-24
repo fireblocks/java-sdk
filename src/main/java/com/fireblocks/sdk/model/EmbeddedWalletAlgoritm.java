@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({EmbeddedWalletAlgoritm.JSON_PROPERTY_ALGORITHM})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletAlgoritm {
     /** algorithm */
     public enum AlgorithmEnum {
@@ -67,9 +67,7 @@ public class EmbeddedWalletAlgoritm {
     public EmbeddedWalletAlgoritm() {}
 
     @JsonCreator
-    public EmbeddedWalletAlgoritm(
-            @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
-                    AlgorithmEnum algorithm) {
+    public EmbeddedWalletAlgoritm(@JsonProperty(JSON_PROPERTY_ALGORITHM) AlgorithmEnum algorithm) {
         this.algorithm = algorithm;
     }
 
@@ -84,13 +82,13 @@ public class EmbeddedWalletAlgoritm {
      * @return algorithm
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AlgorithmEnum getAlgorithm() {
         return algorithm;
     }
 
-    @JsonProperty(JSON_PROPERTY_ALGORITHM)
+    @JsonProperty(value = JSON_PROPERTY_ALGORITHM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAlgorithm(@jakarta.annotation.Nonnull AlgorithmEnum algorithm) {
         this.algorithm = algorithm;
@@ -128,10 +126,7 @@ public class EmbeddedWalletAlgoritm {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -170,6 +165,7 @@ public class EmbeddedWalletAlgoritm {
         if (getAlgorithm() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%salgorithm%s=%s",
                             prefix,
                             suffix,

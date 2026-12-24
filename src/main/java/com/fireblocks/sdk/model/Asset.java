@@ -41,7 +41,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Asset {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -83,14 +83,12 @@ public class Asset {
 
     @JsonCreator
     public Asset(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true) String legacyId,
-            @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true) String displayName,
-            @JsonProperty(value = JSON_PROPERTY_DISPLAY_SYMBOL, required = true)
-                    String displaySymbol,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_CLASS, required = true) AssetClass assetClass,
-            @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
-                    AssetDetailsMetadata metadata) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_LEGACY_ID) String legacyId,
+            @JsonProperty(JSON_PROPERTY_DISPLAY_NAME) String displayName,
+            @JsonProperty(JSON_PROPERTY_DISPLAY_SYMBOL) String displaySymbol,
+            @JsonProperty(JSON_PROPERTY_ASSET_CLASS) AssetClass assetClass,
+            @JsonProperty(JSON_PROPERTY_METADATA) AssetDetailsMetadata metadata) {
         this.id = id;
         this.legacyId = legacyId;
         this.displayName = displayName;
@@ -110,13 +108,13 @@ public class Asset {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -133,13 +131,13 @@ public class Asset {
      * @return legacyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegacyId() {
         return legacyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGACY_ID)
+    @JsonProperty(value = JSON_PROPERTY_LEGACY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegacyId(@jakarta.annotation.Nonnull String legacyId) {
         this.legacyId = legacyId;
@@ -156,13 +154,13 @@ public class Asset {
      * @return blockchainId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBlockchainId() {
         return blockchainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBlockchainId(@jakarta.annotation.Nullable String blockchainId) {
         this.blockchainId = blockchainId;
@@ -179,13 +177,13 @@ public class Asset {
      * @return displayName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDisplayName() {
         return displayName;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDisplayName(@jakarta.annotation.Nonnull String displayName) {
         this.displayName = displayName;
@@ -202,13 +200,13 @@ public class Asset {
      * @return displaySymbol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DISPLAY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDisplaySymbol() {
         return displaySymbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_DISPLAY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_DISPLAY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDisplaySymbol(@jakarta.annotation.Nonnull String displaySymbol) {
         this.displaySymbol = displaySymbol;
@@ -225,13 +223,13 @@ public class Asset {
      * @return providerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderId(@jakarta.annotation.Nullable String providerId) {
         this.providerId = providerId;
@@ -248,13 +246,13 @@ public class Asset {
      * @return peggedAssetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PEGGED_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_PEGGED_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPeggedAssetId() {
         return peggedAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PEGGED_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_PEGGED_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPeggedAssetId(@jakarta.annotation.Nullable String peggedAssetId) {
         this.peggedAssetId = peggedAssetId;
@@ -279,13 +277,13 @@ public class Asset {
      * @return assets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssets(@jakarta.annotation.Nullable List<String> assets) {
         this.assets = assets;
@@ -302,13 +300,13 @@ public class Asset {
      * @return assetClass
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_CLASS)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_CLASS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetClass getAssetClass() {
         return assetClass;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_CLASS)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_CLASS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetClass(@jakarta.annotation.Nonnull AssetClass assetClass) {
         this.assetClass = assetClass;
@@ -325,13 +323,13 @@ public class Asset {
      * @return decimals
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getDecimals() {
         return decimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDecimals(@jakarta.annotation.Nullable BigDecimal decimals) {
         this.decimals = decimals;
@@ -348,13 +346,13 @@ public class Asset {
      * @return onchain
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ONCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AssetDetailsOnchain getOnchain() {
         return onchain;
     }
 
-    @JsonProperty(JSON_PROPERTY_ONCHAIN)
+    @JsonProperty(value = JSON_PROPERTY_ONCHAIN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOnchain(@jakarta.annotation.Nullable AssetDetailsOnchain onchain) {
         this.onchain = onchain;
@@ -371,13 +369,13 @@ public class Asset {
      * @return metadata
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AssetDetailsMetadata getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMetadata(@jakarta.annotation.Nonnull AssetDetailsMetadata metadata) {
         this.metadata = metadata;
@@ -449,10 +447,7 @@ public class Asset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -491,14 +486,18 @@ public class Asset {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `legacyId` to the URL query string
         if (getLegacyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegacyId%s=%s",
                             prefix,
                             suffix,
@@ -509,6 +508,7 @@ public class Asset {
         if (getBlockchainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainId%s=%s",
                             prefix,
                             suffix,
@@ -519,6 +519,7 @@ public class Asset {
         if (getDisplayName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplayName%s=%s",
                             prefix,
                             suffix,
@@ -529,6 +530,7 @@ public class Asset {
         if (getDisplaySymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdisplaySymbol%s=%s",
                             prefix,
                             suffix,
@@ -539,6 +541,7 @@ public class Asset {
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -549,6 +552,7 @@ public class Asset {
         if (getPeggedAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%speggedAssetId%s=%s",
                             prefix,
                             suffix,
@@ -560,13 +564,18 @@ public class Asset {
             for (int i = 0; i < getAssets().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sassets%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getAssets().get(i)))));
             }
         }
@@ -575,6 +584,7 @@ public class Asset {
         if (getAssetClass() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetClass%s=%s",
                             prefix,
                             suffix,
@@ -585,6 +595,7 @@ public class Asset {
         if (getDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdecimals%s=%s",
                             prefix,
                             suffix,

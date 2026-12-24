@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ByorkTimeoutRange {
     public static final String JSON_PROPERTY_MIN_SECONDS = "minSeconds";
     @jakarta.annotation.Nullable private Integer minSeconds;
@@ -48,13 +48,13 @@ public class ByorkTimeoutRange {
      * @return minSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MIN_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_MIN_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getMinSeconds() {
         return minSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_MIN_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_MIN_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMinSeconds(@jakarta.annotation.Nullable Integer minSeconds) {
         this.minSeconds = minSeconds;
@@ -71,13 +71,13 @@ public class ByorkTimeoutRange {
      * @return maxSeconds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MAX_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_MAX_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Integer getMaxSeconds() {
         return maxSeconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_MAX_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_MAX_SECONDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMaxSeconds(@jakarta.annotation.Nullable Integer maxSeconds) {
         this.maxSeconds = maxSeconds;
@@ -117,10 +117,7 @@ public class ByorkTimeoutRange {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -159,6 +156,7 @@ public class ByorkTimeoutRange {
         if (getMinSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sminSeconds%s=%s",
                             prefix,
                             suffix,
@@ -169,6 +167,7 @@ public class ByorkTimeoutRange {
         if (getMaxSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smaxSeconds%s=%s",
                             prefix,
                             suffix,

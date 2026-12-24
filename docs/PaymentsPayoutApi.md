@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createPayout
 
-> CompletableFuture<ApiResponse<PayoutResponse>> createPayout createPayout(createPayoutRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<PayoutResponse>> createPayout(createPayoutRequest, idempotencyKey)
 
 Create a payout instruction set
 
@@ -93,7 +93,7 @@ No authorization required
 
 ## executePayoutAction
 
-> CompletableFuture<ApiResponse<DispatchPayoutResponse>> executePayoutAction executePayoutAction(payoutId, idempotencyKey)
+> CompletableFuture<ApiResponse<DispatchPayoutResponse>> executePayoutAction(payoutId, idempotencyKey)
 
 Execute a payout instruction set
 
@@ -174,7 +174,7 @@ No authorization required
 
 ## getPayout
 
-> CompletableFuture<ApiResponse<PayoutResponse>> getPayout getPayout(payoutId)
+> CompletableFuture<ApiResponse<PayoutResponse>> getPayout(payoutId)
 
 Get the status of a payout instruction set
 

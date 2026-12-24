@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DisbursementOperationExecutionParamsExecutionParams {
     public static final String JSON_PROPERTY_AMOUNT = "amount";
     @jakarta.annotation.Nullable private String amount;
@@ -55,13 +55,13 @@ public class DisbursementOperationExecutionParamsExecutionParams {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -79,13 +79,13 @@ public class DisbursementOperationExecutionParamsExecutionParams {
      * @return paymentAccount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Account getPaymentAccount() {
         return paymentAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaymentAccount(@jakarta.annotation.Nullable Account paymentAccount) {
         this.paymentAccount = paymentAccount;
@@ -112,13 +112,13 @@ public class DisbursementOperationExecutionParamsExecutionParams {
      * @return instructionSet
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<DisbursementInstruction> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInstructionSet(
             @jakarta.annotation.Nullable List<DisbursementInstruction> instructionSet) {
@@ -171,10 +171,7 @@ public class DisbursementOperationExecutionParamsExecutionParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +210,7 @@ public class DisbursementOperationExecutionParamsExecutionParams {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -233,12 +231,14 @@ public class DisbursementOperationExecutionParamsExecutionParams {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

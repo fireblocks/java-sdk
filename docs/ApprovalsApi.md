@@ -16,7 +16,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## approveApproval
 
-> CompletableFuture<ApiResponse<Void>> approveApproval approveApproval(approveApprovalRequest, requestId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> approveApproval(approveApprovalRequest, requestId, idempotencyKey)
 
 Approve an approval request
 
@@ -96,7 +96,7 @@ No authorization required
 
 ## createApprovalKey
 
-> CompletableFuture<ApiResponse<RegisterApprovalApiKeyResponse>> createApprovalKey createApprovalKey(registerApprovalApiKeyRequest, userId, idempotencyKey)
+> CompletableFuture<ApiResponse<RegisterApprovalApiKeyResponse>> createApprovalKey(registerApprovalApiKeyRequest, userId, idempotencyKey)
 
 Register an approval key
 
@@ -178,7 +178,7 @@ No authorization required
 
 ## deleteApprovalKey
 
-> CompletableFuture<ApiResponse<DeleteApprovalApiKeyResponse>> deleteApprovalKey deleteApprovalKey(userId, keyId, idempotencyKey)
+> CompletableFuture<ApiResponse<DeleteApprovalApiKeyResponse>> deleteApprovalKey(userId, keyId, idempotencyKey)
 
 Delete an approval key
 
@@ -260,7 +260,7 @@ No authorization required
 
 ## getApprovalById
 
-> CompletableFuture<ApiResponse<ApprovalRequestItem>> getApprovalById getApprovalById(requestId, userId, quorumStatusMode)
+> CompletableFuture<ApiResponse<ApprovalRequestItem>> getApprovalById(requestId, userId, quorumStatusMode)
 
 Get a single approval request
 
@@ -341,7 +341,7 @@ No authorization required
 
 ## getApprovalKeys
 
-> CompletableFuture<ApiResponse<ListApprovalApiKeysResponse>> getApprovalKeys getApprovalKeys(userId, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<ListApprovalApiKeysResponse>> getApprovalKeys(userId, pageSize, pageCursor)
 
 List approval keys
 
@@ -422,7 +422,7 @@ No authorization required
 
 ## getApprovals
 
-> CompletableFuture<ApiResponse<ListApprovalsResponse>> getApprovals getApprovals(includeUserApproved, userId, includeAllUsers, quorumStatusMode, pageSize, pageCursor)
+> CompletableFuture<ApiResponse<ListApprovalsResponse>> getApprovals(includeUserApproved, userId, includeAllUsers, quorumStatusMode, pageSize, pageCursor)
 
 List approval requests
 
@@ -509,7 +509,7 @@ No authorization required
 
 ## rejectApproval
 
-> CompletableFuture<ApiResponse<Void>> rejectApproval rejectApproval(requestId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> rejectApproval(requestId, idempotencyKey)
 
 Reject an approval request
 

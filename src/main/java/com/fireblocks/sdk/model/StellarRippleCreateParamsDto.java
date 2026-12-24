@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class StellarRippleCreateParamsDto {
     public static final String JSON_PROPERTY_SYMBOL = "symbol";
     @jakarta.annotation.Nonnull private String symbol;
@@ -44,10 +44,9 @@ public class StellarRippleCreateParamsDto {
 
     @JsonCreator
     public StellarRippleCreateParamsDto(
-            @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true) String symbol,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = true)
-                    String issuerAddress) {
+            @JsonProperty(JSON_PROPERTY_SYMBOL) String symbol,
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS) String issuerAddress) {
         this.symbol = symbol;
         this.name = name;
         this.issuerAddress = issuerAddress;
@@ -64,13 +63,13 @@ public class StellarRippleCreateParamsDto {
      * @return symbol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSymbol(@jakarta.annotation.Nonnull String symbol) {
         this.symbol = symbol;
@@ -87,13 +86,13 @@ public class StellarRippleCreateParamsDto {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -112,13 +111,13 @@ public class StellarRippleCreateParamsDto {
      * @return issuerAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIssuerAddress() {
         return issuerAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ISSUER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ISSUER_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIssuerAddress(@jakarta.annotation.Nonnull String issuerAddress) {
         this.issuerAddress = issuerAddress;
@@ -161,10 +160,7 @@ public class StellarRippleCreateParamsDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -203,6 +199,7 @@ public class StellarRippleCreateParamsDto {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -213,6 +210,7 @@ public class StellarRippleCreateParamsDto {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -223,6 +221,7 @@ public class StellarRippleCreateParamsDto {
         if (getIssuerAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sissuerAddress%s=%s",
                             prefix,
                             suffix,

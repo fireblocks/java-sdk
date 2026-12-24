@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SettlementResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -64,13 +64,13 @@ public class SettlementResponse {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -87,13 +87,13 @@ public class SettlementResponse {
      * @return initiator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getInitiator() {
         return initiator;
     }
 
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInitiator(@jakarta.annotation.Nullable String initiator) {
         this.initiator = initiator;
@@ -110,13 +110,13 @@ public class SettlementResponse {
      * @return exchangeReply
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXCHANGE_REPLY)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE_REPLY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExchangeReply() {
         return exchangeReply;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCHANGE_REPLY)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE_REPLY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExchangeReply(@jakarta.annotation.Nullable String exchangeReply) {
         this.exchangeReply = exchangeReply;
@@ -134,13 +134,13 @@ public class SettlementResponse {
      * @return fireblocksInitiatedTransactions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FIREBLOCKS_INITIATED_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_FIREBLOCKS_INITIATED_TRANSACTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getFireblocksInitiatedTransactions() {
         return fireblocksInitiatedTransactions;
     }
 
-    @JsonProperty(JSON_PROPERTY_FIREBLOCKS_INITIATED_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_FIREBLOCKS_INITIATED_TRANSACTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFireblocksInitiatedTransactions(
             @jakarta.annotation.Nullable Object fireblocksInitiatedTransactions) {
@@ -160,13 +160,13 @@ public class SettlementResponse {
      * @return exchangeRequestedTransactions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXCHANGE_REQUESTED_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE_REQUESTED_TRANSACTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExchangeSettlementTransactionsResponse getExchangeRequestedTransactions() {
         return exchangeRequestedTransactions;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXCHANGE_REQUESTED_TRANSACTIONS)
+    @JsonProperty(value = JSON_PROPERTY_EXCHANGE_REQUESTED_TRANSACTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExchangeRequestedTransactions(
             @jakarta.annotation.Nullable
@@ -227,10 +227,7 @@ public class SettlementResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -269,14 +266,18 @@ public class SettlementResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `initiator` to the URL query string
         if (getInitiator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinitiator%s=%s",
                             prefix,
                             suffix,
@@ -287,6 +288,7 @@ public class SettlementResponse {
         if (getExchangeReply() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexchangeReply%s=%s",
                             prefix,
                             suffix,
@@ -297,6 +299,7 @@ public class SettlementResponse {
         if (getFireblocksInitiatedTransactions() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfireblocksInitiatedTransactions%s=%s",
                             prefix,
                             suffix,

@@ -67,6 +67,12 @@ class WriteCallFunctionDtoTest {
         // TODO: test useGasless
     }
 
+    /** Test the property 'externalTxId' */
+    @Test
+    void externalTxIdTest() {
+        // TODO: test externalTxId
+    }
+
     /** Test the property 'externalId' */
     @Test
     void externalIdTest() {

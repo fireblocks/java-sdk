@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class QuorumUser {
     public static final String JSON_PROPERTY_INDEX = "index";
     @jakarta.annotation.Nonnull private Integer index;
@@ -48,10 +48,9 @@ public class QuorumUser {
 
     @JsonCreator
     public QuorumUser(
-            @JsonProperty(value = JSON_PROPERTY_INDEX, required = true) Integer index,
-            @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true) String userId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    QuorumApprovalState status) {
+            @JsonProperty(JSON_PROPERTY_INDEX) Integer index,
+            @JsonProperty(JSON_PROPERTY_USER_ID) String userId,
+            @JsonProperty(JSON_PROPERTY_STATUS) QuorumApprovalState status) {
         this.index = index;
         this.userId = userId;
         this.status = status;
@@ -70,13 +69,13 @@ public class QuorumUser {
      * @return index
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getIndex() {
         return index;
     }
 
-    @JsonProperty(JSON_PROPERTY_INDEX)
+    @JsonProperty(value = JSON_PROPERTY_INDEX, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIndex(@jakarta.annotation.Nonnull Integer index) {
         this.index = index;
@@ -93,13 +92,13 @@ public class QuorumUser {
      * @return userId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUserId(@jakarta.annotation.Nonnull String userId) {
         this.userId = userId;
@@ -116,13 +115,13 @@ public class QuorumUser {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public QuorumApprovalState getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull QuorumApprovalState status) {
         this.status = status;
@@ -140,13 +139,13 @@ public class QuorumUser {
      * @return isMandatoryOwner
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_MANDATORY_OWNER)
+    @JsonProperty(value = JSON_PROPERTY_IS_MANDATORY_OWNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsMandatoryOwner() {
         return isMandatoryOwner;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_MANDATORY_OWNER)
+    @JsonProperty(value = JSON_PROPERTY_IS_MANDATORY_OWNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsMandatoryOwner(@jakarta.annotation.Nullable Boolean isMandatoryOwner) {
         this.isMandatoryOwner = isMandatoryOwner;
@@ -190,10 +189,7 @@ public class QuorumUser {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -232,6 +228,7 @@ public class QuorumUser {
         if (getIndex() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sindex%s=%s",
                             prefix,
                             suffix,
@@ -242,6 +239,7 @@ public class QuorumUser {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,
@@ -252,6 +250,7 @@ public class QuorumUser {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -262,6 +261,7 @@ public class QuorumUser {
         if (getIsMandatoryOwner() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisMandatoryOwner%s=%s",
                             prefix,
                             suffix,

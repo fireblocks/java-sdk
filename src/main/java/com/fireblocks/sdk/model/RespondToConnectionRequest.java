@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RespondToConnectionRequest.JSON_PROPERTY_APPROVE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RespondToConnectionRequest {
     public static final String JSON_PROPERTY_APPROVE = "approve";
     @jakarta.annotation.Nonnull private Boolean approve;
@@ -33,8 +33,7 @@ public class RespondToConnectionRequest {
     public RespondToConnectionRequest() {}
 
     @JsonCreator
-    public RespondToConnectionRequest(
-            @JsonProperty(value = JSON_PROPERTY_APPROVE, required = true) Boolean approve) {
+    public RespondToConnectionRequest(@JsonProperty(JSON_PROPERTY_APPROVE) Boolean approve) {
         this.approve = approve;
     }
 
@@ -49,13 +48,13 @@ public class RespondToConnectionRequest {
      * @return approve
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_APPROVE)
+    @JsonProperty(value = JSON_PROPERTY_APPROVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getApprove() {
         return approve;
     }
 
-    @JsonProperty(JSON_PROPERTY_APPROVE)
+    @JsonProperty(value = JSON_PROPERTY_APPROVE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApprove(@jakarta.annotation.Nonnull Boolean approve) {
         this.approve = approve;
@@ -93,10 +92,7 @@ public class RespondToConnectionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class RespondToConnectionRequest {
         if (getApprove() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapprove%s=%s",
                             prefix,
                             suffix,

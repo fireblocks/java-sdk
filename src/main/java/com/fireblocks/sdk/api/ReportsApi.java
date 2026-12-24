@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -28,6 +29,8 @@ import com.fireblocks.sdk.model.ReportJobResponse;
 import com.fireblocks.sdk.model.ReportListResponse;
 import com.fireblocks.sdk.model.ReportStatus;
 import com.fireblocks.sdk.model.ReportType;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -37,6 +40,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -47,19 +51,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ReportsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public ReportsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public ReportsApi(ApiClient apiClient) {
@@ -82,11 +107,22 @@ public class ReportsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -122,6 +158,61 @@ public class ReportsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Create a report Creates a new asynchronous report job and returns a receipt containing the
      * report ID. Poll &#x60;GET /v1/reports/{reportId}&#x60; to check status. When
      * &#x60;status&#x60; is &#x60;COMPLETED&#x60;, the poll response includes a fresh pre-signed
@@ -135,17 +226,40 @@ public class ReportsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CreateReportResponse>> createReport(
-            CreateReportRequest createReportRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateReportRequest createReportRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createReport(createReportRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create a report Creates a new asynchronous report job and returns a receipt containing the
+     * report ID. Poll &#x60;GET /v1/reports/{reportId}&#x60; to check status. When
+     * &#x60;status&#x60; is &#x60;COMPLETED&#x60;, the poll response includes a fresh pre-signed
+     * download URL in &#x60;links.downloadUrl&#x60;. Endpoint Permission: Viewer and above.
+     *
+     * @param createReportRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CreateReportResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CreateReportResponse>> createReport(
+            @jakarta.annotation.Nonnull CreateReportRequest createReportRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    createReportRequestBuilder(createReportRequest, idempotencyKey))
+                                    createReportRequestBuilder(
+                                            createReportRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createReportRequestBuilder(
-                                                    createReportRequest, idempotencyKey);
+                                                    createReportRequest, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -156,7 +270,12 @@ public class ReportsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -174,17 +293,39 @@ public class ReportsApi {
                                             getApiException("createReport", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CreateReportResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CreateReportResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CreateReportResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CreateReportResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CreateReportResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CreateReportResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -205,7 +346,10 @@ public class ReportsApi {
     }
 
     private HttpRequest.Builder createReportRequestBuilder(
-            CreateReportRequest createReportRequest, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull CreateReportRequest createReportRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "createReport", "createReportRequest", createReportRequest);
 
@@ -231,11 +375,15 @@ public class ReportsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get report status Returns the current status of a report job. Check the &#x60;status&#x60;
      * field to determine the outcome. When &#x60;status&#x60; is &#x60;COMPLETED&#x60;, the
@@ -248,15 +396,35 @@ public class ReportsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;ReportJobResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<ReportJobResponse>> getReport(String reportId) {
+    public CompletableFuture<ApiResponse<ReportJobResponse>> getReport(
+            @jakarta.annotation.Nonnull String reportId) {
+        return getReport(reportId, null);
+    }
+
+    /**
+     * Get report status Returns the current status of a report job. Check the &#x60;status&#x60;
+     * field to determine the outcome. When &#x60;status&#x60; is &#x60;COMPLETED&#x60;, the
+     * response includes a fresh pre-signed download URL in &#x60;links.downloadUrl&#x60; (TTL ~1
+     * hour). Re-poll this endpoint to obtain a new URL after expiry. When &#x60;status&#x60; is
+     * &#x60;FAILED&#x60;, the &#x60;failedAt&#x60; timestamp indicates when the failure occurred.
+     * Endpoint Permission: Viewer and above.
+     *
+     * @param reportId The unique identifier of the report job (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ReportJobResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ReportJobResponse>> getReport(
+            @jakarta.annotation.Nonnull String reportId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getReportRequestBuilder(reportId))
+                            ? CompletableFuture.completedFuture(
+                                    getReportRequestBuilder(reportId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getReportRequestBuilder(reportId);
+                                            return getReportRequestBuilder(reportId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -267,7 +435,12 @@ public class ReportsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -285,17 +458,39 @@ public class ReportsApi {
                                             getApiException("getReport", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ReportJobResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ReportJobResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ReportJobResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ReportJobResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ReportJobResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ReportJobResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -313,7 +508,9 @@ public class ReportsApi {
         }
     }
 
-    private HttpRequest.Builder getReportRequestBuilder(String reportId) throws ApiException {
+    private HttpRequest.Builder getReportRequestBuilder(
+            @jakarta.annotation.Nonnull String reportId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getReport", "reportId", reportId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -330,11 +527,15 @@ public class ReportsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List reports Returns a paginated list of report jobs scoped to the calling tenant. **Note:**
      * Download URLs are not included in list responses. Call &#x60;GET /v1/reports/{reportId}&#x60;
@@ -346,19 +547,48 @@ public class ReportsApi {
      * @param sortBy Field to sort by (optional, default to createdAt)
      * @param order Sort direction (optional, default to DESC)
      * @param status Filter by lifecycle status. Repeat the parameter to filter on multiple statuses
-     *     (e.g., ?status&#x3D;QUEUED&amp;status&#x3D;PROCESSING). (optional
+     *     (e.g., ?status&#x3D;QUEUED&amp;status&#x3D;PROCESSING). (optional)
      * @param reportType Filter by report type. Repeat the parameter to filter on multiple types.
-     *     (optional
+     *     (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;ReportListResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ReportListResponse>> listReports(
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order,
-            List<ReportStatus> status,
-            List<ReportType> reportType) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<ReportStatus> status,
+            @jakarta.annotation.Nullable List<ReportType> reportType) {
+        return listReports(pageCursor, pageSize, sortBy, order, status, reportType, null);
+    }
+
+    /**
+     * List reports Returns a paginated list of report jobs scoped to the calling tenant. **Note:**
+     * Download URLs are not included in list responses. Call &#x60;GET /v1/reports/{reportId}&#x60;
+     * to obtain a fresh signed download URL for a specific completed report. Endpoint Permission:
+     * Viewer and above.
+     *
+     * @param pageCursor Opaque cursor returned from a previous list call (optional)
+     * @param pageSize Maximum number of items per page (optional, default to 20)
+     * @param sortBy Field to sort by (optional, default to createdAt)
+     * @param order Sort direction (optional, default to DESC)
+     * @param status Filter by lifecycle status. Repeat the parameter to filter on multiple statuses
+     *     (e.g., ?status&#x3D;QUEUED&amp;status&#x3D;PROCESSING). (optional)
+     * @param reportType Filter by report type. Repeat the parameter to filter on multiple types.
+     *     (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ReportListResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ReportListResponse>> listReports(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<ReportStatus> status,
+            @jakarta.annotation.Nullable List<ReportType> reportType,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -369,7 +599,8 @@ public class ReportsApi {
                                             sortBy,
                                             order,
                                             status,
-                                            reportType))
+                                            reportType,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -379,7 +610,8 @@ public class ReportsApi {
                                                     sortBy,
                                                     order,
                                                     status,
-                                                    reportType);
+                                                    reportType,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -390,7 +622,12 @@ public class ReportsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -408,17 +645,39 @@ public class ReportsApi {
                                             getApiException("listReports", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ReportListResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ReportListResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ReportListResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ReportListResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ReportListResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ReportListResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -437,12 +696,13 @@ public class ReportsApi {
     }
 
     private HttpRequest.Builder listReportsRequestBuilder(
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order,
-            List<ReportStatus> status,
-            List<ReportType> reportType)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable List<ReportStatus> status,
+            @jakarta.annotation.Nullable List<ReportType> reportType,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -483,6 +743,9 @@ public class ReportsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

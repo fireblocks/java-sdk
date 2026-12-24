@@ -26,7 +26,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## approveTermsOfServiceByProviderId
 
-> CompletableFuture<ApiResponse<Void>> approveTermsOfServiceByProviderId approveTermsOfServiceByProviderId(providerId, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> approveTermsOfServiceByProviderId(providerId, idempotencyKey)
 
 Approve provider terms of service
 
@@ -109,7 +109,7 @@ No authorization required
 
 ## claimRewards
 
-> CompletableFuture<ApiResponse<Void>> claimRewards claimRewards(claimRewardsRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> claimRewards(claimRewardsRequest, chainDescriptor, idempotencyKey)
 
 Claim accrued rewards
 
@@ -194,7 +194,7 @@ No authorization required
 
 ## consolidate
 
-> CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> consolidate consolidate(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> consolidate(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey)
 
 Consolidate staking positions (ETH validator consolidation)
 
@@ -280,7 +280,7 @@ No authorization required
 
 ## getAllDelegations
 
-> CompletableFuture<ApiResponse<List<Delegation>>> getAllDelegations getAllDelegations(chainDescriptor, vaultAccountId)
+> CompletableFuture<ApiResponse<List<Delegation>>> getAllDelegations(chainDescriptor, vaultAccountId)
 
 List staking positions
 
@@ -364,7 +364,7 @@ No authorization required
 
 ## getChainInfo
 
-> CompletableFuture<ApiResponse<ChainInfoResponse>> getChainInfo getChainInfo(chainDescriptor)
+> CompletableFuture<ApiResponse<ChainInfoResponse>> getChainInfo(chainDescriptor)
 
 Get chain-level staking parameters
 
@@ -446,7 +446,7 @@ No authorization required
 
 ## getChains
 
-> CompletableFuture<ApiResponse<List<ChainDescriptor>>> getChains getChains()
+> CompletableFuture<ApiResponse<List<ChainDescriptor>>> getChains()
 
 List supported staking chains
 
@@ -523,7 +523,7 @@ No authorization required
 
 ## getDelegationById
 
-> CompletableFuture<ApiResponse<Delegation>> getDelegationById getDelegationById(id)
+> CompletableFuture<ApiResponse<Delegation>> getDelegationById(id)
 
 Get position details
 
@@ -605,7 +605,7 @@ No authorization required
 
 ## getPositionRelatedTransactions
 
-> CompletableFuture<ApiResponse<StakingPositionRelatedTransactionsPaginatedResponse>> getPositionRelatedTransactions getPositionRelatedTransactions(id, pageSize, pageCursor, order)
+> CompletableFuture<ApiResponse<StakingPositionRelatedTransactionsPaginatedResponse>> getPositionRelatedTransactions(id, pageSize, pageCursor, order)
 
 List related transactions for a position
 
@@ -693,7 +693,7 @@ No authorization required
 
 ## getPositions
 
-> CompletableFuture<ApiResponse<StakingPositionsPaginatedResponse>> getPositions getPositions(pageSize, chainDescriptor, vaultAccountId, pageCursor, order)
+> CompletableFuture<ApiResponse<StakingPositionsPaginatedResponse>> getPositions(pageSize, chainDescriptor, vaultAccountId, pageCursor, order)
 
 List staking positions (Paginated)
 
@@ -783,7 +783,7 @@ No authorization required
 
 ## getProviders
 
-> CompletableFuture<ApiResponse<List<Provider>>> getProviders getProviders()
+> CompletableFuture<ApiResponse<List<Provider>>> getProviders()
 
 List staking providers
 
@@ -860,7 +860,7 @@ No authorization required
 
 ## getSummary
 
-> CompletableFuture<ApiResponse<DelegationSummary>> getSummary getSummary()
+> CompletableFuture<ApiResponse<DelegationSummary>> getSummary()
 
 Get positions summary
 
@@ -937,7 +937,7 @@ No authorization required
 
 ## getSummaryByVault
 
-> CompletableFuture<ApiResponse<Map<String, DelegationSummary>>> getSummaryByVault getSummaryByVault()
+> CompletableFuture<ApiResponse<Map<String, DelegationSummary>>> getSummaryByVault()
 
 Get positions summary by vault
 
@@ -1014,7 +1014,7 @@ No authorization required
 
 ## mergeStakeAccounts
 
-> CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> mergeStakeAccounts mergeStakeAccounts(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<MergeStakeAccountsResponse>> mergeStakeAccounts(mergeStakeAccountsRequest, chainDescriptor, idempotencyKey)
 
 Merge staking positions
 
@@ -1100,7 +1100,7 @@ No authorization required
 
 ## split
 
-> CompletableFuture<ApiResponse<SplitResponse>> split split(splitRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<SplitResponse>> split(splitRequest, chainDescriptor, idempotencyKey)
 
 Split a staking position
 
@@ -1186,7 +1186,7 @@ No authorization required
 
 ## stake
 
-> CompletableFuture<ApiResponse<StakeResponse>> stake stake(stakeRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<StakeResponse>> stake(stakeRequest, chainDescriptor, idempotencyKey)
 
 Initiate or add to existing stake
 
@@ -1272,7 +1272,7 @@ No authorization required
 
 ## unstake
 
-> CompletableFuture<ApiResponse<Void>> unstake unstake(unstakeRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> unstake(unstakeRequest, chainDescriptor, idempotencyKey)
 
 Initiate unstake
 
@@ -1357,7 +1357,7 @@ No authorization required
 
 ## withdraw
 
-> CompletableFuture<ApiResponse<Void>> withdraw withdraw(withdrawRequest, chainDescriptor, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> withdraw(withdrawRequest, chainDescriptor, idempotencyKey)
 
 Withdraw staked funds
 

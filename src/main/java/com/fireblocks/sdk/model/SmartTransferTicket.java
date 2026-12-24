@@ -53,7 +53,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferTicket {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -283,17 +283,13 @@ public class SmartTransferTicket {
 
     @JsonCreator
     public SmartTransferTicket(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID, required = true)
-                    String createdByNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID_NAME, required = true)
-                    String createdByNetworkIdName,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
-                    OffsetDateTime createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
-                    OffsetDateTime updatedAt) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID) String createdByNetworkId,
+            @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID_NAME) String createdByNetworkIdName,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) OffsetDateTime createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) OffsetDateTime updatedAt) {
         this.id = id;
         this.type = type;
         this.status = status;
@@ -314,13 +310,13 @@ public class SmartTransferTicket {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -337,13 +333,13 @@ public class SmartTransferTicket {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -360,13 +356,13 @@ public class SmartTransferTicket {
      * @return direction
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DirectionEnum getDirection() {
         return direction;
     }
 
-    @JsonProperty(JSON_PROPERTY_DIRECTION)
+    @JsonProperty(value = JSON_PROPERTY_DIRECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDirection(@jakarta.annotation.Nullable DirectionEnum direction) {
         this.direction = direction;
@@ -383,13 +379,13 @@ public class SmartTransferTicket {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -407,13 +403,13 @@ public class SmartTransferTicket {
      * @return dvpExecutionStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DVP_EXECUTION_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_DVP_EXECUTION_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DvpExecutionStatusEnum getDvpExecutionStatus() {
         return dvpExecutionStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_DVP_EXECUTION_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_DVP_EXECUTION_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDvpExecutionStatus(
             @jakarta.annotation.Nullable DvpExecutionStatusEnum dvpExecutionStatus) {
@@ -432,13 +428,13 @@ public class SmartTransferTicket {
      * @return orderCreatedByNetworkId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORDER_CREATED_BY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ORDER_CREATED_BY_NETWORK_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOrderCreatedByNetworkId() {
         return orderCreatedByNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORDER_CREATED_BY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_ORDER_CREATED_BY_NETWORK_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOrderCreatedByNetworkId(
             @jakarta.annotation.Nullable String orderCreatedByNetworkId) {
@@ -465,13 +461,13 @@ public class SmartTransferTicket {
      * @return terms
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TERMS)
+    @JsonProperty(value = JSON_PROPERTY_TERMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<SmartTransferTicketTerm> getTerms() {
         return terms;
     }
 
-    @JsonProperty(JSON_PROPERTY_TERMS)
+    @JsonProperty(value = JSON_PROPERTY_TERMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTerms(@jakarta.annotation.Nullable List<SmartTransferTicketTerm> terms) {
         this.terms = terms;
@@ -489,13 +485,13 @@ public class SmartTransferTicket {
      * @return expiresIn
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getExpiresIn() {
         return expiresIn;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresIn(@jakarta.annotation.Nullable BigDecimal expiresIn) {
         this.expiresIn = expiresIn;
@@ -512,13 +508,13 @@ public class SmartTransferTicket {
      * @return expiresAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresAt(@jakarta.annotation.Nullable OffsetDateTime expiresAt) {
         this.expiresAt = expiresAt;
@@ -536,13 +532,13 @@ public class SmartTransferTicket {
      * @return submittedAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUBMITTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_SUBMITTED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getSubmittedAt() {
         return submittedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUBMITTED_AT)
+    @JsonProperty(value = JSON_PROPERTY_SUBMITTED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubmittedAt(@jakarta.annotation.Nullable OffsetDateTime submittedAt) {
         this.submittedAt = submittedAt;
@@ -559,13 +555,13 @@ public class SmartTransferTicket {
      * @return expiredAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRED_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getExpiredAt() {
         return expiredAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRED_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiredAt(@jakarta.annotation.Nullable OffsetDateTime expiredAt) {
         this.expiredAt = expiredAt;
@@ -582,13 +578,13 @@ public class SmartTransferTicket {
      * @return canceledAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CANCELED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CANCELED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getCanceledAt() {
         return canceledAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CANCELED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CANCELED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCanceledAt(@jakarta.annotation.Nullable OffsetDateTime canceledAt) {
         this.canceledAt = canceledAt;
@@ -606,13 +602,13 @@ public class SmartTransferTicket {
      * @return fulfilledAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FULFILLED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FULFILLED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getFulfilledAt() {
         return fulfilledAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_FULFILLED_AT)
+    @JsonProperty(value = JSON_PROPERTY_FULFILLED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFulfilledAt(@jakarta.annotation.Nullable OffsetDateTime fulfilledAt) {
         this.fulfilledAt = fulfilledAt;
@@ -629,13 +625,13 @@ public class SmartTransferTicket {
      * @return externalRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalRefId() {
         return externalRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalRefId(@jakarta.annotation.Nullable String externalRefId) {
         this.externalRefId = externalRefId;
@@ -652,13 +648,13 @@ public class SmartTransferTicket {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -676,13 +672,13 @@ public class SmartTransferTicket {
      * @return createdByNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedByNetworkId() {
         return createdByNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedByNetworkId(@jakarta.annotation.Nonnull String createdByNetworkId) {
         this.createdByNetworkId = createdByNetworkId;
@@ -700,13 +696,13 @@ public class SmartTransferTicket {
      * @return createdByNetworkIdName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedByNetworkIdName() {
         return createdByNetworkIdName;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedByNetworkIdName(
             @jakarta.annotation.Nonnull String createdByNetworkIdName) {
@@ -725,13 +721,13 @@ public class SmartTransferTicket {
      * @return canceledByNetworkIdName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CANCELED_BY_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CANCELED_BY_NETWORK_ID_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCanceledByNetworkIdName() {
         return canceledByNetworkIdName;
     }
 
-    @JsonProperty(JSON_PROPERTY_CANCELED_BY_NETWORK_ID_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CANCELED_BY_NETWORK_ID_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCanceledByNetworkIdName(
             @jakarta.annotation.Nullable String canceledByNetworkIdName) {
@@ -749,13 +745,13 @@ public class SmartTransferTicket {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull OffsetDateTime createdAt) {
         this.createdAt = createdAt;
@@ -772,13 +768,13 @@ public class SmartTransferTicket {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull OffsetDateTime updatedAt) {
         this.updatedAt = updatedAt;
@@ -795,13 +791,13 @@ public class SmartTransferTicket {
      * @return canceledByMe
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CANCELED_BY_ME)
+    @JsonProperty(value = JSON_PROPERTY_CANCELED_BY_ME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getCanceledByMe() {
         return canceledByMe;
     }
 
-    @JsonProperty(JSON_PROPERTY_CANCELED_BY_ME)
+    @JsonProperty(value = JSON_PROPERTY_CANCELED_BY_ME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCanceledByMe(@jakarta.annotation.Nullable Boolean canceledByMe) {
         this.canceledByMe = canceledByMe;
@@ -818,13 +814,13 @@ public class SmartTransferTicket {
      * @return createdByMe
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_ME)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_ME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getCreatedByMe() {
         return createdByMe;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_ME)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_ME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedByMe(@jakarta.annotation.Nullable Boolean createdByMe) {
         this.createdByMe = createdByMe;
@@ -939,10 +935,7 @@ public class SmartTransferTicket {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -981,14 +974,18 @@ public class SmartTransferTicket {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `type` to the URL query string
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -999,6 +996,7 @@ public class SmartTransferTicket {
         if (getDirection() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdirection%s=%s",
                             prefix,
                             suffix,
@@ -1009,6 +1007,7 @@ public class SmartTransferTicket {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -1019,6 +1018,7 @@ public class SmartTransferTicket {
         if (getDvpExecutionStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdvpExecutionStatus%s=%s",
                             prefix,
                             suffix,
@@ -1029,6 +1029,7 @@ public class SmartTransferTicket {
         if (getOrderCreatedByNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sorderCreatedByNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -1045,12 +1046,14 @@ public class SmartTransferTicket {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sterms%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -1063,6 +1066,7 @@ public class SmartTransferTicket {
         if (getExpiresIn() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresIn%s=%s",
                             prefix,
                             suffix,
@@ -1073,6 +1077,7 @@ public class SmartTransferTicket {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,
@@ -1083,6 +1088,7 @@ public class SmartTransferTicket {
         if (getSubmittedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubmittedAt%s=%s",
                             prefix,
                             suffix,
@@ -1093,6 +1099,7 @@ public class SmartTransferTicket {
         if (getExpiredAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiredAt%s=%s",
                             prefix,
                             suffix,
@@ -1103,6 +1110,7 @@ public class SmartTransferTicket {
         if (getCanceledAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scanceledAt%s=%s",
                             prefix,
                             suffix,
@@ -1113,6 +1121,7 @@ public class SmartTransferTicket {
         if (getFulfilledAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfulfilledAt%s=%s",
                             prefix,
                             suffix,
@@ -1123,6 +1132,7 @@ public class SmartTransferTicket {
         if (getExternalRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalRefId%s=%s",
                             prefix,
                             suffix,
@@ -1133,6 +1143,7 @@ public class SmartTransferTicket {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -1143,6 +1154,7 @@ public class SmartTransferTicket {
         if (getCreatedByNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedByNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -1153,6 +1165,7 @@ public class SmartTransferTicket {
         if (getCreatedByNetworkIdName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedByNetworkIdName%s=%s",
                             prefix,
                             suffix,
@@ -1164,6 +1177,7 @@ public class SmartTransferTicket {
         if (getCanceledByNetworkIdName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scanceledByNetworkIdName%s=%s",
                             prefix,
                             suffix,
@@ -1175,6 +1189,7 @@ public class SmartTransferTicket {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -1185,6 +1200,7 @@ public class SmartTransferTicket {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -1195,6 +1211,7 @@ public class SmartTransferTicket {
         if (getCanceledByMe() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scanceledByMe%s=%s",
                             prefix,
                             suffix,
@@ -1205,6 +1222,7 @@ public class SmartTransferTicket {
         if (getCreatedByMe() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedByMe%s=%s",
                             prefix,
                             suffix,

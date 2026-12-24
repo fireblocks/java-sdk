@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ChapsAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -56,15 +56,11 @@ public class ChapsAddress {
 
     @JsonCreator
     public ChapsAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_SORT_CODE, required = true) String sortCode,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_COUNTRY, required = true)
-                    String bankAccountCountry,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME, required = true)
-                    String bankAccountHolderName) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_SORT_CODE) String sortCode,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber,
+            @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_COUNTRY) String bankAccountCountry,
+            @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME) String bankAccountHolderName) {
         this.accountHolder = accountHolder;
         this.sortCode = sortCode;
         this.accountNumber = accountNumber;
@@ -84,13 +80,13 @@ public class ChapsAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -107,13 +103,13 @@ public class ChapsAddress {
      * @return sortCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SORT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SORT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSortCode() {
         return sortCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_SORT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SORT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSortCode(@jakarta.annotation.Nonnull String sortCode) {
         this.sortCode = sortCode;
@@ -130,13 +126,13 @@ public class ChapsAddress {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -153,13 +149,13 @@ public class ChapsAddress {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -176,13 +172,13 @@ public class ChapsAddress {
      * @return bankAccountCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAccountCountry() {
         return bankAccountCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAccountCountry(@jakarta.annotation.Nonnull String bankAccountCountry) {
         this.bankAccountCountry = bankAccountCountry;
@@ -200,13 +196,13 @@ public class ChapsAddress {
      * @return bankAccountHolderName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAccountHolderName() {
         return bankAccountHolderName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAccountHolderName(@jakarta.annotation.Nonnull String bankAccountHolderName) {
         this.bankAccountHolderName = bankAccountHolderName;
@@ -264,10 +260,7 @@ public class ChapsAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -311,6 +304,7 @@ public class ChapsAddress {
         if (getSortCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssortCode%s=%s",
                             prefix,
                             suffix,
@@ -321,6 +315,7 @@ public class ChapsAddress {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -331,6 +326,7 @@ public class ChapsAddress {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -341,6 +337,7 @@ public class ChapsAddress {
         if (getBankAccountCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAccountCountry%s=%s",
                             prefix,
                             suffix,
@@ -351,6 +348,7 @@ public class ChapsAddress {
         if (getBankAccountHolderName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAccountHolderName%s=%s",
                             prefix,
                             suffix,

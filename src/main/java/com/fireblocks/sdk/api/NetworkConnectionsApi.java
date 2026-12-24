@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -36,6 +37,8 @@ import com.fireblocks.sdk.model.SetNetworkIdRoutingPolicyRequest;
 import com.fireblocks.sdk.model.SetRoutingPolicyRequest;
 import com.fireblocks.sdk.model.SetRoutingPolicyResponse;
 import com.fireblocks.sdk.model.ThirdPartyRouting;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -46,6 +49,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -56,19 +60,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NetworkConnectionsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public NetworkConnectionsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public NetworkConnectionsApi(ApiClient apiClient) {
@@ -91,11 +116,22 @@ public class NetworkConnectionsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -131,6 +167,61 @@ public class NetworkConnectionsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Retrieve third-party network routing validation The Fireblocks Network allows for flexibility
      * around incoming deposits. A receiver can receive network deposits to locations other than
      * Fireblocks. This endpoint validates whether future transactions are routed to the displayed
@@ -142,17 +233,38 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ThirdPartyRouting>> checkThirdPartyRouting(
-            String connectionId, String assetType) {
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull String assetType) {
+        return checkThirdPartyRouting(connectionId, assetType, null);
+    }
+
+    /**
+     * Retrieve third-party network routing validation The Fireblocks Network allows for flexibility
+     * around incoming deposits. A receiver can receive network deposits to locations other than
+     * Fireblocks. This endpoint validates whether future transactions are routed to the displayed
+     * recipient or to a 3rd party.
+     *
+     * @param connectionId The ID of the network connection (required)
+     * @param assetType The destination asset type (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ThirdPartyRouting&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ThirdPartyRouting>> checkThirdPartyRouting(
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull String assetType,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    checkThirdPartyRoutingRequestBuilder(connectionId, assetType))
+                                    checkThirdPartyRoutingRequestBuilder(
+                                            connectionId, assetType, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return checkThirdPartyRoutingRequestBuilder(
-                                                    connectionId, assetType);
+                                                    connectionId, assetType, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -163,7 +275,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -182,17 +299,39 @@ public class NetworkConnectionsApi {
                                                     "checkThirdPartyRouting", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ThirdPartyRouting>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ThirdPartyRouting>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ThirdPartyRouting>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ThirdPartyRouting responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ThirdPartyRouting>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ThirdPartyRouting>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -211,7 +350,10 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder checkThirdPartyRoutingRequestBuilder(
-            String connectionId, String assetType) throws ApiException {
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nonnull String assetType,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "checkThirdPartyRouting", "connectionId", connectionId);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -232,11 +374,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a new network connection Initiates a new network connection. **Note:** This API call
      * is subject to Flexible Routing Schemes. Your routing policy defines how your transactions are
@@ -261,18 +407,50 @@ public class NetworkConnectionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<NetworkConnectionResponse>> createNetworkConnection(
-            NetworkConnection networkConnection, String idempotencyKey) {
+            @jakarta.annotation.Nullable NetworkConnection networkConnection,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createNetworkConnection(networkConnection, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new network connection Initiates a new network connection. **Note:** This API call
+     * is subject to Flexible Routing Schemes. Your routing policy defines how your transactions are
+     * routed. You can choose 1 of the 3 different schemes mentioned below for each asset type: -
+     * **None**; Defines the profile routing to no destination for that asset type. Incoming
+     * transactions to asset types routed to &#x60;None&#x60; will fail. - **Custom**; Route to an
+     * account that you choose. If you remove the account, incoming transactions will fail until you
+     * choose another one. - **Default**; Use the routing specified by the network profile the
+     * connection is connected to. This scheme is also referred to as \&quot;Profile Routing\&quot;
+     * Default Workspace Presets: - Network Profile Crypto → **Custom** - Network Profile FIAT →
+     * **None** - Network Connection Crypto → **Default** - Network Connection FIAT → **Default**
+     * Supported asset groups for routing police can be found at
+     * &#x60;/network_ids/routing_policy_asset_groups&#x60; - **Note**: By default, Custom routing
+     * scheme uses (&#x60;dstId&#x60; &#x3D; &#x60;0&#x60;, &#x60;dstType&#x60; &#x3D;
+     * &#x60;VAULT&#x60;).
+     *
+     * @param networkConnection (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NetworkConnectionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NetworkConnectionResponse>> createNetworkConnection(
+            @jakarta.annotation.Nullable NetworkConnection networkConnection,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createNetworkConnectionRequestBuilder(
-                                            networkConnection, idempotencyKey))
+                                            networkConnection, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createNetworkConnectionRequestBuilder(
-                                                    networkConnection, idempotencyKey);
+                                                    networkConnection, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -283,7 +461,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -302,17 +485,39 @@ public class NetworkConnectionsApi {
                                                     "createNetworkConnection", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NetworkConnectionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NetworkConnectionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<NetworkConnectionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NetworkConnectionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NetworkConnectionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<NetworkConnectionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -333,7 +538,10 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder createNetworkConnectionRequestBuilder(
-            NetworkConnection networkConnection, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nullable NetworkConnection networkConnection,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -357,11 +565,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Creates a new Network ID Create a new Network ID.
      *
@@ -373,18 +585,39 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<NetworkIdResponse>> createNetworkId(
-            CreateNetworkIdRequest createNetworkIdRequest, String idempotencyKey) {
+            @jakarta.annotation.Nullable CreateNetworkIdRequest createNetworkIdRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createNetworkId(createNetworkIdRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Creates a new Network ID Create a new Network ID.
+     *
+     * @param createNetworkIdRequest (optional)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NetworkIdResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NetworkIdResponse>> createNetworkId(
+            @jakarta.annotation.Nullable CreateNetworkIdRequest createNetworkIdRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createNetworkIdRequestBuilder(
-                                            createNetworkIdRequest, idempotencyKey))
+                                            createNetworkIdRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createNetworkIdRequestBuilder(
-                                                    createNetworkIdRequest, idempotencyKey);
+                                                    createNetworkIdRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -395,7 +628,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -413,17 +651,39 @@ public class NetworkConnectionsApi {
                                             getApiException("createNetworkId", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NetworkIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NetworkIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<NetworkIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NetworkIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NetworkIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<NetworkIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -442,7 +702,9 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder createNetworkIdRequestBuilder(
-            CreateNetworkIdRequest createNetworkIdRequest, String idempotencyKey)
+            @jakarta.annotation.Nullable CreateNetworkIdRequest createNetworkIdRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -468,11 +730,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a network connection by ID Deletes an existing network connection specified by its
      * connection ID.
@@ -482,17 +748,31 @@ public class NetworkConnectionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeleteNetworkConnectionResponse>> deleteNetworkConnection(
-            String connectionId) {
+            @jakarta.annotation.Nonnull String connectionId) {
+        return deleteNetworkConnection(connectionId, null);
+    }
+
+    /**
+     * Delete a network connection by ID Deletes an existing network connection specified by its
+     * connection ID.
+     *
+     * @param connectionId The ID of the network connection to delete (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeleteNetworkConnectionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeleteNetworkConnectionResponse>> deleteNetworkConnection(
+            @jakarta.annotation.Nonnull String connectionId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteNetworkConnectionRequestBuilder(connectionId))
+                                    deleteNetworkConnectionRequestBuilder(connectionId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deleteNetworkConnectionRequestBuilder(
-                                                    connectionId);
+                                                    connectionId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -503,7 +783,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -522,17 +807,40 @@ public class NetworkConnectionsApi {
                                                     "deleteNetworkConnection", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeleteNetworkConnectionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeleteNetworkConnectionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            DeleteNetworkConnectionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeleteNetworkConnectionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeleteNetworkConnectionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeleteNetworkConnectionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -552,7 +860,8 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder deleteNetworkConnectionRequestBuilder(String connectionId)
+    private HttpRequest.Builder deleteNetworkConnectionRequestBuilder(
+            @jakarta.annotation.Nonnull String connectionId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteNetworkConnection", "connectionId", connectionId);
@@ -571,11 +880,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete specific network ID. Deletes a network by its ID.
      *
@@ -584,16 +897,30 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeleteNetworkIdResponse>> deleteNetworkId(
-            String networkId) {
+            @jakarta.annotation.Nonnull String networkId) {
+        return deleteNetworkId(networkId, null);
+    }
+
+    /**
+     * Delete specific network ID. Deletes a network by its ID.
+     *
+     * @param networkId The ID of the network (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeleteNetworkIdResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeleteNetworkIdResponse>> deleteNetworkId(
+            @jakarta.annotation.Nonnull String networkId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteNetworkIdRequestBuilder(networkId))
+                                    deleteNetworkIdRequestBuilder(networkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteNetworkIdRequestBuilder(networkId);
+                                            return deleteNetworkIdRequestBuilder(
+                                                    networkId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -604,7 +931,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -622,17 +954,39 @@ public class NetworkConnectionsApi {
                                             getApiException("deleteNetworkId", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeleteNetworkIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeleteNetworkIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<DeleteNetworkIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeleteNetworkIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeleteNetworkIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeleteNetworkIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -652,7 +1006,8 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder deleteNetworkIdRequestBuilder(String networkId)
+    private HttpRequest.Builder deleteNetworkIdRequestBuilder(
+            @jakarta.annotation.Nonnull String networkId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("deleteNetworkId", "networkId", networkId);
 
@@ -670,11 +1025,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a network connection Gets a network connection by ID.
      *
@@ -683,16 +1042,29 @@ public class NetworkConnectionsApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<NetworkConnectionResponse>> getNetwork(
-            String connectionId) {
+            @jakarta.annotation.Nonnull String connectionId) {
+        return getNetwork(connectionId, null);
+    }
+
+    /**
+     * Get a network connection Gets a network connection by ID.
+     *
+     * @param connectionId The ID of the connection (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NetworkConnectionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NetworkConnectionResponse>> getNetwork(
+            @jakarta.annotation.Nonnull String connectionId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getNetworkRequestBuilder(connectionId))
+                                    getNetworkRequestBuilder(connectionId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getNetworkRequestBuilder(connectionId);
+                                            return getNetworkRequestBuilder(connectionId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -703,7 +1075,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -721,17 +1098,39 @@ public class NetworkConnectionsApi {
                                             getApiException("getNetwork", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NetworkConnectionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NetworkConnectionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<NetworkConnectionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NetworkConnectionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NetworkConnectionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<NetworkConnectionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -751,7 +1150,9 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder getNetworkRequestBuilder(String connectionId) throws ApiException {
+    private HttpRequest.Builder getNetworkRequestBuilder(
+            @jakarta.annotation.Nonnull String connectionId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getNetwork", "connectionId", connectionId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -768,11 +1169,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List network connections Returns all network connections. **Note:** This API call is subject
      * to Flexible Routing Schemes. Your routing policy defines how your transactions are routed.
@@ -789,15 +1194,36 @@ public class NetworkConnectionsApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<NetworkConnectionResponse>>> getNetworkConnections() {
+        return getNetworkConnections(null);
+    }
+
+    /**
+     * List network connections Returns all network connections. **Note:** This API call is subject
+     * to Flexible Routing Schemes. Your routing policy defines how your transactions are routed.
+     * You can choose 1 of the 3 different schemes mentioned below for each asset type: - **None**;
+     * Defines the profile routing to no destination for that asset type. Incoming transactions to
+     * asset types routed to &#x60;None&#x60; will fail. - **Custom**; Route to an account that you
+     * choose. If you remove the account, incoming transactions will fail until you choose another
+     * one. - **Default**; Use the routing specified by the network profile the connection is
+     * connected to. This scheme is also referred to as \&quot;Profile Routing\&quot; Default
+     * Workspace Presets: - Network Profile Crypto → **Custom** - Network Profile FIAT → **None** -
+     * Network Connection Crypto → **Default** - Network Connection FIAT → **Default**
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;NetworkConnectionResponse&gt;&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<NetworkConnectionResponse>>> getNetworkConnections(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getNetworkConnectionsRequestBuilder())
+                                    getNetworkConnectionsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getNetworkConnectionsRequestBuilder();
+                                            return getNetworkConnectionsRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -808,7 +1234,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -827,18 +1258,41 @@ public class NetworkConnectionsApi {
                                                     "getNetworkConnections", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<NetworkConnectionResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    NetworkConnectionResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            List<NetworkConnectionResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<NetworkConnectionResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                NetworkConnectionResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<NetworkConnectionResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -858,7 +1312,8 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder getNetworkConnectionsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getNetworkConnectionsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -872,11 +1327,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Return specific network ID. Returns specific network ID.
      *
@@ -884,16 +1343,30 @@ public class NetworkConnectionsApi {
      * @return CompletableFuture&lt;ApiResponse&lt;NetworkIdResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<NetworkIdResponse>> getNetworkId(String networkId) {
+    public CompletableFuture<ApiResponse<NetworkIdResponse>> getNetworkId(
+            @jakarta.annotation.Nonnull String networkId) {
+        return getNetworkId(networkId, null);
+    }
+
+    /**
+     * Return specific network ID. Returns specific network ID.
+     *
+     * @param networkId The ID of the network (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;NetworkIdResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<NetworkIdResponse>> getNetworkId(
+            @jakarta.annotation.Nonnull String networkId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getNetworkIdRequestBuilder(networkId))
+                                    getNetworkIdRequestBuilder(networkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getNetworkIdRequestBuilder(networkId);
+                                            return getNetworkIdRequestBuilder(networkId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -904,7 +1377,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -922,17 +1400,39 @@ public class NetworkConnectionsApi {
                                             getApiException("getNetworkId", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<NetworkIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            NetworkIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<NetworkIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        NetworkIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        NetworkIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<NetworkIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -950,7 +1450,9 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder getNetworkIdRequestBuilder(String networkId) throws ApiException {
+    private HttpRequest.Builder getNetworkIdRequestBuilder(
+            @jakarta.annotation.Nonnull String networkId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getNetworkId", "networkId", networkId);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -967,11 +1469,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all network IDs Retrieves a list of all local and discoverable remote network IDs.
      *
@@ -981,14 +1487,29 @@ public class NetworkConnectionsApi {
      */
     @Deprecated
     public CompletableFuture<ApiResponse<List<NetworkIdResponse>>> getNetworkIds() {
+        return getNetworkIds(null);
+    }
+
+    /**
+     * Get all network IDs Retrieves a list of all local and discoverable remote network IDs.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;NetworkIdResponse&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     * @deprecated
+     */
+    @Deprecated
+    public CompletableFuture<ApiResponse<List<NetworkIdResponse>>> getNetworkIds(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getNetworkIdsRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getNetworkIdsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getNetworkIdsRequestBuilder();
+                                            return getNetworkIdsRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -999,7 +1520,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1017,18 +1543,40 @@ public class NetworkConnectionsApi {
                                             getApiException("getNetworkIds", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<NetworkIdResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    NetworkIdResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<NetworkIdResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<NetworkIdResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                NetworkIdResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<NetworkIdResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1048,7 +1596,8 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder getNetworkIdsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getNetworkIdsRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1062,11 +1611,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Return all enabled routing policy asset groups Returns all enabled routing policy asset
      * groups
@@ -1075,15 +1628,29 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<String>>> getRoutingPolicyAssetGroups() {
+        return getRoutingPolicyAssetGroups(null);
+    }
+
+    /**
+     * Return all enabled routing policy asset groups Returns all enabled routing policy asset
+     * groups
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;String&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<String>>> getRoutingPolicyAssetGroups(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getRoutingPolicyAssetGroupsRequestBuilder())
+                                    getRoutingPolicyAssetGroupsRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getRoutingPolicyAssetGroupsRequestBuilder();
+                                            return getRoutingPolicyAssetGroupsRequestBuilder(
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1094,7 +1661,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1114,17 +1686,39 @@ public class NetworkConnectionsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<String>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<String>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<String>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<String> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<String>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<String>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1142,7 +1736,8 @@ public class NetworkConnectionsApi {
         }
     }
 
-    private HttpRequest.Builder getRoutingPolicyAssetGroupsRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getRoutingPolicyAssetGroupsRequestBuilder(
+            Map<String, String> headers) throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1156,11 +1751,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get both local IDs and discoverable remote IDs Retrieves a list of all local and discoverable
      * remote network IDs. Can be filtered.
@@ -1175,12 +1774,38 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SearchNetworkIdsResponse>> searchNetworkIds(
-            String search,
-            Boolean excludeSelf,
-            Boolean onlySelf,
-            Boolean excludeConnected,
-            String pageCursor,
-            BigDecimal pageSize) {
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable Boolean excludeSelf,
+            @jakarta.annotation.Nullable Boolean onlySelf,
+            @jakarta.annotation.Nullable Boolean excludeConnected,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize) {
+        return searchNetworkIds(
+                search, excludeSelf, onlySelf, excludeConnected, pageCursor, pageSize, null);
+    }
+
+    /**
+     * Get both local IDs and discoverable remote IDs Retrieves a list of all local and discoverable
+     * remote network IDs. Can be filtered.
+     *
+     * @param search Search string - displayName networkId. Optional (optional)
+     * @param excludeSelf Exclude your networkIds. Optional, default false (optional)
+     * @param onlySelf Include just your networkIds. Optional, default false (optional)
+     * @param excludeConnected Exclude connected networkIds. Optional, default false (optional)
+     * @param pageCursor ID of the record after which to fetch $limit records (optional)
+     * @param pageSize Number of records to fetch. By default, it is 50 (optional, default to 50)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SearchNetworkIdsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SearchNetworkIdsResponse>> searchNetworkIds(
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable Boolean excludeSelf,
+            @jakarta.annotation.Nullable Boolean onlySelf,
+            @jakarta.annotation.Nullable Boolean excludeConnected,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -1191,7 +1816,8 @@ public class NetworkConnectionsApi {
                                             onlySelf,
                                             excludeConnected,
                                             pageCursor,
-                                            pageSize))
+                                            pageSize,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1201,7 +1827,8 @@ public class NetworkConnectionsApi {
                                                     onlySelf,
                                                     excludeConnected,
                                                     pageCursor,
-                                                    pageSize);
+                                                    pageSize,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1212,7 +1839,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1230,17 +1862,39 @@ public class NetworkConnectionsApi {
                                             getApiException("searchNetworkIds", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SearchNetworkIdsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SearchNetworkIdsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SearchNetworkIdsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SearchNetworkIdsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SearchNetworkIdsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SearchNetworkIdsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1261,12 +1915,13 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder searchNetworkIdsRequestBuilder(
-            String search,
-            Boolean excludeSelf,
-            Boolean onlySelf,
-            Boolean excludeConnected,
-            String pageCursor,
-            BigDecimal pageSize)
+            @jakarta.annotation.Nullable String search,
+            @jakarta.annotation.Nullable Boolean excludeSelf,
+            @jakarta.annotation.Nullable Boolean onlySelf,
+            @jakarta.annotation.Nullable Boolean excludeConnected,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1308,11 +1963,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update network ID&#39;s discoverability. Update whether or not the network ID is discoverable
      * by others.
@@ -1323,19 +1982,40 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdDiscoverability(
-            SetNetworkIdDiscoverabilityRequest setNetworkIdDiscoverabilityRequest,
-            String networkId) {
+            @jakarta.annotation.Nonnull
+                    SetNetworkIdDiscoverabilityRequest setNetworkIdDiscoverabilityRequest,
+            @jakarta.annotation.Nonnull String networkId) {
+        return setNetworkIdDiscoverability(setNetworkIdDiscoverabilityRequest, networkId, null);
+    }
+
+    /**
+     * Update network ID&#39;s discoverability. Update whether or not the network ID is discoverable
+     * by others.
+     *
+     * @param setNetworkIdDiscoverabilityRequest (required)
+     * @param networkId The ID of the network (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetNetworkIdResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdDiscoverability(
+            @jakarta.annotation.Nonnull
+                    SetNetworkIdDiscoverabilityRequest setNetworkIdDiscoverabilityRequest,
+            @jakarta.annotation.Nonnull String networkId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setNetworkIdDiscoverabilityRequestBuilder(
-                                            setNetworkIdDiscoverabilityRequest, networkId))
+                                            setNetworkIdDiscoverabilityRequest, networkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setNetworkIdDiscoverabilityRequestBuilder(
-                                                    setNetworkIdDiscoverabilityRequest, networkId);
+                                                    setNetworkIdDiscoverabilityRequest,
+                                                    networkId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1346,7 +2026,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1366,17 +2051,39 @@ public class NetworkConnectionsApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetNetworkIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetNetworkIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SetNetworkIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetNetworkIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetNetworkIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetNetworkIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1397,7 +2104,10 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder setNetworkIdDiscoverabilityRequestBuilder(
-            SetNetworkIdDiscoverabilityRequest setNetworkIdDiscoverabilityRequest, String networkId)
+            @jakarta.annotation.Nonnull
+                    SetNetworkIdDiscoverabilityRequest setNetworkIdDiscoverabilityRequest,
+            @jakarta.annotation.Nonnull String networkId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setNetworkIdDiscoverability",
@@ -1428,11 +2138,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update network ID&#39;s name. Updates name of a specified network ID.
      *
@@ -1442,18 +2156,35 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdName(
-            SetNetworkIdNameRequest setNetworkIdNameRequest, String networkId) {
+            @jakarta.annotation.Nonnull SetNetworkIdNameRequest setNetworkIdNameRequest,
+            @jakarta.annotation.Nonnull String networkId) {
+        return setNetworkIdName(setNetworkIdNameRequest, networkId, null);
+    }
+
+    /**
+     * Update network ID&#39;s name. Updates name of a specified network ID.
+     *
+     * @param setNetworkIdNameRequest (required)
+     * @param networkId The ID of the network (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetNetworkIdResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdName(
+            @jakarta.annotation.Nonnull SetNetworkIdNameRequest setNetworkIdNameRequest,
+            @jakarta.annotation.Nonnull String networkId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setNetworkIdNameRequestBuilder(
-                                            setNetworkIdNameRequest, networkId))
+                                            setNetworkIdNameRequest, networkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setNetworkIdNameRequestBuilder(
-                                                    setNetworkIdNameRequest, networkId);
+                                                    setNetworkIdNameRequest, networkId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1464,7 +2195,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1482,17 +2218,39 @@ public class NetworkConnectionsApi {
                                             getApiException("setNetworkIdName", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetNetworkIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetNetworkIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SetNetworkIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetNetworkIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetNetworkIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetNetworkIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1513,7 +2271,10 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder setNetworkIdNameRequestBuilder(
-            SetNetworkIdNameRequest setNetworkIdNameRequest, String networkId) throws ApiException {
+            @jakarta.annotation.Nonnull SetNetworkIdNameRequest setNetworkIdNameRequest,
+            @jakarta.annotation.Nonnull String networkId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists(
                 "setNetworkIdName", "setNetworkIdNameRequest", setNetworkIdNameRequest);
         ValidationUtils.assertParamExistsAndNotEmpty("setNetworkIdName", "networkId", networkId);
@@ -1540,11 +2301,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update network id routing policy. Updates the routing policy of a specified network ID.
      *
@@ -1554,18 +2319,39 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdRoutingPolicy(
-            String networkId, SetNetworkIdRoutingPolicyRequest setNetworkIdRoutingPolicyRequest) {
+            @jakarta.annotation.Nonnull String networkId,
+            @jakarta.annotation.Nullable
+                    SetNetworkIdRoutingPolicyRequest setNetworkIdRoutingPolicyRequest) {
+        return setNetworkIdRoutingPolicy(networkId, setNetworkIdRoutingPolicyRequest, null);
+    }
+
+    /**
+     * Update network id routing policy. Updates the routing policy of a specified network ID.
+     *
+     * @param networkId The ID of the network (required)
+     * @param setNetworkIdRoutingPolicyRequest (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetNetworkIdResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetNetworkIdResponse>> setNetworkIdRoutingPolicy(
+            @jakarta.annotation.Nonnull String networkId,
+            @jakarta.annotation.Nullable
+                    SetNetworkIdRoutingPolicyRequest setNetworkIdRoutingPolicyRequest,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setNetworkIdRoutingPolicyRequestBuilder(
-                                            networkId, setNetworkIdRoutingPolicyRequest))
+                                            networkId, setNetworkIdRoutingPolicyRequest, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setNetworkIdRoutingPolicyRequestBuilder(
-                                                    networkId, setNetworkIdRoutingPolicyRequest);
+                                                    networkId,
+                                                    setNetworkIdRoutingPolicyRequest,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1576,7 +2362,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1595,17 +2386,39 @@ public class NetworkConnectionsApi {
                                                     "setNetworkIdRoutingPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetNetworkIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetNetworkIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SetNetworkIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetNetworkIdResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetNetworkIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetNetworkIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1626,7 +2439,10 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder setNetworkIdRoutingPolicyRequestBuilder(
-            String networkId, SetNetworkIdRoutingPolicyRequest setNetworkIdRoutingPolicyRequest)
+            @jakarta.annotation.Nonnull String networkId,
+            @jakarta.annotation.Nullable
+                    SetNetworkIdRoutingPolicyRequest setNetworkIdRoutingPolicyRequest,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "setNetworkIdRoutingPolicy", "networkId", networkId);
@@ -1653,11 +2469,15 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update network connection routing policy. Updates an existing network connection&#39;s
      * routing policy.
@@ -1668,18 +2488,36 @@ public class NetworkConnectionsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SetRoutingPolicyResponse>> setRoutingPolicy(
-            String connectionId, SetRoutingPolicyRequest setRoutingPolicyRequest) {
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nullable SetRoutingPolicyRequest setRoutingPolicyRequest) {
+        return setRoutingPolicy(connectionId, setRoutingPolicyRequest, null);
+    }
+
+    /**
+     * Update network connection routing policy. Updates an existing network connection&#39;s
+     * routing policy.
+     *
+     * @param connectionId The ID of the network connection (required)
+     * @param setRoutingPolicyRequest (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetRoutingPolicyResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetRoutingPolicyResponse>> setRoutingPolicy(
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nullable SetRoutingPolicyRequest setRoutingPolicyRequest,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setRoutingPolicyRequestBuilder(
-                                            connectionId, setRoutingPolicyRequest))
+                                            connectionId, setRoutingPolicyRequest, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setRoutingPolicyRequestBuilder(
-                                                    connectionId, setRoutingPolicyRequest);
+                                                    connectionId, setRoutingPolicyRequest, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1690,7 +2528,12 @@ public class NetworkConnectionsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1708,17 +2551,39 @@ public class NetworkConnectionsApi {
                                             getApiException("setRoutingPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetRoutingPolicyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetRoutingPolicyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SetRoutingPolicyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetRoutingPolicyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetRoutingPolicyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetRoutingPolicyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1739,7 +2604,9 @@ public class NetworkConnectionsApi {
     }
 
     private HttpRequest.Builder setRoutingPolicyRequestBuilder(
-            String connectionId, SetRoutingPolicyRequest setRoutingPolicyRequest)
+            @jakarta.annotation.Nonnull String connectionId,
+            @jakarta.annotation.Nullable SetRoutingPolicyRequest setRoutingPolicyRequest,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "setRoutingPolicy", "connectionId", connectionId);
@@ -1766,6 +2633,9 @@ public class NetworkConnectionsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkRegistrationResult {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private TRLinkRegistrationStatus status;
@@ -73,9 +73,8 @@ public class TRLinkRegistrationResult {
 
     @JsonCreator
     public TRLinkRegistrationResult(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    TRLinkRegistrationStatus status,
-            @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true) BigDecimal timestamp) {
+            @JsonProperty(JSON_PROPERTY_STATUS) TRLinkRegistrationStatus status,
+            @JsonProperty(JSON_PROPERTY_TIMESTAMP) BigDecimal timestamp) {
         this.status = status;
         this.timestamp = timestamp;
     }
@@ -92,13 +91,13 @@ public class TRLinkRegistrationResult {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TRLinkRegistrationStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull TRLinkRegistrationStatus status) {
         this.status = status;
@@ -115,13 +114,13 @@ public class TRLinkRegistrationResult {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProvider(@jakarta.annotation.Nullable String provider) {
         this.provider = provider;
@@ -138,13 +137,13 @@ public class TRLinkRegistrationResult {
      * @return success
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccess(@jakarta.annotation.Nullable Boolean success) {
         this.success = success;
@@ -161,13 +160,13 @@ public class TRLinkRegistrationResult {
      * @return timestamp
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTimestamp(@jakarta.annotation.Nonnull BigDecimal timestamp) {
         this.timestamp = timestamp;
@@ -184,13 +183,13 @@ public class TRLinkRegistrationResult {
      * @return destRecordId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_RECORD_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_RECORD_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestRecordId() {
         return destRecordId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_RECORD_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_RECORD_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestRecordId(@jakarta.annotation.Nullable String destRecordId) {
         this.destRecordId = destRecordId;
@@ -208,13 +207,13 @@ public class TRLinkRegistrationResult {
      * @return travelRuleMessageId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleMessageId() {
         return travelRuleMessageId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessageId(@jakarta.annotation.Nullable String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
@@ -232,13 +231,13 @@ public class TRLinkRegistrationResult {
      * @return customerIntegrationId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerIntegrationId() {
         return customerIntegrationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerIntegrationId(
             @jakarta.annotation.Nullable String customerIntegrationId) {
@@ -257,13 +256,13 @@ public class TRLinkRegistrationResult {
      * @return customerShortName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_SHORT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_SHORT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerShortName() {
         return customerShortName;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_SHORT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_SHORT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerShortName(@jakarta.annotation.Nullable String customerShortName) {
         this.customerShortName = customerShortName;
@@ -281,13 +280,13 @@ public class TRLinkRegistrationResult {
      * @return result
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkProviderResult getResult() {
         return result;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResult(@jakarta.annotation.Nullable TRLinkProviderResult result) {
         this.result = result;
@@ -305,13 +304,13 @@ public class TRLinkRegistrationResult {
      * @return matchedPrescreeningRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_PRESCREENING_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_PRESCREENING_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TRLinkPreScreeningRule getMatchedPrescreeningRule() {
         return matchedPrescreeningRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_PRESCREENING_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_PRESCREENING_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedPrescreeningRule(
             @jakarta.annotation.Nullable TRLinkPreScreeningRule matchedPrescreeningRule) {
@@ -391,10 +390,7 @@ public class TRLinkRegistrationResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -433,6 +429,7 @@ public class TRLinkRegistrationResult {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -443,6 +440,7 @@ public class TRLinkRegistrationResult {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -453,6 +451,7 @@ public class TRLinkRegistrationResult {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,
@@ -463,6 +462,7 @@ public class TRLinkRegistrationResult {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -473,6 +473,7 @@ public class TRLinkRegistrationResult {
         if (getDestRecordId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestRecordId%s=%s",
                             prefix,
                             suffix,
@@ -483,6 +484,7 @@ public class TRLinkRegistrationResult {
         if (getTravelRuleMessageId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessageId%s=%s",
                             prefix,
                             suffix,
@@ -494,6 +496,7 @@ public class TRLinkRegistrationResult {
         if (getCustomerIntegrationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerIntegrationId%s=%s",
                             prefix,
                             suffix,
@@ -505,6 +508,7 @@ public class TRLinkRegistrationResult {
         if (getCustomerShortName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerShortName%s=%s",
                             prefix,
                             suffix,

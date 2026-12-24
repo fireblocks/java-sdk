@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreatePayoutRequest {
     public static final String JSON_PROPERTY_PAYMENT_ACCOUNT = "paymentAccount";
     @jakarta.annotation.Nonnull private PaymentAccount paymentAccount;
@@ -41,10 +41,8 @@ public class CreatePayoutRequest {
 
     @JsonCreator
     public CreatePayoutRequest(
-            @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
-                    PaymentAccount paymentAccount,
-            @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
-                    List<PayoutInstruction> instructionSet) {
+            @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT) PaymentAccount paymentAccount,
+            @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET) List<PayoutInstruction> instructionSet) {
         this.paymentAccount = paymentAccount;
         this.instructionSet = instructionSet;
     }
@@ -61,13 +59,13 @@ public class CreatePayoutRequest {
      * @return paymentAccount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public PaymentAccount getPaymentAccount() {
         return paymentAccount;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPaymentAccount(@jakarta.annotation.Nonnull PaymentAccount paymentAccount) {
         this.paymentAccount = paymentAccount;
@@ -93,13 +91,13 @@ public class CreatePayoutRequest {
      * @return instructionSet
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<PayoutInstruction> getInstructionSet() {
         return instructionSet;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_SET)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_SET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInstructionSet(
             @jakarta.annotation.Nonnull List<PayoutInstruction> instructionSet) {
@@ -140,10 +138,7 @@ public class CreatePayoutRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -192,12 +187,14 @@ public class CreatePayoutRequest {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sinstructionSet%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

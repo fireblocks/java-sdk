@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({NetworkChannel.JSON_PROPERTY_NETWORK_ID, NetworkChannel.JSON_PROPERTY_NAME})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NetworkChannel {
     public static final String JSON_PROPERTY_NETWORK_ID = "networkId";
     @jakarta.annotation.Nullable private String networkId;
@@ -50,13 +50,13 @@ public class NetworkChannel {
      * @return networkId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNetworkId() {
         return networkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_NETWORK_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNetworkId(@jakarta.annotation.Nullable String networkId) {
         this.networkId = networkId;
@@ -73,13 +73,13 @@ public class NetworkChannel {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -119,10 +119,7 @@ public class NetworkChannel {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -161,6 +158,7 @@ public class NetworkChannel {
         if (getNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snetworkId%s=%s",
                             prefix,
                             suffix,
@@ -171,6 +169,7 @@ public class NetworkChannel {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,

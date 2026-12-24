@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetLayerZeroDvnConfigRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -54,15 +54,13 @@ public class SetLayerZeroDvnConfigRequest {
 
     @JsonCreator
     public SetLayerZeroDvnConfigRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID, required = true)
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID)
                     String sourceAdapterTokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_ID, required = true)
+            @JsonProperty(JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_ID)
                     String destinationAdapterTokenLinkId,
-            @JsonProperty(value = JSON_PROPERTY_SEND_CONFIG, required = true) DvnConfig sendConfig,
-            @JsonProperty(value = JSON_PROPERTY_RECEIVE_CONFIG, required = true)
-                    DvnConfig receiveConfig) {
+            @JsonProperty(JSON_PROPERTY_SEND_CONFIG) DvnConfig sendConfig,
+            @JsonProperty(JSON_PROPERTY_RECEIVE_CONFIG) DvnConfig receiveConfig) {
         this.vaultAccountId = vaultAccountId;
         this.sourceAdapterTokenLinkId = sourceAdapterTokenLinkId;
         this.destinationAdapterTokenLinkId = destinationAdapterTokenLinkId;
@@ -82,13 +80,13 @@ public class SetLayerZeroDvnConfigRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -106,13 +104,13 @@ public class SetLayerZeroDvnConfigRequest {
      * @return sourceAdapterTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSourceAdapterTokenLinkId() {
         return sourceAdapterTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSourceAdapterTokenLinkId(
             @jakarta.annotation.Nonnull String sourceAdapterTokenLinkId) {
@@ -131,13 +129,13 @@ public class SetLayerZeroDvnConfigRequest {
      * @return destinationAdapterTokenLinkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDestinationAdapterTokenLinkId() {
         return destinationAdapterTokenLinkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_ID)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION_ADAPTER_TOKEN_LINK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestinationAdapterTokenLinkId(
             @jakarta.annotation.Nonnull String destinationAdapterTokenLinkId) {
@@ -156,13 +154,13 @@ public class SetLayerZeroDvnConfigRequest {
      * @return sendConfig
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SEND_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_SEND_CONFIG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DvnConfig getSendConfig() {
         return sendConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_SEND_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_SEND_CONFIG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSendConfig(@jakarta.annotation.Nonnull DvnConfig sendConfig) {
         this.sendConfig = sendConfig;
@@ -180,13 +178,13 @@ public class SetLayerZeroDvnConfigRequest {
      * @return receiveConfig
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RECEIVE_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_RECEIVE_CONFIG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DvnConfig getReceiveConfig() {
         return receiveConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_RECEIVE_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_RECEIVE_CONFIG, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setReceiveConfig(@jakarta.annotation.Nonnull DvnConfig receiveConfig) {
         this.receiveConfig = receiveConfig;
@@ -246,10 +244,7 @@ public class SetLayerZeroDvnConfigRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -288,6 +283,7 @@ public class SetLayerZeroDvnConfigRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +294,7 @@ public class SetLayerZeroDvnConfigRequest {
         if (getSourceAdapterTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssourceAdapterTokenLinkId%s=%s",
                             prefix,
                             suffix,
@@ -309,6 +306,7 @@ public class SetLayerZeroDvnConfigRequest {
         if (getDestinationAdapterTokenLinkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestinationAdapterTokenLinkId%s=%s",
                             prefix,
                             suffix,

@@ -86,7 +86,7 @@ jobs:
       - name: Publish package
         # The passphrase goes through env rather than the command line: inlining a secret there
         # exposes it in the process list and breaks on quote characters.
-        run: mvn --batch-mode deploy -Dgpg.passphrase="$GPG_PASSPHRASE"
+        run: mvn --batch-mode -P sign-artifacts deploy -Dgpg.passphrase="$GPG_PASSPHRASE"
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_OSSRH_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_OSSRH_TOKEN }}

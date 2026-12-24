@@ -479,6 +479,28 @@ public class FireblocksTest {
     }
 
     @Test
+    public void testBodyHashUsesUtf8BytesOfNonAsciiBody() throws Exception {
+        RSAPrivateCrtKey key = loadDummyPrivateKey();
+        Fireblocks client = new Fireblocks(signerConf(message -> rsaSign(key, message)));
+        // The SDK sends JSON as UTF-8 bytes and the API hashes the bytes it receives, so the
+        // hash must not depend on the JVM default charset.
+        String body = "{\"name\":\"Tr\u00e9sorerie \u20ac \u65e5\u672c\"}";
+
+        String token =
+                bearerToken(
+                        client,
+                        HttpRequest.newBuilder()
+                                .uri(URI.create("http://localhost/path"))
+                                .POST(
+                                        HttpRequest.BodyPublishers.ofByteArray(
+                                                body.getBytes(StandardCharsets.UTF_8))));
+
+        DecodedJWT decoded =
+                JWT.require(Algorithm.RSA256(publicKeyOf(key), null)).build().verify(token);
+        Assert.assertEquals(sha256Hex(body), decoded.getClaim("bodyHash").asString());
+    }
+
+    @Test
     public void testPemTokenExpiresAfter55Seconds() throws Exception {
         setupFireblocks(false, null, null);
         String token =
@@ -785,6 +807,14 @@ public class FireblocksTest {
         InternalWalletsApi internalWallets = fireblocks.internalWallets();
         Assert.assertNotNull(internalWallets);
         Assert.assertSame(internalWallets, fireblocks.internalWallets());
+    }
+
+    @Test
+    public void testGetInvestApi() {
+        setupFireblocks(true, null, null);
+        InvestApi invest = fireblocks.invest();
+        Assert.assertNotNull(invest);
+        Assert.assertSame(invest, fireblocks.invest());
     }
 
     @Test

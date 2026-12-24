@@ -65,7 +65,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ComplianceScreeningResult {
     public static final String JSON_PROPERTY_PROVIDER = "provider";
     @jakarta.annotation.Nullable private String provider;
@@ -215,13 +215,13 @@ public class ComplianceScreeningResult {
      * @return provider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProvider() {
         return provider;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProvider(@jakarta.annotation.Nullable String provider) {
         this.provider = provider;
@@ -240,13 +240,13 @@ public class ComplianceScreeningResult {
      * @return payload
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getPayload() {
         return payload;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYLOAD)
+    @JsonProperty(value = JSON_PROPERTY_PAYLOAD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPayload(@jakarta.annotation.Nullable Object payload) {
         this.payload = payload;
@@ -263,13 +263,13 @@ public class ComplianceScreeningResult {
      * @return timestamp
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTimestamp(@jakarta.annotation.Nullable BigDecimal timestamp) {
         this.timestamp = timestamp;
@@ -287,13 +287,13 @@ public class ComplianceScreeningResult {
      * @return screeningStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningStatusEnum getScreeningStatus() {
         return screeningStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_SCREENING_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_SCREENING_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setScreeningStatus(
             @jakarta.annotation.Nullable ScreeningStatusEnum screeningStatus) {
@@ -314,13 +314,13 @@ public class ComplianceScreeningResult {
      * @return bypassReason
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BYPASS_REASON)
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBypassReason() {
         return bypassReason;
     }
 
-    @JsonProperty(JSON_PROPERTY_BYPASS_REASON)
+    @JsonProperty(value = JSON_PROPERTY_BYPASS_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBypassReason(@jakarta.annotation.Nullable String bypassReason) {
         this.bypassReason = bypassReason;
@@ -339,13 +339,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmlStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable AmlStatusEnum status) {
         this.status = status;
@@ -365,13 +365,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_PREV_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmlStatusEnum getPrevStatus() {
         return prevStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREV_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_PREV_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrevStatus(@jakarta.annotation.Nullable AmlStatusEnum prevStatus) {
         this.prevStatus = prevStatus;
@@ -392,13 +392,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV_BYPASS_REASON)
+    @JsonProperty(value = JSON_PROPERTY_PREV_BYPASS_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrevBypassReason() {
         return prevBypassReason;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREV_BYPASS_REASON)
+    @JsonProperty(value = JSON_PROPERTY_PREV_BYPASS_REASON, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrevBypassReason(@jakarta.annotation.Nullable String prevBypassReason) {
         this.prevBypassReason = prevBypassReason;
@@ -416,13 +416,13 @@ public class ComplianceScreeningResult {
      * @return verdict
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningVerdictEnum getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVerdict(@jakarta.annotation.Nullable ScreeningVerdictEnum verdict) {
         this.verdict = verdict;
@@ -442,13 +442,13 @@ public class ComplianceScreeningResult {
      * @return risk
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RISK)
+    @JsonProperty(value = JSON_PROPERTY_RISK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRisk() {
         return risk;
     }
 
-    @JsonProperty(JSON_PROPERTY_RISK)
+    @JsonProperty(value = JSON_PROPERTY_RISK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRisk(@jakarta.annotation.Nullable String risk) {
         this.risk = risk;
@@ -468,13 +468,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTENDED_RISK)
+    @JsonProperty(value = JSON_PROPERTY_EXTENDED_RISK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExtendedRisk() {
         return extendedRisk;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTENDED_RISK)
+    @JsonProperty(value = JSON_PROPERTY_EXTENDED_RISK, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExtendedRisk(@jakarta.annotation.Nullable String extendedRisk) {
         this.extendedRisk = extendedRisk;
@@ -491,13 +491,13 @@ public class ComplianceScreeningResult {
      * @return externalId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalId() {
         return externalId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalId(@jakarta.annotation.Nullable String externalId) {
         this.externalId = externalId;
@@ -515,13 +515,13 @@ public class ComplianceScreeningResult {
      * @return customerRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerRefId() {
         return customerRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerRefId(@jakarta.annotation.Nullable String customerRefId) {
         this.customerRefId = customerRefId;
@@ -541,13 +541,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRefId() {
         return refId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRefId(@jakarta.annotation.Nullable String refId) {
         this.refId = refId;
@@ -565,13 +565,13 @@ public class ComplianceScreeningResult {
      * @return category
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategory(@jakarta.annotation.Nullable String category) {
         this.category = category;
@@ -589,13 +589,13 @@ public class ComplianceScreeningResult {
      * @return categoryId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY_ID)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getCategoryId() {
         return categoryId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY_ID)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategoryId(@jakarta.annotation.Nullable BigDecimal categoryId) {
         this.categoryId = categoryId;
@@ -612,13 +612,13 @@ public class ComplianceScreeningResult {
      * @return destAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestAddress() {
         return destAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DEST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestAddress(@jakarta.annotation.Nullable String destAddress) {
         this.destAddress = destAddress;
@@ -635,13 +635,13 @@ public class ComplianceScreeningResult {
      * @return destTag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_TAG)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestTag() {
         return destTag;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_TAG)
+    @JsonProperty(value = JSON_PROPERTY_DEST_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestTag(@jakarta.annotation.Nullable String destTag) {
         this.destTag = destTag;
@@ -662,13 +662,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DEST_RECORD_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_RECORD_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDestRecordId() {
         return destRecordId;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEST_RECORD_ID)
+    @JsonProperty(value = JSON_PROPERTY_DEST_RECORD_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDestRecordId(@jakarta.annotation.Nullable String destRecordId) {
         this.destRecordId = destRecordId;
@@ -689,13 +689,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS_RESOLUTION_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_RESOLUTION_SIGNATURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddressResolutionSignature() {
         return addressResolutionSignature;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS_RESOLUTION_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS_RESOLUTION_SIGNATURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddressResolutionSignature(
             @jakarta.annotation.Nullable String addressResolutionSignature) {
@@ -715,13 +715,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AML_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_AML_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AmlResult getAmlResult() {
         return amlResult;
     }
 
-    @JsonProperty(JSON_PROPERTY_AML_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_AML_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmlResult(@jakarta.annotation.Nullable AmlResult amlResult) {
         this.amlResult = amlResult;
@@ -740,13 +740,13 @@ public class ComplianceScreeningResult {
      */
     @Deprecated
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleResult getResult() {
         return result;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResult(@jakarta.annotation.Nullable TravelRuleResult result) {
         this.result = result;
@@ -764,13 +764,13 @@ public class ComplianceScreeningResult {
      * @return detailsMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DETAILS_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDetailsMessage() {
         return detailsMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_DETAILS_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_DETAILS_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDetailsMessage(@jakarta.annotation.Nullable String detailsMessage) {
         this.detailsMessage = detailsMessage;
@@ -789,13 +789,13 @@ public class ComplianceScreeningResult {
      * @return matchedAlert
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_ALERT)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_ALERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getMatchedAlert() {
         return matchedAlert;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_ALERT)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_ALERT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedAlert(@jakarta.annotation.Nullable Object matchedAlert) {
         this.matchedAlert = matchedAlert;
@@ -813,13 +813,13 @@ public class ComplianceScreeningResult {
      * @return matchedRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getMatchedRule() {
         return matchedRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedRule(@jakarta.annotation.Nullable Object matchedRule) {
         this.matchedRule = matchedRule;
@@ -837,13 +837,13 @@ public class ComplianceScreeningResult {
      * @return matchedPrescreeningRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_PRESCREENING_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_PRESCREENING_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRulePrescreeningRule getMatchedPrescreeningRule() {
         return matchedPrescreeningRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_PRESCREENING_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_PRESCREENING_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedPrescreeningRule(
             @jakarta.annotation.Nullable TravelRulePrescreeningRule matchedPrescreeningRule) {
@@ -863,13 +863,13 @@ public class ComplianceScreeningResult {
      * @return matchedNoTrmScreeningRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_NO_TRM_SCREENING_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_NO_TRM_SCREENING_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getMatchedNoTrmScreeningRule() {
         return matchedNoTrmScreeningRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_NO_TRM_SCREENING_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_NO_TRM_SCREENING_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedNoTrmScreeningRule(
             @jakarta.annotation.Nullable Object matchedNoTrmScreeningRule) {
@@ -888,13 +888,13 @@ public class ComplianceScreeningResult {
      * @return customerIntegrationId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerIntegrationId() {
         return customerIntegrationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_INTEGRATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_INTEGRATION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerIntegrationId(
             @jakarta.annotation.Nullable String customerIntegrationId) {
@@ -913,13 +913,13 @@ public class ComplianceScreeningResult {
      * @return customerShortName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_SHORT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_SHORT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCustomerShortName() {
         return customerShortName;
     }
 
-    @JsonProperty(JSON_PROPERTY_CUSTOMER_SHORT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_CUSTOMER_SHORT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCustomerShortName(@jakarta.annotation.Nullable String customerShortName) {
         this.customerShortName = customerShortName;
@@ -937,13 +937,13 @@ public class ComplianceScreeningResult {
      * @return travelRuleMessageId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTravelRuleMessageId() {
         return travelRuleMessageId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_MESSAGE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleMessageId(@jakarta.annotation.Nullable String travelRuleMessageId) {
         this.travelRuleMessageId = travelRuleMessageId;
@@ -976,13 +976,13 @@ public class ComplianceScreeningResult {
      * @return providerResponse
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, Object> getProviderResponse() {
         return providerResponse;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_RESPONSE)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_RESPONSE, required = false)
     @JsonInclude(content = JsonInclude.Include.ALWAYS, value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderResponse(
             @jakarta.annotation.Nullable Map<String, Object> providerResponse) {
@@ -1134,10 +1134,7 @@ public class ComplianceScreeningResult {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -1176,6 +1173,7 @@ public class ComplianceScreeningResult {
         if (getProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprovider%s=%s",
                             prefix,
                             suffix,
@@ -1186,6 +1184,7 @@ public class ComplianceScreeningResult {
         if (getPayload() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spayload%s=%s",
                             prefix,
                             suffix,
@@ -1196,6 +1195,7 @@ public class ComplianceScreeningResult {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -1206,6 +1206,7 @@ public class ComplianceScreeningResult {
         if (getScreeningStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sscreeningStatus%s=%s",
                             prefix,
                             suffix,
@@ -1216,6 +1217,7 @@ public class ComplianceScreeningResult {
         if (getBypassReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbypassReason%s=%s",
                             prefix,
                             suffix,
@@ -1226,6 +1228,7 @@ public class ComplianceScreeningResult {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -1236,6 +1239,7 @@ public class ComplianceScreeningResult {
         if (getPrevStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprevStatus%s=%s",
                             prefix,
                             suffix,
@@ -1246,6 +1250,7 @@ public class ComplianceScreeningResult {
         if (getPrevBypassReason() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprevBypassReason%s=%s",
                             prefix,
                             suffix,
@@ -1256,6 +1261,7 @@ public class ComplianceScreeningResult {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,
@@ -1266,6 +1272,7 @@ public class ComplianceScreeningResult {
         if (getRisk() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srisk%s=%s",
                             prefix,
                             suffix,
@@ -1276,6 +1283,7 @@ public class ComplianceScreeningResult {
         if (getExtendedRisk() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sextendedRisk%s=%s",
                             prefix,
                             suffix,
@@ -1286,6 +1294,7 @@ public class ComplianceScreeningResult {
         if (getExternalId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalId%s=%s",
                             prefix,
                             suffix,
@@ -1296,6 +1305,7 @@ public class ComplianceScreeningResult {
         if (getCustomerRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerRefId%s=%s",
                             prefix,
                             suffix,
@@ -1306,6 +1316,7 @@ public class ComplianceScreeningResult {
         if (getRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srefId%s=%s",
                             prefix,
                             suffix,
@@ -1316,6 +1327,7 @@ public class ComplianceScreeningResult {
         if (getCategory() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategory%s=%s",
                             prefix,
                             suffix,
@@ -1326,6 +1338,7 @@ public class ComplianceScreeningResult {
         if (getCategoryId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategoryId%s=%s",
                             prefix,
                             suffix,
@@ -1336,6 +1349,7 @@ public class ComplianceScreeningResult {
         if (getDestAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestAddress%s=%s",
                             prefix,
                             suffix,
@@ -1346,6 +1360,7 @@ public class ComplianceScreeningResult {
         if (getDestTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestTag%s=%s",
                             prefix,
                             suffix,
@@ -1356,6 +1371,7 @@ public class ComplianceScreeningResult {
         if (getDestRecordId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestRecordId%s=%s",
                             prefix,
                             suffix,
@@ -1366,6 +1382,7 @@ public class ComplianceScreeningResult {
         if (getAddressResolutionSignature() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressResolutionSignature%s=%s",
                             prefix,
                             suffix,
@@ -1387,6 +1404,7 @@ public class ComplianceScreeningResult {
         if (getDetailsMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdetailsMessage%s=%s",
                             prefix,
                             suffix,
@@ -1397,6 +1415,7 @@ public class ComplianceScreeningResult {
         if (getMatchedAlert() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smatchedAlert%s=%s",
                             prefix,
                             suffix,
@@ -1407,6 +1426,7 @@ public class ComplianceScreeningResult {
         if (getMatchedRule() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smatchedRule%s=%s",
                             prefix,
                             suffix,
@@ -1424,6 +1444,7 @@ public class ComplianceScreeningResult {
         if (getMatchedNoTrmScreeningRule() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smatchedNoTrmScreeningRule%s=%s",
                             prefix,
                             suffix,
@@ -1435,6 +1456,7 @@ public class ComplianceScreeningResult {
         if (getCustomerIntegrationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerIntegrationId%s=%s",
                             prefix,
                             suffix,
@@ -1446,6 +1468,7 @@ public class ComplianceScreeningResult {
         if (getCustomerShortName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scustomerShortName%s=%s",
                             prefix,
                             suffix,
@@ -1456,6 +1479,7 @@ public class ComplianceScreeningResult {
         if (getTravelRuleMessageId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleMessageId%s=%s",
                             prefix,
                             suffix,
@@ -1468,13 +1492,18 @@ public class ComplianceScreeningResult {
             for (String _key : getProviderResponse().keySet()) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sproviderResponse%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, _key, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                _key,
+                                                containerSuffix),
                                 getProviderResponse().get(_key),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getProviderResponse().get(_key)))));

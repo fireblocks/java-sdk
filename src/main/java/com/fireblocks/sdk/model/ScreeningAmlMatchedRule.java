@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningAmlMatchedRule {
     public static final String JSON_PROPERTY_RULE_ID = "ruleId";
     @jakarta.annotation.Nullable private String ruleId;
@@ -52,13 +52,13 @@ public class ScreeningAmlMatchedRule {
      * @return ruleId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RULE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRuleId() {
         return ruleId;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULE_ID)
+    @JsonProperty(value = JSON_PROPERTY_RULE_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRuleId(@jakarta.annotation.Nullable String ruleId) {
         this.ruleId = ruleId;
@@ -75,13 +75,13 @@ public class ScreeningAmlMatchedRule {
      * @return ruleName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RULE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RULE_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRuleName() {
         return ruleName;
     }
 
-    @JsonProperty(JSON_PROPERTY_RULE_NAME)
+    @JsonProperty(value = JSON_PROPERTY_RULE_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRuleName(@jakarta.annotation.Nullable String ruleName) {
         this.ruleName = ruleName;
@@ -99,13 +99,13 @@ public class ScreeningAmlMatchedRule {
      * @return action
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyVerdictActionEnum2 getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAction(@jakarta.annotation.Nullable PolicyVerdictActionEnum2 action) {
         this.action = action;
@@ -147,10 +147,7 @@ public class ScreeningAmlMatchedRule {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -189,6 +186,7 @@ public class ScreeningAmlMatchedRule {
         if (getRuleId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sruleId%s=%s",
                             prefix,
                             suffix,
@@ -199,6 +197,7 @@ public class ScreeningAmlMatchedRule {
         if (getRuleName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sruleName%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +208,7 @@ public class ScreeningAmlMatchedRule {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

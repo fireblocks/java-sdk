@@ -42,7 +42,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UsWirePaymentInfo {
     /** The payment rail type for US wire transfers */
     public enum RailEnum {
@@ -155,28 +155,19 @@ public class UsWirePaymentInfo {
 
     @JsonCreator
     public UsWirePaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber,
-            @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
-                    String routingNumber,
-            @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true) String swiftCode,
-            @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true) String bankName,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_LINE, required = true)
-                    String bankAddressLine,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_CITY, required = true)
-                    String bankAddressCity,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_COUNTRY, required = true)
-                    String bankAddressCountry,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_POSTAL_CODE, required = true)
-                    String bankAddressPostalCode) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber,
+            @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER) String routingNumber,
+            @JsonProperty(JSON_PROPERTY_SWIFT_CODE) String swiftCode,
+            @JsonProperty(JSON_PROPERTY_BANK_NAME) String bankName,
+            @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_LINE) String bankAddressLine,
+            @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_CITY) String bankAddressCity,
+            @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_COUNTRY) String bankAddressCountry,
+            @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_POSTAL_CODE) String bankAddressPostalCode) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -203,13 +194,13 @@ public class UsWirePaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -227,13 +218,13 @@ public class UsWirePaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -252,13 +243,13 @@ public class UsWirePaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -277,13 +268,13 @@ public class UsWirePaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -300,13 +291,13 @@ public class UsWirePaymentInfo {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -323,13 +314,13 @@ public class UsWirePaymentInfo {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -346,13 +337,13 @@ public class UsWirePaymentInfo {
      * @return routingNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRoutingNumber() {
         return routingNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRoutingNumber(@jakarta.annotation.Nonnull String routingNumber) {
         this.routingNumber = routingNumber;
@@ -369,13 +360,13 @@ public class UsWirePaymentInfo {
      * @return swiftCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SWIFT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSwiftCode() {
         return swiftCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_SWIFT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SWIFT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSwiftCode(@jakarta.annotation.Nonnull String swiftCode) {
         this.swiftCode = swiftCode;
@@ -392,13 +383,13 @@ public class UsWirePaymentInfo {
      * @return bankName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankName(@jakarta.annotation.Nonnull String bankName) {
         this.bankName = bankName;
@@ -415,13 +406,13 @@ public class UsWirePaymentInfo {
      * @return bankAddressLine
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_LINE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_LINE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAddressLine() {
         return bankAddressLine;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_LINE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_LINE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAddressLine(@jakarta.annotation.Nonnull String bankAddressLine) {
         this.bankAddressLine = bankAddressLine;
@@ -438,13 +429,13 @@ public class UsWirePaymentInfo {
      * @return bankAddressCity
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_CITY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAddressCity() {
         return bankAddressCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_CITY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_CITY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAddressCity(@jakarta.annotation.Nonnull String bankAddressCity) {
         this.bankAddressCity = bankAddressCity;
@@ -462,13 +453,13 @@ public class UsWirePaymentInfo {
      * @return bankAddressState
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_STATE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_STATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankAddressState() {
         return bankAddressState;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_STATE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_STATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankAddressState(@jakarta.annotation.Nullable String bankAddressState) {
         this.bankAddressState = bankAddressState;
@@ -486,13 +477,13 @@ public class UsWirePaymentInfo {
      * @return bankAddressCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAddressCountry() {
         return bankAddressCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAddressCountry(@jakarta.annotation.Nonnull String bankAddressCountry) {
         this.bankAddressCountry = bankAddressCountry;
@@ -510,13 +501,13 @@ public class UsWirePaymentInfo {
      * @return bankAddressPostalCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAddressPostalCode() {
         return bankAddressPostalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS_POSTAL_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAddressPostalCode(@jakarta.annotation.Nonnull String bankAddressPostalCode) {
         this.bankAddressPostalCode = bankAddressPostalCode;
@@ -533,13 +524,13 @@ public class UsWirePaymentInfo {
      * @return branchNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BRANCH_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BRANCH_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBranchNumber() {
         return branchNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BRANCH_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BRANCH_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBranchNumber(@jakarta.annotation.Nullable String branchNumber) {
         this.branchNumber = branchNumber;
@@ -630,10 +621,7 @@ public class UsWirePaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -672,6 +660,7 @@ public class UsWirePaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -682,6 +671,7 @@ public class UsWirePaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -692,6 +682,7 @@ public class UsWirePaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -703,6 +694,7 @@ public class UsWirePaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -714,6 +706,7 @@ public class UsWirePaymentInfo {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -724,6 +717,7 @@ public class UsWirePaymentInfo {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -734,6 +728,7 @@ public class UsWirePaymentInfo {
         if (getRoutingNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sroutingNumber%s=%s",
                             prefix,
                             suffix,
@@ -744,6 +739,7 @@ public class UsWirePaymentInfo {
         if (getSwiftCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sswiftCode%s=%s",
                             prefix,
                             suffix,
@@ -754,6 +750,7 @@ public class UsWirePaymentInfo {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -764,6 +761,7 @@ public class UsWirePaymentInfo {
         if (getBankAddressLine() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddressLine%s=%s",
                             prefix,
                             suffix,
@@ -774,6 +772,7 @@ public class UsWirePaymentInfo {
         if (getBankAddressCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddressCity%s=%s",
                             prefix,
                             suffix,
@@ -784,6 +783,7 @@ public class UsWirePaymentInfo {
         if (getBankAddressState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddressState%s=%s",
                             prefix,
                             suffix,
@@ -794,6 +794,7 @@ public class UsWirePaymentInfo {
         if (getBankAddressCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddressCountry%s=%s",
                             prefix,
                             suffix,
@@ -804,6 +805,7 @@ public class UsWirePaymentInfo {
         if (getBankAddressPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddressPostalCode%s=%s",
                             prefix,
                             suffix,
@@ -815,6 +817,7 @@ public class UsWirePaymentInfo {
         if (getBranchNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbranchNumber%s=%s",
                             prefix,
                             suffix,

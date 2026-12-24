@@ -23,10 +23,11 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import org.openapitools.jackson.nullable.JsonNullableModule;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class JSON {
     private ObjectMapper mapper;
 
@@ -43,6 +44,8 @@ public class JSON {
                         .defaultDateFormat(new RFC3339DateFormat())
                         .addModule(new JavaTimeModule())
                         .build();
+        JsonNullableModule jnm = new JsonNullableModule();
+        mapper.registerModule(jnm);
     }
 
     /**
@@ -82,7 +85,7 @@ public class JSON {
     /** Helper class to register the discriminator mappings. */
     @jakarta.annotation.Generated(
             value = "org.openapitools.codegen.languages.JavaClientCodegen",
-            comments = "Generator version: 7.14.0")
+            comments = "Generator version: 7.28.0")
     private static class ClassDiscriminatorMapping {
         // The model class name.
         Class<?> modelClass;

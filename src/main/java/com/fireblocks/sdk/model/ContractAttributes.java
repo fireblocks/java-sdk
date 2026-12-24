@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractAttributes {
     public static final String JSON_PROPERTY_USE_CASES = "useCases";
     @jakarta.annotation.Nullable private List<String> useCases;
@@ -62,13 +62,13 @@ public class ContractAttributes {
      * @return useCases
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USE_CASES)
+    @JsonProperty(value = JSON_PROPERTY_USE_CASES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getUseCases() {
         return useCases;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE_CASES)
+    @JsonProperty(value = JSON_PROPERTY_USE_CASES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUseCases(@jakarta.annotation.Nullable List<String> useCases) {
         this.useCases = useCases;
@@ -95,13 +95,13 @@ public class ContractAttributes {
      * @return standards
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STANDARDS)
+    @JsonProperty(value = JSON_PROPERTY_STANDARDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getStandards() {
         return standards;
     }
 
-    @JsonProperty(JSON_PROPERTY_STANDARDS)
+    @JsonProperty(value = JSON_PROPERTY_STANDARDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStandards(@jakarta.annotation.Nullable List<String> standards) {
         this.standards = standards;
@@ -118,13 +118,13 @@ public class ContractAttributes {
      * @return auditor
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AUDITOR)
+    @JsonProperty(value = JSON_PROPERTY_AUDITOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public AuditorData getAuditor() {
         return auditor;
     }
 
-    @JsonProperty(JSON_PROPERTY_AUDITOR)
+    @JsonProperty(value = JSON_PROPERTY_AUDITOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAuditor(@jakarta.annotation.Nullable AuditorData auditor) {
         this.auditor = auditor;
@@ -166,10 +166,7 @@ public class ContractAttributes {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -209,13 +206,18 @@ public class ContractAttributes {
             for (int i = 0; i < getUseCases().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%suseCases%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getUseCases().get(i)))));
             }
@@ -226,13 +228,18 @@ public class ContractAttributes {
             for (int i = 0; i < getStandards().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sstandards%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getStandards().get(i)))));
             }

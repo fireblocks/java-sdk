@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningPolicyResponse {
     public static final String JSON_PROPERTY_POLICY = "policy";
     @jakarta.annotation.Nonnull private TravelRulePolicyRuleResponse policy;
@@ -53,11 +53,9 @@ public class ScreeningPolicyResponse {
 
     @JsonCreator
     public ScreeningPolicyResponse(
-            @JsonProperty(value = JSON_PROPERTY_POLICY, required = true)
-                    TravelRulePolicyRuleResponse policy,
-            @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true) Boolean isDefault,
-            @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = true)
-                    OffsetDateTime lastUpdate) {
+            @JsonProperty(JSON_PROPERTY_POLICY) TravelRulePolicyRuleResponse policy,
+            @JsonProperty(JSON_PROPERTY_IS_DEFAULT) Boolean isDefault,
+            @JsonProperty(JSON_PROPERTY_LAST_UPDATE) OffsetDateTime lastUpdate) {
         this.policy = policy;
         this.isDefault = isDefault;
         this.lastUpdate = lastUpdate;
@@ -75,13 +73,13 @@ public class ScreeningPolicyResponse {
      * @return policy
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TravelRulePolicyRuleResponse getPolicy() {
         return policy;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_POLICY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPolicy(@jakarta.annotation.Nonnull TravelRulePolicyRuleResponse policy) {
         this.policy = policy;
@@ -98,13 +96,13 @@ public class ScreeningPolicyResponse {
      * @return policyStatus
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POLICY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPolicyStatus() {
         return policyStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_POLICY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_POLICY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPolicyStatus(@jakarta.annotation.Nullable String policyStatus) {
         this.policyStatus = policyStatus;
@@ -121,13 +119,13 @@ public class ScreeningPolicyResponse {
      * @return isDefault
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getIsDefault() {
         return isDefault;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DEFAULT)
+    @JsonProperty(value = JSON_PROPERTY_IS_DEFAULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIsDefault(@jakarta.annotation.Nonnull Boolean isDefault) {
         this.isDefault = isDefault;
@@ -145,13 +143,13 @@ public class ScreeningPolicyResponse {
      * @return createDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATE_DATE)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getCreateDate() {
         return createDate;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_DATE)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreateDate(@jakarta.annotation.Nullable OffsetDateTime createDate) {
         this.createDate = createDate;
@@ -169,13 +167,13 @@ public class ScreeningPolicyResponse {
      * @return lastUpdate
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getLastUpdate() {
         return lastUpdate;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATE)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastUpdate(@jakarta.annotation.Nonnull OffsetDateTime lastUpdate) {
         this.lastUpdate = lastUpdate;
@@ -221,10 +219,7 @@ public class ScreeningPolicyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -268,6 +263,7 @@ public class ScreeningPolicyResponse {
         if (getPolicyStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spolicyStatus%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +274,7 @@ public class ScreeningPolicyResponse {
         if (getIsDefault() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDefault%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +285,7 @@ public class ScreeningPolicyResponse {
         if (getCreateDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screateDate%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +296,7 @@ public class ScreeningPolicyResponse {
         if (getLastUpdate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdate%s=%s",
                             prefix,
                             suffix,

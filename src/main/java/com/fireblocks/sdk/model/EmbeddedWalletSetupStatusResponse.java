@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class EmbeddedWalletSetupStatusResponse {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private EmbeddedWalletSetUpStatus status;
@@ -48,11 +48,10 @@ public class EmbeddedWalletSetupStatusResponse {
 
     @JsonCreator
     public EmbeddedWalletSetupStatusResponse(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    EmbeddedWalletSetUpStatus status,
-            @JsonProperty(value = JSON_PROPERTY_REQUIRED_ALGORITHMS, required = true)
+            @JsonProperty(JSON_PROPERTY_STATUS) EmbeddedWalletSetUpStatus status,
+            @JsonProperty(JSON_PROPERTY_REQUIRED_ALGORITHMS)
                     List<EmbeddedWalletRequiredAlgorithms> requiredAlgorithms,
-            @JsonProperty(value = JSON_PROPERTY_DEVICE_SETUP_STATUS, required = true)
+            @JsonProperty(JSON_PROPERTY_DEVICE_SETUP_STATUS)
                     List<EmbeddedWalletDeviceKeySetupResponse> deviceSetupStatus) {
         this.status = status;
         this.requiredAlgorithms = requiredAlgorithms;
@@ -71,13 +70,13 @@ public class EmbeddedWalletSetupStatusResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public EmbeddedWalletSetUpStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull EmbeddedWalletSetUpStatus status) {
         this.status = status;
@@ -104,13 +103,13 @@ public class EmbeddedWalletSetupStatusResponse {
      * @return requiredAlgorithms
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUIRED_ALGORITHMS)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_ALGORITHMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<EmbeddedWalletRequiredAlgorithms> getRequiredAlgorithms() {
         return requiredAlgorithms;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRED_ALGORITHMS)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_ALGORITHMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequiredAlgorithms(
             @jakarta.annotation.Nonnull List<EmbeddedWalletRequiredAlgorithms> requiredAlgorithms) {
@@ -139,13 +138,13 @@ public class EmbeddedWalletSetupStatusResponse {
      * @return deviceSetupStatus
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DEVICE_SETUP_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_DEVICE_SETUP_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<EmbeddedWalletDeviceKeySetupResponse> getDeviceSetupStatus() {
         return deviceSetupStatus;
     }
 
-    @JsonProperty(JSON_PROPERTY_DEVICE_SETUP_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_DEVICE_SETUP_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeviceSetupStatus(
             @jakarta.annotation.Nonnull
@@ -198,10 +197,7 @@ public class EmbeddedWalletSetupStatusResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -247,13 +243,18 @@ public class EmbeddedWalletSetupStatusResponse {
                 if (getRequiredAlgorithms().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%srequiredAlgorithms%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getRequiredAlgorithms().get(i)))));
@@ -270,12 +271,14 @@ public class EmbeddedWalletSetupStatusResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdeviceSetupStatus%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

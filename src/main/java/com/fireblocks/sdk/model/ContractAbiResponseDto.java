@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractAbiResponseDto {
     public static final String JSON_PROPERTY_ABI = "abi";
     @jakarta.annotation.Nonnull private List<ContractAbiResponseDtoAbiInner> abi;
@@ -41,8 +41,7 @@ public class ContractAbiResponseDto {
 
     @JsonCreator
     public ContractAbiResponseDto(
-            @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
-                    List<ContractAbiResponseDtoAbiInner> abi) {
+            @JsonProperty(JSON_PROPERTY_ABI) List<ContractAbiResponseDtoAbiInner> abi) {
         this.abi = abi;
     }
 
@@ -66,13 +65,13 @@ public class ContractAbiResponseDto {
      * @return abi
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ContractAbiResponseDtoAbiInner> getAbi() {
         return abi;
     }
 
-    @JsonProperty(JSON_PROPERTY_ABI)
+    @JsonProperty(value = JSON_PROPERTY_ABI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAbi(@jakarta.annotation.Nonnull List<ContractAbiResponseDtoAbiInner> abi) {
         this.abi = abi;
@@ -98,13 +97,13 @@ public class ContractAbiResponseDto {
      * @return implementationAbi
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IMPLEMENTATION_ABI)
+    @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION_ABI, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<AbiFunction> getImplementationAbi() {
         return implementationAbi;
     }
 
-    @JsonProperty(JSON_PROPERTY_IMPLEMENTATION_ABI)
+    @JsonProperty(value = JSON_PROPERTY_IMPLEMENTATION_ABI, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setImplementationAbi(
             @jakarta.annotation.Nullable List<AbiFunction> implementationAbi) {
@@ -147,10 +146,7 @@ public class ContractAbiResponseDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -193,12 +189,14 @@ public class ContractAbiResponseDto {
                             getAbi().get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sabi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -216,12 +214,14 @@ public class ContractAbiResponseDto {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%simplementationAbi%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

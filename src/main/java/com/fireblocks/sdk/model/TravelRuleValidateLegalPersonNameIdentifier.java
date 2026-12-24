@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleValidateLegalPersonNameIdentifier {
     public static final String JSON_PROPERTY_NAME_IDENTIFIER = "nameIdentifier";
     @jakarta.annotation.Nonnull private List<TravelRuleValidateLegalNameIdentifier> nameIdentifier;
@@ -49,7 +49,7 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
 
     @JsonCreator
     public TravelRuleValidateLegalPersonNameIdentifier(
-            @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER, required = true)
+            @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER)
                     List<TravelRuleValidateLegalNameIdentifier> nameIdentifier) {
         this.nameIdentifier = nameIdentifier;
     }
@@ -76,13 +76,13 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
      * @return nameIdentifier
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<TravelRuleValidateLegalNameIdentifier> getNameIdentifier() {
         return nameIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNameIdentifier(
             @jakarta.annotation.Nonnull
@@ -112,13 +112,13 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
      * @return localNameIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCAL_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleValidateLegalNameIdentifier> getLocalNameIdentifier() {
         return localNameIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCAL_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_LOCAL_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLocalNameIdentifier(
             @jakarta.annotation.Nullable
@@ -148,13 +148,13 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
      * @return phoneticNameIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRuleValidateLegalNameIdentifier> getPhoneticNameIdentifier() {
         return phoneticNameIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_PHONETIC_NAME_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPhoneticNameIdentifier(
             @jakarta.annotation.Nullable
@@ -209,10 +209,7 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -256,12 +253,14 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%snameIdentifier%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -279,12 +278,14 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%slocalNameIdentifier%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -302,12 +303,14 @@ public class TravelRuleValidateLegalPersonNameIdentifier {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sphoneticNameIdentifier%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

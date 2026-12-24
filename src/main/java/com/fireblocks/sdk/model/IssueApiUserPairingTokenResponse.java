@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class IssueApiUserPairingTokenResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -60,11 +60,10 @@ public class IssueApiUserPairingTokenResponse {
 
     @JsonCreator
     public IssueApiUserPairingTokenResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_ROLE, required = true) UserRole role,
-            @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true) Boolean enabled,
-            @JsonProperty(value = JSON_PROPERTY_PAIRING_TOKEN, required = true)
-                    String pairingToken) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_ROLE) UserRole role,
+            @JsonProperty(JSON_PROPERTY_ENABLED) Boolean enabled,
+            @JsonProperty(JSON_PROPERTY_PAIRING_TOKEN) String pairingToken) {
         this.id = id;
         this.role = role;
         this.enabled = enabled;
@@ -82,13 +81,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -105,13 +104,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -128,13 +127,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return role
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UserRole getRole() {
         return role;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROLE)
+    @JsonProperty(value = JSON_PROPERTY_ROLE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRole(@jakarta.annotation.Nonnull UserRole role) {
         this.role = role;
@@ -151,13 +150,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return enabled
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getEnabled() {
         return enabled;
     }
 
-    @JsonProperty(JSON_PROPERTY_ENABLED)
+    @JsonProperty(value = JSON_PROPERTY_ENABLED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEnabled(@jakarta.annotation.Nonnull Boolean enabled) {
         this.enabled = enabled;
@@ -175,13 +174,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return userType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_USER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UserType getUserType() {
         return userType;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_USER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserType(@jakarta.annotation.Nullable UserType userType) {
         this.userType = userType;
@@ -198,13 +197,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public UserStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable UserStatus status) {
         this.status = status;
@@ -222,13 +221,13 @@ public class IssueApiUserPairingTokenResponse {
      * @return pairingToken
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PAIRING_TOKEN)
+    @JsonProperty(value = JSON_PROPERTY_PAIRING_TOKEN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getPairingToken() {
         return pairingToken;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAIRING_TOKEN)
+    @JsonProperty(value = JSON_PROPERTY_PAIRING_TOKEN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setPairingToken(@jakarta.annotation.Nonnull String pairingToken) {
         this.pairingToken = pairingToken;
@@ -279,10 +278,7 @@ public class IssueApiUserPairingTokenResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -321,14 +317,18 @@ public class IssueApiUserPairingTokenResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -339,6 +339,7 @@ public class IssueApiUserPairingTokenResponse {
         if (getRole() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srole%s=%s",
                             prefix,
                             suffix,
@@ -349,6 +350,7 @@ public class IssueApiUserPairingTokenResponse {
         if (getEnabled() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%senabled%s=%s",
                             prefix,
                             suffix,
@@ -359,6 +361,7 @@ public class IssueApiUserPairingTokenResponse {
         if (getUserType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserType%s=%s",
                             prefix,
                             suffix,
@@ -369,6 +372,7 @@ public class IssueApiUserPairingTokenResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -379,6 +383,7 @@ public class IssueApiUserPairingTokenResponse {
         if (getPairingToken() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spairingToken%s=%s",
                             prefix,
                             suffix,

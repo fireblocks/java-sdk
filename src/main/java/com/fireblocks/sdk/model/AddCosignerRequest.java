@@ -30,7 +30,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddCosignerRequest {
     public static final String JSON_PROPERTY_API_USER_ID = "apiUserId";
     @jakarta.annotation.Nonnull private UUID apiUserId;
@@ -45,8 +45,8 @@ public class AddCosignerRequest {
 
     @JsonCreator
     public AddCosignerRequest(
-            @JsonProperty(value = JSON_PROPERTY_API_USER_ID, required = true) UUID apiUserId,
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name) {
+            @JsonProperty(JSON_PROPERTY_API_USER_ID) UUID apiUserId,
+            @JsonProperty(JSON_PROPERTY_NAME) String name) {
         this.apiUserId = apiUserId;
         this.name = name;
     }
@@ -62,13 +62,13 @@ public class AddCosignerRequest {
      * @return apiUserId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_API_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_API_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getApiUserId() {
         return apiUserId;
     }
 
-    @JsonProperty(JSON_PROPERTY_API_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_API_USER_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setApiUserId(@jakarta.annotation.Nonnull UUID apiUserId) {
         this.apiUserId = apiUserId;
@@ -85,13 +85,13 @@ public class AddCosignerRequest {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -109,13 +109,13 @@ public class AddCosignerRequest {
      * @return existingCosigner
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXISTING_COSIGNER)
+    @JsonProperty(value = JSON_PROPERTY_EXISTING_COSIGNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getExistingCosigner() {
         return existingCosigner;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXISTING_COSIGNER)
+    @JsonProperty(value = JSON_PROPERTY_EXISTING_COSIGNER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExistingCosigner(@jakarta.annotation.Nullable Boolean existingCosigner) {
         this.existingCosigner = existingCosigner;
@@ -157,10 +157,7 @@ public class AddCosignerRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -199,6 +196,7 @@ public class AddCosignerRequest {
         if (getApiUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sapiUserId%s=%s",
                             prefix,
                             suffix,
@@ -209,6 +207,7 @@ public class AddCosignerRequest {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -219,6 +218,7 @@ public class AddCosignerRequest {
         if (getExistingCosigner() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexistingCosigner%s=%s",
                             prefix,
                             suffix,

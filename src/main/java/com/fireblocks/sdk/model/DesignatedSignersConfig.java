@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DesignatedSignersConfig {
     /** Type of designated signers */
     public enum TypeEnum {
@@ -81,8 +81,7 @@ public class DesignatedSignersConfig {
     public DesignatedSignersConfig() {}
 
     @JsonCreator
-    public DesignatedSignersConfig(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type) {
+    public DesignatedSignersConfig(@JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type) {
         this.type = type;
     }
 
@@ -97,13 +96,13 @@ public class DesignatedSignersConfig {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -128,13 +127,13 @@ public class DesignatedSignersConfig {
      * @return users
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getUsers() {
         return users;
     }
 
-    @JsonProperty(JSON_PROPERTY_USERS)
+    @JsonProperty(value = JSON_PROPERTY_USERS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUsers(@jakarta.annotation.Nullable List<String> users) {
         this.users = users;
@@ -159,13 +158,13 @@ public class DesignatedSignersConfig {
      * @return groups
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getGroups() {
         return groups;
     }
 
-    @JsonProperty(JSON_PROPERTY_GROUPS)
+    @JsonProperty(value = JSON_PROPERTY_GROUPS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGroups(@jakarta.annotation.Nullable List<String> groups) {
         this.groups = groups;
@@ -207,10 +206,7 @@ public class DesignatedSignersConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -249,6 +245,7 @@ public class DesignatedSignersConfig {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -260,13 +257,18 @@ public class DesignatedSignersConfig {
             for (int i = 0; i < getUsers().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%susers%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getUsers().get(i)))));
             }
         }
@@ -276,13 +278,18 @@ public class DesignatedSignersConfig {
             for (int i = 0; i < getGroups().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sgroups%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getGroups().get(i)))));
             }
         }

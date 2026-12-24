@@ -13,6 +13,8 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -37,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 @JsonIgnoreProperties(
         value = "amountType", // ignore manually set amountType, it will be automatically generated
         // by Jackson during serialization
@@ -96,11 +98,10 @@ public class Fee {
 
     @JsonCreator
     public Fee(
-            @JsonProperty(value = JSON_PROPERTY_FEE_TYPE, required = true) FeeTypeEnum feeType,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
-                    AmountTypeEnum amountType,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) BigDecimal amount) {
+            @JsonProperty(JSON_PROPERTY_FEE_TYPE) FeeTypeEnum feeType,
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE) AmountTypeEnum amountType,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) BigDecimal amount) {
         this.feeType = feeType;
         this.assetId = assetId;
         this.amountType = amountType;
@@ -118,13 +119,13 @@ public class Fee {
      * @return feeType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FeeTypeEnum getFeeType() {
         return feeType;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFeeType(@jakarta.annotation.Nonnull FeeTypeEnum feeType) {
         this.feeType = feeType;
@@ -141,13 +142,13 @@ public class Fee {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -164,13 +165,13 @@ public class Fee {
      * @return amountType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AmountTypeEnum getAmountType() {
         return amountType;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmountType(@jakarta.annotation.Nonnull AmountTypeEnum amountType) {
         this.amountType = amountType;
@@ -187,16 +188,62 @@ public class Fee {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull BigDecimal amount) {
         this.amount = amount;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public Fee putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this Fee object is equal to o. */
@@ -212,12 +259,13 @@ public class Fee {
         return Objects.equals(this.feeType, fee.feeType)
                 && Objects.equals(this.assetId, fee.assetId)
                 && Objects.equals(this.amountType, fee.amountType)
-                && Objects.equals(this.amount, fee.amount);
+                && Objects.equals(this.amount, fee.amount)
+                && Objects.equals(this.additionalProperties, fee.additionalProperties);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(feeType, assetId, amountType, amount);
+        return Objects.hash(feeType, assetId, amountType, amount, additionalProperties);
     }
 
     @Override
@@ -228,6 +276,9 @@ public class Fee {
         sb.append("    assetId: ").append(toIndentedString(assetId)).append("\n");
         sb.append("    amountType: ").append(toIndentedString(amountType)).append("\n");
         sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -237,10 +288,7 @@ public class Fee {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -279,6 +327,7 @@ public class Fee {
         if (getFeeType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeType%s=%s",
                             prefix,
                             suffix,
@@ -289,6 +338,7 @@ public class Fee {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -299,6 +349,7 @@ public class Fee {
         if (getAmountType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samountType%s=%s",
                             prefix,
                             suffix,
@@ -309,6 +360,7 @@ public class Fee {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

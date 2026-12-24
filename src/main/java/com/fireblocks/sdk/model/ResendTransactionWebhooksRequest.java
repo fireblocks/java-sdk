@@ -27,7 +27,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendTransactionWebhooksRequest {
     public static final String JSON_PROPERTY_RESEND_CREATED = "resendCreated";
     @jakarta.annotation.Nullable private Boolean resendCreated;
@@ -49,13 +49,13 @@ public class ResendTransactionWebhooksRequest {
      * @return resendCreated
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESEND_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_RESEND_CREATED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getResendCreated() {
         return resendCreated;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESEND_CREATED)
+    @JsonProperty(value = JSON_PROPERTY_RESEND_CREATED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResendCreated(@jakarta.annotation.Nullable Boolean resendCreated) {
         this.resendCreated = resendCreated;
@@ -73,13 +73,13 @@ public class ResendTransactionWebhooksRequest {
      * @return resendStatusUpdated
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESEND_STATUS_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_RESEND_STATUS_UPDATED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getResendStatusUpdated() {
         return resendStatusUpdated;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESEND_STATUS_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_RESEND_STATUS_UPDATED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setResendStatusUpdated(@jakarta.annotation.Nullable Boolean resendStatusUpdated) {
         this.resendStatusUpdated = resendStatusUpdated;
@@ -124,10 +124,7 @@ public class ResendTransactionWebhooksRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -166,6 +163,7 @@ public class ResendTransactionWebhooksRequest {
         if (getResendCreated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresendCreated%s=%s",
                             prefix,
                             suffix,
@@ -176,6 +174,7 @@ public class ResendTransactionWebhooksRequest {
         if (getResendStatusUpdated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresendStatusUpdated%s=%s",
                             prefix,
                             suffix,

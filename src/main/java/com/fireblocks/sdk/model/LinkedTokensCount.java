@@ -26,7 +26,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({LinkedTokensCount.JSON_PROPERTY_COUNT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LinkedTokensCount {
     public static final String JSON_PROPERTY_COUNT = "count";
     @jakarta.annotation.Nonnull private BigDecimal count;
@@ -34,8 +34,7 @@ public class LinkedTokensCount {
     public LinkedTokensCount() {}
 
     @JsonCreator
-    public LinkedTokensCount(
-            @JsonProperty(value = JSON_PROPERTY_COUNT, required = true) BigDecimal count) {
+    public LinkedTokensCount(@JsonProperty(JSON_PROPERTY_COUNT) BigDecimal count) {
         this.count = count;
     }
 
@@ -50,13 +49,13 @@ public class LinkedTokensCount {
      * @return count
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getCount() {
         return count;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCount(@jakarta.annotation.Nonnull BigDecimal count) {
         this.count = count;
@@ -94,10 +93,7 @@ public class LinkedTokensCount {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +132,7 @@ public class LinkedTokensCount {
         if (getCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scount%s=%s",
                             prefix,
                             suffix,

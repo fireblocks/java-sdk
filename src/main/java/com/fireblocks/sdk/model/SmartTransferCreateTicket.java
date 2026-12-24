@@ -37,7 +37,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferCreateTicket {
     public static final String JSON_PROPERTY_CREATED_BY_NETWORK_ID = "createdByNetworkId";
     @jakarta.annotation.Nonnull private String createdByNetworkId;
@@ -97,9 +97,8 @@ public class SmartTransferCreateTicket {
 
     @JsonCreator
     public SmartTransferCreateTicket(
-            @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID, required = true)
-                    String createdByNetworkId,
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type) {
+            @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID) String createdByNetworkId,
+            @JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type) {
         this.createdByNetworkId = createdByNetworkId;
         this.type = type;
     }
@@ -116,13 +115,13 @@ public class SmartTransferCreateTicket {
      * @return createdByNetworkId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCreatedByNetworkId() {
         return createdByNetworkId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_BY_NETWORK_ID)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_BY_NETWORK_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedByNetworkId(@jakarta.annotation.Nonnull String createdByNetworkId) {
         this.createdByNetworkId = createdByNetworkId;
@@ -139,13 +138,13 @@ public class SmartTransferCreateTicket {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -163,13 +162,13 @@ public class SmartTransferCreateTicket {
      * @return expiresIn
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getExpiresIn() {
         return expiresIn;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_IN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresIn(@jakarta.annotation.Nullable BigDecimal expiresIn) {
         this.expiresIn = expiresIn;
@@ -195,13 +194,13 @@ public class SmartTransferCreateTicket {
      * @return terms
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TERMS)
+    @JsonProperty(value = JSON_PROPERTY_TERMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<SmartTransferCreateTicketTerm> getTerms() {
         return terms;
     }
 
-    @JsonProperty(JSON_PROPERTY_TERMS)
+    @JsonProperty(value = JSON_PROPERTY_TERMS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTerms(@jakarta.annotation.Nullable List<SmartTransferCreateTicketTerm> terms) {
         this.terms = terms;
@@ -219,13 +218,13 @@ public class SmartTransferCreateTicket {
      * @return externalRefId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getExternalRefId() {
         return externalRefId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXTERNAL_REF_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXTERNAL_REF_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExternalRefId(@jakarta.annotation.Nullable String externalRefId) {
         this.externalRefId = externalRefId;
@@ -242,13 +241,13 @@ public class SmartTransferCreateTicket {
      * @return note
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNote() {
         return note;
     }
 
-    @JsonProperty(JSON_PROPERTY_NOTE)
+    @JsonProperty(value = JSON_PROPERTY_NOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNote(@jakarta.annotation.Nullable String note) {
         this.note = note;
@@ -265,13 +264,13 @@ public class SmartTransferCreateTicket {
      * @return submit
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUBMIT)
+    @JsonProperty(value = JSON_PROPERTY_SUBMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getSubmit() {
         return submit;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUBMIT)
+    @JsonProperty(value = JSON_PROPERTY_SUBMIT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubmit(@jakarta.annotation.Nullable Boolean submit) {
         this.submit = submit;
@@ -324,10 +323,7 @@ public class SmartTransferCreateTicket {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -366,6 +362,7 @@ public class SmartTransferCreateTicket {
         if (getCreatedByNetworkId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedByNetworkId%s=%s",
                             prefix,
                             suffix,
@@ -376,6 +373,7 @@ public class SmartTransferCreateTicket {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -386,6 +384,7 @@ public class SmartTransferCreateTicket {
         if (getExpiresIn() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresIn%s=%s",
                             prefix,
                             suffix,
@@ -401,12 +400,14 @@ public class SmartTransferCreateTicket {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sterms%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -419,6 +420,7 @@ public class SmartTransferCreateTicket {
         if (getExternalRefId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexternalRefId%s=%s",
                             prefix,
                             suffix,
@@ -429,6 +431,7 @@ public class SmartTransferCreateTicket {
         if (getNote() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snote%s=%s",
                             prefix,
                             suffix,
@@ -439,6 +442,7 @@ public class SmartTransferCreateTicket {
         if (getSubmit() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubmit%s=%s",
                             prefix,
                             suffix,

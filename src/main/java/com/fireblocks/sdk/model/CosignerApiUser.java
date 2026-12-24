@@ -31,7 +31,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CosignerApiUser {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -45,7 +45,7 @@ public class CosignerApiUser {
     public CosignerApiUser() {}
 
     @JsonCreator
-    public CosignerApiUser(@JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id) {
+    public CosignerApiUser(@JsonProperty(JSON_PROPERTY_ID) UUID id) {
         this.id = id;
     }
 
@@ -60,13 +60,13 @@ public class CosignerApiUser {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -83,13 +83,13 @@ public class CosignerApiUser {
      * @return lastSeen
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LAST_SEEN)
+    @JsonProperty(value = JSON_PROPERTY_LAST_SEEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getLastSeen() {
         return lastSeen;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_SEEN)
+    @JsonProperty(value = JSON_PROPERTY_LAST_SEEN, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLastSeen(@jakarta.annotation.Nullable OffsetDateTime lastSeen) {
         this.lastSeen = lastSeen;
@@ -107,13 +107,13 @@ public class CosignerApiUser {
      * @return callbackHandler
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CALLBACK_HANDLER)
+    @JsonProperty(value = JSON_PROPERTY_CALLBACK_HANDLER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public CallbackHandler getCallbackHandler() {
         return callbackHandler;
     }
 
-    @JsonProperty(JSON_PROPERTY_CALLBACK_HANDLER)
+    @JsonProperty(value = JSON_PROPERTY_CALLBACK_HANDLER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCallbackHandler(@jakarta.annotation.Nullable CallbackHandler callbackHandler) {
         this.callbackHandler = callbackHandler;
@@ -155,10 +155,7 @@ public class CosignerApiUser {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -197,14 +194,18 @@ public class CosignerApiUser {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `lastSeen` to the URL query string
         if (getLastSeen() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastSeen%s=%s",
                             prefix,
                             suffix,

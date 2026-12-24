@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AuditLogData {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -77,13 +77,13 @@ public class AuditLogData {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -100,13 +100,13 @@ public class AuditLogData {
      * @return timestamp
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTimestamp(@jakarta.annotation.Nullable BigDecimal timestamp) {
         this.timestamp = timestamp;
@@ -123,13 +123,13 @@ public class AuditLogData {
      * @return createdAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCreatedAt(@jakarta.annotation.Nullable BigDecimal createdAt) {
         this.createdAt = createdAt;
@@ -146,13 +146,13 @@ public class AuditLogData {
      * @return user
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER)
+    @JsonProperty(value = JSON_PROPERTY_USER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUser() {
         return user;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER)
+    @JsonProperty(value = JSON_PROPERTY_USER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUser(@jakarta.annotation.Nullable String user) {
         this.user = user;
@@ -169,13 +169,13 @@ public class AuditLogData {
      * @return subject
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUBJECT)
+    @JsonProperty(value = JSON_PROPERTY_SUBJECT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSubject() {
         return subject;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUBJECT)
+    @JsonProperty(value = JSON_PROPERTY_SUBJECT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSubject(@jakarta.annotation.Nullable String subject) {
         this.subject = subject;
@@ -192,13 +192,13 @@ public class AuditLogData {
      * @return event
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EVENT)
+    @JsonProperty(value = JSON_PROPERTY_EVENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEvent() {
         return event;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENT)
+    @JsonProperty(value = JSON_PROPERTY_EVENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEvent(@jakarta.annotation.Nullable String event) {
         this.event = event;
@@ -215,13 +215,13 @@ public class AuditLogData {
      * @return category
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCategory() {
         return category;
     }
 
-    @JsonProperty(JSON_PROPERTY_CATEGORY)
+    @JsonProperty(value = JSON_PROPERTY_CATEGORY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCategory(@jakarta.annotation.Nullable String category) {
         this.category = category;
@@ -238,13 +238,13 @@ public class AuditLogData {
      * @return tenantId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TENANT_ID)
+    @JsonProperty(value = JSON_PROPERTY_TENANT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTenantId() {
         return tenantId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TENANT_ID)
+    @JsonProperty(value = JSON_PROPERTY_TENANT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTenantId(@jakarta.annotation.Nullable String tenantId) {
         this.tenantId = tenantId;
@@ -261,13 +261,13 @@ public class AuditLogData {
      * @return userId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUserId() {
         return userId;
     }
 
-    @JsonProperty(JSON_PROPERTY_USER_ID)
+    @JsonProperty(value = JSON_PROPERTY_USER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUserId(@jakarta.annotation.Nullable String userId) {
         this.userId = userId;
@@ -322,10 +322,7 @@ public class AuditLogData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -364,14 +361,18 @@ public class AuditLogData {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `timestamp` to the URL query string
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -382,6 +383,7 @@ public class AuditLogData {
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -392,6 +394,7 @@ public class AuditLogData {
         if (getUser() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suser%s=%s",
                             prefix,
                             suffix,
@@ -402,6 +405,7 @@ public class AuditLogData {
         if (getSubject() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssubject%s=%s",
                             prefix,
                             suffix,
@@ -412,6 +416,7 @@ public class AuditLogData {
         if (getEvent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sevent%s=%s",
                             prefix,
                             suffix,
@@ -422,6 +427,7 @@ public class AuditLogData {
         if (getCategory() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scategory%s=%s",
                             prefix,
                             suffix,
@@ -432,6 +438,7 @@ public class AuditLogData {
         if (getTenantId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stenantId%s=%s",
                             prefix,
                             suffix,
@@ -442,6 +449,7 @@ public class AuditLogData {
         if (getUserId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suserId%s=%s",
                             prefix,
                             suffix,

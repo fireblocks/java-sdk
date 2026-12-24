@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CantonCallCreateCommandItem.JSON_PROPERTY_CREATE_COMMAND})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonCallCreateCommandItem {
     public static final String JSON_PROPERTY_CREATE_COMMAND = "CreateCommand";
     @jakarta.annotation.Nonnull private CantonCallCreateCommand createCommand;
@@ -33,8 +33,7 @@ public class CantonCallCreateCommandItem {
 
     @JsonCreator
     public CantonCallCreateCommandItem(
-            @JsonProperty(value = JSON_PROPERTY_CREATE_COMMAND, required = true)
-                    CantonCallCreateCommand createCommand) {
+            @JsonProperty(JSON_PROPERTY_CREATE_COMMAND) CantonCallCreateCommand createCommand) {
         this.createCommand = createCommand;
     }
 
@@ -50,13 +49,13 @@ public class CantonCallCreateCommandItem {
      * @return createCommand
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATE_COMMAND)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_COMMAND, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public CantonCallCreateCommand getCreateCommand() {
         return createCommand;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATE_COMMAND)
+    @JsonProperty(value = JSON_PROPERTY_CREATE_COMMAND, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreateCommand(
             @jakarta.annotation.Nonnull CantonCallCreateCommand createCommand) {
@@ -95,10 +94,7 @@ public class CantonCallCreateCommandItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

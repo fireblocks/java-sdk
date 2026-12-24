@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TempoTransferDestination {
     /** The kind of destination. */
     public enum TypeEnum {
@@ -83,8 +83,7 @@ public class TempoTransferDestination {
     public TempoTransferDestination() {}
 
     @JsonCreator
-    public TempoTransferDestination(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TypeEnum type) {
+    public TempoTransferDestination(@JsonProperty(JSON_PROPERTY_TYPE) TypeEnum type) {
         this.type = type;
     }
 
@@ -99,13 +98,13 @@ public class TempoTransferDestination {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TypeEnum type) {
         this.type = type;
@@ -122,13 +121,13 @@ public class TempoTransferDestination {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -146,13 +145,13 @@ public class TempoTransferDestination {
      * @return oneTimeAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OneTimeAddress getOneTimeAddress() {
         return oneTimeAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ONE_TIME_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ONE_TIME_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOneTimeAddress(@jakarta.annotation.Nullable OneTimeAddress oneTimeAddress) {
         this.oneTimeAddress = oneTimeAddress;
@@ -171,13 +170,13 @@ public class TempoTransferDestination {
      * @return memo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEMO)
+    @JsonProperty(value = JSON_PROPERTY_MEMO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMemo() {
         return memo;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEMO)
+    @JsonProperty(value = JSON_PROPERTY_MEMO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMemo(@jakarta.annotation.Nullable String memo) {
         this.memo = memo;
@@ -221,10 +220,7 @@ public class TempoTransferDestination {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -263,6 +259,7 @@ public class TempoTransferDestination {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -273,8 +270,11 @@ public class TempoTransferDestination {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `oneTimeAddress` to the URL query string
@@ -286,6 +286,7 @@ public class TempoTransferDestination {
         if (getMemo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smemo%s=%s",
                             prefix,
                             suffix,

@@ -43,7 +43,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SepaPaymentInfo {
     /** The payment rail type for SEPA transfers */
     public enum RailEnum {
@@ -159,15 +159,12 @@ public class SepaPaymentInfo {
 
     @JsonCreator
     public SepaPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_IBAN, required = true) String iban,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_IBAN) String iban,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -187,13 +184,13 @@ public class SepaPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -211,13 +208,13 @@ public class SepaPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -236,13 +233,13 @@ public class SepaPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -261,13 +258,13 @@ public class SepaPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -285,13 +282,13 @@ public class SepaPaymentInfo {
      * @return accountHolderCountry
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderCountry() {
         return accountHolderCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderCountry(@jakarta.annotation.Nullable String accountHolderCountry) {
         this.accountHolderCountry = accountHolderCountry;
@@ -309,13 +306,13 @@ public class SepaPaymentInfo {
      * @return accountHolderPostalCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderPostalCode() {
         return accountHolderPostalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderPostalCode(
             @jakarta.annotation.Nullable String accountHolderPostalCode) {
@@ -334,13 +331,13 @@ public class SepaPaymentInfo {
      * @return accountHolderCity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderCity() {
         return accountHolderCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderCity(@jakarta.annotation.Nullable String accountHolderCity) {
         this.accountHolderCity = accountHolderCity;
@@ -358,13 +355,13 @@ public class SepaPaymentInfo {
      * @return accountHolderAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderAddress() {
         return accountHolderAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderAddress(@jakarta.annotation.Nullable String accountHolderAddress) {
         this.accountHolderAddress = accountHolderAddress;
@@ -381,13 +378,13 @@ public class SepaPaymentInfo {
      * @return iban
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getIban() {
         return iban;
     }
 
-    @JsonProperty(JSON_PROPERTY_IBAN)
+    @JsonProperty(value = JSON_PROPERTY_IBAN, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setIban(@jakarta.annotation.Nonnull String iban) {
         this.iban = iban;
@@ -404,13 +401,13 @@ public class SepaPaymentInfo {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -427,13 +424,13 @@ public class SepaPaymentInfo {
      * @return bic
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BIC)
+    @JsonProperty(value = JSON_PROPERTY_BIC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBic() {
         return bic;
     }
 
-    @JsonProperty(JSON_PROPERTY_BIC)
+    @JsonProperty(value = JSON_PROPERTY_BIC, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBic(@jakarta.annotation.Nullable String bic) {
         this.bic = bic;
@@ -450,13 +447,13 @@ public class SepaPaymentInfo {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -473,13 +470,13 @@ public class SepaPaymentInfo {
      * @return bankBranch
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_BRANCH)
+    @JsonProperty(value = JSON_PROPERTY_BANK_BRANCH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankBranch() {
         return bankBranch;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_BRANCH)
+    @JsonProperty(value = JSON_PROPERTY_BANK_BRANCH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankBranch(@jakarta.annotation.Nullable String bankBranch) {
         this.bankBranch = bankBranch;
@@ -496,13 +493,13 @@ public class SepaPaymentInfo {
      * @return bankAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankAddress() {
         return bankAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankAddress(@jakarta.annotation.Nullable String bankAddress) {
         this.bankAddress = bankAddress;
@@ -519,13 +516,13 @@ public class SepaPaymentInfo {
      * @return purposeCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PURPOSE_CODE)
+    @JsonProperty(value = JSON_PROPERTY_PURPOSE_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPurposeCode() {
         return purposeCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_PURPOSE_CODE)
+    @JsonProperty(value = JSON_PROPERTY_PURPOSE_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPurposeCode(@jakarta.annotation.Nullable String purposeCode) {
         this.purposeCode = purposeCode;
@@ -542,13 +539,13 @@ public class SepaPaymentInfo {
      * @return taxId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTaxId() {
         return taxId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAX_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAX_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTaxId(@jakarta.annotation.Nullable String taxId) {
         this.taxId = taxId;
@@ -646,10 +643,7 @@ public class SepaPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -688,6 +682,7 @@ public class SepaPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -698,6 +693,7 @@ public class SepaPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -708,6 +704,7 @@ public class SepaPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -719,6 +716,7 @@ public class SepaPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -730,6 +728,7 @@ public class SepaPaymentInfo {
         if (getAccountHolderCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCountry%s=%s",
                             prefix,
                             suffix,
@@ -741,6 +740,7 @@ public class SepaPaymentInfo {
         if (getAccountHolderPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderPostalCode%s=%s",
                             prefix,
                             suffix,
@@ -752,6 +752,7 @@ public class SepaPaymentInfo {
         if (getAccountHolderCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCity%s=%s",
                             prefix,
                             suffix,
@@ -762,6 +763,7 @@ public class SepaPaymentInfo {
         if (getAccountHolderAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderAddress%s=%s",
                             prefix,
                             suffix,
@@ -773,6 +775,7 @@ public class SepaPaymentInfo {
         if (getIban() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%siban%s=%s",
                             prefix,
                             suffix,
@@ -783,6 +786,7 @@ public class SepaPaymentInfo {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -793,6 +797,7 @@ public class SepaPaymentInfo {
         if (getBic() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbic%s=%s",
                             prefix,
                             suffix,
@@ -803,6 +808,7 @@ public class SepaPaymentInfo {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -813,6 +819,7 @@ public class SepaPaymentInfo {
         if (getBankBranch() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankBranch%s=%s",
                             prefix,
                             suffix,
@@ -823,6 +830,7 @@ public class SepaPaymentInfo {
         if (getBankAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAddress%s=%s",
                             prefix,
                             suffix,
@@ -833,6 +841,7 @@ public class SepaPaymentInfo {
         if (getPurposeCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spurposeCode%s=%s",
                             prefix,
                             suffix,
@@ -843,6 +852,7 @@ public class SepaPaymentInfo {
         if (getTaxId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%staxId%s=%s",
                             prefix,
                             suffix,

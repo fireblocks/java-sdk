@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FeeBreakdown {
     public static final String JSON_PROPERTY_BASE_FEE = "baseFee";
     @jakarta.annotation.Nullable private String baseFee;
@@ -56,13 +56,13 @@ public class FeeBreakdown {
      * @return baseFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_BASE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseFee() {
         return baseFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_BASE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseFee(@jakarta.annotation.Nullable String baseFee) {
         this.baseFee = baseFee;
@@ -79,13 +79,13 @@ public class FeeBreakdown {
      * @return priorityFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRIORITY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PRIORITY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPriorityFee() {
         return priorityFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRIORITY_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PRIORITY_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPriorityFee(@jakarta.annotation.Nullable String priorityFee) {
         this.priorityFee = priorityFee;
@@ -102,13 +102,13 @@ public class FeeBreakdown {
      * @return rent
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RENT)
+    @JsonProperty(value = JSON_PROPERTY_RENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRent() {
         return rent;
     }
 
-    @JsonProperty(JSON_PROPERTY_RENT)
+    @JsonProperty(value = JSON_PROPERTY_RENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRent(@jakarta.annotation.Nullable String rent) {
         this.rent = rent;
@@ -125,13 +125,13 @@ public class FeeBreakdown {
      * @return totalFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_FEE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalFee() {
         return totalFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_FEE)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalFee(@jakarta.annotation.Nullable String totalFee) {
         this.totalFee = totalFee;
@@ -175,10 +175,7 @@ public class FeeBreakdown {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -217,6 +214,7 @@ public class FeeBreakdown {
         if (getBaseFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseFee%s=%s",
                             prefix,
                             suffix,
@@ -227,6 +225,7 @@ public class FeeBreakdown {
         if (getPriorityFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%spriorityFee%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +236,7 @@ public class FeeBreakdown {
         if (getRent() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srent%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +247,7 @@ public class FeeBreakdown {
         if (getTotalFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalFee%s=%s",
                             prefix,
                             suffix,

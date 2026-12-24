@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ContractDataDecodeResponseParams {
     public static final String JSON_PROPERTY_NAME = "name";
     @jakarta.annotation.Nonnull private String name;
@@ -46,10 +46,9 @@ public class ContractDataDecodeResponseParams {
 
     @JsonCreator
     public ContractDataDecodeResponseParams(
-            @JsonProperty(value = JSON_PROPERTY_NAME, required = true) String name,
-            @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true) String signature,
-            @JsonProperty(value = JSON_PROPERTY_ARGS, required = true)
-                    List<ParameterWithValue> args) {
+            @JsonProperty(JSON_PROPERTY_NAME) String name,
+            @JsonProperty(JSON_PROPERTY_SIGNATURE) String signature,
+            @JsonProperty(JSON_PROPERTY_ARGS) List<ParameterWithValue> args) {
         this.name = name;
         this.signature = signature;
         this.args = args;
@@ -66,13 +65,13 @@ public class ContractDataDecodeResponseParams {
      * @return name
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setName(@jakarta.annotation.Nonnull String name) {
         this.name = name;
@@ -90,13 +89,13 @@ public class ContractDataDecodeResponseParams {
      * @return signature
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSignature() {
         return signature;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNATURE)
+    @JsonProperty(value = JSON_PROPERTY_SIGNATURE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSignature(@jakarta.annotation.Nonnull String signature) {
         this.signature = signature;
@@ -122,13 +121,13 @@ public class ContractDataDecodeResponseParams {
      * @return args
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ARGS)
+    @JsonProperty(value = JSON_PROPERTY_ARGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ParameterWithValue> getArgs() {
         return args;
     }
 
-    @JsonProperty(JSON_PROPERTY_ARGS)
+    @JsonProperty(value = JSON_PROPERTY_ARGS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setArgs(@jakarta.annotation.Nonnull List<ParameterWithValue> args) {
         this.args = args;
@@ -171,10 +170,7 @@ public class ContractDataDecodeResponseParams {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +209,7 @@ public class ContractDataDecodeResponseParams {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -223,6 +220,7 @@ public class ContractDataDecodeResponseParams {
         if (getSignature() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssignature%s=%s",
                             prefix,
                             suffix,
@@ -238,12 +236,14 @@ public class ContractDataDecodeResponseParams {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sargs%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

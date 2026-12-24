@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class OrderRequirementDetails {
     public static final String JSON_PROPERTY_REQUIREMENT_ID = "requirementId";
     @jakarta.annotation.Nonnull private String requirementId;
@@ -54,11 +54,9 @@ public class OrderRequirementDetails {
 
     @JsonCreator
     public OrderRequirementDetails(
-            @JsonProperty(value = JSON_PROPERTY_REQUIREMENT_ID, required = true)
-                    String requirementId,
-            @JsonProperty(value = JSON_PROPERTY_REQUIRED_DATA, required = true) String requiredData,
-            @JsonProperty(value = JSON_PROPERTY_REQUIRED_FILES, required = true)
-                    List<OrderRequirementFile> requiredFiles) {
+            @JsonProperty(JSON_PROPERTY_REQUIREMENT_ID) String requirementId,
+            @JsonProperty(JSON_PROPERTY_REQUIRED_DATA) String requiredData,
+            @JsonProperty(JSON_PROPERTY_REQUIRED_FILES) List<OrderRequirementFile> requiredFiles) {
         this.requirementId = requirementId;
         this.requiredData = requiredData;
         this.requiredFiles = requiredFiles;
@@ -75,13 +73,13 @@ public class OrderRequirementDetails {
      * @return requirementId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUIREMENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_REQUIREMENT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRequirementId() {
         return requirementId;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIREMENT_ID)
+    @JsonProperty(value = JSON_PROPERTY_REQUIREMENT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequirementId(@jakarta.annotation.Nonnull String requirementId) {
         this.requirementId = requirementId;
@@ -98,13 +96,13 @@ public class OrderRequirementDetails {
      * @return dueBy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DUE_BY)
+    @JsonProperty(value = JSON_PROPERTY_DUE_BY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getDueBy() {
         return dueBy;
     }
 
-    @JsonProperty(JSON_PROPERTY_DUE_BY)
+    @JsonProperty(value = JSON_PROPERTY_DUE_BY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDueBy(@jakarta.annotation.Nullable OffsetDateTime dueBy) {
         this.dueBy = dueBy;
@@ -125,13 +123,13 @@ public class OrderRequirementDetails {
      * @return requiredData
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUIRED_DATA)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getRequiredData() {
         return requiredData;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRED_DATA)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequiredData(@jakarta.annotation.Nonnull String requiredData) {
         this.requiredData = requiredData;
@@ -159,13 +157,13 @@ public class OrderRequirementDetails {
      * @return requiredFiles
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_REQUIRED_FILES)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_FILES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<OrderRequirementFile> getRequiredFiles() {
         return requiredFiles;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRED_FILES)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRED_FILES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRequiredFiles(
             @jakarta.annotation.Nonnull List<OrderRequirementFile> requiredFiles) {
@@ -210,10 +208,7 @@ public class OrderRequirementDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -252,6 +247,7 @@ public class OrderRequirementDetails {
         if (getRequirementId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequirementId%s=%s",
                             prefix,
                             suffix,
@@ -262,6 +258,7 @@ public class OrderRequirementDetails {
         if (getDueBy() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdueBy%s=%s",
                             prefix,
                             suffix,
@@ -272,6 +269,7 @@ public class OrderRequirementDetails {
         if (getRequiredData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequiredData%s=%s",
                             prefix,
                             suffix,
@@ -287,12 +285,14 @@ public class OrderRequirementDetails {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%srequiredFiles%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

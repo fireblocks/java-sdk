@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AmountRange.JSON_PROPERTY_RANGE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AmountRange {
     public static final String JSON_PROPERTY_RANGE = "range";
     @jakarta.annotation.Nonnull private AmountRangeMinMax2 range;
@@ -32,8 +32,7 @@ public class AmountRange {
     public AmountRange() {}
 
     @JsonCreator
-    public AmountRange(
-            @JsonProperty(value = JSON_PROPERTY_RANGE, required = true) AmountRangeMinMax2 range) {
+    public AmountRange(@JsonProperty(JSON_PROPERTY_RANGE) AmountRangeMinMax2 range) {
         this.range = range;
     }
 
@@ -48,13 +47,13 @@ public class AmountRange {
      * @return range
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AmountRangeMinMax2 getRange() {
         return range;
     }
 
-    @JsonProperty(JSON_PROPERTY_RANGE)
+    @JsonProperty(value = JSON_PROPERTY_RANGE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRange(@jakarta.annotation.Nonnull AmountRangeMinMax2 range) {
         this.range = range;
@@ -92,10 +91,7 @@ public class AmountRange {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

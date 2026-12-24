@@ -13,16 +13,17 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.EditGasStationConfigurationResponse;
 import com.fireblocks.sdk.model.GasStationConfiguration;
 import com.fireblocks.sdk.model.GasStationPropertiesResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for GasStationsApi */
-@Ignore
+@Disabled
 public class GasStationsApiTest {
 
     private final GasStationsApi api = new GasStationsApi();
@@ -32,12 +33,16 @@ public class GasStationsApiTest {
      *
      * <p>Returns gas station settings and balances for a requested asset. Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getGasStationByAssetIdTest() {
+    public void getGasStationByAssetIdTest() throws ApiException {
         String assetId = null;
         CompletableFuture<ApiResponse<GasStationPropertiesResponse>> response =
                 api.getGasStationByAssetId(assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -45,11 +50,15 @@ public class GasStationsApiTest {
      *
      * <p>Returns gas station settings and ETH balance. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getGasStationInfoTest() {
+    public void getGasStationInfoTest() throws ApiException {
         CompletableFuture<ApiResponse<GasStationPropertiesResponse>> response =
                 api.getGasStationInfo();
+
+        // TODO: test validations
     }
 
     /**
@@ -58,13 +67,17 @@ public class GasStationsApiTest {
      * <p>Configures gas station settings for ETH. Learn more about the Fireblocks Gas Station in
      * the following [guide](https://developers.fireblocks.com/docs/work-with-gas-station). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateGasStationConfigurationTest() {
+    public void updateGasStationConfigurationTest() throws ApiException {
         GasStationConfiguration gasStationConfiguration = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EditGasStationConfigurationResponse>> response =
                 api.updateGasStationConfiguration(gasStationConfiguration, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -74,14 +87,18 @@ public class GasStationsApiTest {
      * Station in the following
      * [guide](https://developers.fireblocks.com/docs/work-with-gas-station). Endpoint Permission:
      * Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateGasStationConfigurationByAssetIdTest() {
+    public void updateGasStationConfigurationByAssetIdTest() throws ApiException {
         GasStationConfiguration gasStationConfiguration = null;
         String assetId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<EditGasStationConfigurationResponse>> response =
                 api.updateGasStationConfigurationByAssetId(
                         gasStationConfiguration, assetId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

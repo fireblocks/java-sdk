@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TimePeriodConfig {
     public static final String JSON_PROPERTY_SECONDS = "seconds";
     @jakarta.annotation.Nonnull private String seconds;
@@ -48,12 +48,10 @@ public class TimePeriodConfig {
 
     @JsonCreator
     public TimePeriodConfig(
-            @JsonProperty(value = JSON_PROPERTY_SECONDS, required = true) String seconds,
-            @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = true)
-                    TimePeriodMatchType initiator,
-            @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true) TimePeriodMatchType source,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
-                    TimePeriodMatchType destination) {
+            @JsonProperty(JSON_PROPERTY_SECONDS) String seconds,
+            @JsonProperty(JSON_PROPERTY_INITIATOR) TimePeriodMatchType initiator,
+            @JsonProperty(JSON_PROPERTY_SOURCE) TimePeriodMatchType source,
+            @JsonProperty(JSON_PROPERTY_DESTINATION) TimePeriodMatchType destination) {
         this.seconds = seconds;
         this.initiator = initiator;
         this.source = source;
@@ -71,13 +69,13 @@ public class TimePeriodConfig {
      * @return seconds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSeconds() {
         return seconds;
     }
 
-    @JsonProperty(JSON_PROPERTY_SECONDS)
+    @JsonProperty(value = JSON_PROPERTY_SECONDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSeconds(@jakarta.annotation.Nonnull String seconds) {
         this.seconds = seconds;
@@ -94,13 +92,13 @@ public class TimePeriodConfig {
      * @return initiator
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimePeriodMatchType getInitiator() {
         return initiator;
     }
 
-    @JsonProperty(JSON_PROPERTY_INITIATOR)
+    @JsonProperty(value = JSON_PROPERTY_INITIATOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setInitiator(@jakarta.annotation.Nonnull TimePeriodMatchType initiator) {
         this.initiator = initiator;
@@ -117,13 +115,13 @@ public class TimePeriodConfig {
      * @return source
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimePeriodMatchType getSource() {
         return source;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOURCE)
+    @JsonProperty(value = JSON_PROPERTY_SOURCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSource(@jakarta.annotation.Nonnull TimePeriodMatchType source) {
         this.source = source;
@@ -141,13 +139,13 @@ public class TimePeriodConfig {
      * @return destination
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TimePeriodMatchType getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestination(@jakarta.annotation.Nonnull TimePeriodMatchType destination) {
         this.destination = destination;
@@ -191,10 +189,7 @@ public class TimePeriodConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -233,6 +228,7 @@ public class TimePeriodConfig {
         if (getSeconds() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sseconds%s=%s",
                             prefix,
                             suffix,
@@ -243,6 +239,7 @@ public class TimePeriodConfig {
         if (getInitiator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinitiator%s=%s",
                             prefix,
                             suffix,
@@ -253,6 +250,7 @@ public class TimePeriodConfig {
         if (getSource() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssource%s=%s",
                             prefix,
                             suffix,
@@ -263,6 +261,7 @@ public class TimePeriodConfig {
         if (getDestination() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestination%s=%s",
                             prefix,
                             suffix,

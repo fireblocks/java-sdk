@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddAssetToExternalWalletRequest;
 import com.fireblocks.sdk.model.CreateWalletRequest;
@@ -21,11 +22,11 @@ import com.fireblocks.sdk.model.SetCustomerRefIdRequest;
 import com.fireblocks.sdk.model.UnmanagedWallet;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ExternalWalletsApi */
-@Ignore
+@Disabled
 public class ExternalWalletsApiTest {
 
     private final ExternalWalletsApi api = new ExternalWalletsApi();
@@ -35,9 +36,11 @@ public class ExternalWalletsApiTest {
      *
      * <p>Adds an asset to an existing external wallet. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addAssetToExternalWalletTest() {
+    public void addAssetToExternalWalletTest() throws ApiException {
         String walletId = null;
         String assetId = null;
         AddAssetToExternalWalletRequest addAssetToExternalWalletRequest = null;
@@ -45,6 +48,8 @@ public class ExternalWalletsApiTest {
         CompletableFuture<ApiResponse<ExternalWalletAsset>> response =
                 api.addAssetToExternalWallet(
                         walletId, assetId, addAssetToExternalWalletRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -55,13 +60,17 @@ public class ExternalWalletsApiTest {
      * of the external wallet. - You cannot initiate transactions from an external wallet as the
      * source via Fireblocks. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
      * Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createExternalWalletTest() {
+    public void createExternalWalletTest() throws ApiException {
         CreateWalletRequest createWalletRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UnmanagedWallet>> response =
                 api.createExternalWallet(createWalletRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -70,12 +79,16 @@ public class ExternalWalletsApiTest {
      * <p>Deletes an external wallet by ID. External Wallet is a whitelisted address of a wallet
      * that belongs to your users/counterparties. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteExternalWalletTest() {
+    public void deleteExternalWalletTest() throws ApiException {
         String walletId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteExternalWallet(walletId);
+
+        // TODO: test validations
     }
 
     /**
@@ -84,11 +97,15 @@ public class ExternalWalletsApiTest {
      * <p>Returns an external wallet by ID. External Wallet is a whitelisted address of a wallet
      * that belongs to your users/counterparties. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getExternalWalletTest() {
+    public void getExternalWalletTest() throws ApiException {
         String walletId = null;
         CompletableFuture<ApiResponse<UnmanagedWallet>> response = api.getExternalWallet(walletId);
+
+        // TODO: test validations
     }
 
     /**
@@ -97,13 +114,17 @@ public class ExternalWalletsApiTest {
      * <p>Returns an external wallet by wallet ID and asset ID. External Wallet is a whitelisted
      * address of a wallet that belongs to your users/counterparties. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getExternalWalletAssetTest() {
+    public void getExternalWalletAssetTest() throws ApiException {
         String walletId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<ExternalWalletAsset>> response =
                 api.getExternalWalletAsset(walletId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -114,10 +135,14 @@ public class ExternalWalletsApiTest {
      * of the external wallet. - You cannot initiate transactions from an external wallet as the
      * source via Fireblocks. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
      * Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getExternalWalletsTest() {
+    public void getExternalWalletsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<UnmanagedWallet>>> response = api.getExternalWallets();
+
+        // TODO: test validations
     }
 
     /**
@@ -125,14 +150,18 @@ public class ExternalWalletsApiTest {
      *
      * <p>Deletes an external wallet asset by ID. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void removeAssetFromExternalWalletTest() {
+    public void removeAssetFromExternalWalletTest() throws ApiException {
         String walletId = null;
         String assetId = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.removeAssetFromExternalWallet(walletId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -141,9 +170,11 @@ public class ExternalWalletsApiTest {
      * <p>Sets an AML/KYT customer reference ID for the specific external wallet. External Wallet is
      * a whitelisted address of a wallet that belongs to your users/counterparties. Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void setExternalWalletCustomerRefIdTest() {
+    public void setExternalWalletCustomerRefIdTest() throws ApiException {
         SetCustomerRefIdRequest setCustomerRefIdRequest = null;
         String walletId = null;
         String idempotencyKey = null;
@@ -151,5 +182,7 @@ public class ExternalWalletsApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.setExternalWalletCustomerRefId(
                         setCustomerRefIdRequest, walletId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

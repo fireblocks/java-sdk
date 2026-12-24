@@ -14,13 +14,16 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
 import java.util.UUID;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** NotificationWithData */
 @JsonPropertyOrder({
@@ -34,7 +37,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NotificationWithData {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private UUID id;
@@ -52,7 +55,7 @@ public class NotificationWithData {
     @jakarta.annotation.Nonnull private WebhookEvent eventType;
 
     public static final String JSON_PROPERTY_RESOURCE_ID = "resourceId";
-    @jakarta.annotation.Nullable private UUID resourceId;
+    private JsonNullable<UUID> resourceId = JsonNullable.<UUID>undefined();
 
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nullable private Object data;
@@ -61,12 +64,11 @@ public class NotificationWithData {
 
     @JsonCreator
     public NotificationWithData(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) UUID id,
-            @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true) Long createdAt,
-            @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true) Long updatedAt,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) NotificationStatus status,
-            @JsonProperty(value = JSON_PROPERTY_EVENT_TYPE, required = true)
-                    WebhookEvent eventType) {
+            @JsonProperty(JSON_PROPERTY_ID) UUID id,
+            @JsonProperty(JSON_PROPERTY_CREATED_AT) Long createdAt,
+            @JsonProperty(JSON_PROPERTY_UPDATED_AT) Long updatedAt,
+            @JsonProperty(JSON_PROPERTY_STATUS) NotificationStatus status,
+            @JsonProperty(JSON_PROPERTY_EVENT_TYPE) WebhookEvent eventType) {
         this.id = id;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -85,13 +87,13 @@ public class NotificationWithData {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull UUID id) {
         this.id = id;
@@ -108,13 +110,13 @@ public class NotificationWithData {
      * @return createdAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getCreatedAt() {
         return createdAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_CREATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_CREATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCreatedAt(@jakarta.annotation.Nonnull Long createdAt) {
         this.createdAt = createdAt;
@@ -131,13 +133,13 @@ public class NotificationWithData {
      * @return updatedAt
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Long getUpdatedAt() {
         return updatedAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPDATED_AT)
+    @JsonProperty(value = JSON_PROPERTY_UPDATED_AT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUpdatedAt(@jakarta.annotation.Nonnull Long updatedAt) {
         this.updatedAt = updatedAt;
@@ -154,13 +156,13 @@ public class NotificationWithData {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public NotificationStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull NotificationStatus status) {
         this.status = status;
@@ -177,20 +179,20 @@ public class NotificationWithData {
      * @return eventType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EVENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public WebhookEvent getEventType() {
         return eventType;
     }
 
-    @JsonProperty(JSON_PROPERTY_EVENT_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EVENT_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setEventType(@jakarta.annotation.Nonnull WebhookEvent eventType) {
         this.eventType = eventType;
     }
 
     public NotificationWithData resourceId(@jakarta.annotation.Nullable UUID resourceId) {
-        this.resourceId = resourceId;
+        this.resourceId = JsonNullable.<UUID>of(resourceId);
         return this;
     }
 
@@ -200,16 +202,24 @@ public class NotificationWithData {
      * @return resourceId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RESOURCE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public UUID getResourceId() {
+        return resourceId.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_RESOURCE_ID, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<UUID> getResourceId_JsonNullable() {
         return resourceId;
     }
 
     @JsonProperty(JSON_PROPERTY_RESOURCE_ID)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setResourceId(@jakarta.annotation.Nullable UUID resourceId) {
+    public void setResourceId_JsonNullable(JsonNullable<UUID> resourceId) {
         this.resourceId = resourceId;
+    }
+
+    public void setResourceId(@jakarta.annotation.Nullable UUID resourceId) {
+        this.resourceId = JsonNullable.<UUID>of(resourceId);
     }
 
     public NotificationWithData data(@jakarta.annotation.Nullable Object data) {
@@ -223,13 +233,13 @@ public class NotificationWithData {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Object getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setData(@jakarta.annotation.Nullable Object data) {
         this.data = data;
@@ -250,13 +260,30 @@ public class NotificationWithData {
                 && Objects.equals(this.updatedAt, notificationWithData.updatedAt)
                 && Objects.equals(this.status, notificationWithData.status)
                 && Objects.equals(this.eventType, notificationWithData.eventType)
-                && Objects.equals(this.resourceId, notificationWithData.resourceId)
+                && equalsNullable(this.resourceId, notificationWithData.resourceId)
                 && Objects.equals(this.data, notificationWithData.data);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, createdAt, updatedAt, status, eventType, resourceId, data);
+        return Objects.hash(
+                id, createdAt, updatedAt, status, eventType, hashCodeNullable(resourceId), data);
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -279,10 +306,7 @@ public class NotificationWithData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -321,14 +345,18 @@ public class NotificationWithData {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `createdAt` to the URL query string
         if (getCreatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%screatedAt%s=%s",
                             prefix,
                             suffix,
@@ -339,6 +367,7 @@ public class NotificationWithData {
         if (getUpdatedAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supdatedAt%s=%s",
                             prefix,
                             suffix,
@@ -349,6 +378,7 @@ public class NotificationWithData {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -359,6 +389,7 @@ public class NotificationWithData {
         if (getEventType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seventType%s=%s",
                             prefix,
                             suffix,
@@ -369,6 +400,7 @@ public class NotificationWithData {
         if (getResourceId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresourceId%s=%s",
                             prefix,
                             suffix,
@@ -379,6 +411,7 @@ public class NotificationWithData {
         if (getData() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdata%s=%s",
                             prefix,
                             suffix,

@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressesFilters {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_IDS = "vaultAccountIds";
     @jakarta.annotation.Nullable private List<String> vaultAccountIds;
@@ -60,13 +60,13 @@ public class AddressesFilters {
      * @return vaultAccountIds
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getVaultAccountIds() {
         return vaultAccountIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountIds(@jakarta.annotation.Nullable List<String> vaultAccountIds) {
         this.vaultAccountIds = vaultAccountIds;
@@ -92,13 +92,13 @@ public class AddressesFilters {
      * @return assets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAssets() {
         return assets;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssets(@jakarta.annotation.Nullable List<String> assets) {
         this.assets = assets;
@@ -138,10 +138,7 @@ public class AddressesFilters {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -181,13 +178,18 @@ public class AddressesFilters {
             for (int i = 0; i < getVaultAccountIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%svaultAccountIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getVaultAccountIds().get(i)))));
             }
@@ -198,13 +200,18 @@ public class AddressesFilters {
             for (int i = 0; i < getAssets().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sassets%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(ApiClient.valueToString(getAssets().get(i)))));
             }
         }

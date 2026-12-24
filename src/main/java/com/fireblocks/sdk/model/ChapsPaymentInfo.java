@@ -40,7 +40,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ChapsPaymentInfo {
     /** The payment rail type for CHAPS transfers */
     public enum RailEnum {
@@ -147,21 +147,15 @@ public class ChapsPaymentInfo {
 
     @JsonCreator
     public ChapsPaymentInfo(
-            @JsonProperty(value = JSON_PROPERTY_RAIL, required = true) RailEnum rail,
-            @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
-                    AddressingSystemEnum addressingSystem,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
-                    String accountHolderGivenName,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
-                    String accountHolderSurname,
-            @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true) String country,
-            @JsonProperty(value = JSON_PROPERTY_SORT_CODE, required = true) String sortCode,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_COUNTRY, required = true)
-                    String bankAccountCountry,
-            @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME, required = true)
-                    String bankAccountHolderName) {
+            @JsonProperty(JSON_PROPERTY_RAIL) RailEnum rail,
+            @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM) AddressingSystemEnum addressingSystem,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME) String accountHolderGivenName,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME) String accountHolderSurname,
+            @JsonProperty(JSON_PROPERTY_COUNTRY) String country,
+            @JsonProperty(JSON_PROPERTY_SORT_CODE) String sortCode,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber,
+            @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_COUNTRY) String bankAccountCountry,
+            @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME) String bankAccountHolderName) {
         this.rail = rail;
         this.addressingSystem = addressingSystem;
         this.accountHolderGivenName = accountHolderGivenName;
@@ -184,13 +178,13 @@ public class ChapsPaymentInfo {
      * @return rail
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public RailEnum getRail() {
         return rail;
     }
 
-    @JsonProperty(JSON_PROPERTY_RAIL)
+    @JsonProperty(value = JSON_PROPERTY_RAIL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setRail(@jakarta.annotation.Nonnull RailEnum rail) {
         this.rail = rail;
@@ -208,13 +202,13 @@ public class ChapsPaymentInfo {
      * @return addressingSystem
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AddressingSystemEnum getAddressingSystem() {
         return addressingSystem;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSING_SYSTEM)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSING_SYSTEM, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddressingSystem(
             @jakarta.annotation.Nonnull AddressingSystemEnum addressingSystem) {
@@ -233,13 +227,13 @@ public class ChapsPaymentInfo {
      * @return accountHolderGivenName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderGivenName() {
         return accountHolderGivenName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_GIVEN_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderGivenName(
             @jakarta.annotation.Nonnull String accountHolderGivenName) {
@@ -258,13 +252,13 @@ public class ChapsPaymentInfo {
      * @return accountHolderSurname
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountHolderSurname() {
         return accountHolderSurname;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_SURNAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolderSurname(@jakarta.annotation.Nonnull String accountHolderSurname) {
         this.accountHolderSurname = accountHolderSurname;
@@ -282,13 +276,13 @@ public class ChapsPaymentInfo {
      * @return accountHolderCity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderCity() {
         return accountHolderCity;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_CITY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_CITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderCity(@jakarta.annotation.Nullable String accountHolderCity) {
         this.accountHolderCity = accountHolderCity;
@@ -306,13 +300,13 @@ public class ChapsPaymentInfo {
      * @return accountHolderCountry
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderCountry() {
         return accountHolderCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_COUNTRY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderCountry(@jakarta.annotation.Nullable String accountHolderCountry) {
         this.accountHolderCountry = accountHolderCountry;
@@ -330,13 +324,13 @@ public class ChapsPaymentInfo {
      * @return accountHolderPostalCode
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAccountHolderPostalCode() {
         return accountHolderPostalCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER_POSTAL_CODE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountHolderPostalCode(
             @jakarta.annotation.Nullable String accountHolderPostalCode) {
@@ -354,13 +348,13 @@ public class ChapsPaymentInfo {
      * @return country
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCountry() {
         return country;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCountry(@jakarta.annotation.Nonnull String country) {
         this.country = country;
@@ -377,13 +371,13 @@ public class ChapsPaymentInfo {
      * @return sortCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SORT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SORT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getSortCode() {
         return sortCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_SORT_CODE)
+    @JsonProperty(value = JSON_PROPERTY_SORT_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSortCode(@jakarta.annotation.Nonnull String sortCode) {
         this.sortCode = sortCode;
@@ -400,13 +394,13 @@ public class ChapsPaymentInfo {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -423,13 +417,13 @@ public class ChapsPaymentInfo {
      * @return bankName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBankName(@jakarta.annotation.Nullable String bankName) {
         this.bankName = bankName;
@@ -447,13 +441,13 @@ public class ChapsPaymentInfo {
      * @return bankAccountCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAccountCountry() {
         return bankAccountCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAccountCountry(@jakarta.annotation.Nonnull String bankAccountCountry) {
         this.bankAccountCountry = bankAccountCountry;
@@ -471,13 +465,13 @@ public class ChapsPaymentInfo {
      * @return bankAccountHolderName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankAccountHolderName() {
         return bankAccountHolderName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_ACCOUNT_HOLDER_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankAccountHolderName(@jakarta.annotation.Nonnull String bankAccountHolderName) {
         this.bankAccountHolderName = bankAccountHolderName;
@@ -569,10 +563,7 @@ public class ChapsPaymentInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -611,6 +602,7 @@ public class ChapsPaymentInfo {
         if (getRail() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srail%s=%s",
                             prefix,
                             suffix,
@@ -621,6 +613,7 @@ public class ChapsPaymentInfo {
         if (getAddressingSystem() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddressingSystem%s=%s",
                             prefix,
                             suffix,
@@ -631,6 +624,7 @@ public class ChapsPaymentInfo {
         if (getAccountHolderGivenName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderGivenName%s=%s",
                             prefix,
                             suffix,
@@ -642,6 +636,7 @@ public class ChapsPaymentInfo {
         if (getAccountHolderSurname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderSurname%s=%s",
                             prefix,
                             suffix,
@@ -653,6 +648,7 @@ public class ChapsPaymentInfo {
         if (getAccountHolderCity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCity%s=%s",
                             prefix,
                             suffix,
@@ -663,6 +659,7 @@ public class ChapsPaymentInfo {
         if (getAccountHolderCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderCountry%s=%s",
                             prefix,
                             suffix,
@@ -674,6 +671,7 @@ public class ChapsPaymentInfo {
         if (getAccountHolderPostalCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountHolderPostalCode%s=%s",
                             prefix,
                             suffix,
@@ -685,6 +683,7 @@ public class ChapsPaymentInfo {
         if (getCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scountry%s=%s",
                             prefix,
                             suffix,
@@ -695,6 +694,7 @@ public class ChapsPaymentInfo {
         if (getSortCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssortCode%s=%s",
                             prefix,
                             suffix,
@@ -705,6 +705,7 @@ public class ChapsPaymentInfo {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -715,6 +716,7 @@ public class ChapsPaymentInfo {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -725,6 +727,7 @@ public class ChapsPaymentInfo {
         if (getBankAccountCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAccountCountry%s=%s",
                             prefix,
                             suffix,
@@ -735,6 +738,7 @@ public class ChapsPaymentInfo {
         if (getBankAccountHolderName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankAccountHolderName%s=%s",
                             prefix,
                             suffix,

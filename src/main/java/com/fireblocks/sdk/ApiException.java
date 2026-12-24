@@ -17,7 +17,7 @@ import java.net.http.HttpHeaders;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ApiException extends Exception {
     private static final long serialVersionUID = 1L;
 

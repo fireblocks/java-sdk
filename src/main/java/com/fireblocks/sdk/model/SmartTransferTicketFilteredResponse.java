@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferTicketFilteredResponse {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nullable private String message;
@@ -46,10 +46,9 @@ public class SmartTransferTicketFilteredResponse {
 
     @JsonCreator
     public SmartTransferTicketFilteredResponse(
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message,
-            @JsonProperty(value = JSON_PROPERTY_AFTER, required = true) String after,
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<SmartTransferTicket> data) {
+            @JsonProperty(JSON_PROPERTY_MESSAGE) String message,
+            @JsonProperty(JSON_PROPERTY_AFTER) String after,
+            @JsonProperty(JSON_PROPERTY_DATA) List<SmartTransferTicket> data) {
         this.message = message;
         this.after = after;
         this.data = data;
@@ -67,13 +66,13 @@ public class SmartTransferTicketFilteredResponse {
      * @return message
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nullable String message) {
         this.message = message;
@@ -90,13 +89,13 @@ public class SmartTransferTicketFilteredResponse {
      * @return after
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AFTER)
+    @JsonProperty(value = JSON_PROPERTY_AFTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAfter() {
         return after;
     }
 
-    @JsonProperty(JSON_PROPERTY_AFTER)
+    @JsonProperty(value = JSON_PROPERTY_AFTER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAfter(@jakarta.annotation.Nonnull String after) {
         this.after = after;
@@ -122,13 +121,13 @@ public class SmartTransferTicketFilteredResponse {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<SmartTransferTicket> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<SmartTransferTicket> data) {
         this.data = data;
@@ -171,10 +170,7 @@ public class SmartTransferTicketFilteredResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -213,6 +209,7 @@ public class SmartTransferTicketFilteredResponse {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,
@@ -223,6 +220,7 @@ public class SmartTransferTicketFilteredResponse {
         if (getAfter() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%safter%s=%s",
                             prefix,
                             suffix,
@@ -238,12 +236,14 @@ public class SmartTransferTicketFilteredResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

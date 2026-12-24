@@ -10,7 +10,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getAuditLogs
 
-> CompletableFuture<ApiResponse<GetAuditLogsResponse>> getAuditLogs getAuditLogs(startTime, endTime, timePeriod, category, subject, event, user, userId, order, pageSize, pageCursor, cursor)
+> CompletableFuture<ApiResponse<GetAuditLogsResponse>> getAuditLogs(startTime, endTime, timePeriod, category, subject, event, user, userId, order, pageSize, pageCursor, cursor)
 
 Get audit logs
 

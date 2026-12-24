@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SpamTokenResponse.JSON_PROPERTY_RESULT})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SpamTokenResponse {
     public static final String JSON_PROPERTY_RESULT = "result";
     @jakarta.annotation.Nonnull private Boolean result;
@@ -33,8 +33,7 @@ public class SpamTokenResponse {
     public SpamTokenResponse() {}
 
     @JsonCreator
-    public SpamTokenResponse(
-            @JsonProperty(value = JSON_PROPERTY_RESULT, required = true) Boolean result) {
+    public SpamTokenResponse(@JsonProperty(JSON_PROPERTY_RESULT) Boolean result) {
         this.result = result;
     }
 
@@ -49,13 +48,13 @@ public class SpamTokenResponse {
      * @return result
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getResult() {
         return result;
     }
 
-    @JsonProperty(JSON_PROPERTY_RESULT)
+    @JsonProperty(value = JSON_PROPERTY_RESULT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setResult(@jakarta.annotation.Nonnull Boolean result) {
         this.result = result;
@@ -93,10 +92,7 @@ public class SpamTokenResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class SpamTokenResponse {
         if (getResult() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sresult%s=%s",
                             prefix,
                             suffix,

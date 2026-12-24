@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AccessRegistryAddressItem {
     public static final String JSON_PROPERTY_ADDRESS = "address";
     @jakarta.annotation.Nonnull private String address;
@@ -41,9 +41,8 @@ public class AccessRegistryAddressItem {
 
     @JsonCreator
     public AccessRegistryAddressItem(
-            @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true) String address,
-            @JsonProperty(value = JSON_PROPERTY_DATE_ADDED, required = true)
-                    OffsetDateTime dateAdded) {
+            @JsonProperty(JSON_PROPERTY_ADDRESS) String address,
+            @JsonProperty(JSON_PROPERTY_DATE_ADDED) OffsetDateTime dateAdded) {
         this.address = address;
         this.dateAdded = dateAdded;
     }
@@ -59,13 +58,13 @@ public class AccessRegistryAddressItem {
      * @return address
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAddress(@jakarta.annotation.Nonnull String address) {
         this.address = address;
@@ -83,13 +82,13 @@ public class AccessRegistryAddressItem {
      * @return dateAdded
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATE_ADDED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_ADDED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getDateAdded() {
         return dateAdded;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATE_ADDED)
+    @JsonProperty(value = JSON_PROPERTY_DATE_ADDED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDateAdded(@jakarta.annotation.Nonnull OffsetDateTime dateAdded) {
         this.dateAdded = dateAdded;
@@ -129,10 +128,7 @@ public class AccessRegistryAddressItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +167,7 @@ public class AccessRegistryAddressItem {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +178,7 @@ public class AccessRegistryAddressItem {
         if (getDateAdded() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdateAdded%s=%s",
                             prefix,
                             suffix,

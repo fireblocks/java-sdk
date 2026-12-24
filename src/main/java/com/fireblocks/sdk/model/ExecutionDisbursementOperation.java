@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExecutionDisbursementOperation {
     public static final String JSON_PROPERTY_OPERATION_ID = "operationId";
     @jakarta.annotation.Nonnull private String operationId;
@@ -56,11 +56,9 @@ public class ExecutionDisbursementOperation {
 
     @JsonCreator
     public ExecutionDisbursementOperation(
-            @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true) String operationId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    ExecutionOperationStatus status,
-            @JsonProperty(value = JSON_PROPERTY_OPERATION_TYPE, required = true)
-                    DisbursementOperationType operationType) {
+            @JsonProperty(JSON_PROPERTY_OPERATION_ID) String operationId,
+            @JsonProperty(JSON_PROPERTY_STATUS) ExecutionOperationStatus status,
+            @JsonProperty(JSON_PROPERTY_OPERATION_TYPE) DisbursementOperationType operationType) {
         this.operationId = operationId;
         this.status = status;
         this.operationType = operationType;
@@ -78,13 +76,13 @@ public class ExecutionDisbursementOperation {
      * @return operationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOperationId() {
         return operationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperationId(@jakarta.annotation.Nonnull String operationId) {
         this.operationId = operationId;
@@ -102,13 +100,13 @@ public class ExecutionDisbursementOperation {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ExecutionOperationStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull ExecutionOperationStatus status) {
         this.status = status;
@@ -126,13 +124,13 @@ public class ExecutionDisbursementOperation {
      * @return validationFailure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DisbursementValidationFailure getValidationFailure() {
         return validationFailure;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALIDATION_FAILURE)
+    @JsonProperty(value = JSON_PROPERTY_VALIDATION_FAILURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValidationFailure(
             @jakarta.annotation.Nullable DisbursementValidationFailure validationFailure) {
@@ -151,13 +149,13 @@ public class ExecutionDisbursementOperation {
      * @return operationType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPERATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public DisbursementOperationType getOperationType() {
         return operationType;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATION_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_OPERATION_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOperationType(
             @jakarta.annotation.Nonnull DisbursementOperationType operationType) {
@@ -176,13 +174,13 @@ public class ExecutionDisbursementOperation {
      * @return preview
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREVIEW)
+    @JsonProperty(value = JSON_PROPERTY_PREVIEW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DisbursementOperationPreview getPreview() {
         return preview;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREVIEW)
+    @JsonProperty(value = JSON_PROPERTY_PREVIEW, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPreview(@jakarta.annotation.Nullable DisbursementOperationPreview preview) {
         this.preview = preview;
@@ -200,13 +198,13 @@ public class ExecutionDisbursementOperation {
      * @return execution
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXECUTION)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public DisbursementOperationExecution getExecution() {
         return execution;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExecution(
             @jakarta.annotation.Nullable DisbursementOperationExecution execution) {
@@ -260,10 +258,7 @@ public class ExecutionDisbursementOperation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -302,6 +297,7 @@ public class ExecutionDisbursementOperation {
         if (getOperationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperationId%s=%s",
                             prefix,
                             suffix,
@@ -312,6 +308,7 @@ public class ExecutionDisbursementOperation {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -328,6 +325,7 @@ public class ExecutionDisbursementOperation {
         if (getOperationType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperationType%s=%s",
                             prefix,
                             suffix,

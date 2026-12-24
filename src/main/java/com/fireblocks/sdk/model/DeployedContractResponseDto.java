@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class DeployedContractResponseDto {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -69,13 +69,10 @@ public class DeployedContractResponseDto {
 
     @JsonCreator
     public DeployedContractResponseDto(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
-                    String contractAddress,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_TEMPLATE_ID, required = true)
-                    String contractTemplateId,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
-                    String blockchainId) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS) String contractAddress,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_TEMPLATE_ID) String contractTemplateId,
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID) String blockchainId) {
         this.id = id;
         this.contractAddress = contractAddress;
         this.contractTemplateId = contractTemplateId;
@@ -93,13 +90,13 @@ public class DeployedContractResponseDto {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -117,13 +114,13 @@ public class DeployedContractResponseDto {
      * @return contractAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractAddress() {
         return contractAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractAddress(@jakarta.annotation.Nonnull String contractAddress) {
         this.contractAddress = contractAddress;
@@ -141,13 +138,13 @@ public class DeployedContractResponseDto {
      * @return contractTemplateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractTemplateId() {
         return contractTemplateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractTemplateId(@jakarta.annotation.Nonnull String contractTemplateId) {
         this.contractTemplateId = contractTemplateId;
@@ -165,13 +162,13 @@ public class DeployedContractResponseDto {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountId(@jakarta.annotation.Nullable String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -189,13 +186,13 @@ public class DeployedContractResponseDto {
      * @return blockchainId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBlockchainId() {
         return blockchainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainId(@jakarta.annotation.Nonnull String blockchainId) {
         this.blockchainId = blockchainId;
@@ -213,13 +210,13 @@ public class DeployedContractResponseDto {
      * @return baseAssetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBaseAssetId() {
         return baseAssetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_BASE_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_BASE_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBaseAssetId(@jakarta.annotation.Nullable String baseAssetId) {
         this.baseAssetId = baseAssetId;
@@ -237,13 +234,13 @@ public class DeployedContractResponseDto {
      * @return gaslessConfig
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_GASLESS_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_GASLESS_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public GasslessStandardConfigurations getGaslessConfig() {
         return gaslessConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_GASLESS_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_GASLESS_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setGaslessConfig(
             @jakarta.annotation.Nullable GasslessStandardConfigurations gaslessConfig) {
@@ -263,13 +260,13 @@ public class DeployedContractResponseDto {
      * @return multichainDeploymentMetadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MULTICHAIN_DEPLOYMENT_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_MULTICHAIN_DEPLOYMENT_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public MultichainDeploymentMetadata getMultichainDeploymentMetadata() {
         return multichainDeploymentMetadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_MULTICHAIN_DEPLOYMENT_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_MULTICHAIN_DEPLOYMENT_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMultichainDeploymentMetadata(
             @jakarta.annotation.Nullable
@@ -289,13 +286,13 @@ public class DeployedContractResponseDto {
      * @return solanaConfig
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SOLANA_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_SOLANA_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SolanaConfig getSolanaConfig() {
         return solanaConfig;
     }
 
-    @JsonProperty(JSON_PROPERTY_SOLANA_CONFIG)
+    @JsonProperty(value = JSON_PROPERTY_SOLANA_CONFIG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSolanaConfig(@jakarta.annotation.Nullable SolanaConfig solanaConfig) {
         this.solanaConfig = solanaConfig;
@@ -365,10 +362,7 @@ public class DeployedContractResponseDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -407,14 +401,18 @@ public class DeployedContractResponseDto {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `contractAddress` to the URL query string
         if (getContractAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractAddress%s=%s",
                             prefix,
                             suffix,
@@ -425,6 +423,7 @@ public class DeployedContractResponseDto {
         if (getContractTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractTemplateId%s=%s",
                             prefix,
                             suffix,
@@ -435,6 +434,7 @@ public class DeployedContractResponseDto {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -445,6 +445,7 @@ public class DeployedContractResponseDto {
         if (getBlockchainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainId%s=%s",
                             prefix,
                             suffix,
@@ -455,6 +456,7 @@ public class DeployedContractResponseDto {
         if (getBaseAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbaseAssetId%s=%s",
                             prefix,
                             suffix,

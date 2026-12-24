@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RoleFeeInfo {
     public static final String JSON_PROPERTY_FEES_DEDUCTED = "feesDeducted";
     @jakarta.annotation.Nullable private String feesDeducted;
@@ -66,13 +66,13 @@ public class RoleFeeInfo {
      * @return feesDeducted
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_FEES_DEDUCTED)
+    @JsonProperty(value = JSON_PROPERTY_FEES_DEDUCTED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getFeesDeducted() {
         return feesDeducted;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEES_DEDUCTED)
+    @JsonProperty(value = JSON_PROPERTY_FEES_DEDUCTED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setFeesDeducted(@jakarta.annotation.Nullable String feesDeducted) {
         this.feesDeducted = feesDeducted;
@@ -94,13 +94,13 @@ public class RoleFeeInfo {
      * @return valueCredited
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VALUE_CREDITED)
+    @JsonProperty(value = JSON_PROPERTY_VALUE_CREDITED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getValueCredited() {
         return valueCredited;
     }
 
-    @JsonProperty(JSON_PROPERTY_VALUE_CREDITED)
+    @JsonProperty(value = JSON_PROPERTY_VALUE_CREDITED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setValueCredited(@jakarta.annotation.Nullable String valueCredited) {
         this.valueCredited = valueCredited;
@@ -140,10 +140,7 @@ public class RoleFeeInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -182,6 +179,7 @@ public class RoleFeeInfo {
         if (getFeesDeducted() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeesDeducted%s=%s",
                             prefix,
                             suffix,
@@ -192,6 +190,7 @@ public class RoleFeeInfo {
         if (getValueCredited() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svalueCredited%s=%s",
                             prefix,
                             suffix,

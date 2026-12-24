@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class FeePropertiesDetails {
     public static final String JSON_PROPERTY_FEE_TYPE = "feeType";
     @jakarta.annotation.Nonnull private FeeTypeEnum feeType;
@@ -40,8 +40,8 @@ public class FeePropertiesDetails {
 
     @JsonCreator
     public FeePropertiesDetails(
-            @JsonProperty(value = JSON_PROPERTY_FEE_TYPE, required = true) FeeTypeEnum feeType,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId) {
+            @JsonProperty(JSON_PROPERTY_FEE_TYPE) FeeTypeEnum feeType,
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId) {
         this.feeType = feeType;
         this.assetId = assetId;
     }
@@ -57,13 +57,13 @@ public class FeePropertiesDetails {
      * @return feeType
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_FEE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public FeeTypeEnum getFeeType() {
         return feeType;
     }
 
-    @JsonProperty(JSON_PROPERTY_FEE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_FEE_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setFeeType(@jakarta.annotation.Nonnull FeeTypeEnum feeType) {
         this.feeType = feeType;
@@ -80,13 +80,13 @@ public class FeePropertiesDetails {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -126,10 +126,7 @@ public class FeePropertiesDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +165,7 @@ public class FeePropertiesDetails {
         if (getFeeType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sfeeType%s=%s",
                             prefix,
                             suffix,
@@ -178,6 +176,7 @@ public class FeePropertiesDetails {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,

@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkJwkPublicKey {
     /** Key type */
     public enum KtyEnum {
@@ -115,11 +115,11 @@ public class TRLinkJwkPublicKey {
 
     @JsonCreator
     public TRLinkJwkPublicKey(
-            @JsonProperty(value = JSON_PROPERTY_KTY, required = true) KtyEnum kty,
-            @JsonProperty(value = JSON_PROPERTY_E, required = true) String e,
-            @JsonProperty(value = JSON_PROPERTY_USE, required = true) UseEnum use,
-            @JsonProperty(value = JSON_PROPERTY_KID, required = true) String kid,
-            @JsonProperty(value = JSON_PROPERTY_N, required = true) String n) {
+            @JsonProperty(JSON_PROPERTY_KTY) KtyEnum kty,
+            @JsonProperty(JSON_PROPERTY_E) String e,
+            @JsonProperty(JSON_PROPERTY_USE) UseEnum use,
+            @JsonProperty(JSON_PROPERTY_KID) String kid,
+            @JsonProperty(JSON_PROPERTY_N) String n) {
         this.kty = kty;
         this.e = e;
         this.use = use;
@@ -138,13 +138,13 @@ public class TRLinkJwkPublicKey {
      * @return kty
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KTY)
+    @JsonProperty(value = JSON_PROPERTY_KTY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public KtyEnum getKty() {
         return kty;
     }
 
-    @JsonProperty(JSON_PROPERTY_KTY)
+    @JsonProperty(value = JSON_PROPERTY_KTY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKty(@jakarta.annotation.Nonnull KtyEnum kty) {
         this.kty = kty;
@@ -161,13 +161,13 @@ public class TRLinkJwkPublicKey {
      * @return e
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_E)
+    @JsonProperty(value = JSON_PROPERTY_E, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getE() {
         return e;
     }
 
-    @JsonProperty(JSON_PROPERTY_E)
+    @JsonProperty(value = JSON_PROPERTY_E, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setE(@jakarta.annotation.Nonnull String e) {
         this.e = e;
@@ -184,13 +184,13 @@ public class TRLinkJwkPublicKey {
      * @return use
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_USE)
+    @JsonProperty(value = JSON_PROPERTY_USE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UseEnum getUse() {
         return use;
     }
 
-    @JsonProperty(JSON_PROPERTY_USE)
+    @JsonProperty(value = JSON_PROPERTY_USE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setUse(@jakarta.annotation.Nonnull UseEnum use) {
         this.use = use;
@@ -207,13 +207,13 @@ public class TRLinkJwkPublicKey {
      * @return kid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KID)
+    @JsonProperty(value = JSON_PROPERTY_KID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKid() {
         return kid;
     }
 
-    @JsonProperty(JSON_PROPERTY_KID)
+    @JsonProperty(value = JSON_PROPERTY_KID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKid(@jakarta.annotation.Nonnull String kid) {
         this.kid = kid;
@@ -230,13 +230,13 @@ public class TRLinkJwkPublicKey {
      * @return n
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_N)
+    @JsonProperty(value = JSON_PROPERTY_N, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getN() {
         return n;
     }
 
-    @JsonProperty(JSON_PROPERTY_N)
+    @JsonProperty(value = JSON_PROPERTY_N, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setN(@jakarta.annotation.Nonnull String n) {
         this.n = n;
@@ -282,10 +282,7 @@ public class TRLinkJwkPublicKey {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -324,6 +321,7 @@ public class TRLinkJwkPublicKey {
         if (getKty() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skty%s=%s",
                             prefix,
                             suffix,
@@ -334,14 +332,18 @@ public class TRLinkJwkPublicKey {
         if (getE() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%se%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getE()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getE()))));
         }
 
         // add `use` to the URL query string
         if (getUse() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%suse%s=%s",
                             prefix,
                             suffix,
@@ -352,6 +354,7 @@ public class TRLinkJwkPublicKey {
         if (getKid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skid%s=%s",
                             prefix,
                             suffix,
@@ -362,8 +365,11 @@ public class TRLinkJwkPublicKey {
         if (getN() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sn%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getN()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getN()))));
         }
 
         return joiner.toString();

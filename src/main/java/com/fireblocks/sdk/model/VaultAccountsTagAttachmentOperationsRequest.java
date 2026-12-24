@@ -32,7 +32,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccountsTagAttachmentOperationsRequest {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_IDS = "vaultAccountIds";
     @jakarta.annotation.Nonnull private List<String> vaultAccountIds;
@@ -47,8 +47,7 @@ public class VaultAccountsTagAttachmentOperationsRequest {
 
     @JsonCreator
     public VaultAccountsTagAttachmentOperationsRequest(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = true)
-                    List<String> vaultAccountIds) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS) List<String> vaultAccountIds) {
         this.vaultAccountIds = vaultAccountIds;
     }
 
@@ -73,13 +72,13 @@ public class VaultAccountsTagAttachmentOperationsRequest {
      * @return vaultAccountIds
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<String> getVaultAccountIds() {
         return vaultAccountIds;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_IDS)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_IDS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountIds(@jakarta.annotation.Nonnull List<String> vaultAccountIds) {
         this.vaultAccountIds = vaultAccountIds;
@@ -106,13 +105,13 @@ public class VaultAccountsTagAttachmentOperationsRequest {
      * @return tagIdsToAttach
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG_IDS_TO_ATTACH)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS_TO_ATTACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UUID> getTagIdsToAttach() {
         return tagIdsToAttach;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG_IDS_TO_ATTACH)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS_TO_ATTACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTagIdsToAttach(@jakarta.annotation.Nullable List<UUID> tagIdsToAttach) {
         this.tagIdsToAttach = tagIdsToAttach;
@@ -139,13 +138,13 @@ public class VaultAccountsTagAttachmentOperationsRequest {
      * @return tagIdsToDetach
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG_IDS_TO_DETACH)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS_TO_DETACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<UUID> getTagIdsToDetach() {
         return tagIdsToDetach;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG_IDS_TO_DETACH)
+    @JsonProperty(value = JSON_PROPERTY_TAG_IDS_TO_DETACH, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTagIdsToDetach(@jakarta.annotation.Nullable List<UUID> tagIdsToDetach) {
         this.tagIdsToDetach = tagIdsToDetach;
@@ -194,10 +193,7 @@ public class VaultAccountsTagAttachmentOperationsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -237,13 +233,18 @@ public class VaultAccountsTagAttachmentOperationsRequest {
             for (int i = 0; i < getVaultAccountIds().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%svaultAccountIds%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getVaultAccountIds().get(i)))));
             }
@@ -255,13 +256,18 @@ public class VaultAccountsTagAttachmentOperationsRequest {
                 if (getTagIdsToAttach().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stagIdsToAttach%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getTagIdsToAttach().get(i)))));
                 }
@@ -274,13 +280,18 @@ public class VaultAccountsTagAttachmentOperationsRequest {
                 if (getTagIdsToDetach().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%stagIdsToDetach%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getTagIdsToDetach().get(i)))));
                 }

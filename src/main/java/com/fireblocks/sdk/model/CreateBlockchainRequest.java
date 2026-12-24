@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CreateBlockchainRequest.JSON_PROPERTY_DECLARED_PROPERTIES})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateBlockchainRequest {
     public static final String JSON_PROPERTY_DECLARED_PROPERTIES = "declaredProperties";
     @jakarta.annotation.Nonnull private BlockchainDeclaredProperties declaredProperties;
@@ -33,7 +33,7 @@ public class CreateBlockchainRequest {
 
     @JsonCreator
     public CreateBlockchainRequest(
-            @JsonProperty(value = JSON_PROPERTY_DECLARED_PROPERTIES, required = true)
+            @JsonProperty(JSON_PROPERTY_DECLARED_PROPERTIES)
                     BlockchainDeclaredProperties declaredProperties) {
         this.declaredProperties = declaredProperties;
     }
@@ -50,13 +50,13 @@ public class CreateBlockchainRequest {
      * @return declaredProperties
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DECLARED_PROPERTIES)
+    @JsonProperty(value = JSON_PROPERTY_DECLARED_PROPERTIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainDeclaredProperties getDeclaredProperties() {
         return declaredProperties;
     }
 
-    @JsonProperty(JSON_PROPERTY_DECLARED_PROPERTIES)
+    @JsonProperty(value = JSON_PROPERTY_DECLARED_PROPERTIES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDeclaredProperties(
             @jakarta.annotation.Nonnull BlockchainDeclaredProperties declaredProperties) {
@@ -97,10 +97,7 @@ public class CreateBlockchainRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

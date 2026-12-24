@@ -35,7 +35,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ParticipantOnboardingPayload {
     public static final String JSON_PROPERTY_EXPIRES_AT = "expiresAt";
     @jakarta.annotation.Nullable private OffsetDateTime expiresAt;
@@ -69,13 +69,13 @@ public class ParticipantOnboardingPayload {
      * @return expiresAt
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getExpiresAt() {
         return expiresAt;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPIRES_AT)
+    @JsonProperty(value = JSON_PROPERTY_EXPIRES_AT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExpiresAt(@jakarta.annotation.Nullable OffsetDateTime expiresAt) {
         this.expiresAt = expiresAt;
@@ -93,13 +93,13 @@ public class ParticipantOnboardingPayload {
      * @return operator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperator(@jakarta.annotation.Nullable String operator) {
         this.operator = operator;
@@ -116,13 +116,13 @@ public class ParticipantOnboardingPayload {
      * @return compliance
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COMPLIANCE)
+    @JsonProperty(value = JSON_PROPERTY_COMPLIANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCompliance() {
         return compliance;
     }
 
-    @JsonProperty(JSON_PROPERTY_COMPLIANCE)
+    @JsonProperty(value = JSON_PROPERTY_COMPLIANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCompliance(@jakarta.annotation.Nullable String compliance) {
         this.compliance = compliance;
@@ -140,13 +140,13 @@ public class ParticipantOnboardingPayload {
      * @return registrar
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REGISTRAR)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRAR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getRegistrar() {
         return registrar;
     }
 
-    @JsonProperty(JSON_PROPERTY_REGISTRAR)
+    @JsonProperty(value = JSON_PROPERTY_REGISTRAR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRegistrar(@jakarta.annotation.Nullable String registrar) {
         this.registrar = registrar;
@@ -165,13 +165,13 @@ public class ParticipantOnboardingPayload {
      * @return clientOnboarder
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CLIENT_ONBOARDER)
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_ONBOARDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getClientOnboarder() {
         return clientOnboarder;
     }
 
-    @JsonProperty(JSON_PROPERTY_CLIENT_ONBOARDER)
+    @JsonProperty(value = JSON_PROPERTY_CLIENT_ONBOARDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setClientOnboarder(@jakarta.annotation.Nullable String clientOnboarder) {
         this.clientOnboarder = clientOnboarder;
@@ -189,13 +189,13 @@ public class ParticipantOnboardingPayload {
      * @return upgrader
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_UPGRADER)
+    @JsonProperty(value = JSON_PROPERTY_UPGRADER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUpgrader() {
         return upgrader;
     }
 
-    @JsonProperty(JSON_PROPERTY_UPGRADER)
+    @JsonProperty(value = JSON_PROPERTY_UPGRADER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUpgrader(@jakarta.annotation.Nullable String upgrader) {
         this.upgrader = upgrader;
@@ -245,10 +245,7 @@ public class ParticipantOnboardingPayload {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -287,6 +284,7 @@ public class ParticipantOnboardingPayload {
         if (getExpiresAt() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexpiresAt%s=%s",
                             prefix,
                             suffix,
@@ -297,6 +295,7 @@ public class ParticipantOnboardingPayload {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,
@@ -307,6 +306,7 @@ public class ParticipantOnboardingPayload {
         if (getCompliance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scompliance%s=%s",
                             prefix,
                             suffix,
@@ -317,6 +317,7 @@ public class ParticipantOnboardingPayload {
         if (getRegistrar() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sregistrar%s=%s",
                             prefix,
                             suffix,
@@ -327,6 +328,7 @@ public class ParticipantOnboardingPayload {
         if (getClientOnboarder() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sclientOnboarder%s=%s",
                             prefix,
                             suffix,
@@ -337,6 +339,7 @@ public class ParticipantOnboardingPayload {
         if (getUpgrader() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%supgrader%s=%s",
                             prefix,
                             suffix,

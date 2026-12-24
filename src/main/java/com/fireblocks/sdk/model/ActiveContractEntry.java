@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ActiveContractEntry {
     public static final String JSON_PROPERTY_WORKFLOW_ID = "workflowId";
     @jakarta.annotation.Nullable private String workflowId;
@@ -40,8 +40,7 @@ public class ActiveContractEntry {
 
     @JsonCreator
     public ActiveContractEntry(
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ENTRY, required = true)
-                    ActiveContractEntryBody contractEntry) {
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ENTRY) ActiveContractEntryBody contractEntry) {
         this.contractEntry = contractEntry;
     }
 
@@ -56,13 +55,13 @@ public class ActiveContractEntry {
      * @return workflowId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getWorkflowId() {
         return workflowId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWorkflowId(@jakarta.annotation.Nullable String workflowId) {
         this.workflowId = workflowId;
@@ -80,13 +79,13 @@ public class ActiveContractEntry {
      * @return contractEntry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ENTRY)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ENTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActiveContractEntryBody getContractEntry() {
         return contractEntry;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ENTRY)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ENTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractEntry(
             @jakarta.annotation.Nonnull ActiveContractEntryBody contractEntry) {
@@ -127,10 +126,7 @@ public class ActiveContractEntry {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -169,6 +165,7 @@ public class ActiveContractEntry {
         if (getWorkflowId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sworkflowId%s=%s",
                             prefix,
                             suffix,

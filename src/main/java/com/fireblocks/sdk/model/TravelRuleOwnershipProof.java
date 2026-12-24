@@ -34,7 +34,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleOwnershipProof {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nullable private String type;
@@ -80,13 +80,13 @@ public class TravelRuleOwnershipProof {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable String type) {
         this.type = type;
@@ -105,13 +105,13 @@ public class TravelRuleOwnershipProof {
      * @return proof
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROOF)
+    @JsonProperty(value = JSON_PROPERTY_PROOF, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getProof() {
         return proof;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROOF)
+    @JsonProperty(value = JSON_PROPERTY_PROOF, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProof(@jakarta.annotation.Nullable String proof) {
         this.proof = proof;
@@ -131,13 +131,13 @@ public class TravelRuleOwnershipProof {
      * @return attestation
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ATTESTATION)
+    @JsonProperty(value = JSON_PROPERTY_ATTESTATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAttestation() {
         return attestation;
     }
 
-    @JsonProperty(JSON_PROPERTY_ATTESTATION)
+    @JsonProperty(value = JSON_PROPERTY_ATTESTATION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAttestation(@jakarta.annotation.Nullable String attestation) {
         this.attestation = attestation;
@@ -155,13 +155,13 @@ public class TravelRuleOwnershipProof {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -180,13 +180,13 @@ public class TravelRuleOwnershipProof {
      * @return walletProvider
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_WALLET_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getWalletProvider() {
         return walletProvider;
     }
 
-    @JsonProperty(JSON_PROPERTY_WALLET_PROVIDER)
+    @JsonProperty(value = JSON_PROPERTY_WALLET_PROVIDER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setWalletProvider(@jakarta.annotation.Nullable String walletProvider) {
         this.walletProvider = walletProvider;
@@ -204,13 +204,13 @@ public class TravelRuleOwnershipProof {
      * @return url
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getUrl() {
         return url;
     }
 
-    @JsonProperty(JSON_PROPERTY_URL)
+    @JsonProperty(value = JSON_PROPERTY_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setUrl(@jakarta.annotation.Nullable String url) {
         this.url = url;
@@ -227,13 +227,13 @@ public class TravelRuleOwnershipProof {
      * @return did
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DID)
+    @JsonProperty(value = JSON_PROPERTY_DID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDid() {
         return did;
     }
 
-    @JsonProperty(JSON_PROPERTY_DID)
+    @JsonProperty(value = JSON_PROPERTY_DID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDid(@jakarta.annotation.Nullable String did) {
         this.did = did;
@@ -250,13 +250,13 @@ public class TravelRuleOwnershipProof {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable String status) {
         this.status = status;
@@ -274,13 +274,13 @@ public class TravelRuleOwnershipProof {
      * @return confirmed
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CONFIRMED)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getConfirmed() {
         return confirmed;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONFIRMED)
+    @JsonProperty(value = JSON_PROPERTY_CONFIRMED, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setConfirmed(@jakarta.annotation.Nullable Boolean confirmed) {
         this.confirmed = confirmed;
@@ -335,10 +335,7 @@ public class TravelRuleOwnershipProof {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -377,6 +374,7 @@ public class TravelRuleOwnershipProof {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -387,6 +385,7 @@ public class TravelRuleOwnershipProof {
         if (getProof() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproof%s=%s",
                             prefix,
                             suffix,
@@ -397,6 +396,7 @@ public class TravelRuleOwnershipProof {
         if (getAttestation() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sattestation%s=%s",
                             prefix,
                             suffix,
@@ -407,6 +407,7 @@ public class TravelRuleOwnershipProof {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -417,6 +418,7 @@ public class TravelRuleOwnershipProof {
         if (getWalletProvider() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%swallet_provider%s=%s",
                             prefix,
                             suffix,
@@ -427,6 +429,7 @@ public class TravelRuleOwnershipProof {
         if (getUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%surl%s=%s",
                             prefix,
                             suffix,
@@ -437,6 +440,7 @@ public class TravelRuleOwnershipProof {
         if (getDid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdid%s=%s",
                             prefix,
                             suffix,
@@ -447,6 +451,7 @@ public class TravelRuleOwnershipProof {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -457,6 +462,7 @@ public class TravelRuleOwnershipProof {
         if (getConfirmed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sconfirmed%s=%s",
                             prefix,
                             suffix,

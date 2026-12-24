@@ -14,12 +14,15 @@ package com.fireblocks.sdk.model;
 
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
+import java.util.Arrays;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** SmartTransferUserGroupsResponse */
 @JsonPropertyOrder({
@@ -28,19 +31,19 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferUserGroupsResponse {
     public static final String JSON_PROPERTY_MESSAGE = "message";
     @jakarta.annotation.Nullable private String message;
 
     public static final String JSON_PROPERTY_DATA = "data";
-    @jakarta.annotation.Nullable private SmartTransferUserGroups data;
+    private JsonNullable<SmartTransferUserGroups> data =
+            JsonNullable.<SmartTransferUserGroups>undefined();
 
     public SmartTransferUserGroupsResponse() {}
 
     @JsonCreator
-    public SmartTransferUserGroupsResponse(
-            @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = true) String message) {
+    public SmartTransferUserGroupsResponse(@JsonProperty(JSON_PROPERTY_MESSAGE) String message) {
         this.message = message;
     }
 
@@ -55,13 +58,13 @@ public class SmartTransferUserGroupsResponse {
      * @return message
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getMessage() {
         return message;
     }
 
-    @JsonProperty(JSON_PROPERTY_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setMessage(@jakarta.annotation.Nullable String message) {
         this.message = message;
@@ -69,7 +72,7 @@ public class SmartTransferUserGroupsResponse {
 
     public SmartTransferUserGroupsResponse data(
             @jakarta.annotation.Nullable SmartTransferUserGroups data) {
-        this.data = data;
+        this.data = JsonNullable.<SmartTransferUserGroups>of(data);
         return this;
     }
 
@@ -79,16 +82,24 @@ public class SmartTransferUserGroupsResponse {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public SmartTransferUserGroups getData() {
+        return data.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<SmartTransferUserGroups> getData_JsonNullable() {
         return data;
     }
 
     @JsonProperty(JSON_PROPERTY_DATA)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setData(@jakarta.annotation.Nullable SmartTransferUserGroups data) {
+    public void setData_JsonNullable(JsonNullable<SmartTransferUserGroups> data) {
         this.data = data;
+    }
+
+    public void setData(@jakarta.annotation.Nullable SmartTransferUserGroups data) {
+        this.data = JsonNullable.<SmartTransferUserGroups>of(data);
     }
 
     /** Return true if this SmartTransferUserGroupsResponse object is equal to o. */
@@ -103,12 +114,28 @@ public class SmartTransferUserGroupsResponse {
         SmartTransferUserGroupsResponse smartTransferUserGroupsResponse =
                 (SmartTransferUserGroupsResponse) o;
         return Objects.equals(this.message, smartTransferUserGroupsResponse.message)
-                && Objects.equals(this.data, smartTransferUserGroupsResponse.data);
+                && equalsNullable(this.data, smartTransferUserGroupsResponse.data);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(message, data);
+        return Objects.hash(message, hashCodeNullable(data));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -126,10 +153,7 @@ public class SmartTransferUserGroupsResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -168,6 +192,7 @@ public class SmartTransferUserGroupsResponse {
         if (getMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smessage%s=%s",
                             prefix,
                             suffix,

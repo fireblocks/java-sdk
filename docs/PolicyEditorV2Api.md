@@ -15,7 +15,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## getActivePolicy
 
-> CompletableFuture<ApiResponse<PolicyAndValidationResponse>> getActivePolicy getActivePolicy(policyType)
+> CompletableFuture<ApiResponse<PolicyAndValidationResponse>> getActivePolicy(policyType)
 
 Get the active policy and its validation by policy type
 
@@ -92,7 +92,7 @@ No authorization required
 
 ## getDraft
 
-> CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> getDraft getDraft(policyType)
+> CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> getDraft(policyType)
 
 Get the active draft by policy type
 
@@ -169,7 +169,7 @@ No authorization required
 
 ## getDraftReadOnly
 
-> CompletableFuture<ApiResponse<ReadOnlyDraftReviewAndValidationResponse>> getDraftReadOnly getDraftReadOnly(policyType)
+> CompletableFuture<ApiResponse<ReadOnlyDraftReviewAndValidationResponse>> getDraftReadOnly(policyType)
 
 Get the current draft without starting an edit session
 
@@ -246,7 +246,7 @@ No authorization required
 
 ## getPolicyRuleQuota
 
-> CompletableFuture<ApiResponse<PolicyRuleQuotaResponse>> getPolicyRuleQuota getPolicyRuleQuota(policyRuleQuotaRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<PolicyRuleQuotaResponse>> getPolicyRuleQuota(policyRuleQuotaRequest, idempotencyKey)
 
 Calculate the AOT quota for a policy rule
 
@@ -330,7 +330,7 @@ No authorization required
 
 ## publishDraft
 
-> CompletableFuture<ApiResponse<PublishResult>> publishDraft publishDraft(publishDraftRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<PublishResult>> publishDraft(publishDraftRequest, idempotencyKey)
 
 Send publish request for a certain draft id
 
@@ -409,7 +409,7 @@ No authorization required
 
 ## updateDraft
 
-> CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> updateDraft updateDraft(updateDraftRequest, idempotencyKey)
+> CompletableFuture<ApiResponse<DraftReviewAndValidationResponse>> updateDraft(updateDraftRequest, idempotencyKey)
 
 Update the draft with a new set of rules by policy types
 

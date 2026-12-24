@@ -13,14 +13,15 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetMpcKeysResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for KeysApi */
-@Ignore
+@Disabled
 public class KeysApiTest {
 
     private final KeysApi api = new KeysApi();
@@ -30,10 +31,14 @@ public class KeysApiTest {
      *
      * <p>Returns a list of MPC signing keys of the workspace. For each key, the list of players
      * associated with it is attached.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getMpcKeysListTest() {
+    public void getMpcKeysListTest() throws ApiException {
         CompletableFuture<ApiResponse<GetMpcKeysResponse>> response = api.getMpcKeysList();
+
+        // TODO: test validations
     }
 
     /**
@@ -41,11 +46,15 @@ public class KeysApiTest {
      *
      * <p>Returns a list of MPC signing keys of a specific user. For each key, the list of players
      * associated with it is attached.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getMpcKeysListByUserTest() {
+    public void getMpcKeysListByUserTest() throws ApiException {
         String userId = null;
         CompletableFuture<ApiResponse<GetMpcKeysResponse>> response =
                 api.getMpcKeysListByUser(userId);
+
+        // TODO: test validations
     }
 }

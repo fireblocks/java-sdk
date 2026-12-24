@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressBalanceItemDto {
     public static final String JSON_PROPERTY_ACCOUNT_ADDRESS = "accountAddress";
     @jakarta.annotation.Nonnull private String accountAddress;
@@ -45,11 +45,9 @@ public class AddressBalanceItemDto {
 
     @JsonCreator
     public AddressBalanceItemDto(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ADDRESS, required = true)
-                    String accountAddress,
-            @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true) String balance,
-            @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED, required = true)
-                    OffsetDateTime lastUpdated) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_ADDRESS) String accountAddress,
+            @JsonProperty(JSON_PROPERTY_BALANCE) String balance,
+            @JsonProperty(JSON_PROPERTY_LAST_UPDATED) OffsetDateTime lastUpdated) {
         this.accountAddress = accountAddress;
         this.balance = balance;
         this.lastUpdated = lastUpdated;
@@ -66,13 +64,13 @@ public class AddressBalanceItemDto {
      * @return accountAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountAddress() {
         return accountAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountAddress(@jakarta.annotation.Nonnull String accountAddress) {
         this.accountAddress = accountAddress;
@@ -89,13 +87,13 @@ public class AddressBalanceItemDto {
      * @return balance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBalance(@jakarta.annotation.Nonnull String balance) {
         this.balance = balance;
@@ -113,13 +111,13 @@ public class AddressBalanceItemDto {
      * @return lastUpdated
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public OffsetDateTime getLastUpdated() {
         return lastUpdated;
     }
 
-    @JsonProperty(JSON_PROPERTY_LAST_UPDATED)
+    @JsonProperty(value = JSON_PROPERTY_LAST_UPDATED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLastUpdated(@jakarta.annotation.Nonnull OffsetDateTime lastUpdated) {
         this.lastUpdated = lastUpdated;
@@ -161,10 +159,7 @@ public class AddressBalanceItemDto {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -203,6 +198,7 @@ public class AddressBalanceItemDto {
         if (getAccountAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountAddress%s=%s",
                             prefix,
                             suffix,
@@ -213,6 +209,7 @@ public class AddressBalanceItemDto {
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,
@@ -223,6 +220,7 @@ public class AddressBalanceItemDto {
         if (getLastUpdated() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slastUpdated%s=%s",
                             prefix,
                             suffix,

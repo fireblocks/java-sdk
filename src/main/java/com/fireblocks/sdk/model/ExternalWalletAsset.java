@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ExternalWalletAsset {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -75,13 +75,13 @@ public class ExternalWalletAsset {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -99,13 +99,13 @@ public class ExternalWalletAsset {
      * @return status
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ConfigChangeRequestStatus getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setStatus(@jakarta.annotation.Nullable ConfigChangeRequestStatus status) {
         this.status = status;
@@ -122,13 +122,13 @@ public class ExternalWalletAsset {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -145,13 +145,13 @@ public class ExternalWalletAsset {
      * @return balance
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBalance(@jakarta.annotation.Nullable BigDecimal balance) {
         this.balance = balance;
@@ -168,13 +168,13 @@ public class ExternalWalletAsset {
      * @return lockedAmount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getLockedAmount() {
         return lockedAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_LOCKED_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_LOCKED_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLockedAmount(@jakarta.annotation.Nullable BigDecimal lockedAmount) {
         this.lockedAmount = lockedAmount;
@@ -191,13 +191,13 @@ public class ExternalWalletAsset {
      * @return tag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTag() {
         return tag;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG)
+    @JsonProperty(value = JSON_PROPERTY_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTag(@jakarta.annotation.Nullable String tag) {
         this.tag = tag;
@@ -214,13 +214,13 @@ public class ExternalWalletAsset {
      * @return activationTime
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACTIVATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getActivationTime() {
         return activationTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTIVATION_TIME)
+    @JsonProperty(value = JSON_PROPERTY_ACTIVATION_TIME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setActivationTime(@jakarta.annotation.Nullable String activationTime) {
         this.activationTime = activationTime;
@@ -246,13 +246,13 @@ public class ExternalWalletAsset {
      * @return additionalInfo
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<WalletAssetAdditionalInfo> getAdditionalInfo() {
         return additionalInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAdditionalInfo(
             @jakarta.annotation.Nullable List<WalletAssetAdditionalInfo> additionalInfo) {
@@ -306,10 +306,7 @@ public class ExternalWalletAsset {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -348,14 +345,18 @@ public class ExternalWalletAsset {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `status` to the URL query string
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -366,6 +367,7 @@ public class ExternalWalletAsset {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -376,6 +378,7 @@ public class ExternalWalletAsset {
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,
@@ -386,6 +389,7 @@ public class ExternalWalletAsset {
         if (getLockedAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slockedAmount%s=%s",
                             prefix,
                             suffix,
@@ -396,6 +400,7 @@ public class ExternalWalletAsset {
         if (getTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stag%s=%s",
                             prefix,
                             suffix,
@@ -406,6 +411,7 @@ public class ExternalWalletAsset {
         if (getActivationTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sactivationTime%s=%s",
                             prefix,
                             suffix,
@@ -421,12 +427,14 @@ public class ExternalWalletAsset {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sadditionalInfo%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

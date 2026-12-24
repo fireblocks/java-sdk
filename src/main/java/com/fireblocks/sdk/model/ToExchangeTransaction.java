@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ToExchangeTransaction {
     public static final String JSON_PROPERTY_ASSET_ID = "assetId";
     @jakarta.annotation.Nullable private String assetId;
@@ -56,13 +56,13 @@ public class ToExchangeTransaction {
      * @return assetId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetId(@jakarta.annotation.Nullable String assetId) {
         this.assetId = assetId;
@@ -79,13 +79,13 @@ public class ToExchangeTransaction {
      * @return amount
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAmount(@jakarta.annotation.Nullable String amount) {
         this.amount = amount;
@@ -102,13 +102,13 @@ public class ToExchangeTransaction {
      * @return dstAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDstAddress() {
         return dstAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_DST_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_DST_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDstAddress(@jakarta.annotation.Nullable String dstAddress) {
         this.dstAddress = dstAddress;
@@ -125,13 +125,13 @@ public class ToExchangeTransaction {
      * @return dstTag
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DST_TAG)
+    @JsonProperty(value = JSON_PROPERTY_DST_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDstTag() {
         return dstTag;
     }
 
-    @JsonProperty(JSON_PROPERTY_DST_TAG)
+    @JsonProperty(value = JSON_PROPERTY_DST_TAG, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDstTag(@jakarta.annotation.Nullable String dstTag) {
         this.dstTag = dstTag;
@@ -175,10 +175,7 @@ public class ToExchangeTransaction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -217,6 +214,7 @@ public class ToExchangeTransaction {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -227,6 +225,7 @@ public class ToExchangeTransaction {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,
@@ -237,6 +236,7 @@ public class ToExchangeTransaction {
         if (getDstAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdstAddress%s=%s",
                             prefix,
                             suffix,
@@ -247,6 +247,7 @@ public class ToExchangeTransaction {
         if (getDstTag() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdstTag%s=%s",
                             prefix,
                             suffix,

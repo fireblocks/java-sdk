@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AddContractAssetRequest;
 import com.fireblocks.sdk.model.CreateContractRequest;
@@ -20,11 +21,11 @@ import com.fireblocks.sdk.model.ExternalWalletAsset;
 import com.fireblocks.sdk.model.UnmanagedWallet;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ContractsApi */
-@Ignore
+@Disabled
 public class ContractsApiTest {
 
     private final ContractsApi api = new ContractsApi();
@@ -34,15 +35,19 @@ public class ContractsApiTest {
      *
      * <p>Adds an asset to a whitelisted contract. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void addContractAssetTest() {
+    public void addContractAssetTest() throws ApiException {
         String contractId = null;
         String assetId = null;
         AddContractAssetRequest addContractAssetRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ExternalWalletAsset>> response =
                 api.addContractAsset(contractId, assetId, addContractAssetRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -50,13 +55,17 @@ public class ContractsApiTest {
      *
      * <p>Adds a contract to the workspace whitelist. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createContractTest() {
+    public void createContractTest() throws ApiException {
         CreateContractRequest createContractRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UnmanagedWallet>> response =
                 api.createContract(createContractRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -64,12 +73,16 @@ public class ContractsApiTest {
      *
      * <p>Deletes a contract by ID. Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver,
      * Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteContractTest() {
+    public void deleteContractTest() throws ApiException {
         String contractId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteContract(contractId);
+
+        // TODO: test validations
     }
 
     /**
@@ -77,14 +90,18 @@ public class ContractsApiTest {
      *
      * <p>Deletes a whitelisted contract asset by ID. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteContractAssetTest() {
+    public void deleteContractAssetTest() throws ApiException {
         String contractId = null;
         String assetId = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.deleteContractAsset(contractId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -92,11 +109,15 @@ public class ContractsApiTest {
      *
      * <p>Returns a whitelisted contract by Fireblocks Contract ID. Endpoint Permission: Admin,
      * Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractTest() {
+    public void getContractTest() throws ApiException {
         String contractId = null;
         CompletableFuture<ApiResponse<UnmanagedWallet>> response = api.getContract(contractId);
+
+        // TODO: test validations
     }
 
     /**
@@ -104,13 +125,17 @@ public class ContractsApiTest {
      *
      * <p>Returns a whitelisted contract&#39;s asset by ID. Endpoint Permission: Admin, Non-Signing
      * Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractAssetTest() {
+    public void getContractAssetTest() throws ApiException {
         String contractId = null;
         String assetId = null;
         CompletableFuture<ApiResponse<ExternalWalletAsset>> response =
                 api.getContractAsset(contractId, assetId);
+
+        // TODO: test validations
     }
 
     /**
@@ -118,9 +143,13 @@ public class ContractsApiTest {
      *
      * <p>Gets a list of whitelisted contracts. Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractsTest() {
+    public void getContractsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<UnmanagedWallet>>> response = api.getContracts();
+
+        // TODO: test validations
     }
 }

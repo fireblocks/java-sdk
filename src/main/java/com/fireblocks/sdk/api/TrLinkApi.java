@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -50,6 +51,8 @@ import com.fireblocks.sdk.model.TRLinkTestConnectionResponse;
 import com.fireblocks.sdk.model.TRLinkTrmInfoResponse;
 import com.fireblocks.sdk.model.TRLinkUpdateCustomerRequest;
 import com.fireblocks.sdk.model.TRLinkVaspDto;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -59,6 +62,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -70,19 +74,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TrLinkApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public TrLinkApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public TrLinkApi(ApiClient apiClient) {
@@ -105,11 +130,22 @@ public class TrLinkApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -145,6 +181,61 @@ public class TrLinkApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Assess Travel Rule requirement Assesses travel rule requirement for a transaction by
      * validating stored credentials and determining whether Travel Rule compliance is required
      * based on amount, jurisdiction, and partner thresholds.
@@ -159,9 +250,35 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<TRLinkAssessTravelRuleResponse>>
             assessTRLinkTravelRuleRequirement(
-                    TRLinkAssessTravelRuleRequest trLinkAssessTravelRuleRequest,
-                    UUID customerIntegrationId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TRLinkAssessTravelRuleRequest trLinkAssessTravelRuleRequest,
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return assessTRLinkTravelRuleRequirement(
+                trLinkAssessTravelRuleRequest, customerIntegrationId, idempotencyKey, null);
+    }
+
+    /**
+     * Assess Travel Rule requirement Assesses travel rule requirement for a transaction by
+     * validating stored credentials and determining whether Travel Rule compliance is required
+     * based on amount, jurisdiction, and partner thresholds.
+     *
+     * @param trLinkAssessTravelRuleRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkAssessTravelRuleResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkAssessTravelRuleResponse>>
+            assessTRLinkTravelRuleRequirement(
+                    @jakarta.annotation.Nonnull
+                            TRLinkAssessTravelRuleRequest trLinkAssessTravelRuleRequest,
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -169,14 +286,16 @@ public class TrLinkApi {
                                     assessTRLinkTravelRuleRequirementRequestBuilder(
                                             trLinkAssessTravelRuleRequest,
                                             customerIntegrationId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return assessTRLinkTravelRuleRequirementRequestBuilder(
                                                     trLinkAssessTravelRuleRequest,
                                                     customerIntegrationId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -187,7 +306,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -207,17 +331,39 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkAssessTravelRuleResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkAssessTravelRuleResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkAssessTravelRuleResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkAssessTravelRuleResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkAssessTravelRuleResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkAssessTravelRuleResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -238,9 +384,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder assessTRLinkTravelRuleRequirementRequestBuilder(
-            TRLinkAssessTravelRuleRequest trLinkAssessTravelRuleRequest,
-            UUID customerIntegrationId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkAssessTravelRuleRequest trLinkAssessTravelRuleRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "assessTRLinkTravelRuleRequirement",
@@ -278,11 +425,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Cancel Travel Rule Message Cancels a travel rule message. The TRM status will be updated to
      * cancelled and the partner will be notified.
@@ -297,10 +448,34 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> cancelTRLinkTrm(
-            TRLinkCancelTrmRequest trLinkCancelTrmRequest,
-            UUID customerIntegrationId,
-            String trmId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkCancelTrmRequest trLinkCancelTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return cancelTRLinkTrm(
+                trLinkCancelTrmRequest, customerIntegrationId, trmId, idempotencyKey, null);
+    }
+
+    /**
+     * Cancel Travel Rule Message Cancels a travel rule message. The TRM status will be updated to
+     * cancelled and the partner will be notified.
+     *
+     * @param trLinkCancelTrmRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param trmId Travel Rule Message unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkTrmInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> cancelTRLinkTrm(
+            @jakarta.annotation.Nonnull TRLinkCancelTrmRequest trLinkCancelTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -309,7 +484,8 @@ public class TrLinkApi {
                                             trLinkCancelTrmRequest,
                                             customerIntegrationId,
                                             trmId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -317,7 +493,8 @@ public class TrLinkApi {
                                                     trLinkCancelTrmRequest,
                                                     customerIntegrationId,
                                                     trmId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -328,7 +505,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -346,17 +528,39 @@ public class TrLinkApi {
                                             getApiException("cancelTRLinkTrm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkTrmInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkTrmInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkTrmInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkTrmInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkTrmInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkTrmInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -377,10 +581,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder cancelTRLinkTrmRequestBuilder(
-            TRLinkCancelTrmRequest trLinkCancelTrmRequest,
-            UUID customerIntegrationId,
-            String trmId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkCancelTrmRequest trLinkCancelTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "cancelTRLinkTrm", "trLinkCancelTrmRequest", trLinkCancelTrmRequest);
@@ -416,11 +621,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Connect customer integration Connects a customer integration by providing API credentials.
      * Stores encrypted credentials and enables the integration for use.
@@ -435,9 +644,34 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
             connectTRLinkIntegration(
-                    TRLinkConnectIntegrationRequest trLinkConnectIntegrationRequest,
-                    UUID customerIntegrationId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TRLinkConnectIntegrationRequest trLinkConnectIntegrationRequest,
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return connectTRLinkIntegration(
+                trLinkConnectIntegrationRequest, customerIntegrationId, idempotencyKey, null);
+    }
+
+    /**
+     * Connect customer integration Connects a customer integration by providing API credentials.
+     * Stores encrypted credentials and enables the integration for use.
+     *
+     * @param trLinkConnectIntegrationRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkCustomerIntegrationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
+            connectTRLinkIntegration(
+                    @jakarta.annotation.Nonnull
+                            TRLinkConnectIntegrationRequest trLinkConnectIntegrationRequest,
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -445,14 +679,16 @@ public class TrLinkApi {
                                     connectTRLinkIntegrationRequestBuilder(
                                             trLinkConnectIntegrationRequest,
                                             customerIntegrationId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return connectTRLinkIntegrationRequestBuilder(
                                                     trLinkConnectIntegrationRequest,
                                                     customerIntegrationId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -463,7 +699,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -482,17 +723,40 @@ public class TrLinkApi {
                                                     "connectTRLinkIntegration", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkCustomerIntegrationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkCustomerIntegrationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkCustomerIntegrationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkCustomerIntegrationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkCustomerIntegrationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkCustomerIntegrationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -514,9 +778,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder connectTRLinkIntegrationRequestBuilder(
-            TRLinkConnectIntegrationRequest trLinkConnectIntegrationRequest,
-            UUID customerIntegrationId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    TRLinkConnectIntegrationRequest trLinkConnectIntegrationRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "connectTRLinkIntegration",
@@ -554,11 +820,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create customer Creates a new customer (legal entity/VASP) for TRSupport Travel Rule
      * compliance operations. The customer represents your organization in the Travel Rule network
@@ -572,18 +842,41 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> createTRLinkCustomer(
-            TRLinkCreateCustomerRequest trLinkCreateCustomerRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkCreateCustomerRequest trLinkCreateCustomerRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTRLinkCustomer(trLinkCreateCustomerRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create customer Creates a new customer (legal entity/VASP) for TRSupport Travel Rule
+     * compliance operations. The customer represents your organization in the Travel Rule network
+     * and contains IVMS101-compliant identity information.
+     *
+     * @param trLinkCreateCustomerRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkCustomerResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> createTRLinkCustomer(
+            @jakarta.annotation.Nonnull TRLinkCreateCustomerRequest trLinkCreateCustomerRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createTRLinkCustomerRequestBuilder(
-                                            trLinkCreateCustomerRequest, idempotencyKey))
+                                            trLinkCreateCustomerRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTRLinkCustomerRequestBuilder(
-                                                    trLinkCreateCustomerRequest, idempotencyKey);
+                                                    trLinkCreateCustomerRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -594,7 +887,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -613,17 +911,39 @@ public class TrLinkApi {
                                                     "createTRLinkCustomer", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkCustomerResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkCustomerResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkCustomerResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkCustomerResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkCustomerResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkCustomerResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -644,7 +964,9 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder createTRLinkCustomerRequestBuilder(
-            TRLinkCreateCustomerRequest trLinkCreateCustomerRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkCreateCustomerRequest trLinkCreateCustomerRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTRLinkCustomer", "trLinkCreateCustomerRequest", trLinkCreateCustomerRequest);
@@ -672,11 +994,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create customer integration Creates a new TRSupport integration for a customer. This
      * establishes a connection placeholder between a customer and a Travel Rule partner. Use the
@@ -693,19 +1019,48 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
             createTRLinkIntegration(
-                    TRLinkCreateIntegrationRequest trLinkCreateIntegrationRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TRLinkCreateIntegrationRequest trLinkCreateIntegrationRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTRLinkIntegration(trLinkCreateIntegrationRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Create customer integration Creates a new TRSupport integration for a customer. This
+     * establishes a connection placeholder between a customer and a Travel Rule partner. Use the
+     * connect endpoint to provide credentials after creation. You may optionally supply
+     * &#x60;customerIntegrationId&#x60; in the request body when your tenant is enabled for
+     * client-provided integration ids.
+     *
+     * @param trLinkCreateIntegrationRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkCustomerIntegrationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
+            createTRLinkIntegration(
+                    @jakarta.annotation.Nonnull
+                            TRLinkCreateIntegrationRequest trLinkCreateIntegrationRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createTRLinkIntegrationRequestBuilder(
-                                            trLinkCreateIntegrationRequest, idempotencyKey))
+                                            trLinkCreateIntegrationRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTRLinkIntegrationRequestBuilder(
-                                                    trLinkCreateIntegrationRequest, idempotencyKey);
+                                                    trLinkCreateIntegrationRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -716,7 +1071,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -735,17 +1095,40 @@ public class TrLinkApi {
                                                     "createTRLinkIntegration", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkCustomerIntegrationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkCustomerIntegrationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkCustomerIntegrationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkCustomerIntegrationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkCustomerIntegrationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkCustomerIntegrationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -767,7 +1150,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder createTRLinkIntegrationRequestBuilder(
-            TRLinkCreateIntegrationRequest trLinkCreateIntegrationRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    TRLinkCreateIntegrationRequest trLinkCreateIntegrationRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTRLinkIntegration",
@@ -797,11 +1183,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Manual decision for missing TRM Accept or reject destinations waiting for a Travel Rule
      * message (missing TRM), without waiting for a TRP webhook or the missing-TRM policy timeout.
@@ -820,10 +1210,38 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> createTRLinkManualDecision(
-            TRLinkManualDecisionRequest trLinkManualDecisionRequest,
-            UUID customerIntegrationId,
-            UUID txId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkManualDecisionRequest trLinkManualDecisionRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull UUID txId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTRLinkManualDecision(
+                trLinkManualDecisionRequest, customerIntegrationId, txId, idempotencyKey, null);
+    }
+
+    /**
+     * Manual decision for missing TRM Accept or reject destinations waiting for a Travel Rule
+     * message (missing TRM), without waiting for a TRP webhook or the missing-TRM policy timeout.
+     * You can submit before a destination enters the missing-TRM wait; if it can&#39;t be updated
+     * immediately, the decision is applied on the next processing attempt instead (status
+     * ACCEPTED). Check &#x60;status&#x60; in the response to see whether the decision has been
+     * applied.
+     *
+     * @param trLinkManualDecisionRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param txId Fireblocks transaction unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkManualDecisionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> createTRLinkManualDecision(
+            @jakarta.annotation.Nonnull TRLinkManualDecisionRequest trLinkManualDecisionRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull UUID txId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -832,7 +1250,8 @@ public class TrLinkApi {
                                             trLinkManualDecisionRequest,
                                             customerIntegrationId,
                                             txId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -840,7 +1259,8 @@ public class TrLinkApi {
                                                     trLinkManualDecisionRequest,
                                                     customerIntegrationId,
                                                     txId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -851,7 +1271,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -871,17 +1296,39 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkManualDecisionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkManualDecisionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkManualDecisionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkManualDecisionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkManualDecisionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkManualDecisionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -902,10 +1349,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder createTRLinkManualDecisionRequestBuilder(
-            TRLinkManualDecisionRequest trLinkManualDecisionRequest,
-            UUID customerIntegrationId,
-            UUID txId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkManualDecisionRequest trLinkManualDecisionRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull UUID txId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTRLinkManualDecision",
@@ -946,11 +1394,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create Travel Rule Message Creates a new travel rule message with IVMS101-compliant PII data.
      * Encrypts sensitive originator and beneficiary information before sending to partner.
@@ -964,9 +1416,30 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> createTRLinkTrm(
-            TRLinkCreateTrmRequest trLinkCreateTrmRequest,
-            UUID customerIntegrationId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkCreateTrmRequest trLinkCreateTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createTRLinkTrm(trLinkCreateTrmRequest, customerIntegrationId, idempotencyKey, null);
+    }
+
+    /**
+     * Create Travel Rule Message Creates a new travel rule message with IVMS101-compliant PII data.
+     * Encrypts sensitive originator and beneficiary information before sending to partner.
+     *
+     * @param trLinkCreateTrmRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkTrmInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> createTRLinkTrm(
+            @jakarta.annotation.Nonnull TRLinkCreateTrmRequest trLinkCreateTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -974,14 +1447,16 @@ public class TrLinkApi {
                                     createTRLinkTrmRequestBuilder(
                                             trLinkCreateTrmRequest,
                                             customerIntegrationId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createTRLinkTrmRequestBuilder(
                                                     trLinkCreateTrmRequest,
                                                     customerIntegrationId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -992,7 +1467,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1010,17 +1490,39 @@ public class TrLinkApi {
                                             getApiException("createTRLinkTrm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkTrmInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkTrmInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkTrmInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkTrmInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkTrmInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkTrmInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1041,9 +1543,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder createTRLinkTrmRequestBuilder(
-            TRLinkCreateTrmRequest trLinkCreateTrmRequest,
-            UUID customerIntegrationId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkCreateTrmRequest trLinkCreateTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createTRLinkTrm", "trLinkCreateTrmRequest", trLinkCreateTrmRequest);
@@ -1077,11 +1580,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete customer Deletes a customer and all associated integrations. This action cannot be
      * undone.
@@ -1090,16 +1597,32 @@ public class TrLinkApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> deleteTRLinkCustomer(UUID customerId) {
+    public CompletableFuture<ApiResponse<Void>> deleteTRLinkCustomer(
+            @jakarta.annotation.Nonnull UUID customerId) {
+        return deleteTRLinkCustomer(customerId, null);
+    }
+
+    /**
+     * Delete customer Deletes a customer and all associated integrations. This action cannot be
+     * undone.
+     *
+     * @param customerId Customer unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> deleteTRLinkCustomer(
+            @jakarta.annotation.Nonnull UUID customerId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    deleteTRLinkCustomerRequestBuilder(customerId))
+                                    deleteTRLinkCustomerRequestBuilder(customerId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return deleteTRLinkCustomerRequestBuilder(customerId);
+                                            return deleteTRLinkCustomerRequestBuilder(
+                                                    customerId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1110,7 +1633,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1128,11 +1656,26 @@ public class TrLinkApi {
                                             getApiException(
                                                     "deleteTRLinkCustomer", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1146,7 +1689,8 @@ public class TrLinkApi {
         }
     }
 
-    private HttpRequest.Builder deleteTRLinkCustomerRequestBuilder(UUID customerId)
+    private HttpRequest.Builder deleteTRLinkCustomerRequestBuilder(
+            @jakarta.annotation.Nonnull UUID customerId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "deleteTRLinkCustomer", "customerId", customerId.toString());
@@ -1165,11 +1709,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Disconnect customer integration Disconnects the integration for the authenticated workspace
      * (tenant): removes stored credentials and deletes this tenant&#39;s integration record. The
@@ -1182,18 +1730,35 @@ public class TrLinkApi {
      *     an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<Void>> disconnectTRLinkIntegration(
-            UUID customerIntegrationId) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId) {
+        return disconnectTRLinkIntegration(customerIntegrationId, null);
+    }
+
+    /**
+     * Disconnect customer integration Disconnects the integration for the authenticated workspace
+     * (tenant): removes stored credentials and deletes this tenant&#39;s integration record. The
+     * operation is scoped to the caller&#39;s tenant; it does not remove partner-side state for
+     * other workspaces that reuse the same logical customer integration. The record cannot be
+     * recovered after delete.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> disconnectTRLinkIntegration(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     disconnectTRLinkIntegrationRequestBuilder(
-                                            customerIntegrationId))
+                                            customerIntegrationId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return disconnectTRLinkIntegrationRequestBuilder(
-                                                    customerIntegrationId);
+                                                    customerIntegrationId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1204,7 +1769,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1223,11 +1793,26 @@ public class TrLinkApi {
                                                     "disconnectTRLinkIntegration",
                                                     localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -1242,7 +1827,8 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder disconnectTRLinkIntegrationRequestBuilder(
-            UUID customerIntegrationId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "disconnectTRLinkIntegration",
                 "customerIntegrationId",
@@ -1264,11 +1850,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get customer by ID Retrieves detailed information about a specific customer by their unique
      * identifier.
@@ -1278,16 +1868,31 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> getTRLinkCustomerById(
-            UUID customerId) {
+            @jakarta.annotation.Nonnull UUID customerId) {
+        return getTRLinkCustomerById(customerId, null);
+    }
+
+    /**
+     * Get customer by ID Retrieves detailed information about a specific customer by their unique
+     * identifier.
+     *
+     * @param customerId Customer unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkCustomerResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> getTRLinkCustomerById(
+            @jakarta.annotation.Nonnull UUID customerId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTRLinkCustomerByIdRequestBuilder(customerId))
+                                    getTRLinkCustomerByIdRequestBuilder(customerId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTRLinkCustomerByIdRequestBuilder(customerId);
+                                            return getTRLinkCustomerByIdRequestBuilder(
+                                                    customerId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1298,7 +1903,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1317,17 +1927,39 @@ public class TrLinkApi {
                                                     "getTRLinkCustomerById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkCustomerResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkCustomerResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkCustomerResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkCustomerResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkCustomerResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkCustomerResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1347,7 +1979,8 @@ public class TrLinkApi {
         }
     }
 
-    private HttpRequest.Builder getTRLinkCustomerByIdRequestBuilder(UUID customerId)
+    private HttpRequest.Builder getTRLinkCustomerByIdRequestBuilder(
+            @jakarta.annotation.Nonnull UUID customerId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkCustomerById", "customerId", customerId.toString());
@@ -1366,11 +1999,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get customer integration by ID Retrieves detailed information about a specific customer
      * integration.
@@ -1381,18 +2018,38 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
-            getTRLinkCustomerIntegrationById(UUID customerId, UUID customerIntegrationId) {
+            getTRLinkCustomerIntegrationById(
+                    @jakarta.annotation.Nonnull UUID customerId,
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId) {
+        return getTRLinkCustomerIntegrationById(customerId, customerIntegrationId, null);
+    }
+
+    /**
+     * Get customer integration by ID Retrieves detailed information about a specific customer
+     * integration.
+     *
+     * @param customerId Customer unique identifier (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkCustomerIntegrationResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkCustomerIntegrationResponse>>
+            getTRLinkCustomerIntegrationById(
+                    @jakarta.annotation.Nonnull UUID customerId,
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTRLinkCustomerIntegrationByIdRequestBuilder(
-                                            customerId, customerIntegrationId))
+                                            customerId, customerIntegrationId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkCustomerIntegrationByIdRequestBuilder(
-                                                    customerId, customerIntegrationId);
+                                                    customerId, customerIntegrationId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1403,7 +2060,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1423,17 +2085,40 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkCustomerIntegrationResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkCustomerIntegrationResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkCustomerIntegrationResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkCustomerIntegrationResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkCustomerIntegrationResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkCustomerIntegrationResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1455,7 +2140,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkCustomerIntegrationByIdRequestBuilder(
-            UUID customerId, UUID customerIntegrationId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerId,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkCustomerIntegrationById", "customerId", customerId.toString());
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -1480,11 +2168,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get customer integrations Retrieves all TRSupport integrations for a specific customer.
      * Returns a list of partner integrations configured for Travel Rule compliance.
@@ -1495,17 +2187,34 @@ public class TrLinkApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<TRLinkCustomerIntegrationResponse>>>
-            getTRLinkCustomerIntegrations(UUID customerId) {
+            getTRLinkCustomerIntegrations(@jakarta.annotation.Nonnull UUID customerId) {
+        return getTRLinkCustomerIntegrations(customerId, null);
+    }
+
+    /**
+     * Get customer integrations Retrieves all TRSupport integrations for a specific customer.
+     * Returns a list of partner integrations configured for Travel Rule compliance.
+     *
+     * @param customerId Customer unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;List&lt;TRLinkCustomerIntegrationResponse&gt;&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<TRLinkCustomerIntegrationResponse>>>
+            getTRLinkCustomerIntegrations(
+                    @jakarta.annotation.Nonnull UUID customerId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTRLinkCustomerIntegrationsRequestBuilder(customerId))
+                                    getTRLinkCustomerIntegrationsRequestBuilder(
+                                            customerId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkCustomerIntegrationsRequestBuilder(
-                                                    customerId);
+                                                    customerId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1516,7 +2225,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1536,19 +2250,43 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    List<TRLinkCustomerIntegrationResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    TRLinkCustomerIntegrationResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            List<
+                                                                    TRLinkCustomerIntegrationResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<TRLinkCustomerIntegrationResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                TRLinkCustomerIntegrationResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        List<TRLinkCustomerIntegrationResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1570,7 +2308,8 @@ public class TrLinkApi {
         }
     }
 
-    private HttpRequest.Builder getTRLinkCustomerIntegrationsRequestBuilder(UUID customerId)
+    private HttpRequest.Builder getTRLinkCustomerIntegrationsRequestBuilder(
+            @jakarta.annotation.Nonnull UUID customerId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkCustomerIntegrations", "customerId", customerId.toString());
@@ -1589,11 +2328,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get all customers Retrieves all customers associated with the authenticated tenant. Returns a
      * list of legal entities configured for Travel Rule compliance.
@@ -1602,14 +2345,28 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<TRLinkCustomerResponse>>> getTRLinkCustomers() {
+        return getTRLinkCustomers(null);
+    }
+
+    /**
+     * Get all customers Retrieves all customers associated with the authenticated tenant. Returns a
+     * list of legal entities configured for Travel Rule compliance.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;TRLinkCustomerResponse&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<TRLinkCustomerResponse>>> getTRLinkCustomers(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getTRLinkCustomersRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkCustomersRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTRLinkCustomersRequestBuilder();
+                                            return getTRLinkCustomersRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1620,7 +2377,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1639,18 +2401,40 @@ public class TrLinkApi {
                                                     "getTRLinkCustomers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<TRLinkCustomerResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    TRLinkCustomerResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<TRLinkCustomerResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<TRLinkCustomerResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                TRLinkCustomerResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<TRLinkCustomerResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1670,7 +2454,8 @@ public class TrLinkApi {
         }
     }
 
-    private HttpRequest.Builder getTRLinkCustomersRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getTRLinkCustomersRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1684,11 +2469,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get public key for PII encryption Retrieves the partner&#39;s public key in JWK format for
      * encrypting PII data in Travel Rule Messages. Use this key to encrypt sensitive originator and
@@ -1699,18 +2488,33 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkPublicKeyResponse>> getTRLinkIntegrationPublicKey(
-            UUID customerIntegrationId) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId) {
+        return getTRLinkIntegrationPublicKey(customerIntegrationId, null);
+    }
+
+    /**
+     * Get public key for PII encryption Retrieves the partner&#39;s public key in JWK format for
+     * encrypting PII data in Travel Rule Messages. Use this key to encrypt sensitive originator and
+     * beneficiary information before sending Travel Rule messages.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkPublicKeyResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkPublicKeyResponse>> getTRLinkIntegrationPublicKey(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTRLinkIntegrationPublicKeyRequestBuilder(
-                                            customerIntegrationId))
+                                            customerIntegrationId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkIntegrationPublicKeyRequestBuilder(
-                                                    customerIntegrationId);
+                                                    customerIntegrationId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1721,7 +2525,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1741,17 +2550,39 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkPublicKeyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkPublicKeyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkPublicKeyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkPublicKeyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkPublicKeyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkPublicKeyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1772,7 +2603,8 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkIntegrationPublicKeyRequestBuilder(
-            UUID customerIntegrationId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkIntegrationPublicKey",
                 "customerIntegrationId",
@@ -1794,11 +2626,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get manual decision for missing TRM Returns the current manual missing-TRM decision for a
      * transaction. Use to follow a decision that is not yet applied, or to check status at any
@@ -1810,18 +2646,37 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> getTRLinkManualDecision(
-            UUID customerIntegrationId, UUID txId) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull UUID txId) {
+        return getTRLinkManualDecision(customerIntegrationId, txId, null);
+    }
+
+    /**
+     * Get manual decision for missing TRM Returns the current manual missing-TRM decision for a
+     * transaction. Use to follow a decision that is not yet applied, or to check status at any
+     * time.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param txId Fireblocks transaction unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkManualDecisionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkManualDecisionResponse>> getTRLinkManualDecision(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull UUID txId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTRLinkManualDecisionRequestBuilder(
-                                            customerIntegrationId, txId))
+                                            customerIntegrationId, txId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkManualDecisionRequestBuilder(
-                                                    customerIntegrationId, txId);
+                                                    customerIntegrationId, txId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1832,7 +2687,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1851,17 +2711,39 @@ public class TrLinkApi {
                                                     "getTRLinkManualDecision", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkManualDecisionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkManualDecisionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkManualDecisionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkManualDecisionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkManualDecisionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkManualDecisionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1882,7 +2764,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkManualDecisionRequestBuilder(
-            UUID customerIntegrationId, UUID txId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull UUID txId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkManualDecision",
                 "customerIntegrationId",
@@ -1907,11 +2792,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List available TRSupport partners Retrieves a list of all available Travel Rule Support
      * integration partners. Partners provide Travel Rule compliance services such as VASP
@@ -1921,14 +2810,29 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<TRLinkPartnerResponse>>> getTRLinkPartners() {
+        return getTRLinkPartners(null);
+    }
+
+    /**
+     * List available TRSupport partners Retrieves a list of all available Travel Rule Support
+     * integration partners. Partners provide Travel Rule compliance services such as VASP
+     * discovery, TRM exchange, and PII encryption.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;TRLinkPartnerResponse&gt;&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<TRLinkPartnerResponse>>> getTRLinkPartners(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getTRLinkPartnersRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkPartnersRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTRLinkPartnersRequestBuilder();
+                                            return getTRLinkPartnersRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1939,7 +2843,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1957,18 +2866,40 @@ public class TrLinkApi {
                                             getApiException("getTRLinkPartners", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<TRLinkPartnerResponse>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    TRLinkPartnerResponse>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<TRLinkPartnerResponse>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<TRLinkPartnerResponse> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                TRLinkPartnerResponse>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<TRLinkPartnerResponse>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1988,7 +2919,8 @@ public class TrLinkApi {
         }
     }
 
-    private HttpRequest.Builder getTRLinkPartnersRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getTRLinkPartnersRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2002,11 +2934,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get TRLink policy Retrieves the complete TRSupport policy for the authenticated tenant,
      * including pre-screening rules, post-screening rules, and missing TRM rules. Pre-screening
@@ -2018,14 +2954,31 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkPolicyResponse>> getTRLinkPolicy() {
+        return getTRLinkPolicy(null);
+    }
+
+    /**
+     * Get TRLink policy Retrieves the complete TRSupport policy for the authenticated tenant,
+     * including pre-screening rules, post-screening rules, and missing TRM rules. Pre-screening
+     * rules determine whether transactions should be screened. Post-screening rules determine
+     * actions based on screening results. Missing TRM rules handle cases when screening data is
+     * unavailable.
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkPolicyResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkPolicyResponse>> getTRLinkPolicy(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getTRLinkPolicyRequestBuilder())
+                            ? CompletableFuture.completedFuture(
+                                    getTRLinkPolicyRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTRLinkPolicyRequestBuilder();
+                                            return getTRLinkPolicyRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2036,7 +2989,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2054,17 +3012,39 @@ public class TrLinkApi {
                                             getApiException("getTRLinkPolicy", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkPolicyResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkPolicyResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkPolicyResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkPolicyResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkPolicyResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkPolicyResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2084,7 +3064,8 @@ public class TrLinkApi {
         }
     }
 
-    private HttpRequest.Builder getTRLinkPolicyRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getTRLinkPolicyRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -2098,11 +3079,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get supported asset by ID Retrieves detailed information about a specific asset by its
      * Fireblocks asset ID. Returns the transformed Fireblocks asset data, raw partner response, and
@@ -2114,18 +3099,37 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkGetSupportedAssetResponse>> getTRLinkSupportedAsset(
-            UUID customerIntegrationId, String assetId) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String assetId) {
+        return getTRLinkSupportedAsset(customerIntegrationId, assetId, null);
+    }
+
+    /**
+     * Get supported asset by ID Retrieves detailed information about a specific asset by its
+     * Fireblocks asset ID. Returns the transformed Fireblocks asset data, raw partner response, and
+     * support status.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param assetId Fireblocks asset ID (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkGetSupportedAssetResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkGetSupportedAssetResponse>> getTRLinkSupportedAsset(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTRLinkSupportedAssetRequestBuilder(
-                                            customerIntegrationId, assetId))
+                                            customerIntegrationId, assetId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkSupportedAssetRequestBuilder(
-                                                    customerIntegrationId, assetId);
+                                                    customerIntegrationId, assetId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2136,7 +3140,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2155,17 +3164,40 @@ public class TrLinkApi {
                                                     "getTRLinkSupportedAsset", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkGetSupportedAssetResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkGetSupportedAssetResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkGetSupportedAssetResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkGetSupportedAssetResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkGetSupportedAssetResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkGetSupportedAssetResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2186,7 +3218,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkSupportedAssetRequestBuilder(
-            UUID customerIntegrationId, String assetId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String assetId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkSupportedAsset",
                 "customerIntegrationId",
@@ -2210,11 +3245,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get TRM by ID Retrieves a Travel Rule Message by its unique identifier from the partner
      * provider. Returns full TRM details including status, IVMS101 data, and transaction
@@ -2226,17 +3265,37 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> getTRLinkTrmById(
-            UUID customerIntegrationId, String trmId) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId) {
+        return getTRLinkTrmById(customerIntegrationId, trmId, null);
+    }
+
+    /**
+     * Get TRM by ID Retrieves a Travel Rule Message by its unique identifier from the partner
+     * provider. Returns full TRM details including status, IVMS101 data, and transaction
+     * information.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param trmId Travel Rule Message unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkTrmInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> getTRLinkTrmById(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTRLinkTrmByIdRequestBuilder(customerIntegrationId, trmId))
+                                    getTRLinkTrmByIdRequestBuilder(
+                                            customerIntegrationId, trmId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkTrmByIdRequestBuilder(
-                                                    customerIntegrationId, trmId);
+                                                    customerIntegrationId, trmId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2247,7 +3306,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2265,17 +3329,39 @@ public class TrLinkApi {
                                             getApiException("getTRLinkTrmById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkTrmInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkTrmInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkTrmInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkTrmInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkTrmInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkTrmInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2296,7 +3382,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkTrmByIdRequestBuilder(
-            UUID customerIntegrationId, String trmId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkTrmById", "customerIntegrationId", customerIntegrationId.toString());
         ValidationUtils.assertParamExistsAndNotEmpty("getTRLinkTrmById", "trmId", trmId);
@@ -2318,11 +3407,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get required actions for a TRM Retrieves the list of required actions (e.g., PII fields)
      * needed to process the Travel Rule Message.
@@ -2333,18 +3426,38 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkGetRequiredActionsResponse>>
-            getTRLinkTrmRequiredActions(UUID customerIntegrationId, String trmId) {
+            getTRLinkTrmRequiredActions(
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nonnull String trmId) {
+        return getTRLinkTrmRequiredActions(customerIntegrationId, trmId, null);
+    }
+
+    /**
+     * Get required actions for a TRM Retrieves the list of required actions (e.g., PII fields)
+     * needed to process the Travel Rule Message.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param trmId Travel Rule Message unique identifier (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkGetRequiredActionsResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkGetRequiredActionsResponse>>
+            getTRLinkTrmRequiredActions(
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nonnull String trmId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTRLinkTrmRequiredActionsRequestBuilder(
-                                            customerIntegrationId, trmId))
+                                            customerIntegrationId, trmId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkTrmRequiredActionsRequestBuilder(
-                                                    customerIntegrationId, trmId);
+                                                    customerIntegrationId, trmId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2355,7 +3468,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2375,17 +3493,40 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkGetRequiredActionsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkGetRequiredActionsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkGetRequiredActionsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkGetRequiredActionsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkGetRequiredActionsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkGetRequiredActionsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2406,7 +3547,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkTrmRequiredActionsRequestBuilder(
-            UUID customerIntegrationId, String trmId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkTrmRequiredActions",
                 "customerIntegrationId",
@@ -2430,11 +3574,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get VASP by ID Retrieves detailed information about a specific VASP by its unique identifier.
      * Returns VASP details including public key if available.
@@ -2445,17 +3593,36 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkVaspDto>> getTRLinkVaspById(
-            UUID customerIntegrationId, String vaspId) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String vaspId) {
+        return getTRLinkVaspById(customerIntegrationId, vaspId, null);
+    }
+
+    /**
+     * Get VASP by ID Retrieves detailed information about a specific VASP by its unique identifier.
+     * Returns VASP details including public key if available.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param vaspId VASP unique identifier (DID format) (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkVaspDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkVaspDto>> getTRLinkVaspById(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String vaspId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTRLinkVaspByIdRequestBuilder(customerIntegrationId, vaspId))
+                                    getTRLinkVaspByIdRequestBuilder(
+                                            customerIntegrationId, vaspId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTRLinkVaspByIdRequestBuilder(
-                                                    customerIntegrationId, vaspId);
+                                                    customerIntegrationId, vaspId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2466,7 +3633,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2484,17 +3656,39 @@ public class TrLinkApi {
                                             getApiException("getTRLinkVaspById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkVaspDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkVaspDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkVaspDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkVaspDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkVaspDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkVaspDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2513,7 +3707,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder getTRLinkVaspByIdRequestBuilder(
-            UUID customerIntegrationId, String vaspId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String vaspId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTRLinkVaspById", "customerIntegrationId", customerIntegrationId.toString());
         ValidationUtils.assertParamExistsAndNotEmpty("getTRLinkVaspById", "vaspId", vaspId);
@@ -2535,11 +3732,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List supported assets Retrieves a paginated list of assets supported by the partner
      * integration. Includes a flag indicating whether the partner can handle assets not explicitly
@@ -2552,18 +3753,43 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkAssetsListPagedResponse>> listTRLinkSupportedAssets(
-            UUID customerIntegrationId, Integer pageSize, String pageCursor) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return listTRLinkSupportedAssets(customerIntegrationId, pageSize, pageCursor, null);
+    }
+
+    /**
+     * List supported assets Retrieves a paginated list of assets supported by the partner
+     * integration. Includes a flag indicating whether the partner can handle assets not explicitly
+     * listed. Supports cursor-based pagination.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param pageSize Number of results per page (max 100) (optional, default to 100)
+     * @param pageCursor Cursor for pagination (from previous response) (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkAssetsListPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkAssetsListPagedResponse>> listTRLinkSupportedAssets(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     listTRLinkSupportedAssetsRequestBuilder(
-                                            customerIntegrationId, pageSize, pageCursor))
+                                            customerIntegrationId, pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return listTRLinkSupportedAssetsRequestBuilder(
-                                                    customerIntegrationId, pageSize, pageCursor);
+                                                    customerIntegrationId,
+                                                    pageSize,
+                                                    pageCursor,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2574,7 +3800,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2593,17 +3824,39 @@ public class TrLinkApi {
                                                     "listTRLinkSupportedAssets", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkAssetsListPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkAssetsListPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkAssetsListPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkAssetsListPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkAssetsListPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkAssetsListPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2624,7 +3877,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder listTRLinkSupportedAssetsRequestBuilder(
-            UUID customerIntegrationId, Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "listTRLinkSupportedAssets",
                 "customerIntegrationId",
@@ -2664,11 +3921,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List VASPs Retrieves a paginated list of VASPs (Virtual Asset Service Providers) available
      * through the partner integration. Supports cursor-based pagination.
@@ -2680,18 +3941,42 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkAPIPagedResponse>> listTRLinkVasps(
-            UUID customerIntegrationId, Integer pageSize, String pageCursor) {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor) {
+        return listTRLinkVasps(customerIntegrationId, pageSize, pageCursor, null);
+    }
+
+    /**
+     * List VASPs Retrieves a paginated list of VASPs (Virtual Asset Service Providers) available
+     * through the partner integration. Supports cursor-based pagination.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param pageSize Number of results per page (max 100) (optional, default to 100)
+     * @param pageCursor Cursor for pagination (from previous response) (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkAPIPagedResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkAPIPagedResponse>> listTRLinkVasps(
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     listTRLinkVaspsRequestBuilder(
-                                            customerIntegrationId, pageSize, pageCursor))
+                                            customerIntegrationId, pageSize, pageCursor, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return listTRLinkVaspsRequestBuilder(
-                                                    customerIntegrationId, pageSize, pageCursor);
+                                                    customerIntegrationId,
+                                                    pageSize,
+                                                    pageCursor,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2702,7 +3987,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2720,17 +4010,39 @@ public class TrLinkApi {
                                             getApiException("listTRLinkVasps", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkAPIPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkAPIPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkAPIPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkAPIPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkAPIPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkAPIPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2751,7 +4063,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder listTRLinkVaspsRequestBuilder(
-            UUID customerIntegrationId, Integer pageSize, String pageCursor) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "listTRLinkVasps", "customerIntegrationId", customerIntegrationId.toString());
 
@@ -2789,11 +4105,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Redirect Travel Rule Message Redirects a Travel Rule Message to a subsidiary VASP. This
      * operation requires the partner to support nested VASPs functionality.
@@ -2808,10 +4128,34 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> redirectTRLinkTrm(
-            TRLinkRedirectTrmRequest trLinkRedirectTrmRequest,
-            UUID customerIntegrationId,
-            String trmId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkRedirectTrmRequest trLinkRedirectTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return redirectTRLinkTrm(
+                trLinkRedirectTrmRequest, customerIntegrationId, trmId, idempotencyKey, null);
+    }
+
+    /**
+     * Redirect Travel Rule Message Redirects a Travel Rule Message to a subsidiary VASP. This
+     * operation requires the partner to support nested VASPs functionality.
+     *
+     * @param trLinkRedirectTrmRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param trmId Travel Rule Message unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkTrmInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> redirectTRLinkTrm(
+            @jakarta.annotation.Nonnull TRLinkRedirectTrmRequest trLinkRedirectTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2820,7 +4164,8 @@ public class TrLinkApi {
                                             trLinkRedirectTrmRequest,
                                             customerIntegrationId,
                                             trmId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2828,7 +4173,8 @@ public class TrLinkApi {
                                                     trLinkRedirectTrmRequest,
                                                     customerIntegrationId,
                                                     trmId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2839,7 +4185,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2857,17 +4208,39 @@ public class TrLinkApi {
                                             getApiException("redirectTRLinkTrm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkTrmInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkTrmInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkTrmInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkTrmInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkTrmInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkTrmInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2888,10 +4261,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder redirectTRLinkTrmRequestBuilder(
-            TRLinkRedirectTrmRequest trLinkRedirectTrmRequest,
-            UUID customerIntegrationId,
-            String trmId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkRedirectTrmRequest trLinkRedirectTrmRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "redirectTRLinkTrm", "trLinkRedirectTrmRequest", trLinkRedirectTrmRequest);
@@ -2927,11 +4301,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Resolve action for a TRM Submits required data (e.g., beneficiary PII) to resolve a pending
      * Travel Rule Message action.
@@ -2946,10 +4324,34 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> resolveActionTRLinkTrm(
-            TRLinkResolveActionRequest trLinkResolveActionRequest,
-            UUID customerIntegrationId,
-            String trmId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkResolveActionRequest trLinkResolveActionRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return resolveActionTRLinkTrm(
+                trLinkResolveActionRequest, customerIntegrationId, trmId, idempotencyKey, null);
+    }
+
+    /**
+     * Resolve action for a TRM Submits required data (e.g., beneficiary PII) to resolve a pending
+     * Travel Rule Message action.
+     *
+     * @param trLinkResolveActionRequest (required)
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param trmId Travel Rule Message unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkTrmInfoResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkTrmInfoResponse>> resolveActionTRLinkTrm(
+            @jakarta.annotation.Nonnull TRLinkResolveActionRequest trLinkResolveActionRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2958,7 +4360,8 @@ public class TrLinkApi {
                                             trLinkResolveActionRequest,
                                             customerIntegrationId,
                                             trmId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2966,7 +4369,8 @@ public class TrLinkApi {
                                                     trLinkResolveActionRequest,
                                                     customerIntegrationId,
                                                     trmId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2977,7 +4381,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2996,17 +4405,39 @@ public class TrLinkApi {
                                                     "resolveActionTRLinkTrm", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkTrmInfoResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkTrmInfoResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkTrmInfoResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkTrmInfoResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkTrmInfoResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkTrmInfoResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3027,10 +4458,11 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder resolveActionTRLinkTrmRequestBuilder(
-            TRLinkResolveActionRequest trLinkResolveActionRequest,
-            UUID customerIntegrationId,
-            String trmId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkResolveActionRequest trLinkResolveActionRequest,
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nonnull String trmId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "resolveActionTRLinkTrm", "trLinkResolveActionRequest", trLinkResolveActionRequest);
@@ -3068,11 +4500,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set destination travel rule message ID Associates a Travel Rule Message ID with a specific
      * destination in a multi-destination Fireblocks transaction. Matches destinations by amount and
@@ -3089,10 +4525,38 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<TRLinkSetDestinationTravelRuleMessageIdResponse>>
             setTRLinkDestinationTravelRuleMessageId(
-                    TRLinkSetDestinationTravelRuleMessageIdRequest
-                            trLinkSetDestinationTravelRuleMessageIdRequest,
-                    UUID txId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TRLinkSetDestinationTravelRuleMessageIdRequest
+                                    trLinkSetDestinationTravelRuleMessageIdRequest,
+                    @jakarta.annotation.Nonnull UUID txId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return setTRLinkDestinationTravelRuleMessageId(
+                trLinkSetDestinationTravelRuleMessageIdRequest, txId, idempotencyKey, null);
+    }
+
+    /**
+     * Set destination travel rule message ID Associates a Travel Rule Message ID with a specific
+     * destination in a multi-destination Fireblocks transaction. Matches destinations by amount and
+     * peer path.
+     *
+     * @param trLinkSetDestinationTravelRuleMessageIdRequest (required)
+     * @param txId Fireblocks transaction unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;TRLinkSetDestinationTravelRuleMessageIdResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkSetDestinationTravelRuleMessageIdResponse>>
+            setTRLinkDestinationTravelRuleMessageId(
+                    @jakarta.annotation.Nonnull
+                            TRLinkSetDestinationTravelRuleMessageIdRequest
+                                    trLinkSetDestinationTravelRuleMessageIdRequest,
+                    @jakarta.annotation.Nonnull UUID txId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3100,14 +4564,16 @@ public class TrLinkApi {
                                     setTRLinkDestinationTravelRuleMessageIdRequestBuilder(
                                             trLinkSetDestinationTravelRuleMessageIdRequest,
                                             txId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setTRLinkDestinationTravelRuleMessageIdRequestBuilder(
                                                     trLinkSetDestinationTravelRuleMessageIdRequest,
                                                     txId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3118,7 +4584,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3138,18 +4609,42 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    TRLinkSetDestinationTravelRuleMessageIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkSetDestinationTravelRuleMessageIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkSetDestinationTravelRuleMessageIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkSetDestinationTravelRuleMessageIdResponse
+                                                responseValue =
+                                                        responseBody.isBlank()
+                                                                ? null
+                                                                : memberVarObjectMapper.readValue(
+                                                                        responseBody,
+                                                                        new TypeReference<
+                                                                                TRLinkSetDestinationTravelRuleMessageIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        TRLinkSetDestinationTravelRuleMessageIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3171,10 +4666,12 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder setTRLinkDestinationTravelRuleMessageIdRequestBuilder(
-            TRLinkSetDestinationTravelRuleMessageIdRequest
-                    trLinkSetDestinationTravelRuleMessageIdRequest,
-            UUID txId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    TRLinkSetDestinationTravelRuleMessageIdRequest
+                            trLinkSetDestinationTravelRuleMessageIdRequest,
+            @jakarta.annotation.Nonnull UUID txId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setTRLinkDestinationTravelRuleMessageId",
@@ -3209,11 +4706,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set transaction travel rule message ID Associates a Travel Rule Message ID with a Fireblocks
      * transaction. This links the TRM compliance data to the blockchain transaction.
@@ -3229,10 +4730,37 @@ public class TrLinkApi {
      */
     public CompletableFuture<ApiResponse<TRLinkSetTransactionTravelRuleMessageIdResponse>>
             setTRLinkTransactionTravelRuleMessageId(
-                    TRLinkSetTransactionTravelRuleMessageIdRequest
-                            trLinkSetTransactionTravelRuleMessageIdRequest,
-                    UUID txId,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            TRLinkSetTransactionTravelRuleMessageIdRequest
+                                    trLinkSetTransactionTravelRuleMessageIdRequest,
+                    @jakarta.annotation.Nonnull UUID txId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return setTRLinkTransactionTravelRuleMessageId(
+                trLinkSetTransactionTravelRuleMessageIdRequest, txId, idempotencyKey, null);
+    }
+
+    /**
+     * Set transaction travel rule message ID Associates a Travel Rule Message ID with a Fireblocks
+     * transaction. This links the TRM compliance data to the blockchain transaction.
+     *
+     * @param trLinkSetTransactionTravelRuleMessageIdRequest (required)
+     * @param txId Fireblocks transaction unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return
+     *     CompletableFuture&lt;ApiResponse&lt;TRLinkSetTransactionTravelRuleMessageIdResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkSetTransactionTravelRuleMessageIdResponse>>
+            setTRLinkTransactionTravelRuleMessageId(
+                    @jakarta.annotation.Nonnull
+                            TRLinkSetTransactionTravelRuleMessageIdRequest
+                                    trLinkSetTransactionTravelRuleMessageIdRequest,
+                    @jakarta.annotation.Nonnull UUID txId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3240,14 +4768,16 @@ public class TrLinkApi {
                                     setTRLinkTransactionTravelRuleMessageIdRequestBuilder(
                                             trLinkSetTransactionTravelRuleMessageIdRequest,
                                             txId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setTRLinkTransactionTravelRuleMessageIdRequestBuilder(
                                                     trLinkSetTransactionTravelRuleMessageIdRequest,
                                                     txId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3258,7 +4788,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3278,18 +4813,42 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<
-                                                    TRLinkSetTransactionTravelRuleMessageIdResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkSetTransactionTravelRuleMessageIdResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            TRLinkSetTransactionTravelRuleMessageIdResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkSetTransactionTravelRuleMessageIdResponse
+                                                responseValue =
+                                                        responseBody.isBlank()
+                                                                ? null
+                                                                : memberVarObjectMapper.readValue(
+                                                                        responseBody,
+                                                                        new TypeReference<
+                                                                                TRLinkSetTransactionTravelRuleMessageIdResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        TRLinkSetTransactionTravelRuleMessageIdResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3311,10 +4870,12 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder setTRLinkTransactionTravelRuleMessageIdRequestBuilder(
-            TRLinkSetTransactionTravelRuleMessageIdRequest
-                    trLinkSetTransactionTravelRuleMessageIdRequest,
-            UUID txId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    TRLinkSetTransactionTravelRuleMessageIdRequest
+                            trLinkSetTransactionTravelRuleMessageIdRequest,
+            @jakarta.annotation.Nonnull UUID txId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setTRLinkTransactionTravelRuleMessageId",
@@ -3349,11 +4910,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Test connection Tests the connection to a customer integration by validating stored
      * credentials and attempting communication with the Travel Rule partner. Returns connection
@@ -3367,18 +4932,41 @@ public class TrLinkApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkTestConnectionResponse>>
-            testTRLinkIntegrationConnection(UUID customerIntegrationId, String idempotencyKey) {
+            testTRLinkIntegrationConnection(
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return testTRLinkIntegrationConnection(customerIntegrationId, idempotencyKey, null);
+    }
+
+    /**
+     * Test connection Tests the connection to a customer integration by validating stored
+     * credentials and attempting communication with the Travel Rule partner. Returns connection
+     * status and any error messages.
+     *
+     * @param customerIntegrationId Customer integration unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkTestConnectionResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkTestConnectionResponse>>
+            testTRLinkIntegrationConnection(
+                    @jakarta.annotation.Nonnull UUID customerIntegrationId,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     testTRLinkIntegrationConnectionRequestBuilder(
-                                            customerIntegrationId, idempotencyKey))
+                                            customerIntegrationId, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return testTRLinkIntegrationConnectionRequestBuilder(
-                                                    customerIntegrationId, idempotencyKey);
+                                                    customerIntegrationId, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3389,7 +4977,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3409,17 +5002,39 @@ public class TrLinkApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkTestConnectionResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkTestConnectionResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkTestConnectionResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkTestConnectionResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkTestConnectionResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkTestConnectionResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3440,7 +5055,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder testTRLinkIntegrationConnectionRequestBuilder(
-            UUID customerIntegrationId, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull UUID customerIntegrationId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "testTRLinkIntegrationConnection",
                 "customerIntegrationId",
@@ -3465,11 +5083,15 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Update customer Updates an existing customer&#39;s information. All fields are optional -
      * only provided fields will be updated.
@@ -3483,9 +5105,30 @@ public class TrLinkApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> updateTRLinkCustomer(
-            TRLinkUpdateCustomerRequest trLinkUpdateCustomerRequest,
-            UUID customerId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull TRLinkUpdateCustomerRequest trLinkUpdateCustomerRequest,
+            @jakarta.annotation.Nonnull UUID customerId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return updateTRLinkCustomer(trLinkUpdateCustomerRequest, customerId, idempotencyKey, null);
+    }
+
+    /**
+     * Update customer Updates an existing customer&#39;s information. All fields are optional -
+     * only provided fields will be updated.
+     *
+     * @param trLinkUpdateCustomerRequest (required)
+     * @param customerId Customer unique identifier (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TRLinkCustomerResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TRLinkCustomerResponse>> updateTRLinkCustomer(
+            @jakarta.annotation.Nonnull TRLinkUpdateCustomerRequest trLinkUpdateCustomerRequest,
+            @jakarta.annotation.Nonnull UUID customerId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3493,14 +5136,16 @@ public class TrLinkApi {
                                     updateTRLinkCustomerRequestBuilder(
                                             trLinkUpdateCustomerRequest,
                                             customerId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return updateTRLinkCustomerRequestBuilder(
                                                     trLinkUpdateCustomerRequest,
                                                     customerId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3511,7 +5156,12 @@ public class TrLinkApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3530,17 +5180,39 @@ public class TrLinkApi {
                                                     "updateTRLinkCustomer", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TRLinkCustomerResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TRLinkCustomerResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TRLinkCustomerResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TRLinkCustomerResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TRLinkCustomerResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TRLinkCustomerResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3561,9 +5233,10 @@ public class TrLinkApi {
     }
 
     private HttpRequest.Builder updateTRLinkCustomerRequestBuilder(
-            TRLinkUpdateCustomerRequest trLinkUpdateCustomerRequest,
-            UUID customerId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull TRLinkUpdateCustomerRequest trLinkUpdateCustomerRequest,
+            @jakarta.annotation.Nonnull UUID customerId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "updateTRLinkCustomer", "trLinkUpdateCustomerRequest", trLinkUpdateCustomerRequest);
@@ -3595,6 +5268,9 @@ public class TrLinkApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

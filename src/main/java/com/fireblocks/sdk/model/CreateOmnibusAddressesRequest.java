@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateOmnibusAddressesRequest {
     public static final String JSON_PROPERTY_COUNT = "count";
     @jakarta.annotation.Nonnull private Integer count;
@@ -41,8 +41,7 @@ public class CreateOmnibusAddressesRequest {
     public CreateOmnibusAddressesRequest() {}
 
     @JsonCreator
-    public CreateOmnibusAddressesRequest(
-            @JsonProperty(value = JSON_PROPERTY_COUNT, required = true) Integer count) {
+    public CreateOmnibusAddressesRequest(@JsonProperty(JSON_PROPERTY_COUNT) Integer count) {
         this.count = count;
     }
 
@@ -57,13 +56,13 @@ public class CreateOmnibusAddressesRequest {
      * @return count
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getCount() {
         return count;
     }
 
-    @JsonProperty(JSON_PROPERTY_COUNT)
+    @JsonProperty(value = JSON_PROPERTY_COUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCount(@jakarta.annotation.Nonnull Integer count) {
         this.count = count;
@@ -90,13 +89,13 @@ public class CreateOmnibusAddressesRequest {
      * @return descriptions
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getDescriptions() {
         return descriptions;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTIONS)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTIONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescriptions(@jakarta.annotation.Nullable List<String> descriptions) {
         this.descriptions = descriptions;
@@ -137,10 +136,7 @@ public class CreateOmnibusAddressesRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -179,6 +175,7 @@ public class CreateOmnibusAddressesRequest {
         if (getCount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scount%s=%s",
                             prefix,
                             suffix,
@@ -190,13 +187,18 @@ public class CreateOmnibusAddressesRequest {
             for (int i = 0; i < getDescriptions().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sdescriptions%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getDescriptions().get(i)))));
             }

@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CantonCallExerciseCommand {
     public static final String JSON_PROPERTY_TEMPLATE_ID = "templateId";
     @jakarta.annotation.Nonnull private String templateId;
@@ -48,11 +48,10 @@ public class CantonCallExerciseCommand {
 
     @JsonCreator
     public CantonCallExerciseCommand(
-            @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true) String templateId,
-            @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true) String contractId,
-            @JsonProperty(value = JSON_PROPERTY_CHOICE, required = true) String choice,
-            @JsonProperty(value = JSON_PROPERTY_CHOICE_ARGUMENT, required = true)
-                    Object choiceArgument) {
+            @JsonProperty(JSON_PROPERTY_TEMPLATE_ID) String templateId,
+            @JsonProperty(JSON_PROPERTY_CONTRACT_ID) String contractId,
+            @JsonProperty(JSON_PROPERTY_CHOICE) String choice,
+            @JsonProperty(JSON_PROPERTY_CHOICE_ARGUMENT) Object choiceArgument) {
         this.templateId = templateId;
         this.contractId = contractId;
         this.choice = choice;
@@ -70,13 +69,13 @@ public class CantonCallExerciseCommand {
      * @return templateId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTemplateId() {
         return templateId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEMPLATE_ID)
+    @JsonProperty(value = JSON_PROPERTY_TEMPLATE_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTemplateId(@jakarta.annotation.Nonnull String templateId) {
         this.templateId = templateId;
@@ -93,13 +92,13 @@ public class CantonCallExerciseCommand {
      * @return contractId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getContractId() {
         return contractId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CONTRACT_ID)
+    @JsonProperty(value = JSON_PROPERTY_CONTRACT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setContractId(@jakarta.annotation.Nonnull String contractId) {
         this.contractId = contractId;
@@ -116,13 +115,13 @@ public class CantonCallExerciseCommand {
      * @return choice
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CHOICE)
+    @JsonProperty(value = JSON_PROPERTY_CHOICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getChoice() {
         return choice;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHOICE)
+    @JsonProperty(value = JSON_PROPERTY_CHOICE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChoice(@jakarta.annotation.Nonnull String choice) {
         this.choice = choice;
@@ -140,13 +139,13 @@ public class CantonCallExerciseCommand {
      * @return choiceArgument
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHOICE_ARGUMENT)
+    @JsonProperty(value = JSON_PROPERTY_CHOICE_ARGUMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Object getChoiceArgument() {
         return choiceArgument;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHOICE_ARGUMENT)
+    @JsonProperty(value = JSON_PROPERTY_CHOICE_ARGUMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setChoiceArgument(@jakarta.annotation.Nullable Object choiceArgument) {
         this.choiceArgument = choiceArgument;
@@ -190,10 +189,7 @@ public class CantonCallExerciseCommand {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -232,6 +228,7 @@ public class CantonCallExerciseCommand {
         if (getTemplateId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stemplateId%s=%s",
                             prefix,
                             suffix,
@@ -242,6 +239,7 @@ public class CantonCallExerciseCommand {
         if (getContractId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scontractId%s=%s",
                             prefix,
                             suffix,
@@ -252,6 +250,7 @@ public class CantonCallExerciseCommand {
         if (getChoice() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schoice%s=%s",
                             prefix,
                             suffix,
@@ -262,6 +261,7 @@ public class CantonCallExerciseCommand {
         if (getChoiceArgument() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schoiceArgument%s=%s",
                             prefix,
                             suffix,

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({MarketTypeDetails.JSON_PROPERTY_TYPE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class MarketTypeDetails {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private MarketTypeEnum type;
@@ -33,8 +33,7 @@ public class MarketTypeDetails {
     public MarketTypeDetails() {}
 
     @JsonCreator
-    public MarketTypeDetails(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) MarketTypeEnum type) {
+    public MarketTypeDetails(@JsonProperty(JSON_PROPERTY_TYPE) MarketTypeEnum type) {
         this.type = type;
     }
 
@@ -49,13 +48,13 @@ public class MarketTypeDetails {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public MarketTypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull MarketTypeEnum type) {
         this.type = type;
@@ -93,10 +92,7 @@ public class MarketTypeDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class MarketTypeDetails {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

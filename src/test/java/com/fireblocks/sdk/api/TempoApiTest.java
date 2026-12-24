@@ -13,15 +13,16 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.CreateTempoTransferRequest;
 import com.fireblocks.sdk.model.CreateTempoTransferResponse;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for TempoApi */
-@Ignore
+@Disabled
 public class TempoApiTest {
 
     private final TempoApi api = new TempoApi();
@@ -30,12 +31,16 @@ public class TempoApiTest {
      * Create a Tempo transfer transaction
      *
      * <p>Creates a new Tempo transfer transaction.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createTempoTransferTest() {
+    public void createTempoTransferTest() throws ApiException {
         CreateTempoTransferRequest createTempoTransferRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateTempoTransferResponse>> response =
                 api.createTempoTransfer(createTempoTransferRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

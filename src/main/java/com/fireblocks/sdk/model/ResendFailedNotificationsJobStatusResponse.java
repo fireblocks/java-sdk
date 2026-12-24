@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ResendFailedNotificationsJobStatusResponse {
     public static final String JSON_PROPERTY_JOB_ID = "jobId";
     @jakarta.annotation.Nonnull private String jobId;
@@ -87,10 +87,10 @@ public class ResendFailedNotificationsJobStatusResponse {
 
     @JsonCreator
     public ResendFailedNotificationsJobStatusResponse(
-            @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true) String jobId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status,
-            @JsonProperty(value = JSON_PROPERTY_PROCESSED, required = true) BigDecimal processed,
-            @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true) BigDecimal total) {
+            @JsonProperty(JSON_PROPERTY_JOB_ID) String jobId,
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status,
+            @JsonProperty(JSON_PROPERTY_PROCESSED) BigDecimal processed,
+            @JsonProperty(JSON_PROPERTY_TOTAL) BigDecimal total) {
         this.jobId = jobId;
         this.status = status;
         this.processed = processed;
@@ -109,13 +109,13 @@ public class ResendFailedNotificationsJobStatusResponse {
      * @return jobId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getJobId() {
         return jobId;
     }
 
-    @JsonProperty(JSON_PROPERTY_JOB_ID)
+    @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setJobId(@jakarta.annotation.Nonnull String jobId) {
         this.jobId = jobId;
@@ -133,13 +133,13 @@ public class ResendFailedNotificationsJobStatusResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -157,13 +157,13 @@ public class ResendFailedNotificationsJobStatusResponse {
      * @return processed
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROCESSED)
+    @JsonProperty(value = JSON_PROPERTY_PROCESSED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getProcessed() {
         return processed;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROCESSED)
+    @JsonProperty(value = JSON_PROPERTY_PROCESSED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProcessed(@jakarta.annotation.Nonnull BigDecimal processed) {
         this.processed = processed;
@@ -181,13 +181,13 @@ public class ResendFailedNotificationsJobStatusResponse {
      * @return total
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTotal(@jakarta.annotation.Nonnull BigDecimal total) {
         this.total = total;
@@ -233,10 +233,7 @@ public class ResendFailedNotificationsJobStatusResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -275,6 +272,7 @@ public class ResendFailedNotificationsJobStatusResponse {
         if (getJobId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sjobId%s=%s",
                             prefix,
                             suffix,
@@ -285,6 +283,7 @@ public class ResendFailedNotificationsJobStatusResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -295,6 +294,7 @@ public class ResendFailedNotificationsJobStatusResponse {
         if (getProcessed() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprocessed%s=%s",
                             prefix,
                             suffix,
@@ -305,6 +305,7 @@ public class ResendFailedNotificationsJobStatusResponse {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,

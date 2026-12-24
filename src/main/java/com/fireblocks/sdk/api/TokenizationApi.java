@@ -18,6 +18,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
@@ -62,6 +63,8 @@ import com.fireblocks.sdk.model.TokenLinkRequestDto;
 import com.fireblocks.sdk.model.TokensPaginatedResponse;
 import com.fireblocks.sdk.model.TotalSupplyPagedResponse;
 import com.fireblocks.sdk.model.ValidateLayerZeroChannelResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.math.BigDecimal;
@@ -73,6 +76,7 @@ import java.time.Duration;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
 import java.util.concurrent.CancellationException;
@@ -84,19 +88,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenizationApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public TokenizationApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public TokenizationApi(ApiClient apiClient) {
@@ -119,11 +144,22 @@ public class TokenizationApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -159,6 +195,61 @@ public class TokenizationApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Burn tokens Burn tokens in a collection
      *
      * @param collectionBurnRequestDto (required)
@@ -170,18 +261,43 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CollectionBurnResponseDto>> burnCollectionToken(
-            CollectionBurnRequestDto collectionBurnRequestDto, String id, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CollectionBurnRequestDto collectionBurnRequestDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return burnCollectionToken(collectionBurnRequestDto, id, idempotencyKey, null);
+    }
+
+    /**
+     * Burn tokens Burn tokens in a collection
+     *
+     * @param collectionBurnRequestDto (required)
+     * @param id The collection link id (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CollectionBurnResponseDto&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CollectionBurnResponseDto>> burnCollectionToken(
+            @jakarta.annotation.Nonnull CollectionBurnRequestDto collectionBurnRequestDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     burnCollectionTokenRequestBuilder(
-                                            collectionBurnRequestDto, id, idempotencyKey))
+                                            collectionBurnRequestDto, id, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return burnCollectionTokenRequestBuilder(
-                                                    collectionBurnRequestDto, id, idempotencyKey);
+                                                    collectionBurnRequestDto,
+                                                    id,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -192,7 +308,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -211,17 +332,39 @@ public class TokenizationApi {
                                                     "burnCollectionToken", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CollectionBurnResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CollectionBurnResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CollectionBurnResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CollectionBurnResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CollectionBurnResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CollectionBurnResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -242,7 +385,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder burnCollectionTokenRequestBuilder(
-            CollectionBurnRequestDto collectionBurnRequestDto, String id, String idempotencyKey)
+            @jakarta.annotation.Nonnull CollectionBurnRequestDto collectionBurnRequestDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "burnCollectionToken", "collectionBurnRequestDto", collectionBurnRequestDto);
@@ -273,11 +419,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Create a new collection Create a new collection and link it as a token. Endpoint Permission:
      * Owner, Admin, Non-Signing Admin, Signer, and Editor.
@@ -290,18 +440,40 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CollectionLinkDto>> createNewCollection(
-            CollectionDeployRequestDto collectionDeployRequestDto, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CollectionDeployRequestDto collectionDeployRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return createNewCollection(collectionDeployRequestDto, idempotencyKey, null);
+    }
+
+    /**
+     * Create a new collection Create a new collection and link it as a token. Endpoint Permission:
+     * Owner, Admin, Non-Signing Admin, Signer, and Editor.
+     *
+     * @param collectionDeployRequestDto (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CollectionLinkDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CollectionLinkDto>> createNewCollection(
+            @jakarta.annotation.Nonnull CollectionDeployRequestDto collectionDeployRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     createNewCollectionRequestBuilder(
-                                            collectionDeployRequestDto, idempotencyKey))
+                                            collectionDeployRequestDto, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return createNewCollectionRequestBuilder(
-                                                    collectionDeployRequestDto, idempotencyKey);
+                                                    collectionDeployRequestDto,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -312,7 +484,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -331,17 +508,39 @@ public class TokenizationApi {
                                                     "createNewCollection", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CollectionLinkDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CollectionLinkDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CollectionLinkDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CollectionLinkDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CollectionLinkDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CollectionLinkDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -360,7 +559,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder createNewCollectionRequestBuilder(
-            CollectionDeployRequestDto collectionDeployRequestDto, String idempotencyKey)
+            @jakarta.annotation.Nonnull CollectionDeployRequestDto collectionDeployRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "createNewCollection", "collectionDeployRequestDto", collectionDeployRequestDto);
@@ -388,11 +589,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Remove LayerZero adapters Remove LayerZero adapters by deactivating and unlinking them. This
      * endpoint revokes roles and deactivates the specified adapter contracts.
@@ -406,19 +611,45 @@ public class TokenizationApi {
      */
     public CompletableFuture<ApiResponse<RemoveLayerZeroAdaptersResponse>>
             deactivateAndUnlinkAdapters(
-                    RemoveLayerZeroAdaptersRequest removeLayerZeroAdaptersRequest,
-                    String idempotencyKey) {
+                    @jakarta.annotation.Nonnull
+                            RemoveLayerZeroAdaptersRequest removeLayerZeroAdaptersRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey) {
+        return deactivateAndUnlinkAdapters(removeLayerZeroAdaptersRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Remove LayerZero adapters Remove LayerZero adapters by deactivating and unlinking them. This
+     * endpoint revokes roles and deactivates the specified adapter contracts.
+     *
+     * @param removeLayerZeroAdaptersRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RemoveLayerZeroAdaptersResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RemoveLayerZeroAdaptersResponse>>
+            deactivateAndUnlinkAdapters(
+                    @jakarta.annotation.Nonnull
+                            RemoveLayerZeroAdaptersRequest removeLayerZeroAdaptersRequest,
+                    @jakarta.annotation.Nullable String idempotencyKey,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     deactivateAndUnlinkAdaptersRequestBuilder(
-                                            removeLayerZeroAdaptersRequest, idempotencyKey))
+                                            removeLayerZeroAdaptersRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deactivateAndUnlinkAdaptersRequestBuilder(
-                                                    removeLayerZeroAdaptersRequest, idempotencyKey);
+                                                    removeLayerZeroAdaptersRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -429,7 +660,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -449,17 +685,40 @@ public class TokenizationApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RemoveLayerZeroAdaptersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RemoveLayerZeroAdaptersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            RemoveLayerZeroAdaptersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RemoveLayerZeroAdaptersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RemoveLayerZeroAdaptersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RemoveLayerZeroAdaptersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -480,7 +739,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder deactivateAndUnlinkAdaptersRequestBuilder(
-            RemoveLayerZeroAdaptersRequest removeLayerZeroAdaptersRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    RemoveLayerZeroAdaptersRequest removeLayerZeroAdaptersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "deactivateAndUnlinkAdapters",
@@ -510,11 +772,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Deploy LayerZero adapters Deploy LayerZero adapters for multichain token bridging
      * functionality. This endpoint creates adapter contracts that enable cross-chain token
@@ -528,18 +794,45 @@ public class TokenizationApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<AdapterProcessingResult>>> deployAndLinkAdapters(
-            DeployLayerZeroAdaptersRequest deployLayerZeroAdaptersRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull
+                    DeployLayerZeroAdaptersRequest deployLayerZeroAdaptersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return deployAndLinkAdapters(deployLayerZeroAdaptersRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Deploy LayerZero adapters Deploy LayerZero adapters for multichain token bridging
+     * functionality. This endpoint creates adapter contracts that enable cross-chain token
+     * transfers.
+     *
+     * @param deployLayerZeroAdaptersRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;AdapterProcessingResult&gt;&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<AdapterProcessingResult>>> deployAndLinkAdapters(
+            @jakarta.annotation.Nonnull
+                    DeployLayerZeroAdaptersRequest deployLayerZeroAdaptersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     deployAndLinkAdaptersRequestBuilder(
-                                            deployLayerZeroAdaptersRequest, idempotencyKey))
+                                            deployLayerZeroAdaptersRequest,
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return deployAndLinkAdaptersRequestBuilder(
-                                                    deployLayerZeroAdaptersRequest, idempotencyKey);
+                                                    deployLayerZeroAdaptersRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -550,7 +843,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -569,18 +867,40 @@ public class TokenizationApi {
                                                     "deployAndLinkAdapters", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<AdapterProcessingResult>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    AdapterProcessingResult>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<AdapterProcessingResult>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<AdapterProcessingResult> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<
+                                                                                AdapterProcessingResult>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<AdapterProcessingResult>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -601,7 +921,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder deployAndLinkAdaptersRequestBuilder(
-            DeployLayerZeroAdaptersRequest deployLayerZeroAdaptersRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull
+                    DeployLayerZeroAdaptersRequest deployLayerZeroAdaptersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "deployAndLinkAdapters",
@@ -631,11 +954,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get collection token details Get collection token details by id
      *
@@ -645,17 +972,33 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CollectionLinkDto>> fetchCollectionTokenDetails(
-            String id, String tokenId) {
+            @jakarta.annotation.Nonnull String id, @jakarta.annotation.Nonnull String tokenId) {
+        return fetchCollectionTokenDetails(id, tokenId, null);
+    }
+
+    /**
+     * Get collection token details Get collection token details by id
+     *
+     * @param id The collection link id (required)
+     * @param tokenId The tokenId as it appears on the blockchain (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CollectionLinkDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CollectionLinkDto>> fetchCollectionTokenDetails(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String tokenId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    fetchCollectionTokenDetailsRequestBuilder(id, tokenId))
+                                    fetchCollectionTokenDetailsRequestBuilder(id, tokenId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return fetchCollectionTokenDetailsRequestBuilder(
-                                                    id, tokenId);
+                                                    id, tokenId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -666,7 +1009,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -686,17 +1034,39 @@ public class TokenizationApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CollectionLinkDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CollectionLinkDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CollectionLinkDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CollectionLinkDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CollectionLinkDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CollectionLinkDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -714,7 +1084,10 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder fetchCollectionTokenDetailsRequestBuilder(String id, String tokenId)
+    private HttpRequest.Builder fetchCollectionTokenDetailsRequestBuilder(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String tokenId,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("fetchCollectionTokenDetails", "id", id);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -735,11 +1108,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get a collection by id Get a collection by id
      *
@@ -747,15 +1124,30 @@ public class TokenizationApi {
      * @return CompletableFuture&lt;ApiResponse&lt;CollectionLinkDto&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<CollectionLinkDto>> getCollectionById(String id) {
+    public CompletableFuture<ApiResponse<CollectionLinkDto>> getCollectionById(
+            @jakarta.annotation.Nonnull String id) {
+        return getCollectionById(id, null);
+    }
+
+    /**
+     * Get a collection by id Get a collection by id
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CollectionLinkDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CollectionLinkDto>> getCollectionById(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getCollectionByIdRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(
+                                    getCollectionByIdRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getCollectionByIdRequestBuilder(id);
+                                            return getCollectionByIdRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -766,7 +1158,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -784,17 +1181,39 @@ public class TokenizationApi {
                                             getApiException("getCollectionById", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CollectionLinkDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CollectionLinkDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CollectionLinkDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CollectionLinkDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CollectionLinkDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CollectionLinkDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -812,7 +1231,9 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getCollectionByIdRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getCollectionByIdRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getCollectionById", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -829,11 +1250,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get deterministic address for contract deployment Get a deterministic address for contract
      * deployment. The address is derived from the contract&#39;s bytecode and provided salt. This
@@ -847,18 +1272,41 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<DeployableAddressResponse>> getDeployableAddress(
-            GetDeployableAddressRequest getDeployableAddressRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull GetDeployableAddressRequest getDeployableAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return getDeployableAddress(getDeployableAddressRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Get deterministic address for contract deployment Get a deterministic address for contract
+     * deployment. The address is derived from the contract&#39;s bytecode and provided salt. This
+     * endpoint is used to get the address of a contract that will be deployed in the future.
+     *
+     * @param getDeployableAddressRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;DeployableAddressResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<DeployableAddressResponse>> getDeployableAddress(
+            @jakarta.annotation.Nonnull GetDeployableAddressRequest getDeployableAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getDeployableAddressRequestBuilder(
-                                            getDeployableAddressRequest, idempotencyKey))
+                                            getDeployableAddressRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getDeployableAddressRequestBuilder(
-                                                    getDeployableAddressRequest, idempotencyKey);
+                                                    getDeployableAddressRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -869,7 +1317,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -888,17 +1341,39 @@ public class TokenizationApi {
                                                     "getDeployableAddress", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<DeployableAddressResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            DeployableAddressResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<DeployableAddressResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        DeployableAddressResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        DeployableAddressResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<DeployableAddressResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -919,7 +1394,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getDeployableAddressRequestBuilder(
-            GetDeployableAddressRequest getDeployableAddressRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull GetDeployableAddressRequest getDeployableAddressRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "getDeployableAddress", "getDeployableAddressRequest", getDeployableAddressRequest);
@@ -947,11 +1424,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get LayerZero DVN configuration Retrieve the DVN (Data Verification Network) configuration
      * for a specific adapter. Returns DVN configurations for channels between the source adapter
@@ -964,18 +1445,40 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetLayerZeroDvnConfigResponse>> getLayerZeroDvnConfig(
-            UUID adapterTokenLinkId, UUID peerAdapterTokenLinkId) {
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId,
+            @jakarta.annotation.Nullable UUID peerAdapterTokenLinkId) {
+        return getLayerZeroDvnConfig(adapterTokenLinkId, peerAdapterTokenLinkId, null);
+    }
+
+    /**
+     * Get LayerZero DVN configuration Retrieve the DVN (Data Verification Network) configuration
+     * for a specific adapter. Returns DVN configurations for channels between the source adapter
+     * and its peers.
+     *
+     * @param adapterTokenLinkId The token link id of the adapter token link (required)
+     * @param peerAdapterTokenLinkId Optional peer adapter token link ID to filter results
+     *     (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetLayerZeroDvnConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetLayerZeroDvnConfigResponse>> getLayerZeroDvnConfig(
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId,
+            @jakarta.annotation.Nullable UUID peerAdapterTokenLinkId,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getLayerZeroDvnConfigRequestBuilder(
-                                            adapterTokenLinkId, peerAdapterTokenLinkId))
+                                            adapterTokenLinkId, peerAdapterTokenLinkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getLayerZeroDvnConfigRequestBuilder(
-                                                    adapterTokenLinkId, peerAdapterTokenLinkId);
+                                                    adapterTokenLinkId,
+                                                    peerAdapterTokenLinkId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -986,7 +1489,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1005,17 +1513,39 @@ public class TokenizationApi {
                                                     "getLayerZeroDvnConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetLayerZeroDvnConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetLayerZeroDvnConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetLayerZeroDvnConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetLayerZeroDvnConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetLayerZeroDvnConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetLayerZeroDvnConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1036,7 +1566,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getLayerZeroDvnConfigRequestBuilder(
-            UUID adapterTokenLinkId, UUID peerAdapterTokenLinkId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId,
+            @jakarta.annotation.Nullable UUID peerAdapterTokenLinkId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getLayerZeroDvnConfig", "adapterTokenLinkId", adapterTokenLinkId.toString());
 
@@ -1073,11 +1606,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get LayerZero peers Retrieve the LayerZero peers configured for a specific adapter. Returns
      * information about peer relationships for cross-chain communication.
@@ -1087,17 +1624,31 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetLayerZeroPeersResponse>> getLayerZeroPeers(
-            UUID adapterTokenLinkId) {
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId) {
+        return getLayerZeroPeers(adapterTokenLinkId, null);
+    }
+
+    /**
+     * Get LayerZero peers Retrieve the LayerZero peers configured for a specific adapter. Returns
+     * information about peer relationships for cross-chain communication.
+     *
+     * @param adapterTokenLinkId The token link id of the adapter token link (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetLayerZeroPeersResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetLayerZeroPeersResponse>> getLayerZeroPeers(
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getLayerZeroPeersRequestBuilder(adapterTokenLinkId))
+                                    getLayerZeroPeersRequestBuilder(adapterTokenLinkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getLayerZeroPeersRequestBuilder(
-                                                    adapterTokenLinkId);
+                                                    adapterTokenLinkId, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1108,7 +1659,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1126,17 +1682,39 @@ public class TokenizationApi {
                                             getApiException("getLayerZeroPeers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetLayerZeroPeersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetLayerZeroPeersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetLayerZeroPeersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetLayerZeroPeersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetLayerZeroPeersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetLayerZeroPeersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1156,7 +1734,8 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getLayerZeroPeersRequestBuilder(UUID adapterTokenLinkId)
+    private HttpRequest.Builder getLayerZeroPeersRequestBuilder(
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getLayerZeroPeers", "adapterTokenLinkId", adapterTokenLinkId.toString());
@@ -1177,11 +1756,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get collections Get collections (paginated). Endpoint Permission: Admin, Non-Signing Admin,
      * Signer, Approver, Editor, Viewer.
@@ -1196,18 +1779,44 @@ public class TokenizationApi {
      *     which completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetLinkedCollectionsPaginatedResponse>>
-            getLinkedCollections(String pageCursor, BigDecimal pageSize, Object status) {
+            getLinkedCollections(
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable BigDecimal pageSize,
+                    @jakarta.annotation.Nullable Object status) {
+        return getLinkedCollections(pageCursor, pageSize, status, null);
+    }
+
+    /**
+     * Get collections Get collections (paginated). Endpoint Permission: Admin, Non-Signing Admin,
+     * Signer, Approver, Editor, Viewer.
+     *
+     * @param pageCursor Page cursor to get the next page, for example -
+     *     \&quot;MjAyMy0xMi0xMyAyMDozNjowOC4zMDI&#x3D;:MTEwMA&#x3D;&#x3D;\&quot; (optional)
+     * @param pageSize Number of items per page (max 100), requesting more then 100 will return 100
+     *     items (optional, default to 100)
+     * @param status A comma separated list of statuses to filter. Default is
+     *     \&quot;COMPLETED\&quot; (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetLinkedCollectionsPaginatedResponse&gt;&gt;,
+     *     which completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetLinkedCollectionsPaginatedResponse>>
+            getLinkedCollections(
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable BigDecimal pageSize,
+                    @jakarta.annotation.Nullable Object status,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getLinkedCollectionsRequestBuilder(
-                                            pageCursor, pageSize, status))
+                                            pageCursor, pageSize, status, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getLinkedCollectionsRequestBuilder(
-                                                    pageCursor, pageSize, status);
+                                                    pageCursor, pageSize, status, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1218,7 +1827,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1237,17 +1851,41 @@ public class TokenizationApi {
                                                     "getLinkedCollections", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetLinkedCollectionsPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetLinkedCollectionsPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            GetLinkedCollectionsPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetLinkedCollectionsPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetLinkedCollectionsPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<
+                                                        GetLinkedCollectionsPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1269,7 +1907,11 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getLinkedCollectionsRequestBuilder(
-            String pageCursor, BigDecimal pageSize, Object status) throws ApiException {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable Object status,
+            Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1303,11 +1945,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Return a linked token Return a linked token, with its status and metadata.
      *
@@ -1315,15 +1961,30 @@ public class TokenizationApi {
      * @return CompletableFuture&lt;ApiResponse&lt;TokenLinkDto&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<TokenLinkDto>> getLinkedToken(String id) {
+    public CompletableFuture<ApiResponse<TokenLinkDto>> getLinkedToken(
+            @jakarta.annotation.Nonnull String id) {
+        return getLinkedToken(id, null);
+    }
+
+    /**
+     * Return a linked token Return a linked token, with its status and metadata.
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TokenLinkDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TokenLinkDto>> getLinkedToken(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getLinkedTokenRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(
+                                    getLinkedTokenRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getLinkedTokenRequestBuilder(id);
+                                            return getLinkedTokenRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1334,7 +1995,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1352,17 +2018,39 @@ public class TokenizationApi {
                                             getApiException("getLinkedToken", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TokenLinkDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TokenLinkDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TokenLinkDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TokenLinkDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TokenLinkDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TokenLinkDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1380,7 +2068,9 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getLinkedTokenRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getLinkedTokenRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getLinkedToken", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1396,11 +2086,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * List all linked tokens Return all linked tokens (paginated). ## Finding the token link ID for
      * a contract The &#x60;/tokenization&#x60; endpoints identify a token by its token link ID
@@ -1464,29 +2158,119 @@ public class TokenizationApi {
      * @param baseAssetId Filter by blockchain base asset ID. Repeat the key to match any of several
      *     base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;.
      *     Links created before the base asset ID was stored may be excluded by this filter.
-     *     (optional
+     *     (optional)
      * @param search Case-insensitive substring search over display name, contract address, and, for
      *     fungible and non-fungible tokens, name and symbol. Because matching ignores case, results
      *     can include contract addresses that differ only by case, which are distinct addresses on
      *     blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all
      *     terms to match. Contract address matching is applied to each page after it is fetched, so
      *     a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is
-     *     still set. (optional
+     *     still set. (optional)
      * @return CompletableFuture&lt;ApiResponse&lt;TokensPaginatedResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens(
-            String pageCursor,
-            BigDecimal pageSize,
-            Object status,
-            List<String> baseAssetId,
-            List<String> search) {
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable Object status,
+            @jakarta.annotation.Nullable List<String> baseAssetId,
+            @jakarta.annotation.Nullable List<String> search) {
+        return getLinkedTokens(pageCursor, pageSize, status, baseAssetId, search, null);
+    }
+
+    /**
+     * List all linked tokens Return all linked tokens (paginated). ## Finding the token link ID for
+     * a contract The &#x60;/tokenization&#x60; endpoints identify a token by its token link ID
+     * (&#x60;{id}&#x60;). If you only have the base asset ID and contract address used by the
+     * deprecated &#x60;/onchain_data&#x60; endpoints, find the ID as follows: 1. Call this endpoint
+     * with &#x60;baseAssetId&#x60; set to the base asset ID and &#x60;search&#x60; set to the
+     * contract address, for example &#x60;GET
+     * /v1/tokenization/tokens?baseAssetId&#x3D;ETH&amp;search&#x3D;0xC2c4e1Db41F0bB97996D0eD0542D2170d146FB66&#x60;.
+     * Keep only items whose &#x60;tokenMetadata.contractAddress&#x60; equals the address, compared
+     * by the blockchain&#39;s address rules: case-insensitively for EVM blockchains, where letter
+     * case is only a checksum, and exactly (case-sensitive) for blockchains with case-sensitive
+     * addresses, such as Solana. The &#x60;search&#x60; filter itself ignores case, so on those
+     * blockchains it can also return addresses that differ only by case. The address match is
+     * applied to each page after it is fetched, so a page can be empty or partial while more
+     * results remain: keep requesting pages with &#x60;pageCursor&#x60; set to &#x60;next&#x60;
+     * until &#x60;next&#x60; is null. If exactly one item remains, use its &#x60;id&#x60;; the
+     * &#x60;baseAssetId&#x60; filter already confirms its blockchain. 2. If nothing matches, repeat
+     * step 1 without &#x60;baseAssetId&#x60;. Some older links have no stored base asset ID and are
+     * excluded by that filter. Because this search is not limited to one blockchain, the same
+     * contract address can match links on different blockchains. Before using an &#x60;id&#x60;,
+     * confirm that the link is on the original blockchain: - If the link has a
+     * &#x60;baseAssetId&#x60;, use the link only if its &#x60;baseAssetId&#x60; equals the original
+     * base asset ID. If it differs, the link is on another blockchain: discard it. - If the link
+     * has no &#x60;baseAssetId&#x60;, verify the blockchain from its type: -
+     * &#x60;TOKEN_UTILITY&#x60;: call [Return deployed contract
+     * data](https://developers.fireblocks.com/api-reference/deployed-contracts/return-deployed-contract-data)
+     * (&#x60;GET /v1/tokenization/contracts/{assetId}/{contractAddress}&#x60;) with the original
+     * base asset ID and contract address. The link is on the original blockchain only if its
+     * &#x60;refId&#x60; equals the returned &#x60;id&#x60;. This match is exact, because a deployed
+     * contract ID belongs to one blockchain. - &#x60;FUNGIBLE_TOKEN&#x60;: the link is on the
+     * original blockchain only if &#x60;tokenMetadata.blockchain&#x60; equals the original base
+     * asset ID. - &#x60;NON_FUNGIBLE_TOKEN&#x60;: the link is on the original blockchain only if
+     * &#x60;tokenMetadata.blockchainDescriptor&#x60; identifies the original blockchain. Then: - If
+     * exactly one link is confirmed on the original blockchain, use its &#x60;id&#x60;. - If this
+     * search returns no link with the contract address, or every link it returns is confirmed to be
+     * on a different blockchain, go to step 3. - Otherwise the match is ambiguous: some links could
+     * not be confirmed, or more than one was. Do not pick one, because the wrong &#x60;id&#x60;
+     * returns data for a different token. Contact Fireblocks support with the base asset ID and
+     * contract address. 3. If there is still no match, no completed link exists for the contract.
+     * Link it with [Link a
+     * contract](https://developers.fireblocks.com/api-reference/tokenization/link-a-contract)
+     * (&#x60;POST /v1/tokenization/tokens/link&#x60;) using &#x60;type&#x60;,
+     * &#x60;baseAssetId&#x60; and &#x60;contractAddress&#x60;; the &#x60;id&#x60; in the response
+     * is the token link ID. If that call returns &#x60;409&#x60;, a completed link already exists
+     * but was not found by the steps above, typically because its blockchain could not be
+     * confirmed. The error body does not include its ID; contact Fireblocks support with the base
+     * asset ID and contract address. This endpoint returns only &#x60;COMPLETED&#x60; links by
+     * default. A token issued through Fireblocks has a &#x60;PENDING&#x60; link until its
+     * deployment completes, and a &#x60;PENDING&#x60; link has no token metadata or contract
+     * address yet, so the searches above cannot match it even with &#x60;status&#x3D;PENDING&#x60;.
+     * Wait for the deployment to complete and the link to become &#x60;COMPLETED&#x60;, then repeat
+     * the lookup. For an access registry, use the access registry address as the contract address.
+     * Its token link ID is the &#x60;{id}&#x60; for the
+     * &#x60;/tokenization/access_registries/{id}&#x60; endpoints.
+     *
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page, requesting more then max will return max items
+     *     (optional)
+     * @param status A comma separated list of statuses to filter. Default is
+     *     \&quot;COMPLETED\&quot; (optional)
+     * @param baseAssetId Filter by blockchain base asset ID. Repeat the key to match any of several
+     *     base assets, for example &#x60;baseAssetId&#x3D;ETH&amp;baseAssetId&#x3D;MATIC&#x60;.
+     *     Links created before the base asset ID was stored may be excluded by this filter.
+     *     (optional)
+     * @param search Case-insensitive substring search over display name, contract address, and, for
+     *     fungible and non-fungible tokens, name and symbol. Because matching ignores case, results
+     *     can include contract addresses that differ only by case, which are distinct addresses on
+     *     blockchains with case-sensitive addresses, such as Solana. Repeat the key to require all
+     *     terms to match. Contract address matching is applied to each page after it is fetched, so
+     *     a page can contain fewer than &#x60;pageSize&#x60; results while &#x60;next&#x60; is
+     *     still set. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TokensPaginatedResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TokensPaginatedResponse>> getLinkedTokens(
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable Object status,
+            @jakarta.annotation.Nullable List<String> baseAssetId,
+            @jakarta.annotation.Nullable List<String> search,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getLinkedTokensRequestBuilder(
-                                            pageCursor, pageSize, status, baseAssetId, search))
+                                            pageCursor,
+                                            pageSize,
+                                            status,
+                                            baseAssetId,
+                                            search,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -1495,7 +2279,8 @@ public class TokenizationApi {
                                                     pageSize,
                                                     status,
                                                     baseAssetId,
-                                                    search);
+                                                    search,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1506,7 +2291,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1524,17 +2314,39 @@ public class TokenizationApi {
                                             getApiException("getLinkedTokens", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TokensPaginatedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TokensPaginatedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TokensPaginatedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TokensPaginatedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TokensPaginatedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TokensPaginatedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1555,11 +2367,12 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getLinkedTokensRequestBuilder(
-            String pageCursor,
-            BigDecimal pageSize,
-            Object status,
-            List<String> baseAssetId,
-            List<String> search)
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable BigDecimal pageSize,
+            @jakarta.annotation.Nullable Object status,
+            @jakarta.annotation.Nullable List<String> baseAssetId,
+            @jakarta.annotation.Nullable List<String> search,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -1598,11 +2411,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the total count of linked tokens Get the total count of linked tokens
      *
@@ -1610,15 +2427,27 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<LinkedTokensCount>> getLinkedTokensCount() {
+        return getLinkedTokensCount(null);
+    }
+
+    /**
+     * Get the total count of linked tokens Get the total count of linked tokens
+     *
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;LinkedTokensCount&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<LinkedTokensCount>> getLinkedTokensCount(
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getLinkedTokensCountRequestBuilder())
+                                    getLinkedTokensCountRequestBuilder(headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getLinkedTokensCountRequestBuilder();
+                                            return getLinkedTokensCountRequestBuilder(headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1629,7 +2458,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1648,17 +2482,39 @@ public class TokenizationApi {
                                                     "getLinkedTokensCount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<LinkedTokensCount>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            LinkedTokensCount>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<LinkedTokensCount>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        LinkedTokensCount responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        LinkedTokensCount>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<LinkedTokensCount>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1676,7 +2532,8 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getLinkedTokensCountRequestBuilder() throws ApiException {
+    private HttpRequest.Builder getLinkedTokensCountRequestBuilder(Map<String, String> headers)
+            throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
 
@@ -1690,11 +2547,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get current state of addresses in an access registry Returns the currently active addresses
      * in the access registry (added but not removed).
@@ -1710,18 +2571,52 @@ public class TokenizationApi {
      */
     public CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse>>
             getTokenAccessRegistryAddresses(
-                    String id, String pageCursor, Integer pageSize, String sortBy, String order) {
+                    @jakarta.annotation.Nonnull String id,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable String sortBy,
+                    @jakarta.annotation.Nullable String order) {
+        return getTokenAccessRegistryAddresses(id, pageCursor, pageSize, sortBy, order, null);
+    }
+
+    /**
+     * Get current state of addresses in an access registry Returns the currently active addresses
+     * in the access registry (added but not removed).
+     *
+     * @param id The token link id (required)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field (enum). (optional, default to dateAdded)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AccessRegistryCurrentStateResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AccessRegistryCurrentStateResponse>>
+            getTokenAccessRegistryAddresses(
+                    @jakarta.annotation.Nonnull String id,
+                    @jakarta.annotation.Nullable String pageCursor,
+                    @jakarta.annotation.Nullable Integer pageSize,
+                    @jakarta.annotation.Nullable String sortBy,
+                    @jakarta.annotation.Nullable String order,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTokenAccessRegistryAddressesRequestBuilder(
-                                            id, pageCursor, pageSize, sortBy, order))
+                                            id, pageCursor, pageSize, sortBy, order, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTokenAccessRegistryAddressesRequestBuilder(
-                                                    id, pageCursor, pageSize, sortBy, order);
+                                                    id,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1732,7 +2627,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1752,17 +2652,40 @@ public class TokenizationApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AccessRegistryCurrentStateResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AccessRegistryCurrentStateResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            AccessRegistryCurrentStateResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AccessRegistryCurrentStateResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AccessRegistryCurrentStateResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AccessRegistryCurrentStateResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1784,7 +2707,12 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenAccessRegistryAddressesRequestBuilder(
-            String id, String pageCursor, Integer pageSize, String sortBy, String order)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenAccessRegistryAddresses", "id", id);
 
@@ -1824,11 +2752,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get summary of an access registry Returns a summary of the current state of the access
      * registry.
@@ -1838,16 +2770,32 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>>
-            getTokenAccessRegistrySummary(String id) {
+            getTokenAccessRegistrySummary(@jakarta.annotation.Nonnull String id) {
+        return getTokenAccessRegistrySummary(id, null);
+    }
+
+    /**
+     * Get summary of an access registry Returns a summary of the current state of the access
+     * registry.
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AccessRegistrySummaryResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AccessRegistrySummaryResponse>>
+            getTokenAccessRegistrySummary(
+                    @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTokenAccessRegistrySummaryRequestBuilder(id))
+                                    getTokenAccessRegistrySummaryRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTokenAccessRegistrySummaryRequestBuilder(id);
+                                            return getTokenAccessRegistrySummaryRequestBuilder(
+                                                    id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1858,7 +2806,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1878,17 +2831,39 @@ public class TokenizationApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AccessRegistrySummaryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AccessRegistrySummaryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AccessRegistrySummaryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AccessRegistrySummaryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AccessRegistrySummaryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AccessRegistrySummaryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -1908,7 +2883,8 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getTokenAccessRegistrySummaryRequestBuilder(String id)
+    private HttpRequest.Builder getTokenAccessRegistrySummaryRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenAccessRegistrySummary", "id", id);
 
@@ -1926,11 +2902,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get the latest balance for a specific account Returns the latest token balance for the
      * specified account address.
@@ -1941,17 +2921,36 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressBalanceItemDto>> getTokenBalanceForAccount(
-            String id, String accountAddress) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String accountAddress) {
+        return getTokenBalanceForAccount(id, accountAddress, null);
+    }
+
+    /**
+     * Get the latest balance for a specific account Returns the latest token balance for the
+     * specified account address.
+     *
+     * @param id The token link id (required)
+     * @param accountAddress The account address to get balance history for (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressBalanceItemDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressBalanceItemDto>> getTokenBalanceForAccount(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String accountAddress,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTokenBalanceForAccountRequestBuilder(id, accountAddress))
+                                    getTokenBalanceForAccountRequestBuilder(
+                                            id, accountAddress, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTokenBalanceForAccountRequestBuilder(
-                                                    id, accountAddress);
+                                                    id, accountAddress, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -1962,7 +2961,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -1981,17 +2985,39 @@ public class TokenizationApi {
                                                     "getTokenBalanceForAccount", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressBalanceItemDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressBalanceItemDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AddressBalanceItemDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressBalanceItemDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressBalanceItemDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AddressBalanceItemDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2012,7 +3038,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenBalanceForAccountRequestBuilder(
-            String id, String accountAddress) throws ApiException {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String accountAddress,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenBalanceForAccount", "id", id);
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "getTokenBalanceForAccount", "accountAddress", accountAddress);
@@ -2033,11 +3062,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get balance history for a specific account Returns paginated balance history for the
      * specified account address with optional time-range filtering.
@@ -2057,15 +3090,58 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<BalanceHistoryPagedResponse>> getTokenBalanceHistory(
-            String id,
-            String accountAddress,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String interval,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String accountAddress,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String interval,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return getTokenBalanceHistory(
+                id,
+                accountAddress,
+                startDate,
+                endDate,
+                interval,
+                pageCursor,
+                pageSize,
+                sortBy,
+                order,
+                null);
+    }
+
+    /**
+     * Get balance history for a specific account Returns paginated balance history for the
+     * specified account address with optional time-range filtering.
+     *
+     * @param id The token link id (required)
+     * @param accountAddress The account address to get balance history for (required)
+     * @param startDate Start date of the time range in ISO 8601 format (optional)
+     * @param endDate End date of the time range in ISO 8601 format (optional)
+     * @param interval Time interval for grouping data (optional, default to DAY)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39;
+     *     (optional, default to blockTimestamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;BalanceHistoryPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<BalanceHistoryPagedResponse>> getTokenBalanceHistory(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String accountAddress,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String interval,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2079,7 +3155,8 @@ public class TokenizationApi {
                                             pageCursor,
                                             pageSize,
                                             sortBy,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2092,7 +3169,8 @@ public class TokenizationApi {
                                                     pageCursor,
                                                     pageSize,
                                                     sortBy,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2103,7 +3181,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2122,17 +3205,39 @@ public class TokenizationApi {
                                                     "getTokenBalanceHistory", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<BalanceHistoryPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            BalanceHistoryPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<BalanceHistoryPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        BalanceHistoryPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        BalanceHistoryPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<BalanceHistoryPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2153,15 +3258,16 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenBalanceHistoryRequestBuilder(
-            String id,
-            String accountAddress,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String interval,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nonnull String accountAddress,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String interval,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenBalanceHistory", "id", id);
         ValidationUtils.assertParamExistsAndNotEmpty(
@@ -2211,11 +3317,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get latest balances for all holders of a token Returns the latest balance for each unique
      * address holding this token.
@@ -2230,18 +3340,51 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<AddressBalancePagedResponse>> getTokenBalances(
-            String id, String pageCursor, Integer pageSize, String sortBy, String order) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return getTokenBalances(id, pageCursor, pageSize, sortBy, order, null);
+    }
+
+    /**
+     * Get latest balances for all holders of a token Returns the latest balance for each unique
+     * address holding this token.
+     *
+     * @param id The token link id (required)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field for balances (optional, default to blockTimestamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;AddressBalancePagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<AddressBalancePagedResponse>> getTokenBalances(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     getTokenBalancesRequestBuilder(
-                                            id, pageCursor, pageSize, sortBy, order))
+                                            id, pageCursor, pageSize, sortBy, order, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return getTokenBalancesRequestBuilder(
-                                                    id, pageCursor, pageSize, sortBy, order);
+                                                    id,
+                                                    pageCursor,
+                                                    pageSize,
+                                                    sortBy,
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2252,7 +3395,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2270,17 +3418,39 @@ public class TokenizationApi {
                                             getApiException("getTokenBalances", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<AddressBalancePagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            AddressBalancePagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<AddressBalancePagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        AddressBalancePagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        AddressBalancePagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<AddressBalancePagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2301,7 +3471,12 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenBalancesRequestBuilder(
-            String id, String pageCursor, Integer pageSize, String sortBy, String order)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenBalances", "id", id);
 
@@ -2341,11 +3516,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get onchain summary for a token Returns the total number of unique holders and the total
      * supply for the token contract.
@@ -2355,16 +3534,31 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getTokenContractSummary(
-            String id) {
+            @jakarta.annotation.Nonnull String id) {
+        return getTokenContractSummary(id, null);
+    }
+
+    /**
+     * Get onchain summary for a token Returns the total number of unique holders and the total
+     * supply for the token contract.
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TokenContractSummaryResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TokenContractSummaryResponse>> getTokenContractSummary(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    getTokenContractSummaryRequestBuilder(id))
+                                    getTokenContractSummaryRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTokenContractSummaryRequestBuilder(id);
+                                            return getTokenContractSummaryRequestBuilder(
+                                                    id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2375,7 +3569,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2394,17 +3593,39 @@ public class TokenizationApi {
                                                     "getTokenContractSummary", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TokenContractSummaryResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TokenContractSummaryResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TokenContractSummaryResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TokenContractSummaryResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TokenContractSummaryResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TokenContractSummaryResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2424,7 +3645,8 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getTokenContractSummaryRequestBuilder(String id)
+    private HttpRequest.Builder getTokenContractSummaryRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenContractSummary", "id", id);
 
@@ -2442,11 +3664,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get onchain events for a token Returns a paginated list of onchain events emitted by the
      * token contract, optionally filtered by date range. When both &#x60;startDate&#x60; and
@@ -2468,13 +3694,46 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> getTokenEvents(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return getTokenEvents(id, startDate, endDate, pageCursor, pageSize, sortBy, order, null);
+    }
+
+    /**
+     * Get onchain events for a token Returns a paginated list of onchain events emitted by the
+     * token contract, optionally filtered by date range. When both &#x60;startDate&#x60; and
+     * &#x60;endDate&#x60; are omitted, events from the token&#39;s entire history are returned. If
+     * only one is set, the range is open-ended on the other side. Both bounds are inclusive and
+     * apply to the block timestamp. Events are sorted by &#x60;blockTimestamp&#x60; in descending
+     * order (newest first) by default; set &#x60;order&#x3D;ASC&#x60; for oldest first. Each page
+     * returns up to 100 events; set &#x60;pageSize&#x60; to return fewer.
+     *
+     * @param id The token link id (required)
+     * @param startDate Start date of the time range in ISO 8601 format (optional)
+     * @param endDate End date of the time range in ISO 8601 format (optional)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field for events (optional, default to blockTimestamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OnchainEventsPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OnchainEventsPagedResponse>> getTokenEvents(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2486,7 +3745,8 @@ public class TokenizationApi {
                                             pageCursor,
                                             pageSize,
                                             sortBy,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2497,7 +3757,8 @@ public class TokenizationApi {
                                                     pageCursor,
                                                     pageSize,
                                                     sortBy,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2508,7 +3769,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2526,17 +3792,39 @@ public class TokenizationApi {
                                             getApiException("getTokenEvents", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OnchainEventsPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OnchainEventsPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OnchainEventsPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OnchainEventsPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OnchainEventsPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OnchainEventsPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2557,13 +3845,14 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenEventsRequestBuilder(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenEvents", "id", id);
 
@@ -2607,11 +3896,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get active RBAC roles for a token Returns a list of currently active roles for the token
      * contract.
@@ -2620,15 +3913,31 @@ public class TokenizationApi {
      * @return CompletableFuture&lt;ApiResponse&lt;ActiveRolesResponse&gt;&gt;, which completes
      *     exceptionally with an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<ActiveRolesResponse>> getTokenRbac(String id) {
+    public CompletableFuture<ApiResponse<ActiveRolesResponse>> getTokenRbac(
+            @jakarta.annotation.Nonnull String id) {
+        return getTokenRbac(id, null);
+    }
+
+    /**
+     * Get active RBAC roles for a token Returns a list of currently active roles for the token
+     * contract.
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ActiveRolesResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ActiveRolesResponse>> getTokenRbac(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(getTokenRbacRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(
+                                    getTokenRbacRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return getTokenRbacRequestBuilder(id);
+                                            return getTokenRbacRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2639,7 +3948,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2657,17 +3971,39 @@ public class TokenizationApi {
                                             getApiException("getTokenRbac", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ActiveRolesResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ActiveRolesResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<ActiveRolesResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ActiveRolesResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ActiveRolesResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ActiveRolesResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2685,7 +4021,9 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder getTokenRbacRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder getTokenRbacRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenRbac", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -2702,11 +4040,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get historical total supply for a token Returns paginated total supply history for the token
      * contract with optional time-range filtering and binning.
@@ -2725,14 +4067,46 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TotalSupplyPagedResponse>> getTokenTotalSupply(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String interval,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String interval,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return getTokenTotalSupply(
+                id, startDate, endDate, interval, pageCursor, pageSize, sortBy, order, null);
+    }
+
+    /**
+     * Get historical total supply for a token Returns paginated total supply history for the token
+     * contract with optional time-range filtering and binning.
+     *
+     * @param id The token link id (required)
+     * @param startDate Start date of the time range in ISO 8601 format (optional)
+     * @param endDate End date of the time range in ISO 8601 format (optional)
+     * @param interval Time interval for grouping data (optional, default to DAY)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field (enum). Sorting only supported by &#39;blockTimestamp&#39;
+     *     (optional, default to blockTimestamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TotalSupplyPagedResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TotalSupplyPagedResponse>> getTokenTotalSupply(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String interval,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2745,7 +4119,8 @@ public class TokenizationApi {
                                             pageCursor,
                                             pageSize,
                                             sortBy,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2757,7 +4132,8 @@ public class TokenizationApi {
                                                     pageCursor,
                                                     pageSize,
                                                     sortBy,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2768,7 +4144,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2787,17 +4168,39 @@ public class TokenizationApi {
                                                     "getTokenTotalSupply", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TotalSupplyPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TotalSupplyPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TotalSupplyPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TotalSupplyPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TotalSupplyPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TotalSupplyPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2818,14 +4221,15 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenTotalSupplyRequestBuilder(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String interval,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String interval,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenTotalSupply", "id", id);
 
@@ -2871,11 +4275,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get onchain transactions for a token Returns a paginated list of onchain transactions for the
      * token contract, optionally filtered by date range.
@@ -2892,13 +4300,42 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse>> getTokenTransactions(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order) {
+        return getTokenTransactions(
+                id, startDate, endDate, pageCursor, pageSize, sortBy, order, null);
+    }
+
+    /**
+     * Get onchain transactions for a token Returns a paginated list of onchain transactions for the
+     * token contract, optionally filtered by date range.
+     *
+     * @param id The token link id (required)
+     * @param startDate Start date of the time range in ISO 8601 format (optional)
+     * @param endDate End date of the time range in ISO 8601 format (optional)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field (enum). (optional, default to blockTimestamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OnchainTransactionsPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OnchainTransactionsPagedResponse>> getTokenTransactions(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -2910,7 +4347,8 @@ public class TokenizationApi {
                                             pageCursor,
                                             pageSize,
                                             sortBy,
-                                            order))
+                                            order,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -2921,7 +4359,8 @@ public class TokenizationApi {
                                                     pageCursor,
                                                     pageSize,
                                                     sortBy,
-                                                    order);
+                                                    order,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -2932,7 +4371,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -2951,17 +4395,40 @@ public class TokenizationApi {
                                                     "getTokenTransactions", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OnchainTransactionsPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OnchainTransactionsPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            OnchainTransactionsPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OnchainTransactionsPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OnchainTransactionsPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OnchainTransactionsPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -2982,13 +4449,14 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenTransactionsRequestBuilder(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenTransactions", "id", id);
 
@@ -3032,11 +4500,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Get onchain transfers for a token Returns a paginated list of ERC20 transfer events for the
      * token contract, optionally filtered by date range.
@@ -3055,15 +4527,57 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<OnchainTransfersPagedResponse>> getTokenTransfers(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order,
-            String sender,
-            String receiver) {
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String sender,
+            @jakarta.annotation.Nullable String receiver) {
+        return getTokenTransfers(
+                id,
+                startDate,
+                endDate,
+                pageCursor,
+                pageSize,
+                sortBy,
+                order,
+                sender,
+                receiver,
+                null);
+    }
+
+    /**
+     * Get onchain transfers for a token Returns a paginated list of ERC20 transfer events for the
+     * token contract, optionally filtered by date range.
+     *
+     * @param id The token link id (required)
+     * @param startDate Start date of the time range in ISO 8601 format (optional)
+     * @param endDate End date of the time range in ISO 8601 format (optional)
+     * @param pageCursor Page cursor to get the next page (optional)
+     * @param pageSize Number of items per page (max 100), requesting more than 100 will return 100
+     *     items (optional)
+     * @param sortBy Sorting field for transfers (optional, default to blockTimeStamp)
+     * @param order ASC / DESC ordering (default DESC) (optional, default to DESC)
+     * @param sender Filter transfers by sender address (optional)
+     * @param receiver Filter transfers by receiver address (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;OnchainTransfersPagedResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<OnchainTransfersPagedResponse>> getTokenTransfers(
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String sender,
+            @jakarta.annotation.Nullable String receiver,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3077,7 +4591,8 @@ public class TokenizationApi {
                                             sortBy,
                                             order,
                                             sender,
-                                            receiver))
+                                            receiver,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -3090,7 +4605,8 @@ public class TokenizationApi {
                                                     sortBy,
                                                     order,
                                                     sender,
-                                                    receiver);
+                                                    receiver,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3101,7 +4617,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3119,17 +4640,39 @@ public class TokenizationApi {
                                             getApiException("getTokenTransfers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<OnchainTransfersPagedResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            OnchainTransfersPagedResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<OnchainTransfersPagedResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        OnchainTransfersPagedResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        OnchainTransfersPagedResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<OnchainTransfersPagedResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3150,15 +4693,16 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder getTokenTransfersRequestBuilder(
-            String id,
-            OffsetDateTime startDate,
-            OffsetDateTime endDate,
-            String pageCursor,
-            Integer pageSize,
-            String sortBy,
-            String order,
-            String sender,
-            String receiver)
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable OffsetDateTime startDate,
+            @jakarta.annotation.Nullable OffsetDateTime endDate,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String sortBy,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable String sender,
+            @jakarta.annotation.Nullable String receiver,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("getTokenTransfers", "id", id);
 
@@ -3206,11 +4750,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Issue a new token Facilitates the creation of a new token, supporting both EVM-based and
      * Stellar/Ripple platforms. For EVM, it deploys the corresponding contract template to the
@@ -3228,18 +4776,43 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TokenLinkDto>> issueNewToken(
-            CreateTokenRequestDto createTokenRequestDto, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateTokenRequestDto createTokenRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return issueNewToken(createTokenRequestDto, idempotencyKey, null);
+    }
+
+    /**
+     * Issue a new token Facilitates the creation of a new token, supporting both EVM-based and
+     * Stellar/Ripple platforms. For EVM, it deploys the corresponding contract template to the
+     * blockchain and links the token to the workspace. For Stellar/Ripple, it links a newly created
+     * token directly to the workspace without deploying a contract. Returns the token link with
+     * status \&quot;PENDING\&quot; until the token is deployed or \&quot;SUCCESS\&quot; if no
+     * deployment is needed. Endpoint Permission: Owner, Admin, Non-Signing Admin, Signer, and
+     * Editor.
+     *
+     * @param createTokenRequestDto (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TokenLinkDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TokenLinkDto>> issueNewToken(
+            @jakarta.annotation.Nonnull CreateTokenRequestDto createTokenRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     issueNewTokenRequestBuilder(
-                                            createTokenRequestDto, idempotencyKey))
+                                            createTokenRequestDto, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return issueNewTokenRequestBuilder(
-                                                    createTokenRequestDto, idempotencyKey);
+                                                    createTokenRequestDto, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3250,7 +4823,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3268,17 +4846,39 @@ public class TokenizationApi {
                                             getApiException("issueNewToken", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TokenLinkDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TokenLinkDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TokenLinkDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TokenLinkDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TokenLinkDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TokenLinkDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3297,7 +4897,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder issueNewTokenRequestBuilder(
-            CreateTokenRequestDto createTokenRequestDto, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateTokenRequestDto createTokenRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "issueNewToken", "createTokenRequestDto", createTokenRequestDto);
@@ -3325,11 +4927,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Issue a token on one or more blockchains Facilitates the creation of a new token on one or
      * more blockchains.
@@ -3342,18 +4948,40 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<TokenLinkDto>>> issueTokenMultiChain(
-            CreateMultichainTokenRequest createMultichainTokenRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CreateMultichainTokenRequest createMultichainTokenRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return issueTokenMultiChain(createMultichainTokenRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Issue a token on one or more blockchains Facilitates the creation of a new token on one or
+     * more blockchains.
+     *
+     * @param createMultichainTokenRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;TokenLinkDto&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<TokenLinkDto>>> issueTokenMultiChain(
+            @jakarta.annotation.Nonnull CreateMultichainTokenRequest createMultichainTokenRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     issueTokenMultiChainRequestBuilder(
-                                            createMultichainTokenRequest, idempotencyKey))
+                                            createMultichainTokenRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return issueTokenMultiChainRequestBuilder(
-                                                    createMultichainTokenRequest, idempotencyKey);
+                                                    createMultichainTokenRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3364,7 +4992,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3383,18 +5016,39 @@ public class TokenizationApi {
                                                     "issueTokenMultiChain", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<TokenLinkDto>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    TokenLinkDto>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<TokenLinkDto>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<TokenLinkDto> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<TokenLinkDto>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<TokenLinkDto>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3413,7 +5067,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder issueTokenMultiChainRequestBuilder(
-            CreateMultichainTokenRequest createMultichainTokenRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull CreateMultichainTokenRequest createMultichainTokenRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "issueTokenMultiChain",
@@ -3443,11 +5099,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Link a contract Link an a contract
      *
@@ -3459,17 +5119,37 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<TokenLinkDto>> link(
-            TokenLinkRequestDto tokenLinkRequestDto, String idempotencyKey) {
+            @jakarta.annotation.Nonnull TokenLinkRequestDto tokenLinkRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return link(tokenLinkRequestDto, idempotencyKey, null);
+    }
+
+    /**
+     * Link a contract Link an a contract
+     *
+     * @param tokenLinkRequestDto (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;TokenLinkDto&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<TokenLinkDto>> link(
+            @jakarta.annotation.Nonnull TokenLinkRequestDto tokenLinkRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
-                                    linkRequestBuilder(tokenLinkRequestDto, idempotencyKey))
+                                    linkRequestBuilder(
+                                            tokenLinkRequestDto, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return linkRequestBuilder(
-                                                    tokenLinkRequestDto, idempotencyKey);
+                                                    tokenLinkRequestDto, idempotencyKey, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3480,7 +5160,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3498,17 +5183,39 @@ public class TokenizationApi {
                                             getApiException("link", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<TokenLinkDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            TokenLinkDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<TokenLinkDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        TokenLinkDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        TokenLinkDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<TokenLinkDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3527,7 +5234,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder linkRequestBuilder(
-            TokenLinkRequestDto tokenLinkRequestDto, String idempotencyKey) throws ApiException {
+            @jakarta.annotation.Nonnull TokenLinkRequestDto tokenLinkRequestDto,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExists("link", "tokenLinkRequestDto", tokenLinkRequestDto);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -3552,11 +5262,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Mint tokens Mint tokens and upload metadata
      *
@@ -3569,18 +5283,43 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<CollectionMintResponseDto>> mintCollectionToken(
-            CollectionMintRequestDto collectionMintRequestDto, String id, String idempotencyKey) {
+            @jakarta.annotation.Nonnull CollectionMintRequestDto collectionMintRequestDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return mintCollectionToken(collectionMintRequestDto, id, idempotencyKey, null);
+    }
+
+    /**
+     * Mint tokens Mint tokens and upload metadata
+     *
+     * @param collectionMintRequestDto (required)
+     * @param id The collection link id (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;CollectionMintResponseDto&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<CollectionMintResponseDto>> mintCollectionToken(
+            @jakarta.annotation.Nonnull CollectionMintRequestDto collectionMintRequestDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     mintCollectionTokenRequestBuilder(
-                                            collectionMintRequestDto, id, idempotencyKey))
+                                            collectionMintRequestDto, id, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return mintCollectionTokenRequestBuilder(
-                                                    collectionMintRequestDto, id, idempotencyKey);
+                                                    collectionMintRequestDto,
+                                                    id,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3591,7 +5330,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3610,17 +5354,39 @@ public class TokenizationApi {
                                                     "mintCollectionToken", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<CollectionMintResponseDto>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            CollectionMintResponseDto>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<CollectionMintResponseDto>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        CollectionMintResponseDto responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        CollectionMintResponseDto>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<CollectionMintResponseDto>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3641,7 +5407,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder mintCollectionTokenRequestBuilder(
-            CollectionMintRequestDto collectionMintRequestDto, String id, String idempotencyKey)
+            @jakarta.annotation.Nonnull CollectionMintRequestDto collectionMintRequestDto,
+            @jakarta.annotation.Nonnull String id,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "mintCollectionToken", "collectionMintRequestDto", collectionMintRequestDto);
@@ -3672,11 +5441,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Reissue a multichain token Reissue a multichain token. This endpoint allows you to reissue a
      * token on one or more blockchains. The token must be initially issued using the
@@ -3691,9 +5464,32 @@ public class TokenizationApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<List<TokenLinkDto>>> reIssueTokenMultiChain(
-            ReissueMultichainTokenRequest reissueMultichainTokenRequest,
-            String tokenLinkId,
-            String idempotencyKey) {
+            @jakarta.annotation.Nonnull ReissueMultichainTokenRequest reissueMultichainTokenRequest,
+            @jakarta.annotation.Nonnull String tokenLinkId,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return reIssueTokenMultiChain(
+                reissueMultichainTokenRequest, tokenLinkId, idempotencyKey, null);
+    }
+
+    /**
+     * Reissue a multichain token Reissue a multichain token. This endpoint allows you to reissue a
+     * token on one or more blockchains. The token must be initially issued using the
+     * issueTokenMultiChain endpoint.
+     *
+     * @param reissueMultichainTokenRequest (required)
+     * @param tokenLinkId The ID of the token link (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;List&lt;TokenLinkDto&gt;&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<List<TokenLinkDto>>> reIssueTokenMultiChain(
+            @jakarta.annotation.Nonnull ReissueMultichainTokenRequest reissueMultichainTokenRequest,
+            @jakarta.annotation.Nonnull String tokenLinkId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -3701,14 +5497,16 @@ public class TokenizationApi {
                                     reIssueTokenMultiChainRequestBuilder(
                                             reissueMultichainTokenRequest,
                                             tokenLinkId,
-                                            idempotencyKey))
+                                            idempotencyKey,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return reIssueTokenMultiChainRequestBuilder(
                                                     reissueMultichainTokenRequest,
                                                     tokenLinkId,
-                                                    idempotencyKey);
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3719,7 +5517,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3738,18 +5541,39 @@ public class TokenizationApi {
                                                     "reIssueTokenMultiChain", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<List<TokenLinkDto>>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            List<
-                                                                                    TokenLinkDto>>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<List<TokenLinkDto>>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        List<TokenLinkDto> responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        List<TokenLinkDto>>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<List<TokenLinkDto>>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3768,9 +5592,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder reIssueTokenMultiChainRequestBuilder(
-            ReissueMultichainTokenRequest reissueMultichainTokenRequest,
-            String tokenLinkId,
-            String idempotencyKey)
+            @jakarta.annotation.Nonnull ReissueMultichainTokenRequest reissueMultichainTokenRequest,
+            @jakarta.annotation.Nonnull String tokenLinkId,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "reIssueTokenMultiChain",
@@ -3804,11 +5629,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Remove LayerZero peers Remove LayerZero peers to disconnect adapter contracts. This endpoint
      * removes peer relationships between LayerZero adapters.
@@ -3821,18 +5650,40 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<RemoveLayerZeroPeersResponse>> removeLayerZeroPeers(
-            RemoveLayerZeroPeersRequest removeLayerZeroPeersRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull RemoveLayerZeroPeersRequest removeLayerZeroPeersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return removeLayerZeroPeers(removeLayerZeroPeersRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Remove LayerZero peers Remove LayerZero peers to disconnect adapter contracts. This endpoint
+     * removes peer relationships between LayerZero adapters.
+     *
+     * @param removeLayerZeroPeersRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;RemoveLayerZeroPeersResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<RemoveLayerZeroPeersResponse>> removeLayerZeroPeers(
+            @jakarta.annotation.Nonnull RemoveLayerZeroPeersRequest removeLayerZeroPeersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     removeLayerZeroPeersRequestBuilder(
-                                            removeLayerZeroPeersRequest, idempotencyKey))
+                                            removeLayerZeroPeersRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return removeLayerZeroPeersRequestBuilder(
-                                                    removeLayerZeroPeersRequest, idempotencyKey);
+                                                    removeLayerZeroPeersRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3843,7 +5694,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3862,17 +5718,39 @@ public class TokenizationApi {
                                                     "removeLayerZeroPeers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<RemoveLayerZeroPeersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            RemoveLayerZeroPeersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<RemoveLayerZeroPeersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        RemoveLayerZeroPeersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        RemoveLayerZeroPeersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<RemoveLayerZeroPeersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -3893,7 +5771,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder removeLayerZeroPeersRequestBuilder(
-            RemoveLayerZeroPeersRequest removeLayerZeroPeersRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull RemoveLayerZeroPeersRequest removeLayerZeroPeersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "removeLayerZeroPeers", "removeLayerZeroPeersRequest", removeLayerZeroPeersRequest);
@@ -3921,11 +5801,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set LayerZero DVN configuration Configure DVN settings for LayerZero adapters. This endpoint
      * sets up the DVN configuration for message verification between source and destination
@@ -3939,18 +5823,41 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SetLayerZeroDvnConfigResponse>> setLayerZeroDvnConfig(
-            SetLayerZeroDvnConfigRequest setLayerZeroDvnConfigRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull SetLayerZeroDvnConfigRequest setLayerZeroDvnConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setLayerZeroDvnConfig(setLayerZeroDvnConfigRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set LayerZero DVN configuration Configure DVN settings for LayerZero adapters. This endpoint
+     * sets up the DVN configuration for message verification between source and destination
+     * adapters.
+     *
+     * @param setLayerZeroDvnConfigRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetLayerZeroDvnConfigResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetLayerZeroDvnConfigResponse>> setLayerZeroDvnConfig(
+            @jakarta.annotation.Nonnull SetLayerZeroDvnConfigRequest setLayerZeroDvnConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setLayerZeroDvnConfigRequestBuilder(
-                                            setLayerZeroDvnConfigRequest, idempotencyKey))
+                                            setLayerZeroDvnConfigRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setLayerZeroDvnConfigRequestBuilder(
-                                                    setLayerZeroDvnConfigRequest, idempotencyKey);
+                                                    setLayerZeroDvnConfigRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -3961,7 +5868,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -3980,17 +5892,39 @@ public class TokenizationApi {
                                                     "setLayerZeroDvnConfig", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetLayerZeroDvnConfigResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetLayerZeroDvnConfigResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SetLayerZeroDvnConfigResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetLayerZeroDvnConfigResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetLayerZeroDvnConfigResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetLayerZeroDvnConfigResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4011,7 +5945,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder setLayerZeroDvnConfigRequestBuilder(
-            SetLayerZeroDvnConfigRequest setLayerZeroDvnConfigRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull SetLayerZeroDvnConfigRequest setLayerZeroDvnConfigRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setLayerZeroDvnConfig",
@@ -4041,11 +5977,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Set LayerZero peers Set LayerZero peers to establish connections between adapter contracts.
      * This endpoint creates peer relationships that enable cross-chain communication. It sets the
@@ -4060,18 +6000,42 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<SetLayerZeroPeersResponse>> setLayerZeroPeers(
-            SetLayerZeroPeersRequest setLayerZeroPeersRequest, String idempotencyKey) {
+            @jakarta.annotation.Nonnull SetLayerZeroPeersRequest setLayerZeroPeersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey) {
+        return setLayerZeroPeers(setLayerZeroPeersRequest, idempotencyKey, null);
+    }
+
+    /**
+     * Set LayerZero peers Set LayerZero peers to establish connections between adapter contracts.
+     * This endpoint creates peer relationships that enable cross-chain communication. It sets the
+     * destination adapter as a peer of the source adapter. If &#x60;bidirectional&#x60; is true, it
+     * also sets the source adapter as a peer of the destination adapter(s).
+     *
+     * @param setLayerZeroPeersRequest (required)
+     * @param idempotencyKey A unique identifier for the request. If the request is sent multiple
+     *     times with the same idempotency key, the server will return the same response as the
+     *     first request. The idempotency key is valid for 24 hours. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;SetLayerZeroPeersResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<SetLayerZeroPeersResponse>> setLayerZeroPeers(
+            @jakarta.annotation.Nonnull SetLayerZeroPeersRequest setLayerZeroPeersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     setLayerZeroPeersRequestBuilder(
-                                            setLayerZeroPeersRequest, idempotencyKey))
+                                            setLayerZeroPeersRequest, idempotencyKey, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return setLayerZeroPeersRequestBuilder(
-                                                    setLayerZeroPeersRequest, idempotencyKey);
+                                                    setLayerZeroPeersRequest,
+                                                    idempotencyKey,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4082,7 +6046,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4100,17 +6069,39 @@ public class TokenizationApi {
                                             getApiException("setLayerZeroPeers", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<SetLayerZeroPeersResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            SetLayerZeroPeersResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<SetLayerZeroPeersResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        SetLayerZeroPeersResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        SetLayerZeroPeersResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<SetLayerZeroPeersResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4131,7 +6122,9 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder setLayerZeroPeersRequestBuilder(
-            SetLayerZeroPeersRequest setLayerZeroPeersRequest, String idempotencyKey)
+            @jakarta.annotation.Nonnull SetLayerZeroPeersRequest setLayerZeroPeersRequest,
+            @jakarta.annotation.Nullable String idempotencyKey,
+            Map<String, String> headers)
             throws ApiException {
         ValidationUtils.assertParamExists(
                 "setLayerZeroPeers", "setLayerZeroPeersRequest", setLayerZeroPeersRequest);
@@ -4159,11 +6152,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Unlink a token Unlink a token. The token will be unlinked from the workspace. The token will
      * not be deleted on chain nor the refId, only the link to the workspace will be removed.
@@ -4172,15 +6169,29 @@ public class TokenizationApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> unlink(String id) {
+    public CompletableFuture<ApiResponse<Void>> unlink(@jakarta.annotation.Nonnull String id) {
+        return unlink(id, null);
+    }
+
+    /**
+     * Unlink a token Unlink a token. The token will be unlinked from the workspace. The token will
+     * not be deleted on chain nor the refId, only the link to the workspace will be removed.
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> unlink(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(unlinkRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(unlinkRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return unlinkRequestBuilder(id);
+                                            return unlinkRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4191,7 +6202,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4208,11 +6224,26 @@ public class TokenizationApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("unlink", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -4226,7 +6257,9 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder unlinkRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder unlinkRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("unlink", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -4242,11 +6275,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Delete a collection link Delete a collection link
      *
@@ -4254,15 +6291,30 @@ public class TokenizationApi {
      * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
      *     an {@link ApiException} if the API call fails
      */
-    public CompletableFuture<ApiResponse<Void>> unlinkCollection(String id) {
+    public CompletableFuture<ApiResponse<Void>> unlinkCollection(
+            @jakarta.annotation.Nonnull String id) {
+        return unlinkCollection(id, null);
+    }
+
+    /**
+     * Delete a collection link Delete a collection link
+     *
+     * @param id The token link id (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;Void&gt;&gt;, which completes exceptionally with
+     *     an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<Void>> unlinkCollection(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
-                            ? CompletableFuture.completedFuture(unlinkCollectionRequestBuilder(id))
+                            ? CompletableFuture.completedFuture(
+                                    unlinkCollectionRequestBuilder(id, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
-                                            return unlinkCollectionRequestBuilder(id);
+                                            return unlinkCollectionRequestBuilder(id, headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4273,7 +6325,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4290,11 +6347,26 @@ public class TokenizationApi {
                                     return CompletableFuture.failedFuture(
                                             getApiException("unlinkCollection", localVarResponse));
                                 }
-                                return CompletableFuture.completedFuture(
-                                        new ApiResponse<Void>(
-                                                localVarResponse.statusCode(),
-                                                localVarResponse.headers().map(),
-                                                null));
+                                try {
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.readAllBytes();
+                                        }
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<Void>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        null));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
+                                } catch (IOException e) {
+                                    return CompletableFuture.failedFuture(new ApiException(e));
+                                }
                             })
                     .handle(
                             (localVarApiResponse, localVarThrowable) ->
@@ -4308,7 +6380,9 @@ public class TokenizationApi {
         }
     }
 
-    private HttpRequest.Builder unlinkCollectionRequestBuilder(String id) throws ApiException {
+    private HttpRequest.Builder unlinkCollectionRequestBuilder(
+            @jakarta.annotation.Nonnull String id, Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty("unlinkCollection", "id", id);
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -4325,11 +6399,15 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }
         return localVarRequestBuilder;
     }
+
     /**
      * Validate LayerZero channel configuration Validate the LayerZero channel configuration between
      * adapters. This endpoint checks if the channel configuration is correct and returns any
@@ -4341,18 +6419,41 @@ public class TokenizationApi {
      *     completes exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<ValidateLayerZeroChannelResponse>>
-            validateLayerZeroChannelConfig(UUID adapterTokenLinkId, UUID peerAdapterTokenLinkId) {
+            validateLayerZeroChannelConfig(
+                    @jakarta.annotation.Nonnull UUID adapterTokenLinkId,
+                    @jakarta.annotation.Nonnull UUID peerAdapterTokenLinkId) {
+        return validateLayerZeroChannelConfig(adapterTokenLinkId, peerAdapterTokenLinkId, null);
+    }
+
+    /**
+     * Validate LayerZero channel configuration Validate the LayerZero channel configuration between
+     * adapters. This endpoint checks if the channel configuration is correct and returns any
+     * validation errors.
+     *
+     * @param adapterTokenLinkId The token link ID of the adapter (required)
+     * @param peerAdapterTokenLinkId Peer adapter token link ID to validate against (required)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;ValidateLayerZeroChannelResponse&gt;&gt;, which
+     *     completes exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<ValidateLayerZeroChannelResponse>>
+            validateLayerZeroChannelConfig(
+                    @jakarta.annotation.Nonnull UUID adapterTokenLinkId,
+                    @jakarta.annotation.Nonnull UUID peerAdapterTokenLinkId,
+                    Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
                             ? CompletableFuture.completedFuture(
                                     validateLayerZeroChannelConfigRequestBuilder(
-                                            adapterTokenLinkId, peerAdapterTokenLinkId))
+                                            adapterTokenLinkId, peerAdapterTokenLinkId, headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
                                             return validateLayerZeroChannelConfigRequestBuilder(
-                                                    adapterTokenLinkId, peerAdapterTokenLinkId);
+                                                    adapterTokenLinkId,
+                                                    peerAdapterTokenLinkId,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -4363,7 +6464,12 @@ public class TokenizationApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -4383,17 +6489,40 @@ public class TokenizationApi {
                                                     localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<ValidateLayerZeroChannelResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            ValidateLayerZeroChannelResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<
+                                                            ValidateLayerZeroChannelResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        ValidateLayerZeroChannelResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        ValidateLayerZeroChannelResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<ValidateLayerZeroChannelResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -4414,7 +6543,10 @@ public class TokenizationApi {
     }
 
     private HttpRequest.Builder validateLayerZeroChannelConfigRequestBuilder(
-            UUID adapterTokenLinkId, UUID peerAdapterTokenLinkId) throws ApiException {
+            @jakarta.annotation.Nonnull UUID adapterTokenLinkId,
+            @jakarta.annotation.Nonnull UUID peerAdapterTokenLinkId,
+            Map<String, String> headers)
+            throws ApiException {
         ValidationUtils.assertParamExistsAndNotEmpty(
                 "validateLayerZeroChannelConfig",
                 "adapterTokenLinkId",
@@ -4456,6 +6588,9 @@ public class TokenizationApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

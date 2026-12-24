@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateEarnActionRequest {
     /** Whether to deposit into or withdraw from the lending opportunity. */
     public enum ActionEnum {
@@ -82,12 +82,10 @@ public class CreateEarnActionRequest {
 
     @JsonCreator
     public CreateEarnActionRequest(
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true) ActionEnum action,
-            @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
-                    String opportunityId,
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+            @JsonProperty(JSON_PROPERTY_ACTION) ActionEnum action,
+            @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID) String opportunityId,
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.action = action;
         this.opportunityId = opportunityId;
         this.vaultAccountId = vaultAccountId;
@@ -105,13 +103,13 @@ public class CreateEarnActionRequest {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public ActionEnum getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull ActionEnum action) {
         this.action = action;
@@ -128,13 +126,13 @@ public class CreateEarnActionRequest {
      * @return opportunityId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOpportunityId() {
         return opportunityId;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPPORTUNITY_ID)
+    @JsonProperty(value = JSON_PROPERTY_OPPORTUNITY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOpportunityId(@jakarta.annotation.Nonnull String opportunityId) {
         this.opportunityId = opportunityId;
@@ -152,13 +150,13 @@ public class CreateEarnActionRequest {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -176,13 +174,13 @@ public class CreateEarnActionRequest {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -226,10 +224,7 @@ public class CreateEarnActionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -268,6 +263,7 @@ public class CreateEarnActionRequest {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,
@@ -278,6 +274,7 @@ public class CreateEarnActionRequest {
         if (getOpportunityId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sopportunityId%s=%s",
                             prefix,
                             suffix,
@@ -288,6 +285,7 @@ public class CreateEarnActionRequest {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -298,6 +296,7 @@ public class CreateEarnActionRequest {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

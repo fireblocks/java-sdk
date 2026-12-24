@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.DepositFundsFromLinkedDDAResponse;
 import com.fireblocks.sdk.model.FiatAccount;
@@ -20,11 +21,11 @@ import com.fireblocks.sdk.model.Funds;
 import com.fireblocks.sdk.model.RedeemFundsToLinkedDDAResponse;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for FiatAccountsApi */
-@Ignore
+@Disabled
 public class FiatAccountsApiTest {
 
     private final FiatAccountsApi api = new FiatAccountsApi();
@@ -33,48 +34,64 @@ public class FiatAccountsApiTest {
      * Deposit funds from DDA
      *
      * <p>Deposits funds from the linked DDA.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void depositFundsFromLinkedDDATest() {
+    public void depositFundsFromLinkedDDATest() throws ApiException {
         String accountId = null;
         Funds funds = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<DepositFundsFromLinkedDDAResponse>> response =
                 api.depositFundsFromLinkedDDA(accountId, funds, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Find a specific fiat account
      *
      * <p>Returns a fiat account by ID. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getFiatAccountTest() {
+    public void getFiatAccountTest() throws ApiException {
         String accountId = null;
         CompletableFuture<ApiResponse<FiatAccount>> response = api.getFiatAccount(accountId);
+
+        // TODO: test validations
     }
 
     /**
      * List fiat accounts
      *
      * <p>Returns all fiat accounts. Endpoint Permission: Admin, Non-Signing Admin.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getFiatAccountsTest() {
+    public void getFiatAccountsTest() throws ApiException {
         CompletableFuture<ApiResponse<List<FiatAccount>>> response = api.getFiatAccounts();
+
+        // TODO: test validations
     }
 
     /**
      * Redeem funds to DDA
      *
      * <p>Redeems funds to the linked DDA.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void redeemFundsToLinkedDDATest() {
+    public void redeemFundsToLinkedDDATest() throws ApiException {
         String accountId = null;
         Funds funds = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<RedeemFundsToLinkedDDAResponse>> response =
                 api.redeemFundsToLinkedDDA(accountId, funds, idempotencyKey);
+
+        // TODO: test validations
     }
 }

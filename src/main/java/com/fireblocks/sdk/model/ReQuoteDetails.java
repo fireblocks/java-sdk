@@ -23,7 +23,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({ReQuoteDetails.JSON_PROPERTY_RE_QUOTE})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ReQuoteDetails {
     public static final String JSON_PROPERTY_RE_QUOTE = "reQuote";
     @jakarta.annotation.Nullable private ReQuoteDetailsReQuote reQuote;
@@ -41,13 +41,13 @@ public class ReQuoteDetails {
      * @return reQuote
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_RE_QUOTE)
+    @JsonProperty(value = JSON_PROPERTY_RE_QUOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ReQuoteDetailsReQuote getReQuote() {
         return reQuote;
     }
 
-    @JsonProperty(JSON_PROPERTY_RE_QUOTE)
+    @JsonProperty(value = JSON_PROPERTY_RE_QUOTE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setReQuote(@jakarta.annotation.Nullable ReQuoteDetailsReQuote reQuote) {
         this.reQuote = reQuote;
@@ -85,10 +85,7 @@ public class ReQuoteDetails {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

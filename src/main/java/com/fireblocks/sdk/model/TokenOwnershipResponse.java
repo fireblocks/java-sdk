@@ -48,7 +48,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TokenOwnershipResponse {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -228,17 +228,16 @@ public class TokenOwnershipResponse {
 
     @JsonCreator
     public TokenOwnershipResponse(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true) String tokenId,
-            @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true) String standard,
-            @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true) String balance,
-            @JsonProperty(value = JSON_PROPERTY_OWNERSHIP_START_TIME, required = true)
-                    BigDecimal ownershipStartTime,
-            @JsonProperty(value = JSON_PROPERTY_OWNERSHIP_LAST_UPDATE_TIME, required = true)
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_TOKEN_ID) String tokenId,
+            @JsonProperty(JSON_PROPERTY_STANDARD) String standard,
+            @JsonProperty(JSON_PROPERTY_BALANCE) String balance,
+            @JsonProperty(JSON_PROPERTY_OWNERSHIP_START_TIME) BigDecimal ownershipStartTime,
+            @JsonProperty(JSON_PROPERTY_OWNERSHIP_LAST_UPDATE_TIME)
                     BigDecimal ownershipLastUpdateTime,
-            @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
+            @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
                     BlockchainDescriptorEnum blockchainDescriptor,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) StatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_STATUS) StatusEnum status) {
         this.id = id;
         this.tokenId = tokenId;
         this.standard = standard;
@@ -260,13 +259,13 @@ public class TokenOwnershipResponse {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -283,13 +282,13 @@ public class TokenOwnershipResponse {
      * @return tokenId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTokenId() {
         return tokenId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOKEN_ID)
+    @JsonProperty(value = JSON_PROPERTY_TOKEN_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTokenId(@jakarta.annotation.Nonnull String tokenId) {
         this.tokenId = tokenId;
@@ -306,13 +305,13 @@ public class TokenOwnershipResponse {
      * @return standard
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStandard() {
         return standard;
     }
 
-    @JsonProperty(JSON_PROPERTY_STANDARD)
+    @JsonProperty(value = JSON_PROPERTY_STANDARD, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStandard(@jakarta.annotation.Nonnull String standard) {
         this.standard = standard;
@@ -329,13 +328,13 @@ public class TokenOwnershipResponse {
      * @return metadataURI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getMetadataURI() {
         return metadataURI;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadataURI(@jakarta.annotation.Nullable String metadataURI) {
         this.metadataURI = metadataURI;
@@ -353,13 +352,13 @@ public class TokenOwnershipResponse {
      * @return cachedMetadataURI
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CACHED_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_CACHED_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getCachedMetadataURI() {
         return cachedMetadataURI;
     }
 
-    @JsonProperty(JSON_PROPERTY_CACHED_METADATA_U_R_I)
+    @JsonProperty(value = JSON_PROPERTY_CACHED_METADATA_U_R_I, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCachedMetadataURI(@jakarta.annotation.Nullable String cachedMetadataURI) {
         this.cachedMetadataURI = cachedMetadataURI;
@@ -385,13 +384,13 @@ public class TokenOwnershipResponse {
      * @return media
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<MediaEntityResponse> getMedia() {
         return media;
     }
 
-    @JsonProperty(JSON_PROPERTY_MEDIA)
+    @JsonProperty(value = JSON_PROPERTY_MEDIA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMedia(@jakarta.annotation.Nullable List<MediaEntityResponse> media) {
         this.media = media;
@@ -408,13 +407,13 @@ public class TokenOwnershipResponse {
      * @return spam
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SPAM)
+    @JsonProperty(value = JSON_PROPERTY_SPAM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public SpamOwnershipResponse getSpam() {
         return spam;
     }
 
-    @JsonProperty(JSON_PROPERTY_SPAM)
+    @JsonProperty(value = JSON_PROPERTY_SPAM, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSpam(@jakarta.annotation.Nullable SpamOwnershipResponse spam) {
         this.spam = spam;
@@ -432,13 +431,13 @@ public class TokenOwnershipResponse {
      * @return collection
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_COLLECTION)
+    @JsonProperty(value = JSON_PROPERTY_COLLECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TokenCollectionResponse getCollection() {
         return collection;
     }
 
-    @JsonProperty(JSON_PROPERTY_COLLECTION)
+    @JsonProperty(value = JSON_PROPERTY_COLLECTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCollection(@jakarta.annotation.Nullable TokenCollectionResponse collection) {
         this.collection = collection;
@@ -455,13 +454,13 @@ public class TokenOwnershipResponse {
      * @return balance
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBalance() {
         return balance;
     }
 
-    @JsonProperty(JSON_PROPERTY_BALANCE)
+    @JsonProperty(value = JSON_PROPERTY_BALANCE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBalance(@jakarta.annotation.Nonnull String balance) {
         this.balance = balance;
@@ -479,13 +478,13 @@ public class TokenOwnershipResponse {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setVaultAccountId(@jakarta.annotation.Nullable String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -503,13 +502,13 @@ public class TokenOwnershipResponse {
      * @return ownershipStartTime
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OWNERSHIP_START_TIME)
+    @JsonProperty(value = JSON_PROPERTY_OWNERSHIP_START_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getOwnershipStartTime() {
         return ownershipStartTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_OWNERSHIP_START_TIME)
+    @JsonProperty(value = JSON_PROPERTY_OWNERSHIP_START_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOwnershipStartTime(@jakarta.annotation.Nonnull BigDecimal ownershipStartTime) {
         this.ownershipStartTime = ownershipStartTime;
@@ -527,13 +526,13 @@ public class TokenOwnershipResponse {
      * @return ownershipLastUpdateTime
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_OWNERSHIP_LAST_UPDATE_TIME)
+    @JsonProperty(value = JSON_PROPERTY_OWNERSHIP_LAST_UPDATE_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BigDecimal getOwnershipLastUpdateTime() {
         return ownershipLastUpdateTime;
     }
 
-    @JsonProperty(JSON_PROPERTY_OWNERSHIP_LAST_UPDATE_TIME)
+    @JsonProperty(value = JSON_PROPERTY_OWNERSHIP_LAST_UPDATE_TIME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOwnershipLastUpdateTime(
             @jakarta.annotation.Nonnull BigDecimal ownershipLastUpdateTime) {
@@ -552,13 +551,13 @@ public class TokenOwnershipResponse {
      * @return blockchainDescriptor
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public BlockchainDescriptorEnum getBlockchainDescriptor() {
         return blockchainDescriptor;
     }
 
-    @JsonProperty(JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR)
+    @JsonProperty(value = JSON_PROPERTY_BLOCKCHAIN_DESCRIPTOR, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBlockchainDescriptor(
             @jakarta.annotation.Nonnull BlockchainDescriptorEnum blockchainDescriptor) {
@@ -576,13 +575,13 @@ public class TokenOwnershipResponse {
      * @return description
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getDescription() {
         return description;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESCRIPTION)
+    @JsonProperty(value = JSON_PROPERTY_DESCRIPTION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setDescription(@jakarta.annotation.Nullable String description) {
         this.description = description;
@@ -599,13 +598,13 @@ public class TokenOwnershipResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -622,13 +621,13 @@ public class TokenOwnershipResponse {
      * @return ncwId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NCW_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNcwId() {
         return ncwId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NCW_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNcwId(@jakarta.annotation.Nullable String ncwId) {
         this.ncwId = ncwId;
@@ -645,13 +644,13 @@ public class TokenOwnershipResponse {
      * @return ncwAccountId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NCW_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNcwAccountId() {
         return ncwAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_NCW_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_NCW_ACCOUNT_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNcwAccountId(@jakarta.annotation.Nullable String ncwAccountId) {
         this.ncwAccountId = ncwAccountId;
@@ -668,13 +667,13 @@ public class TokenOwnershipResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull StatusEnum status) {
         this.status = status;
@@ -776,10 +775,7 @@ public class TokenOwnershipResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -818,14 +814,18 @@ public class TokenOwnershipResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `tokenId` to the URL query string
         if (getTokenId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stokenId%s=%s",
                             prefix,
                             suffix,
@@ -836,6 +836,7 @@ public class TokenOwnershipResponse {
         if (getStandard() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstandard%s=%s",
                             prefix,
                             suffix,
@@ -846,6 +847,7 @@ public class TokenOwnershipResponse {
         if (getMetadataURI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smetadataURI%s=%s",
                             prefix,
                             suffix,
@@ -856,6 +858,7 @@ public class TokenOwnershipResponse {
         if (getCachedMetadataURI() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%scachedMetadataURI%s=%s",
                             prefix,
                             suffix,
@@ -871,12 +874,14 @@ public class TokenOwnershipResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%smedia%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -899,6 +904,7 @@ public class TokenOwnershipResponse {
         if (getBalance() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbalance%s=%s",
                             prefix,
                             suffix,
@@ -909,6 +915,7 @@ public class TokenOwnershipResponse {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -919,6 +926,7 @@ public class TokenOwnershipResponse {
         if (getOwnershipStartTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sownershipStartTime%s=%s",
                             prefix,
                             suffix,
@@ -929,6 +937,7 @@ public class TokenOwnershipResponse {
         if (getOwnershipLastUpdateTime() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sownershipLastUpdateTime%s=%s",
                             prefix,
                             suffix,
@@ -940,6 +949,7 @@ public class TokenOwnershipResponse {
         if (getBlockchainDescriptor() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sblockchainDescriptor%s=%s",
                             prefix,
                             suffix,
@@ -951,6 +961,7 @@ public class TokenOwnershipResponse {
         if (getDescription() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdescription%s=%s",
                             prefix,
                             suffix,
@@ -961,6 +972,7 @@ public class TokenOwnershipResponse {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -971,6 +983,7 @@ public class TokenOwnershipResponse {
         if (getNcwId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sncwId%s=%s",
                             prefix,
                             suffix,
@@ -981,6 +994,7 @@ public class TokenOwnershipResponse {
         if (getNcwAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sncwAccountId%s=%s",
                             prefix,
                             suffix,
@@ -991,6 +1005,7 @@ public class TokenOwnershipResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

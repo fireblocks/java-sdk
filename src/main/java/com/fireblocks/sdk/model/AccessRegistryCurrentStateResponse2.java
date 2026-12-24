@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AccessRegistryCurrentStateResponse2 {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nonnull private List<AccessRegistryAddressItem> data;
@@ -51,8 +51,7 @@ public class AccessRegistryCurrentStateResponse2 {
 
     @JsonCreator
     public AccessRegistryCurrentStateResponse2(
-            @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
-                    List<AccessRegistryAddressItem> data) {
+            @JsonProperty(JSON_PROPERTY_DATA) List<AccessRegistryAddressItem> data) {
         this.data = data;
     }
 
@@ -76,13 +75,13 @@ public class AccessRegistryCurrentStateResponse2 {
      * @return data
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<AccessRegistryAddressItem> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setData(@jakarta.annotation.Nonnull List<AccessRegistryAddressItem> data) {
         this.data = data;
@@ -99,13 +98,13 @@ public class AccessRegistryCurrentStateResponse2 {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getNext() {
         return next;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT)
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNext(@jakarta.annotation.Nullable String next) {
         this.next = next;
@@ -122,13 +121,13 @@ public class AccessRegistryCurrentStateResponse2 {
      * @return prev
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrev() {
         return prev;
     }
 
-    @JsonProperty(JSON_PROPERTY_PREV)
+    @JsonProperty(value = JSON_PROPERTY_PREV, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrev(@jakarta.annotation.Nullable String prev) {
         this.prev = prev;
@@ -146,13 +145,13 @@ public class AccessRegistryCurrentStateResponse2 {
      * @return total
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTotal() {
         return total;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotal(@jakarta.annotation.Nullable BigDecimal total) {
         this.total = total;
@@ -197,10 +196,7 @@ public class AccessRegistryCurrentStateResponse2 {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -244,12 +240,14 @@ public class AccessRegistryCurrentStateResponse2 {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -262,6 +260,7 @@ public class AccessRegistryCurrentStateResponse2 {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,
@@ -272,6 +271,7 @@ public class AccessRegistryCurrentStateResponse2 {
         if (getPrev() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprev%s=%s",
                             prefix,
                             suffix,
@@ -282,6 +282,7 @@ public class AccessRegistryCurrentStateResponse2 {
         if (getTotal() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotal%s=%s",
                             prefix,
                             suffix,

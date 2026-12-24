@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.ActivateBlockchainResponse;
 import com.fireblocks.sdk.model.BlockchainDeclaredProperties;
@@ -31,11 +32,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for BlockchainLinkApi */
-@Ignore
+@Disabled
 public class BlockchainLinkApiTest {
 
     private final BlockchainLinkApi api = new BlockchainLinkApi();
@@ -45,13 +46,17 @@ public class BlockchainLinkApiTest {
      *
      * <p>Starts the asynchronous activation workflow for the blockchain identified by its ID,
      * transitioning it towards the ACTIVATED state.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void activateBlockchainLinkChainTest() {
+    public void activateBlockchainLinkChainTest() throws ApiException {
         String blockchainId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ActivateBlockchainResponse>> response =
                 api.activateBlockchainLinkChain(blockchainId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -60,13 +65,17 @@ public class BlockchainLinkApiTest {
      * <p>Registers a new tenant-managed blockchain from the supplied declared properties. The
      * blockchain starts in the CREATED state and must be activated separately before it can be
      * used.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void createBlockchainLinkChainTest() {
+    public void createBlockchainLinkChainTest() throws ApiException {
         CreateBlockchainRequest createBlockchainRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<CreateBlockchainResponse>> response =
                 api.createBlockchainLinkChain(createBlockchainRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -74,12 +83,16 @@ public class BlockchainLinkApiTest {
      *
      * <p>Permanently removes a blockchain identified by its ID. The blockchain must not be in an
      * active lifecycle state.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteBlockchainLinkChainTest() {
+    public void deleteBlockchainLinkChainTest() throws ApiException {
         String blockchainId = null;
 
         CompletableFuture<ApiResponse<Void>> response = api.deleteBlockchainLinkChain(blockchainId);
+
+        // TODO: test validations
     }
 
     /**
@@ -87,23 +100,31 @@ public class BlockchainLinkApiTest {
      *
      * <p>Returns the tenant&#39;s blockchain activation limit and current usage. tenant_id is
      * derived from the JWT token context.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getBlockchainLinkBillingInfoTest() {
+    public void getBlockchainLinkBillingInfoTest() throws ApiException {
         CompletableFuture<ApiResponse<GetBillingInfoResponse>> response =
                 api.getBlockchainLinkBillingInfo();
+
+        // TODO: test validations
     }
 
     /**
      * Get a blockchain by ID
      *
      * <p>Returns a single blockchain owned by the tenant, identified by its ID.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getBlockchainLinkChainTest() {
+    public void getBlockchainLinkChainTest() throws ApiException {
         String blockchainId = null;
         CompletableFuture<ApiResponse<GetBlockchainByIdResponse>> response =
                 api.getBlockchainLinkChain(blockchainId);
+
+        // TODO: test validations
     }
 
     /**
@@ -111,11 +132,15 @@ public class BlockchainLinkApiTest {
      *
      * <p>Returns the Ethereum address derived from the configured external wallet private key, used
      * by the UI for test transfers. tenant_id is derived from the JWT token context.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getBlockchainLinkTestWalletAddressTest() {
+    public void getBlockchainLinkTestWalletAddressTest() throws ApiException {
         CompletableFuture<ApiResponse<GetTestWalletAddressResponse>> response =
                 api.getBlockchainLinkTestWalletAddress();
+
+        // TODO: test validations
     }
 
     /**
@@ -123,9 +148,11 @@ public class BlockchainLinkApiTest {
      *
      * <p>Returns the tenant&#39;s blockchains, paginated and filterable by state, network
      * environment, and free-text search, with configurable sorting.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listBlockchainLinkChainsTest() {
+    public void listBlockchainLinkChainsTest() throws ApiException {
         String pageCursor = null;
         BigDecimal pageSize = null;
         String search = null;
@@ -144,6 +171,8 @@ public class BlockchainLinkApiTest {
                         sortBy,
                         order,
                         statusExclude);
+
+        // TODO: test validations
     }
 
     /**
@@ -151,13 +180,17 @@ public class BlockchainLinkApiTest {
      *
      * <p>Starts the asynchronous validation workflow for a blockchain and its associated validation
      * session.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void triggerBlockchainLinkValidationTest() {
+    public void triggerBlockchainLinkValidationTest() throws ApiException {
         UUID blockchainId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<TriggerValidationFlowResponse>> response =
                 api.triggerBlockchainLinkValidation(blockchainId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -165,14 +198,18 @@ public class BlockchainLinkApiTest {
      *
      * <p>Updates the declared properties of an existing blockchain identified by its ID. Only the
      * fields supplied in the request are modified.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateBlockchainLinkChainTest() {
+    public void updateBlockchainLinkChainTest() throws ApiException {
         BlockchainDeclaredProperties blockchainDeclaredProperties = null;
         String blockchainId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<UpdateBlockchainResponse>> response =
                 api.updateBlockchainLinkChain(
                         blockchainDeclaredProperties, blockchainId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

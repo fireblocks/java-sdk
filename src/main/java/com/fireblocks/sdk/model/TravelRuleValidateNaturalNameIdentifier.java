@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleValidateNaturalNameIdentifier {
     public static final String JSON_PROPERTY_PRIMARY_IDENTIFIER = "primaryIdentifier";
     @jakarta.annotation.Nullable private String primaryIdentifier;
@@ -102,13 +102,13 @@ public class TravelRuleValidateNaturalNameIdentifier {
      * @return primaryIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRIMARY_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_PRIMARY_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPrimaryIdentifier() {
         return primaryIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRIMARY_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_PRIMARY_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrimaryIdentifier(@jakarta.annotation.Nullable String primaryIdentifier) {
         this.primaryIdentifier = primaryIdentifier;
@@ -126,13 +126,13 @@ public class TravelRuleValidateNaturalNameIdentifier {
      * @return secondaryIdentifier
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SECONDARY_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_SECONDARY_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSecondaryIdentifier() {
         return secondaryIdentifier;
     }
 
-    @JsonProperty(JSON_PROPERTY_SECONDARY_IDENTIFIER)
+    @JsonProperty(value = JSON_PROPERTY_SECONDARY_IDENTIFIER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSecondaryIdentifier(@jakarta.annotation.Nullable String secondaryIdentifier) {
         this.secondaryIdentifier = secondaryIdentifier;
@@ -156,13 +156,13 @@ public class TravelRuleValidateNaturalNameIdentifier {
      * @return nameIdentifierType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public NameIdentifierTypeEnum getNameIdentifierType() {
         return nameIdentifierType;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME_IDENTIFIER_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_NAME_IDENTIFIER_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNameIdentifierType(
             @jakarta.annotation.Nullable NameIdentifierTypeEnum nameIdentifierType) {
@@ -218,10 +218,7 @@ public class TravelRuleValidateNaturalNameIdentifier {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -260,6 +257,7 @@ public class TravelRuleValidateNaturalNameIdentifier {
         if (getPrimaryIdentifier() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprimaryIdentifier%s=%s",
                             prefix,
                             suffix,
@@ -270,6 +268,7 @@ public class TravelRuleValidateNaturalNameIdentifier {
         if (getSecondaryIdentifier() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssecondaryIdentifier%s=%s",
                             prefix,
                             suffix,
@@ -281,6 +280,7 @@ public class TravelRuleValidateNaturalNameIdentifier {
         if (getNameIdentifierType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snameIdentifierType%s=%s",
                             prefix,
                             suffix,

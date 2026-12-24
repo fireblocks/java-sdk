@@ -25,12 +25,6 @@ class TRLinkPartnerResponseTest {
         // TODO: test TRLinkPartnerResponse
     }
 
-    /** Test the property 'id' */
-    @Test
-    void idTest() {
-        // TODO: test id
-    }
-
     /** Test the property 'ident' */
     @Test
     void identTest() {

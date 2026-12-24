@@ -13,14 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 /** GetLinkedCollectionsPaginatedResponse */
 @JsonPropertyOrder({
@@ -29,13 +32,13 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GetLinkedCollectionsPaginatedResponse {
     public static final String JSON_PROPERTY_DATA = "data";
     @jakarta.annotation.Nullable private List<CollectionLinkDto> data;
 
     public static final String JSON_PROPERTY_NEXT = "next";
-    @jakarta.annotation.Nullable private String next;
+    private JsonNullable<String> next = JsonNullable.<String>undefined();
 
     public GetLinkedCollectionsPaginatedResponse() {}
 
@@ -59,20 +62,20 @@ public class GetLinkedCollectionsPaginatedResponse {
      * @return data
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<CollectionLinkDto> getData() {
         return data;
     }
 
-    @JsonProperty(JSON_PROPERTY_DATA)
+    @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setData(@jakarta.annotation.Nullable List<CollectionLinkDto> data) {
         this.data = data;
     }
 
     public GetLinkedCollectionsPaginatedResponse next(@jakarta.annotation.Nullable String next) {
-        this.next = next;
+        this.next = JsonNullable.<String>of(next);
         return this;
     }
 
@@ -82,16 +85,24 @@ public class GetLinkedCollectionsPaginatedResponse {
      * @return next
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    @JsonIgnore
     public String getNext() {
+        return next.orElse(null);
+    }
+
+    @JsonProperty(value = JSON_PROPERTY_NEXT, required = false)
+    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+    public JsonNullable<String> getNext_JsonNullable() {
         return next;
     }
 
     @JsonProperty(JSON_PROPERTY_NEXT)
-    @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-    public void setNext(@jakarta.annotation.Nullable String next) {
+    public void setNext_JsonNullable(JsonNullable<String> next) {
         this.next = next;
+    }
+
+    public void setNext(@jakarta.annotation.Nullable String next) {
+        this.next = JsonNullable.<String>of(next);
     }
 
     /** Return true if this GetLinkedCollectionsPaginatedResponse object is equal to o. */
@@ -106,12 +117,28 @@ public class GetLinkedCollectionsPaginatedResponse {
         GetLinkedCollectionsPaginatedResponse getLinkedCollectionsPaginatedResponse =
                 (GetLinkedCollectionsPaginatedResponse) o;
         return Objects.equals(this.data, getLinkedCollectionsPaginatedResponse.data)
-                && Objects.equals(this.next, getLinkedCollectionsPaginatedResponse.next);
+                && equalsNullable(this.next, getLinkedCollectionsPaginatedResponse.next);
+    }
+
+    private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+        return a == b
+                || (a != null
+                        && b != null
+                        && a.isPresent()
+                        && b.isPresent()
+                        && Objects.deepEquals(a.get(), b.get()));
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(data, next);
+        return Objects.hash(data, hashCodeNullable(next));
+    }
+
+    private static <T> int hashCodeNullable(JsonNullable<T> a) {
+        if (a == null) {
+            return 1;
+        }
+        return a.isPresent() ? Arrays.deepHashCode(new Object[] {a.get()}) : 31;
     }
 
     @Override
@@ -129,10 +156,7 @@ public class GetLinkedCollectionsPaginatedResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -176,12 +200,14 @@ public class GetLinkedCollectionsPaginatedResponse {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sdata%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -194,6 +220,7 @@ public class GetLinkedCollectionsPaginatedResponse {
         if (getNext() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snext%s=%s",
                             prefix,
                             suffix,

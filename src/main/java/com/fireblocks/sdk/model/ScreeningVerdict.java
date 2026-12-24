@@ -33,7 +33,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ScreeningVerdict {
     /** Gets or Sets verdict */
     public enum VerdictEnum {
@@ -96,12 +96,11 @@ public class ScreeningVerdict {
 
     @JsonCreator
     public ScreeningVerdict(
-            @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true) VerdictEnum verdict,
-            @JsonProperty(value = JSON_PROPERTY_EXECUTION_OPERATION_ID, required = true)
-                    String executionOperationId,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT, required = true) Destination account,
-            @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true) String assetId,
-            @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true) String amount) {
+            @JsonProperty(JSON_PROPERTY_VERDICT) VerdictEnum verdict,
+            @JsonProperty(JSON_PROPERTY_EXECUTION_OPERATION_ID) String executionOperationId,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT) Destination account,
+            @JsonProperty(JSON_PROPERTY_ASSET_ID) String assetId,
+            @JsonProperty(JSON_PROPERTY_AMOUNT) String amount) {
         this.verdict = verdict;
         this.executionOperationId = executionOperationId;
         this.account = account;
@@ -120,13 +119,13 @@ public class ScreeningVerdict {
      * @return verdict
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public VerdictEnum getVerdict() {
         return verdict;
     }
 
-    @JsonProperty(JSON_PROPERTY_VERDICT)
+    @JsonProperty(value = JSON_PROPERTY_VERDICT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVerdict(@jakarta.annotation.Nonnull VerdictEnum verdict) {
         this.verdict = verdict;
@@ -144,13 +143,13 @@ public class ScreeningVerdict {
      * @return executionOperationId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXECUTION_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getExecutionOperationId() {
         return executionOperationId;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_OPERATION_ID)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_OPERATION_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExecutionOperationId(@jakarta.annotation.Nonnull String executionOperationId) {
         this.executionOperationId = executionOperationId;
@@ -167,13 +166,13 @@ public class ScreeningVerdict {
      * @return account
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Destination getAccount() {
         return account;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccount(@jakarta.annotation.Nonnull Destination account) {
         this.account = account;
@@ -190,13 +189,13 @@ public class ScreeningVerdict {
      * @return assetId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAssetId() {
         return assetId;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_ID)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAssetId(@jakarta.annotation.Nonnull String assetId) {
         this.assetId = assetId;
@@ -213,13 +212,13 @@ public class ScreeningVerdict {
      * @return amount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAmount() {
         return amount;
     }
 
-    @JsonProperty(JSON_PROPERTY_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAmount(@jakarta.annotation.Nonnull String amount) {
         this.amount = amount;
@@ -237,13 +236,13 @@ public class ScreeningVerdict {
      * @return matchedRule
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ScreeningVerdictMatchedRule getMatchedRule() {
         return matchedRule;
     }
 
-    @JsonProperty(JSON_PROPERTY_MATCHED_RULE)
+    @JsonProperty(value = JSON_PROPERTY_MATCHED_RULE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMatchedRule(
             @jakarta.annotation.Nullable ScreeningVerdictMatchedRule matchedRule) {
@@ -294,10 +293,7 @@ public class ScreeningVerdict {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -336,6 +332,7 @@ public class ScreeningVerdict {
         if (getVerdict() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sverdict%s=%s",
                             prefix,
                             suffix,
@@ -346,6 +343,7 @@ public class ScreeningVerdict {
         if (getExecutionOperationId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexecutionOperationId%s=%s",
                             prefix,
                             suffix,
@@ -362,6 +360,7 @@ public class ScreeningVerdict {
         if (getAssetId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sassetId%s=%s",
                             prefix,
                             suffix,
@@ -372,6 +371,7 @@ public class ScreeningVerdict {
         if (getAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%samount%s=%s",
                             prefix,
                             suffix,

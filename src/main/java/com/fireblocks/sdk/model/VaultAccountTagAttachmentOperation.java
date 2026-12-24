@@ -30,7 +30,7 @@ import java.util.UUID;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class VaultAccountTagAttachmentOperation {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private String vaultAccountId;
@@ -45,11 +45,9 @@ public class VaultAccountTagAttachmentOperation {
 
     @JsonCreator
     public VaultAccountTagAttachmentOperation(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    String vaultAccountId,
-            @JsonProperty(value = JSON_PROPERTY_TAG_ID, required = true) UUID tagId,
-            @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
-                    TagAttachmentOperationAction action) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) String vaultAccountId,
+            @JsonProperty(JSON_PROPERTY_TAG_ID) UUID tagId,
+            @JsonProperty(JSON_PROPERTY_ACTION) TagAttachmentOperationAction action) {
         this.vaultAccountId = vaultAccountId;
         this.tagId = tagId;
         this.action = action;
@@ -67,13 +65,13 @@ public class VaultAccountTagAttachmentOperation {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull String vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -90,13 +88,13 @@ public class VaultAccountTagAttachmentOperation {
      * @return tagId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TAG_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAG_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public UUID getTagId() {
         return tagId;
     }
 
-    @JsonProperty(JSON_PROPERTY_TAG_ID)
+    @JsonProperty(value = JSON_PROPERTY_TAG_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTagId(@jakarta.annotation.Nonnull UUID tagId) {
         this.tagId = tagId;
@@ -114,13 +112,13 @@ public class VaultAccountTagAttachmentOperation {
      * @return action
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TagAttachmentOperationAction getAction() {
         return action;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACTION)
+    @JsonProperty(value = JSON_PROPERTY_ACTION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAction(@jakarta.annotation.Nonnull TagAttachmentOperationAction action) {
         this.action = action;
@@ -164,10 +162,7 @@ public class VaultAccountTagAttachmentOperation {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -206,6 +201,7 @@ public class VaultAccountTagAttachmentOperation {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,
@@ -216,6 +212,7 @@ public class VaultAccountTagAttachmentOperation {
         if (getTagId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stagId%s=%s",
                             prefix,
                             suffix,
@@ -226,6 +223,7 @@ public class VaultAccountTagAttachmentOperation {
         if (getAction() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saction%s=%s",
                             prefix,
                             suffix,

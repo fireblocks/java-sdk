@@ -49,7 +49,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Opportunity {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nullable private String id;
@@ -228,13 +228,13 @@ public class Opportunity {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -251,13 +251,13 @@ public class Opportunity {
      * @return providerId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ProviderIdEnum getProviderId() {
         return providerId;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROVIDER_ID)
+    @JsonProperty(value = JSON_PROPERTY_PROVIDER_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setProviderId(@jakarta.annotation.Nullable ProviderIdEnum providerId) {
         this.providerId = providerId;
@@ -274,13 +274,13 @@ public class Opportunity {
      * @return type
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TypeEnum getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setType(@jakarta.annotation.Nullable TypeEnum type) {
         this.type = type;
@@ -297,13 +297,13 @@ public class Opportunity {
      * @return chainId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getChainId() {
         return chainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChainId(@jakarta.annotation.Nullable String chainId) {
         this.chainId = chainId;
@@ -320,13 +320,13 @@ public class Opportunity {
      * @return address
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getAddress() {
         return address;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddress(@jakarta.annotation.Nullable String address) {
         this.address = address;
@@ -343,13 +343,13 @@ public class Opportunity {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -366,13 +366,13 @@ public class Opportunity {
      * @return symbol
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSymbol() {
         return symbol;
     }
 
-    @JsonProperty(JSON_PROPERTY_SYMBOL)
+    @JsonProperty(value = JSON_PROPERTY_SYMBOL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSymbol(@jakarta.annotation.Nullable String symbol) {
         this.symbol = symbol;
@@ -389,13 +389,13 @@ public class Opportunity {
      * @return principalAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PRINCIPAL_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public EarnAsset getPrincipalAsset() {
         return principalAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_PRINCIPAL_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_PRINCIPAL_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPrincipalAsset(@jakarta.annotation.Nullable EarnAsset principalAsset) {
         this.principalAsset = principalAsset;
@@ -412,13 +412,13 @@ public class Opportunity {
      * @return positionAsset
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_POSITION_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public EarnAsset getPositionAsset() {
         return positionAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_POSITION_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_POSITION_ASSET, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPositionAsset(@jakarta.annotation.Nullable EarnAsset positionAsset) {
         this.positionAsset = positionAsset;
@@ -435,13 +435,13 @@ public class Opportunity {
      * @return totalAssets
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalAssets() {
         return totalAssets;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_ASSETS)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ASSETS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalAssets(@jakarta.annotation.Nullable String totalAssets) {
         this.totalAssets = totalAssets;
@@ -458,13 +458,13 @@ public class Opportunity {
      * @return totalAssetsUsd
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TOTAL_ASSETS_USD)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ASSETS_USD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getTotalAssetsUsd() {
         return totalAssetsUsd;
     }
 
-    @JsonProperty(JSON_PROPERTY_TOTAL_ASSETS_USD)
+    @JsonProperty(value = JSON_PROPERTY_TOTAL_ASSETS_USD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTotalAssetsUsd(@jakarta.annotation.Nullable String totalAssetsUsd) {
         this.totalAssetsUsd = totalAssetsUsd;
@@ -481,13 +481,13 @@ public class Opportunity {
      * @return liquidity
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LIQUIDITY)
+    @JsonProperty(value = JSON_PROPERTY_LIQUIDITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLiquidity() {
         return liquidity;
     }
 
-    @JsonProperty(JSON_PROPERTY_LIQUIDITY)
+    @JsonProperty(value = JSON_PROPERTY_LIQUIDITY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLiquidity(@jakarta.annotation.Nullable String liquidity) {
         this.liquidity = liquidity;
@@ -504,13 +504,13 @@ public class Opportunity {
      * @return liquidityUsd
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LIQUIDITY_USD)
+    @JsonProperty(value = JSON_PROPERTY_LIQUIDITY_USD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLiquidityUsd() {
         return liquidityUsd;
     }
 
-    @JsonProperty(JSON_PROPERTY_LIQUIDITY_USD)
+    @JsonProperty(value = JSON_PROPERTY_LIQUIDITY_USD, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLiquidityUsd(@jakarta.annotation.Nullable String liquidityUsd) {
         this.liquidityUsd = liquidityUsd;
@@ -527,13 +527,13 @@ public class Opportunity {
      * @return apy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_APY)
+    @JsonProperty(value = JSON_PROPERTY_APY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Apy getApy() {
         return apy;
     }
 
-    @JsonProperty(JSON_PROPERTY_APY)
+    @JsonProperty(value = JSON_PROPERTY_APY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setApy(@jakarta.annotation.Nullable Apy apy) {
         this.apy = apy;
@@ -550,13 +550,13 @@ public class Opportunity {
      * @return performanceFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PERFORMANCE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PERFORMANCE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getPerformanceFee() {
         return performanceFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_PERFORMANCE_FEE)
+    @JsonProperty(value = JSON_PROPERTY_PERFORMANCE_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPerformanceFee(@jakarta.annotation.Nullable String performanceFee) {
         this.performanceFee = performanceFee;
@@ -573,13 +573,13 @@ public class Opportunity {
      * @return managementFee
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_MANAGEMENT_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MANAGEMENT_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getManagementFee() {
         return managementFee;
     }
 
-    @JsonProperty(JSON_PROPERTY_MANAGEMENT_FEE)
+    @JsonProperty(value = JSON_PROPERTY_MANAGEMENT_FEE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setManagementFee(@jakarta.annotation.Nullable String managementFee) {
         this.managementFee = managementFee;
@@ -597,13 +597,13 @@ public class Opportunity {
      * @return exposureType
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ExposureTypeEnum getExposureType() {
         return exposureType;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPOSURE_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE_TYPE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExposureType(@jakarta.annotation.Nullable ExposureTypeEnum exposureType) {
         this.exposureType = exposureType;
@@ -629,13 +629,13 @@ public class Opportunity {
      * @return exposure
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EXPOSURE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<Exposure> getExposure() {
         return exposure;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXPOSURE)
+    @JsonProperty(value = JSON_PROPERTY_EXPOSURE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setExposure(@jakarta.annotation.Nullable List<Exposure> exposure) {
         this.exposure = exposure;
@@ -652,13 +652,13 @@ public class Opportunity {
      * @return curator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CURATOR)
+    @JsonProperty(value = JSON_PROPERTY_CURATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public EarnCurator getCurator() {
         return curator;
     }
 
-    @JsonProperty(JSON_PROPERTY_CURATOR)
+    @JsonProperty(value = JSON_PROPERTY_CURATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setCurator(@jakarta.annotation.Nullable EarnCurator curator) {
         this.curator = curator;
@@ -675,13 +675,13 @@ public class Opportunity {
      * @return metadata
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public EarnMetadata getMetadata() {
         return metadata;
     }
 
-    @JsonProperty(JSON_PROPERTY_METADATA)
+    @JsonProperty(value = JSON_PROPERTY_METADATA, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setMetadata(@jakarta.annotation.Nullable EarnMetadata metadata) {
         this.metadata = metadata;
@@ -777,10 +777,7 @@ public class Opportunity {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -819,14 +816,18 @@ public class Opportunity {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `providerId` to the URL query string
         if (getProviderId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sproviderId%s=%s",
                             prefix,
                             suffix,
@@ -837,6 +838,7 @@ public class Opportunity {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,
@@ -847,6 +849,7 @@ public class Opportunity {
         if (getChainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainId%s=%s",
                             prefix,
                             suffix,
@@ -857,6 +860,7 @@ public class Opportunity {
         if (getAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saddress%s=%s",
                             prefix,
                             suffix,
@@ -867,6 +871,7 @@ public class Opportunity {
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,
@@ -877,6 +882,7 @@ public class Opportunity {
         if (getSymbol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssymbol%s=%s",
                             prefix,
                             suffix,
@@ -897,6 +903,7 @@ public class Opportunity {
         if (getTotalAssets() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalAssets%s=%s",
                             prefix,
                             suffix,
@@ -907,6 +914,7 @@ public class Opportunity {
         if (getTotalAssetsUsd() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stotalAssetsUsd%s=%s",
                             prefix,
                             suffix,
@@ -917,6 +925,7 @@ public class Opportunity {
         if (getLiquidity() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sliquidity%s=%s",
                             prefix,
                             suffix,
@@ -927,6 +936,7 @@ public class Opportunity {
         if (getLiquidityUsd() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sliquidityUsd%s=%s",
                             prefix,
                             suffix,
@@ -942,6 +952,7 @@ public class Opportunity {
         if (getPerformanceFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sperformanceFee%s=%s",
                             prefix,
                             suffix,
@@ -952,6 +963,7 @@ public class Opportunity {
         if (getManagementFee() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%smanagementFee%s=%s",
                             prefix,
                             suffix,
@@ -962,6 +974,7 @@ public class Opportunity {
         if (getExposureType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sexposureType%s=%s",
                             prefix,
                             suffix,
@@ -977,12 +990,14 @@ public class Opportunity {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sexposure%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,

@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class UpdateWorkflowStatusResponse {
     public static final String JSON_PROPERTY_WORKFLOW_ID = "workflowId";
     @jakarta.annotation.Nonnull private String workflowId;
@@ -40,9 +40,8 @@ public class UpdateWorkflowStatusResponse {
 
     @JsonCreator
     public UpdateWorkflowStatusResponse(
-            @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true) String workflowId,
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
-                    WorkflowStatusEnum status) {
+            @JsonProperty(JSON_PROPERTY_WORKFLOW_ID) String workflowId,
+            @JsonProperty(JSON_PROPERTY_STATUS) WorkflowStatusEnum status) {
         this.workflowId = workflowId;
         this.status = status;
     }
@@ -58,13 +57,13 @@ public class UpdateWorkflowStatusResponse {
      * @return workflowId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getWorkflowId() {
         return workflowId;
     }
 
-    @JsonProperty(JSON_PROPERTY_WORKFLOW_ID)
+    @JsonProperty(value = JSON_PROPERTY_WORKFLOW_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setWorkflowId(@jakarta.annotation.Nonnull String workflowId) {
         this.workflowId = workflowId;
@@ -82,13 +81,13 @@ public class UpdateWorkflowStatusResponse {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public WorkflowStatusEnum getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull WorkflowStatusEnum status) {
         this.status = status;
@@ -129,10 +128,7 @@ public class UpdateWorkflowStatusResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -171,6 +167,7 @@ public class UpdateWorkflowStatusResponse {
         if (getWorkflowId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sworkflowId%s=%s",
                             prefix,
                             suffix,
@@ -181,6 +178,7 @@ public class UpdateWorkflowStatusResponse {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,

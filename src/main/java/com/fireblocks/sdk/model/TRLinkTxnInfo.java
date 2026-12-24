@@ -29,7 +29,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TRLinkTxnInfo {
     public static final String JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS = "originatorWalletAddress";
     @jakarta.annotation.Nonnull private String originatorWalletAddress;
@@ -45,11 +45,9 @@ public class TRLinkTxnInfo {
 
     @JsonCreator
     public TRLinkTxnInfo(
-            @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS, required = true)
-                    String originatorWalletAddress,
-            @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_WALLET_ADDRESS, required = true)
-                    String beneficiaryWalletAddress,
-            @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true) String txHash) {
+            @JsonProperty(JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS) String originatorWalletAddress,
+            @JsonProperty(JSON_PROPERTY_BENEFICIARY_WALLET_ADDRESS) String beneficiaryWalletAddress,
+            @JsonProperty(JSON_PROPERTY_TX_HASH) String txHash) {
         this.originatorWalletAddress = originatorWalletAddress;
         this.beneficiaryWalletAddress = beneficiaryWalletAddress;
         this.txHash = txHash;
@@ -67,13 +65,13 @@ public class TRLinkTxnInfo {
      * @return originatorWalletAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOriginatorWalletAddress() {
         return originatorWalletAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_WALLET_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOriginatorWalletAddress(
             @jakarta.annotation.Nonnull String originatorWalletAddress) {
@@ -92,13 +90,13 @@ public class TRLinkTxnInfo {
      * @return beneficiaryWalletAddress
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_WALLET_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_WALLET_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBeneficiaryWalletAddress() {
         return beneficiaryWalletAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_WALLET_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_WALLET_ADDRESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBeneficiaryWalletAddress(
             @jakarta.annotation.Nonnull String beneficiaryWalletAddress) {
@@ -116,13 +114,13 @@ public class TRLinkTxnInfo {
      * @return txHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxHash(@jakarta.annotation.Nonnull String txHash) {
         this.txHash = txHash;
@@ -169,10 +167,7 @@ public class TRLinkTxnInfo {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -211,6 +206,7 @@ public class TRLinkTxnInfo {
         if (getOriginatorWalletAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginatorWalletAddress%s=%s",
                             prefix,
                             suffix,
@@ -222,6 +218,7 @@ public class TRLinkTxnInfo {
         if (getBeneficiaryWalletAddress() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryWalletAddress%s=%s",
                             prefix,
                             suffix,
@@ -233,6 +230,7 @@ public class TRLinkTxnInfo {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,

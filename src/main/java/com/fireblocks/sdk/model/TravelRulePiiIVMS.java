@@ -30,7 +30,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRulePiiIVMS {
     public static final String JSON_PROPERTY_ORIGINATOR_PERSONS = "originatorPersons";
     @jakarta.annotation.Nullable private List<TravelRulePerson> originatorPersons;
@@ -63,13 +63,13 @@ public class TravelRulePiiIVMS {
      * @return originatorPersons
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_PERSONS)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_PERSONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRulePerson> getOriginatorPersons() {
         return originatorPersons;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_PERSONS)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_PERSONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOriginatorPersons(
             @jakarta.annotation.Nullable List<TravelRulePerson> originatorPersons) {
@@ -96,13 +96,13 @@ public class TravelRulePiiIVMS {
      * @return beneficiaryPersons
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_PERSONS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_PERSONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<TravelRulePerson> getBeneficiaryPersons() {
         return beneficiaryPersons;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_PERSONS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_PERSONS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryPersons(
             @jakarta.annotation.Nullable List<TravelRulePerson> beneficiaryPersons) {
@@ -129,13 +129,13 @@ public class TravelRulePiiIVMS {
      * @return accountNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAccountNumber(@jakarta.annotation.Nullable List<String> accountNumber) {
         this.accountNumber = accountNumber;
@@ -181,10 +181,7 @@ public class TravelRulePiiIVMS {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -228,12 +225,14 @@ public class TravelRulePiiIVMS {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%soriginatorPersons%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -251,12 +250,14 @@ public class TravelRulePiiIVMS {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sbeneficiaryPersons%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -270,13 +271,18 @@ public class TravelRulePiiIVMS {
             for (int i = 0; i < getAccountNumber().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%saccountNumber%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAccountNumber().get(i)))));
             }

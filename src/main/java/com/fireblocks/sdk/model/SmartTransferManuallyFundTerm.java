@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SmartTransferManuallyFundTerm.JSON_PROPERTY_TX_HASH})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SmartTransferManuallyFundTerm {
     public static final String JSON_PROPERTY_TX_HASH = "txHash";
     @jakarta.annotation.Nonnull private String txHash;
@@ -33,8 +33,7 @@ public class SmartTransferManuallyFundTerm {
     public SmartTransferManuallyFundTerm() {}
 
     @JsonCreator
-    public SmartTransferManuallyFundTerm(
-            @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true) String txHash) {
+    public SmartTransferManuallyFundTerm(@JsonProperty(JSON_PROPERTY_TX_HASH) String txHash) {
         this.txHash = txHash;
     }
 
@@ -49,13 +48,13 @@ public class SmartTransferManuallyFundTerm {
      * @return txHash
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTxHash() {
         return txHash;
     }
 
-    @JsonProperty(JSON_PROPERTY_TX_HASH)
+    @JsonProperty(value = JSON_PROPERTY_TX_HASH, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTxHash(@jakarta.annotation.Nonnull String txHash) {
         this.txHash = txHash;
@@ -94,10 +93,7 @@ public class SmartTransferManuallyFundTerm {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -136,6 +132,7 @@ public class SmartTransferManuallyFundTerm {
         if (getTxHash() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stxHash%s=%s",
                             prefix,
                             suffix,

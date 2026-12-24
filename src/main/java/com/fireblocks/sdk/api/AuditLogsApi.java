@@ -18,10 +18,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fireblocks.sdk.ApiClient;
 import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
+import com.fireblocks.sdk.Configuration;
 import com.fireblocks.sdk.FireblocksSigningException;
 import com.fireblocks.sdk.LifecycleWarning;
 import com.fireblocks.sdk.Pair;
 import com.fireblocks.sdk.model.GetAuditLogsResponse;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -31,6 +34,7 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.StringJoiner;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
@@ -41,19 +45,40 @@ import java.util.function.Consumer;
 
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AuditLogsApi {
+    /** Utility class for extending HttpRequest.Builder functionality. */
+    private static class HttpRequestBuilderExtensions {
+        /**
+         * Adds additional headers to the provided HttpRequest.Builder. Useful for adding
+         * method/endpoint specific headers.
+         *
+         * @param builder the HttpRequest.Builder to which headers will be added
+         * @param headers a map of header names and values to add; may be null
+         * @return the same HttpRequest.Builder instance with the additional headers set
+         */
+        static HttpRequest.Builder withAdditionalHeaders(
+                HttpRequest.Builder builder, Map<String, String> headers) {
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    builder.header(entry.getKey(), entry.getValue());
+                }
+            }
+            return builder;
+        }
+    }
+
     private final HttpClient memberVarHttpClient;
     private final ObjectMapper memberVarObjectMapper;
     private final String memberVarBaseUri;
     private final Consumer<HttpRequest.Builder> memberVarInterceptor;
     private final Duration memberVarReadTimeout;
     private final Consumer<HttpResponse<InputStream>> memberVarResponseInterceptor;
-    private final Consumer<HttpResponse<String>> memberVarAsyncResponseInterceptor;
+    private final Consumer<HttpResponse<InputStream>> memberVarAsyncResponseInterceptor;
     private final Executor memberVarSigningExecutor;
 
     public AuditLogsApi() {
-        this(new ApiClient());
+        this(Configuration.getDefaultApiClient());
     }
 
     public AuditLogsApi(ApiClient apiClient) {
@@ -76,11 +101,22 @@ public class AuditLogsApi {
         memberVarSigningExecutor = signingExecutor;
     }
 
-    private ApiException getApiException(String operationId, HttpResponse<String> response) {
-        String message =
-                formatExceptionMessage(operationId, response.statusCode(), response.body());
-        return new ApiException(
-                response.statusCode(), message, response.headers(), response.body());
+    private ApiException getApiException(String operationId, HttpResponse<InputStream> response) {
+        try {
+            InputStream responseBody = ApiClient.getResponseBody(response);
+            String body = null;
+            if (responseBody != null) {
+                body =
+                        new String(
+                                responseBody.readAllBytes(),
+                                java.nio.charset.StandardCharsets.UTF_8);
+                responseBody.close();
+            }
+            String message = formatExceptionMessage(operationId, response.statusCode(), body);
+            return new ApiException(response.statusCode(), message, response.headers(), body);
+        } catch (IOException e) {
+            return new ApiException(e);
+        }
     }
 
     /**
@@ -116,6 +152,61 @@ public class AuditLogsApi {
     }
 
     /**
+     * Download file from the given response.
+     *
+     * @param response Response
+     * @return File
+     * @throws ApiException If fail to read file content from response and write to disk
+     */
+    public File downloadFileFromResponse(
+            HttpResponse<InputStream> response, InputStream responseBody) throws ApiException {
+        if (responseBody == null) {
+            throw new ApiException(new IOException("Response body is empty"));
+        }
+        try {
+            File file = prepareDownloadFile(response);
+            java.nio.file.Files.copy(
+                    responseBody, file.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            return file;
+        } catch (IOException e) {
+            throw new ApiException(e);
+        }
+    }
+
+    /**
+     * Prepare the file for download from the response.
+     *
+     * @param response a {@link java.net.http.HttpResponse} object.
+     * @return a {@link java.io.File} object.
+     * @throws java.io.IOException if any.
+     */
+    private File prepareDownloadFile(HttpResponse<InputStream> response) throws IOException {
+        String filename = null;
+        java.util.Optional<String> contentDisposition =
+                response.headers().firstValue("Content-Disposition");
+        if (contentDisposition.isPresent() && !"".equals(contentDisposition.get())) {
+            // Get filename from the Content-Disposition header.
+            java.util.regex.Pattern pattern =
+                    java.util.regex.Pattern.compile("filename=['\"]?([^'\"\\s]+)['\"]?");
+            java.util.regex.Matcher matcher = pattern.matcher(contentDisposition.get());
+            if (matcher.find()) filename = matcher.group(1);
+        }
+        File file = null;
+        if (filename != null) {
+            java.nio.file.Path tempDir =
+                    java.nio.file.Files.createTempDirectory("swagger-gen-native");
+            java.nio.file.Path filePath = java.nio.file.Files.createFile(tempDir.resolve(filename));
+            file = filePath.toFile();
+            tempDir.toFile().deleteOnExit(); // best effort cleanup
+            file.deleteOnExit(); // best effort cleanup
+        } else {
+            file = java.nio.file.Files.createTempFile("download-", "").toFile();
+            file.deleteOnExit(); // best effort cleanup
+        }
+        return file;
+    }
+
+    /**
      * Get audit logs Retrieve audit log events for the workspace with optional filtering, date
      * range, sorting, and cursor-based pagination. Filters within the same field are combined as OR
      * (e.g. category&#x3D;Administration&amp;category&#x3D;Security returns events in either
@@ -132,11 +223,11 @@ public class AuditLogsApi {
      * @param timePeriod Deprecated. Use startTime/endTime instead. Ignored when startTime is
      *     provided. Defaults to DAY when neither timePeriod nor startTime is supplied. (optional)
      * @param category Filter by event category. Repeat the parameter for multiple values (OR logic
-     *     within field). (optional
-     * @param subject Filter by event subject. Repeat the parameter for multiple values. (optional
-     * @param event Filter by event type. Repeat the parameter for multiple values. (optional
-     * @param user Filter by user name. Repeat the parameter for multiple values. (optional
-     * @param userId Filter by user ID. Repeat the parameter for multiple values. (optional
+     *     within field). (optional)
+     * @param subject Filter by event subject. Repeat the parameter for multiple values. (optional)
+     * @param event Filter by event type. Repeat the parameter for multiple values. (optional)
+     * @param user Filter by user name. Repeat the parameter for multiple values. (optional)
+     * @param userId Filter by user ID. Repeat the parameter for multiple values. (optional)
      * @param order Sort direction. Defaults to DESC. (optional, default to DESC)
      * @param pageSize Number of results per page. Maximum 500. Defaults to 200. (optional, default
      *     to 200)
@@ -147,18 +238,80 @@ public class AuditLogsApi {
      *     exceptionally with an {@link ApiException} if the API call fails
      */
     public CompletableFuture<ApiResponse<GetAuditLogsResponse>> getAuditLogs(
-            Integer startTime,
-            Integer endTime,
-            String timePeriod,
-            List<String> category,
-            List<String> subject,
-            List<String> event,
-            List<String> user,
-            List<String> userId,
-            String order,
-            Integer pageSize,
-            String pageCursor,
-            String cursor) {
+            @jakarta.annotation.Nullable Integer startTime,
+            @jakarta.annotation.Nullable Integer endTime,
+            @jakarta.annotation.Nullable String timePeriod,
+            @jakarta.annotation.Nullable List<String> category,
+            @jakarta.annotation.Nullable List<String> subject,
+            @jakarta.annotation.Nullable List<String> event,
+            @jakarta.annotation.Nullable List<String> user,
+            @jakarta.annotation.Nullable List<String> userId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String cursor) {
+        return getAuditLogs(
+                startTime,
+                endTime,
+                timePeriod,
+                category,
+                subject,
+                event,
+                user,
+                userId,
+                order,
+                pageSize,
+                pageCursor,
+                cursor,
+                null);
+    }
+
+    /**
+     * Get audit logs Retrieve audit log events for the workspace with optional filtering, date
+     * range, sorting, and cursor-based pagination. Filters within the same field are combined as OR
+     * (e.g. category&#x3D;Administration&amp;category&#x3D;Security returns events in either
+     * category). Filters across different fields are combined as AND. **Deprecated parameters:**
+     * &#x60;timePeriod&#x60; and &#x60;cursor&#x60; remain functional for backward compatibility
+     * but new integrations should use &#x60;startTime&#x60;/&#x60;endTime&#x60; and
+     * &#x60;pageCursor&#x60; instead. Endpoint Permission: Admin, Non-Signing Admin, Auditor,
+     * Security Admin, Security Auditor.
+     *
+     * @param startTime Start of date range as epoch time in milliseconds. Takes precedence over
+     *     timePeriod when provided. Must be no more than 1 year before the current time. (optional)
+     * @param endTime End of date range as epoch time in milliseconds. Must be after startTime.
+     *     Defaults to now when omitted. (optional)
+     * @param timePeriod Deprecated. Use startTime/endTime instead. Ignored when startTime is
+     *     provided. Defaults to DAY when neither timePeriod nor startTime is supplied. (optional)
+     * @param category Filter by event category. Repeat the parameter for multiple values (OR logic
+     *     within field). (optional)
+     * @param subject Filter by event subject. Repeat the parameter for multiple values. (optional)
+     * @param event Filter by event type. Repeat the parameter for multiple values. (optional)
+     * @param user Filter by user name. Repeat the parameter for multiple values. (optional)
+     * @param userId Filter by user ID. Repeat the parameter for multiple values. (optional)
+     * @param order Sort direction. Defaults to DESC. (optional, default to DESC)
+     * @param pageSize Number of results per page. Maximum 500. Defaults to 200. (optional, default
+     *     to 200)
+     * @param pageCursor Cursor returned from the previous response to fetch the next page.
+     *     (optional)
+     * @param cursor Deprecated. Use pageCursor instead. (optional)
+     * @param headers Optional headers to include in the request
+     * @return CompletableFuture&lt;ApiResponse&lt;GetAuditLogsResponse&gt;&gt;, which completes
+     *     exceptionally with an {@link ApiException} if the API call fails
+     */
+    public CompletableFuture<ApiResponse<GetAuditLogsResponse>> getAuditLogs(
+            @jakarta.annotation.Nullable Integer startTime,
+            @jakarta.annotation.Nullable Integer endTime,
+            @jakarta.annotation.Nullable String timePeriod,
+            @jakarta.annotation.Nullable List<String> category,
+            @jakarta.annotation.Nullable List<String> subject,
+            @jakarta.annotation.Nullable List<String> event,
+            @jakarta.annotation.Nullable List<String> user,
+            @jakarta.annotation.Nullable List<String> userId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String cursor,
+            Map<String, String> headers) {
         try {
             CompletableFuture<HttpRequest.Builder> localVarRequestBuilderFuture =
                     memberVarSigningExecutor == null
@@ -175,7 +328,8 @@ public class AuditLogsApi {
                                             order,
                                             pageSize,
                                             pageCursor,
-                                            cursor))
+                                            cursor,
+                                            headers))
                             : CompletableFuture.supplyAsync(
                                     () -> {
                                         try {
@@ -191,7 +345,8 @@ public class AuditLogsApi {
                                                     order,
                                                     pageSize,
                                                     pageCursor,
-                                                    cursor);
+                                                    cursor,
+                                                    headers);
                                         } catch (ApiException e) {
                                             throw new CompletionException(e);
                                         }
@@ -202,7 +357,12 @@ public class AuditLogsApi {
                             localVarRequestBuilder ->
                                     memberVarHttpClient.sendAsync(
                                             localVarRequestBuilder.build(),
-                                            HttpResponse.BodyHandlers.ofString()))
+                                            responseInfo ->
+                                                    HttpResponse.BodySubscribers
+                                                            .<byte[], InputStream>mapping(
+                                                                    HttpResponse.BodySubscribers
+                                                                            .ofByteArray(),
+                                                                    ByteArrayInputStream::new)))
                     .thenComposeAsync(
                             localVarResponse -> {
                                 if (memberVarAsyncResponseInterceptor != null) {
@@ -220,17 +380,39 @@ public class AuditLogsApi {
                                             getApiException("getAuditLogs", localVarResponse));
                                 }
                                 try {
-                                    String responseBody = localVarResponse.body();
-                                    return CompletableFuture.completedFuture(
-                                            new ApiResponse<GetAuditLogsResponse>(
-                                                    localVarResponse.statusCode(),
-                                                    localVarResponse.headers().map(),
-                                                    responseBody == null || responseBody.isBlank()
-                                                            ? null
-                                                            : memberVarObjectMapper.readValue(
-                                                                    responseBody,
-                                                                    new TypeReference<
-                                                                            GetAuditLogsResponse>() {})));
+                                    InputStream localVarResponseBody =
+                                            ApiClient.getResponseBody(localVarResponse);
+                                    try {
+                                        if (localVarResponseBody == null) {
+                                            return CompletableFuture.completedFuture(
+                                                    new ApiResponse<GetAuditLogsResponse>(
+                                                            localVarResponse.statusCode(),
+                                                            localVarResponse.headers().map(),
+                                                            null));
+                                        }
+
+                                        String responseBody =
+                                                new String(
+                                                        localVarResponseBody.readAllBytes(),
+                                                        java.nio.charset.StandardCharsets.UTF_8);
+                                        GetAuditLogsResponse responseValue =
+                                                responseBody.isBlank()
+                                                        ? null
+                                                        : memberVarObjectMapper.readValue(
+                                                                responseBody,
+                                                                new TypeReference<
+                                                                        GetAuditLogsResponse>() {});
+
+                                        return CompletableFuture.completedFuture(
+                                                new ApiResponse<GetAuditLogsResponse>(
+                                                        localVarResponse.statusCode(),
+                                                        localVarResponse.headers().map(),
+                                                        responseValue));
+                                    } finally {
+                                        if (localVarResponseBody != null) {
+                                            localVarResponseBody.close();
+                                        }
+                                    }
                                 } catch (IOException e) {
                                     return CompletableFuture.failedFuture(new ApiException(e));
                                 }
@@ -251,18 +433,19 @@ public class AuditLogsApi {
     }
 
     private HttpRequest.Builder getAuditLogsRequestBuilder(
-            Integer startTime,
-            Integer endTime,
-            String timePeriod,
-            List<String> category,
-            List<String> subject,
-            List<String> event,
-            List<String> user,
-            List<String> userId,
-            String order,
-            Integer pageSize,
-            String pageCursor,
-            String cursor)
+            @jakarta.annotation.Nullable Integer startTime,
+            @jakarta.annotation.Nullable Integer endTime,
+            @jakarta.annotation.Nullable String timePeriod,
+            @jakarta.annotation.Nullable List<String> category,
+            @jakarta.annotation.Nullable List<String> subject,
+            @jakarta.annotation.Nullable List<String> event,
+            @jakarta.annotation.Nullable List<String> user,
+            @jakarta.annotation.Nullable List<String> userId,
+            @jakarta.annotation.Nullable String order,
+            @jakarta.annotation.Nullable Integer pageSize,
+            @jakarta.annotation.Nullable String pageCursor,
+            @jakarta.annotation.Nullable String cursor,
+            Map<String, String> headers)
             throws ApiException {
 
         HttpRequest.Builder localVarRequestBuilder = HttpRequest.newBuilder();
@@ -315,6 +498,9 @@ public class AuditLogsApi {
         if (memberVarReadTimeout != null) {
             localVarRequestBuilder.timeout(memberVarReadTimeout);
         }
+        // Add custom headers if provided
+        localVarRequestBuilder =
+                HttpRequestBuilderExtensions.withAdditionalHeaders(localVarRequestBuilder, headers);
         if (memberVarInterceptor != null) {
             memberVarInterceptor.accept(localVarRequestBuilder);
         }

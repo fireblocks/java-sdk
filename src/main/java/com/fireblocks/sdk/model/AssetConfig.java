@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AssetConfig {
     public static final String JSON_PROPERTY_NFT_TRANSFER = "nftTransfer";
     @jakarta.annotation.Nonnull private Boolean nftTransfer;
@@ -45,9 +45,7 @@ public class AssetConfig {
     public AssetConfig() {}
 
     @JsonCreator
-    public AssetConfig(
-            @JsonProperty(value = JSON_PROPERTY_NFT_TRANSFER, required = true)
-                    Boolean nftTransfer) {
+    public AssetConfig(@JsonProperty(JSON_PROPERTY_NFT_TRANSFER) Boolean nftTransfer) {
         this.nftTransfer = nftTransfer;
     }
 
@@ -62,13 +60,13 @@ public class AssetConfig {
      * @return nftTransfer
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_NFT_TRANSFER)
+    @JsonProperty(value = JSON_PROPERTY_NFT_TRANSFER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getNftTransfer() {
         return nftTransfer;
     }
 
-    @JsonProperty(JSON_PROPERTY_NFT_TRANSFER)
+    @JsonProperty(value = JSON_PROPERTY_NFT_TRANSFER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setNftTransfer(@jakarta.annotation.Nonnull Boolean nftTransfer) {
         this.nftTransfer = nftTransfer;
@@ -93,13 +91,13 @@ public class AssetConfig {
      * @return assetTypes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ASSET_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<String> getAssetTypes() {
         return assetTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_ASSET_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_ASSET_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAssetTypes(@jakarta.annotation.Nullable List<String> assetTypes) {
         this.assetTypes = assetTypes;
@@ -116,13 +114,13 @@ public class AssetConfig {
      * @return operator
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PolicyOperator getOperator() {
         return operator;
     }
 
-    @JsonProperty(JSON_PROPERTY_OPERATOR)
+    @JsonProperty(value = JSON_PROPERTY_OPERATOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOperator(@jakarta.annotation.Nullable PolicyOperator operator) {
         this.operator = operator;
@@ -164,10 +162,7 @@ public class AssetConfig {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -206,6 +201,7 @@ public class AssetConfig {
         if (getNftTransfer() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snftTransfer%s=%s",
                             prefix,
                             suffix,
@@ -217,13 +213,18 @@ public class AssetConfig {
             for (int i = 0; i < getAssetTypes().size(); i++) {
                 joiner.add(
                         String.format(
+                                java.util.Locale.ROOT,
                                 "%sassetTypes%s%s=%s",
                                 prefix,
                                 suffix,
                                 "".equals(suffix)
                                         ? ""
                                         : String.format(
-                                                "%s%d%s", containerPrefix, i, containerSuffix),
+                                                java.util.Locale.ROOT,
+                                                "%s%d%s",
+                                                containerPrefix,
+                                                i,
+                                                containerSuffix),
                                 ApiClient.urlEncode(
                                         ApiClient.valueToString(getAssetTypes().get(i)))));
             }
@@ -233,6 +234,7 @@ public class AssetConfig {
         if (getOperator() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soperator%s=%s",
                             prefix,
                             suffix,

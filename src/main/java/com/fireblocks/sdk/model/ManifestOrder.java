@@ -13,13 +13,17 @@
 package com.fireblocks.sdk.model;
 
 
+import com.fasterxml.jackson.annotation.JsonAnyGetter;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fireblocks.sdk.ApiClient;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
 
@@ -34,7 +38,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class ManifestOrder {
     public static final String JSON_PROPERTY_SUPPORTED = "supported";
     @jakarta.annotation.Nonnull private Boolean supported;
@@ -62,8 +66,8 @@ public class ManifestOrder {
 
     @JsonCreator
     public ManifestOrder(
-            @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true) Boolean supported,
-            @JsonProperty(value = JSON_PROPERTY_EXECUTION_TYPES, required = true)
+            @JsonProperty(JSON_PROPERTY_SUPPORTED) Boolean supported,
+            @JsonProperty(JSON_PROPERTY_EXECUTION_TYPES)
                     List<ExecutionRequestDetailsType> executionTypes) {
         this.supported = supported;
         this.executionTypes = executionTypes;
@@ -80,13 +84,13 @@ public class ManifestOrder {
      * @return supported
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSupported() {
         return supported;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSupported(@jakarta.annotation.Nonnull Boolean supported) {
         this.supported = supported;
@@ -105,13 +109,13 @@ public class ManifestOrder {
      * @return participantsIdentificationPolicy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public ParticipantsIdentificationPolicy getParticipantsIdentificationPolicy() {
         return participantsIdentificationPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_PARTICIPANTS_IDENTIFICATION_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setParticipantsIdentificationPolicy(
             @jakarta.annotation.Nullable
@@ -139,13 +143,13 @@ public class ManifestOrder {
      * @return supportedParties
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_PARTIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<ParticipantRelationshipType> getSupportedParties() {
         return supportedParties;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUPPORTED_PARTIES)
+    @JsonProperty(value = JSON_PROPERTY_SUPPORTED_PARTIES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSupportedParties(
             @jakarta.annotation.Nullable List<ParticipantRelationshipType> supportedParties) {
@@ -173,13 +177,13 @@ public class ManifestOrder {
      * @return settlementTypes
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<SettlementTypeEnum> getSettlementTypes() {
         return settlementTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_SETTLEMENT_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_SETTLEMENT_TYPES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSettlementTypes(
             @jakarta.annotation.Nullable List<SettlementTypeEnum> settlementTypes) {
@@ -206,13 +210,13 @@ public class ManifestOrder {
      * @return executionTypes
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_EXECUTION_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public List<ExecutionRequestDetailsType> getExecutionTypes() {
         return executionTypes;
     }
 
-    @JsonProperty(JSON_PROPERTY_EXECUTION_TYPES)
+    @JsonProperty(value = JSON_PROPERTY_EXECUTION_TYPES, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setExecutionTypes(
             @jakarta.annotation.Nonnull List<ExecutionRequestDetailsType> executionTypes) {
@@ -233,17 +237,63 @@ public class ManifestOrder {
      * @return requiresReasonForPayment
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_REQUIRES_REASON_FOR_PAYMENT)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRES_REASON_FOR_PAYMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getRequiresReasonForPayment() {
         return requiresReasonForPayment;
     }
 
-    @JsonProperty(JSON_PROPERTY_REQUIRES_REASON_FOR_PAYMENT)
+    @JsonProperty(value = JSON_PROPERTY_REQUIRES_REASON_FOR_PAYMENT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRequiresReasonForPayment(
             @jakarta.annotation.Nullable Boolean requiresReasonForPayment) {
         this.requiresReasonForPayment = requiresReasonForPayment;
+    }
+
+    /**
+     * A container for additional, undeclared properties. This is a holder for any undeclared
+     * properties as specified with the 'additionalProperties' keyword in the OAS document.
+     */
+    private Map<String, Object> additionalProperties;
+
+    /**
+     * Set the additional (undeclared) property with the specified name and value. If the property
+     * does not already exist, create it otherwise replace it.
+     *
+     * @param key the name of the property
+     * @param value the value of the property
+     * @return self reference
+     */
+    @JsonAnySetter
+    public ManifestOrder putAdditionalProperty(String key, Object value) {
+        if (this.additionalProperties == null) {
+            this.additionalProperties = new HashMap<String, Object>();
+        }
+        this.additionalProperties.put(key, value);
+        return this;
+    }
+
+    /**
+     * Return the additional (undeclared) properties.
+     *
+     * @return the additional (undeclared) properties
+     */
+    @JsonAnyGetter
+    public Map<String, Object> getAdditionalProperties() {
+        return additionalProperties;
+    }
+
+    /**
+     * Return the additional (undeclared) property with the specified name.
+     *
+     * @param key the name of the property
+     * @return the additional (undeclared) property with the specified name
+     */
+    public Object getAdditionalProperty(String key) {
+        if (this.additionalProperties == null) {
+            return null;
+        }
+        return this.additionalProperties.get(key);
     }
 
     /** Return true if this ManifestOrder object is equal to o. */
@@ -264,7 +314,8 @@ public class ManifestOrder {
                 && Objects.equals(this.settlementTypes, manifestOrder.settlementTypes)
                 && Objects.equals(this.executionTypes, manifestOrder.executionTypes)
                 && Objects.equals(
-                        this.requiresReasonForPayment, manifestOrder.requiresReasonForPayment);
+                        this.requiresReasonForPayment, manifestOrder.requiresReasonForPayment)
+                && Objects.equals(this.additionalProperties, manifestOrder.additionalProperties);
     }
 
     @Override
@@ -275,7 +326,8 @@ public class ManifestOrder {
                 supportedParties,
                 settlementTypes,
                 executionTypes,
-                requiresReasonForPayment);
+                requiresReasonForPayment,
+                additionalProperties);
     }
 
     @Override
@@ -292,6 +344,9 @@ public class ManifestOrder {
         sb.append("    requiresReasonForPayment: ")
                 .append(toIndentedString(requiresReasonForPayment))
                 .append("\n");
+        sb.append("    additionalProperties: ")
+                .append(toIndentedString(additionalProperties))
+                .append("\n");
         sb.append("}");
         return sb.toString();
     }
@@ -301,10 +356,7 @@ public class ManifestOrder {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -343,6 +395,7 @@ public class ManifestOrder {
         if (getSupported() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssupported%s=%s",
                             prefix,
                             suffix,
@@ -363,13 +416,18 @@ public class ManifestOrder {
                 if (getSupportedParties().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%ssupportedParties%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(
                                                     getSupportedParties().get(i)))));
@@ -383,13 +441,18 @@ public class ManifestOrder {
                 if (getSettlementTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%ssettlementTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getSettlementTypes().get(i)))));
                 }
@@ -402,13 +465,18 @@ public class ManifestOrder {
                 if (getExecutionTypes().get(i) != null) {
                     joiner.add(
                             String.format(
+                                    java.util.Locale.ROOT,
                                     "%sexecutionTypes%s%s=%s",
                                     prefix,
                                     suffix,
                                     "".equals(suffix)
                                             ? ""
                                             : String.format(
-                                                    "%s%d%s", containerPrefix, i, containerSuffix),
+                                                    java.util.Locale.ROOT,
+                                                    "%s%d%s",
+                                                    containerPrefix,
+                                                    i,
+                                                    containerSuffix),
                                     ApiClient.urlEncode(
                                             ApiClient.valueToString(getExecutionTypes().get(i)))));
                 }
@@ -419,6 +487,7 @@ public class ManifestOrder {
         if (getRequiresReasonForPayment() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%srequiresReasonForPayment%s=%s",
                             prefix,
                             suffix,

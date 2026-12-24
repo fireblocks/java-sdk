@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({CreateAssetsRequest.JSON_PROPERTY_EOS_ACCOUNT_NAME})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateAssetsRequest {
     public static final String JSON_PROPERTY_EOS_ACCOUNT_NAME = "eosAccountName";
     @jakarta.annotation.Nullable private String eosAccountName;
@@ -43,13 +43,13 @@ public class CreateAssetsRequest {
      * @return eosAccountName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_EOS_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_EOS_ACCOUNT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getEosAccountName() {
         return eosAccountName;
     }
 
-    @JsonProperty(JSON_PROPERTY_EOS_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_EOS_ACCOUNT_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setEosAccountName(@jakarta.annotation.Nullable String eosAccountName) {
         this.eosAccountName = eosAccountName;
@@ -87,10 +87,7 @@ public class CreateAssetsRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -129,6 +126,7 @@ public class CreateAssetsRequest {
         if (getEosAccountName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%seosAccountName%s=%s",
                             prefix,
                             suffix,

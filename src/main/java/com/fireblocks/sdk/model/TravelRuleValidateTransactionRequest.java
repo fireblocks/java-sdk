@@ -39,7 +39,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class TravelRuleValidateTransactionRequest {
     public static final String JSON_PROPERTY_TRANSACTION_ASSET = "transactionAsset";
     @jakarta.annotation.Nonnull private String transactionAsset;
@@ -84,14 +84,11 @@ public class TravelRuleValidateTransactionRequest {
 
     @JsonCreator
     public TravelRuleValidateTransactionRequest(
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ASSET, required = true)
-                    String transactionAsset,
-            @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true) String destination,
-            @JsonProperty(value = JSON_PROPERTY_TRANSACTION_AMOUNT, required = true)
-                    String transactionAmount,
-            @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_V_A_S_PDID, required = true)
-                    String originatorVASPdid,
-            @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_EQUALS_BENEFICIARY, required = true)
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_ASSET) String transactionAsset,
+            @JsonProperty(JSON_PROPERTY_DESTINATION) String destination,
+            @JsonProperty(JSON_PROPERTY_TRANSACTION_AMOUNT) String transactionAmount,
+            @JsonProperty(JSON_PROPERTY_ORIGINATOR_V_A_S_PDID) String originatorVASPdid,
+            @JsonProperty(JSON_PROPERTY_ORIGINATOR_EQUALS_BENEFICIARY)
                     Boolean originatorEqualsBeneficiary) {
         this.transactionAsset = transactionAsset;
         this.destination = destination;
@@ -112,13 +109,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return transactionAsset
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionAsset() {
         return transactionAsset;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ASSET)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ASSET, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionAsset(@jakarta.annotation.Nonnull String transactionAsset) {
         this.transactionAsset = transactionAsset;
@@ -136,13 +133,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return destination
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getDestination() {
         return destination;
     }
 
-    @JsonProperty(JSON_PROPERTY_DESTINATION)
+    @JsonProperty(value = JSON_PROPERTY_DESTINATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setDestination(@jakarta.annotation.Nonnull String destination) {
         this.destination = destination;
@@ -160,13 +157,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return transactionAmount
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getTransactionAmount() {
         return transactionAmount;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_AMOUNT)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_AMOUNT, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTransactionAmount(@jakarta.annotation.Nonnull String transactionAmount) {
         this.transactionAmount = transactionAmount;
@@ -185,13 +182,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return transactionAssetDecimals
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ASSET_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ASSET_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTransactionAssetDecimals() {
         return transactionAssetDecimals;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRANSACTION_ASSET_DECIMALS)
+    @JsonProperty(value = JSON_PROPERTY_TRANSACTION_ASSET_DECIMALS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTransactionAssetDecimals(
             @jakarta.annotation.Nullable BigDecimal transactionAssetDecimals) {
@@ -210,13 +207,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return originatorVASPdid
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_V_A_S_PDID)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_V_A_S_PDID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getOriginatorVASPdid() {
         return originatorVASPdid;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_V_A_S_PDID)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_V_A_S_PDID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOriginatorVASPdid(@jakarta.annotation.Nonnull String originatorVASPdid) {
         this.originatorVASPdid = originatorVASPdid;
@@ -235,13 +232,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return originatorEqualsBeneficiary
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_EQUALS_BENEFICIARY)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_EQUALS_BENEFICIARY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getOriginatorEqualsBeneficiary() {
         return originatorEqualsBeneficiary;
     }
 
-    @JsonProperty(JSON_PROPERTY_ORIGINATOR_EQUALS_BENEFICIARY)
+    @JsonProperty(value = JSON_PROPERTY_ORIGINATOR_EQUALS_BENEFICIARY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setOriginatorEqualsBeneficiary(
             @jakarta.annotation.Nonnull Boolean originatorEqualsBeneficiary) {
@@ -261,13 +258,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return travelRuleBehavior
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_BEHAVIOR)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_BEHAVIOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getTravelRuleBehavior() {
         return travelRuleBehavior;
     }
 
-    @JsonProperty(JSON_PROPERTY_TRAVEL_RULE_BEHAVIOR)
+    @JsonProperty(value = JSON_PROPERTY_TRAVEL_RULE_BEHAVIOR, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTravelRuleBehavior(@jakarta.annotation.Nullable Boolean travelRuleBehavior) {
         this.travelRuleBehavior = travelRuleBehavior;
@@ -285,13 +282,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return beneficiaryVASPdid
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PDID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PDID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryVASPdid() {
         return beneficiaryVASPdid;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PDID)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PDID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryVASPdid(@jakarta.annotation.Nullable String beneficiaryVASPdid) {
         this.beneficiaryVASPdid = beneficiaryVASPdid;
@@ -309,13 +306,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return beneficiaryVASPname
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryVASPname() {
         return beneficiaryVASPname;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_V_A_S_PNAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryVASPname(@jakarta.annotation.Nullable String beneficiaryVASPname) {
         this.beneficiaryVASPname = beneficiaryVASPname;
@@ -333,13 +330,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return beneficiaryName
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryName() {
         return beneficiaryName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryName(@jakarta.annotation.Nullable String beneficiaryName) {
         this.beneficiaryName = beneficiaryName;
@@ -357,13 +354,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return beneficiaryAccountNumber
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getBeneficiaryAccountNumber() {
         return beneficiaryAccountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ACCOUNT_NUMBER, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryAccountNumber(
             @jakarta.annotation.Nullable String beneficiaryAccountNumber) {
@@ -382,13 +379,13 @@ public class TravelRuleValidateTransactionRequest {
      * @return beneficiaryAddress
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public TravelRuleAddress getBeneficiaryAddress() {
         return beneficiaryAddress;
     }
 
-    @JsonProperty(JSON_PROPERTY_BENEFICIARY_ADDRESS)
+    @JsonProperty(value = JSON_PROPERTY_BENEFICIARY_ADDRESS, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setBeneficiaryAddress(
             @jakarta.annotation.Nullable TravelRuleAddress beneficiaryAddress) {
@@ -502,10 +499,7 @@ public class TravelRuleValidateTransactionRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -544,6 +538,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getTransactionAsset() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionAsset%s=%s",
                             prefix,
                             suffix,
@@ -554,6 +549,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getDestination() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sdestination%s=%s",
                             prefix,
                             suffix,
@@ -564,6 +560,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getTransactionAmount() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionAmount%s=%s",
                             prefix,
                             suffix,
@@ -574,6 +571,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getTransactionAssetDecimals() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stransactionAssetDecimals%s=%s",
                             prefix,
                             suffix,
@@ -585,6 +583,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getOriginatorVASPdid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginatorVASPdid%s=%s",
                             prefix,
                             suffix,
@@ -595,6 +594,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getOriginatorEqualsBeneficiary() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%soriginatorEqualsBeneficiary%s=%s",
                             prefix,
                             suffix,
@@ -606,6 +606,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getTravelRuleBehavior() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stravelRuleBehavior%s=%s",
                             prefix,
                             suffix,
@@ -616,6 +617,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getBeneficiaryVASPdid() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryVASPdid%s=%s",
                             prefix,
                             suffix,
@@ -626,6 +628,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getBeneficiaryVASPname() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryVASPname%s=%s",
                             prefix,
                             suffix,
@@ -637,6 +640,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getBeneficiaryName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryName%s=%s",
                             prefix,
                             suffix,
@@ -647,6 +651,7 @@ public class TravelRuleValidateTransactionRequest {
         if (getBeneficiaryAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbeneficiaryAccountNumber%s=%s",
                             prefix,
                             suffix,

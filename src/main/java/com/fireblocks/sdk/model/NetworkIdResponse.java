@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class NetworkIdResponse {
     public static final String JSON_PROPERTY_ROUTING_POLICY = "routingPolicy";
     @jakarta.annotation.Nullable private Map<String, NetworkIdRoutingPolicyValue> routingPolicy;
@@ -68,13 +68,13 @@ public class NetworkIdResponse {
      * @return routingPolicy
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Map<String, NetworkIdRoutingPolicyValue> getRoutingPolicy() {
         return routingPolicy;
     }
 
-    @JsonProperty(JSON_PROPERTY_ROUTING_POLICY)
+    @JsonProperty(value = JSON_PROPERTY_ROUTING_POLICY, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setRoutingPolicy(
             @jakarta.annotation.Nullable Map<String, NetworkIdRoutingPolicyValue> routingPolicy) {
@@ -92,13 +92,13 @@ public class NetworkIdResponse {
      * @return isDiscoverable
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_IS_DISCOVERABLE)
+    @JsonProperty(value = JSON_PROPERTY_IS_DISCOVERABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public Boolean getIsDiscoverable() {
         return isDiscoverable;
     }
 
-    @JsonProperty(JSON_PROPERTY_IS_DISCOVERABLE)
+    @JsonProperty(value = JSON_PROPERTY_IS_DISCOVERABLE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setIsDiscoverable(@jakarta.annotation.Nullable Boolean isDiscoverable) {
         this.isDiscoverable = isDiscoverable;
@@ -115,13 +115,13 @@ public class NetworkIdResponse {
      * @return id
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setId(@jakarta.annotation.Nullable String id) {
         this.id = id;
@@ -138,13 +138,13 @@ public class NetworkIdResponse {
      * @return name
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getName() {
         return name;
     }
 
-    @JsonProperty(JSON_PROPERTY_NAME)
+    @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setName(@jakarta.annotation.Nullable String name) {
         this.name = name;
@@ -188,10 +188,7 @@ public class NetworkIdResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -235,12 +232,14 @@ public class NetworkIdResponse {
                                     .get(_key)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sroutingPolicy%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     _key,
@@ -253,6 +252,7 @@ public class NetworkIdResponse {
         if (getIsDiscoverable() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sisDiscoverable%s=%s",
                             prefix,
                             suffix,
@@ -263,14 +263,18 @@ public class NetworkIdResponse {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `name` to the URL query string
         if (getName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sname%s=%s",
                             prefix,
                             suffix,

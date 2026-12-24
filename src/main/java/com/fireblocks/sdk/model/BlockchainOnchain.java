@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class BlockchainOnchain {
     public static final String JSON_PROPERTY_PROTOCOL = "protocol";
     @jakarta.annotation.Nonnull private String protocol;
@@ -82,10 +82,9 @@ public class BlockchainOnchain {
 
     @JsonCreator
     public BlockchainOnchain(
-            @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true) String protocol,
-            @JsonProperty(value = JSON_PROPERTY_TEST, required = true) Boolean test,
-            @JsonProperty(value = JSON_PROPERTY_SIGNING_ALGO, required = true)
-                    SigningAlgoEnum signingAlgo) {
+            @JsonProperty(JSON_PROPERTY_PROTOCOL) String protocol,
+            @JsonProperty(JSON_PROPERTY_TEST) Boolean test,
+            @JsonProperty(JSON_PROPERTY_SIGNING_ALGO) SigningAlgoEnum signingAlgo) {
         this.protocol = protocol;
         this.test = test;
         this.signingAlgo = signingAlgo;
@@ -102,13 +101,13 @@ public class BlockchainOnchain {
      * @return protocol
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getProtocol() {
         return protocol;
     }
 
-    @JsonProperty(JSON_PROPERTY_PROTOCOL)
+    @JsonProperty(value = JSON_PROPERTY_PROTOCOL, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setProtocol(@jakarta.annotation.Nonnull String protocol) {
         this.protocol = protocol;
@@ -125,13 +124,13 @@ public class BlockchainOnchain {
      * @return chainId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getChainId() {
         return chainId;
     }
 
-    @JsonProperty(JSON_PROPERTY_CHAIN_ID)
+    @JsonProperty(value = JSON_PROPERTY_CHAIN_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setChainId(@jakarta.annotation.Nullable String chainId) {
         this.chainId = chainId;
@@ -148,13 +147,13 @@ public class BlockchainOnchain {
      * @return test
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TEST)
+    @JsonProperty(value = JSON_PROPERTY_TEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getTest() {
         return test;
     }
 
-    @JsonProperty(JSON_PROPERTY_TEST)
+    @JsonProperty(value = JSON_PROPERTY_TEST, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setTest(@jakarta.annotation.Nonnull Boolean test) {
         this.test = test;
@@ -171,13 +170,13 @@ public class BlockchainOnchain {
      * @return signingAlgo
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SIGNING_ALGO)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_ALGO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public SigningAlgoEnum getSigningAlgo() {
         return signingAlgo;
     }
 
-    @JsonProperty(JSON_PROPERTY_SIGNING_ALGO)
+    @JsonProperty(value = JSON_PROPERTY_SIGNING_ALGO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSigningAlgo(@jakarta.annotation.Nonnull SigningAlgoEnum signingAlgo) {
         this.signingAlgo = signingAlgo;
@@ -221,10 +220,7 @@ public class BlockchainOnchain {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -263,6 +259,7 @@ public class BlockchainOnchain {
         if (getProtocol() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sprotocol%s=%s",
                             prefix,
                             suffix,
@@ -273,6 +270,7 @@ public class BlockchainOnchain {
         if (getChainId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%schainId%s=%s",
                             prefix,
                             suffix,
@@ -283,6 +281,7 @@ public class BlockchainOnchain {
         if (getTest() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stest%s=%s",
                             prefix,
                             suffix,
@@ -293,6 +292,7 @@ public class BlockchainOnchain {
         if (getSigningAlgo() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssigningAlgo%s=%s",
                             prefix,
                             suffix,

@@ -36,7 +36,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class GleifData {
     public static final String JSON_PROPERTY_LEI = "lei";
     @jakarta.annotation.Nonnull private String lei;
@@ -63,10 +63,9 @@ public class GleifData {
 
     @JsonCreator
     public GleifData(
-            @JsonProperty(value = JSON_PROPERTY_LEI, required = true) String lei,
-            @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = true) String legalName,
-            @JsonProperty(value = JSON_PROPERTY_LEGAL_ADDRESS_COUNTRY, required = true)
-                    String legalAddressCountry) {
+            @JsonProperty(JSON_PROPERTY_LEI) String lei,
+            @JsonProperty(JSON_PROPERTY_LEGAL_NAME) String legalName,
+            @JsonProperty(JSON_PROPERTY_LEGAL_ADDRESS_COUNTRY) String legalAddressCountry) {
         this.lei = lei;
         this.legalName = legalName;
         this.legalAddressCountry = legalAddressCountry;
@@ -83,13 +82,13 @@ public class GleifData {
      * @return lei
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLei() {
         return lei;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEI)
+    @JsonProperty(value = JSON_PROPERTY_LEI, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLei(@jakarta.annotation.Nonnull String lei) {
         this.lei = lei;
@@ -106,13 +105,13 @@ public class GleifData {
      * @return legalName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegalName() {
         return legalName;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegalName(@jakarta.annotation.Nonnull String legalName) {
         this.legalName = legalName;
@@ -129,13 +128,13 @@ public class GleifData {
      * @return legalNameLanguage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME_LANGUAGE)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME_LANGUAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLegalNameLanguage() {
         return legalNameLanguage;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_NAME_LANGUAGE)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_NAME_LANGUAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegalNameLanguage(@jakarta.annotation.Nullable String legalNameLanguage) {
         this.legalNameLanguage = legalNameLanguage;
@@ -161,13 +160,13 @@ public class GleifData {
      * @return otherNames
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_OTHER_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_OTHER_NAMES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<GleifOtherLegalEntityName> getOtherNames() {
         return otherNames;
     }
 
-    @JsonProperty(JSON_PROPERTY_OTHER_NAMES)
+    @JsonProperty(value = JSON_PROPERTY_OTHER_NAMES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setOtherNames(
             @jakarta.annotation.Nullable List<GleifOtherLegalEntityName> otherNames) {
@@ -185,13 +184,13 @@ public class GleifData {
      * @return legalAddressRegion
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_LEGAL_ADDRESS_REGION)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_ADDRESS_REGION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getLegalAddressRegion() {
         return legalAddressRegion;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_ADDRESS_REGION)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_ADDRESS_REGION, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setLegalAddressRegion(@jakarta.annotation.Nullable String legalAddressRegion) {
         this.legalAddressRegion = legalAddressRegion;
@@ -208,13 +207,13 @@ public class GleifData {
      * @return legalAddressCountry
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_LEGAL_ADDRESS_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_ADDRESS_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getLegalAddressCountry() {
         return legalAddressCountry;
     }
 
-    @JsonProperty(JSON_PROPERTY_LEGAL_ADDRESS_COUNTRY)
+    @JsonProperty(value = JSON_PROPERTY_LEGAL_ADDRESS_COUNTRY, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setLegalAddressCountry(@jakarta.annotation.Nonnull String legalAddressCountry) {
         this.legalAddressCountry = legalAddressCountry;
@@ -231,13 +230,13 @@ public class GleifData {
      * @return nextRenewalDate
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_NEXT_RENEWAL_DATE)
+    @JsonProperty(value = JSON_PROPERTY_NEXT_RENEWAL_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public OffsetDateTime getNextRenewalDate() {
         return nextRenewalDate;
     }
 
-    @JsonProperty(JSON_PROPERTY_NEXT_RENEWAL_DATE)
+    @JsonProperty(value = JSON_PROPERTY_NEXT_RENEWAL_DATE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setNextRenewalDate(@jakarta.annotation.Nullable OffsetDateTime nextRenewalDate) {
         this.nextRenewalDate = nextRenewalDate;
@@ -300,10 +299,7 @@ public class GleifData {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -342,6 +338,7 @@ public class GleifData {
         if (getLei() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slei%s=%s",
                             prefix,
                             suffix,
@@ -352,6 +349,7 @@ public class GleifData {
         if (getLegalName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalName%s=%s",
                             prefix,
                             suffix,
@@ -362,6 +360,7 @@ public class GleifData {
         if (getLegalNameLanguage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalNameLanguage%s=%s",
                             prefix,
                             suffix,
@@ -377,12 +376,14 @@ public class GleifData {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%sotherNames%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -395,6 +396,7 @@ public class GleifData {
         if (getLegalAddressRegion() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalAddressRegion%s=%s",
                             prefix,
                             suffix,
@@ -405,6 +407,7 @@ public class GleifData {
         if (getLegalAddressCountry() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%slegalAddressCountry%s=%s",
                             prefix,
                             suffix,
@@ -416,6 +419,7 @@ public class GleifData {
         if (getNextRenewalDate() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%snextRenewalDate%s=%s",
                             prefix,
                             suffix,

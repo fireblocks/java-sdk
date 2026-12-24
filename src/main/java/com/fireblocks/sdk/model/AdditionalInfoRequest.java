@@ -24,7 +24,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AdditionalInfoRequest.JSON_PROPERTY_ADDITIONAL_INFO})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AdditionalInfoRequest {
     public static final String JSON_PROPERTY_ADDITIONAL_INFO = "additionalInfo";
     @jakarta.annotation.Nonnull private AdditionalInfoRequestAdditionalInfo additionalInfo;
@@ -33,7 +33,7 @@ public class AdditionalInfoRequest {
 
     @JsonCreator
     public AdditionalInfoRequest(
-            @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = true)
+            @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
                     AdditionalInfoRequestAdditionalInfo additionalInfo) {
         this.additionalInfo = additionalInfo;
     }
@@ -50,13 +50,13 @@ public class AdditionalInfoRequest {
      * @return additionalInfo
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AdditionalInfoRequestAdditionalInfo getAdditionalInfo() {
         return additionalInfo;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDITIONAL_INFO)
+    @JsonProperty(value = JSON_PROPERTY_ADDITIONAL_INFO, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAdditionalInfo(
             @jakarta.annotation.Nonnull AdditionalInfoRequestAdditionalInfo additionalInfo) {
@@ -95,10 +95,7 @@ public class AdditionalInfoRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**

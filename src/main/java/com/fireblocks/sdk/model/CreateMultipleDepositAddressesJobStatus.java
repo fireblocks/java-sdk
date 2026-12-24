@@ -31,7 +31,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateMultipleDepositAddressesJobStatus {
     public static final String JSON_PROPERTY_STATUS = "status";
     @jakarta.annotation.Nonnull private String status;
@@ -46,7 +46,7 @@ public class CreateMultipleDepositAddressesJobStatus {
 
     @JsonCreator
     public CreateMultipleDepositAddressesJobStatus(
-            @JsonProperty(value = JSON_PROPERTY_STATUS, required = true) String status) {
+            @JsonProperty(JSON_PROPERTY_STATUS) String status) {
         this.status = status;
     }
 
@@ -62,13 +62,13 @@ public class CreateMultipleDepositAddressesJobStatus {
      * @return status
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getStatus() {
         return status;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATUS)
+    @JsonProperty(value = JSON_PROPERTY_STATUS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setStatus(@jakarta.annotation.Nonnull String status) {
         this.status = status;
@@ -94,13 +94,13 @@ public class CreateMultipleDepositAddressesJobStatus {
      * @return addresses
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public List<NewAddress> getAddresses() {
         return addresses;
     }
 
-    @JsonProperty(JSON_PROPERTY_ADDRESSES)
+    @JsonProperty(value = JSON_PROPERTY_ADDRESSES, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setAddresses(@jakarta.annotation.Nullable List<NewAddress> addresses) {
         this.addresses = addresses;
@@ -118,13 +118,13 @@ public class CreateMultipleDepositAddressesJobStatus {
      * @return errorMessage
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getErrorMessage() {
         return errorMessage;
     }
 
-    @JsonProperty(JSON_PROPERTY_ERROR_MESSAGE)
+    @JsonProperty(value = JSON_PROPERTY_ERROR_MESSAGE, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setErrorMessage(@jakarta.annotation.Nullable String errorMessage) {
         this.errorMessage = errorMessage;
@@ -168,10 +168,7 @@ public class CreateMultipleDepositAddressesJobStatus {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -210,6 +207,7 @@ public class CreateMultipleDepositAddressesJobStatus {
         if (getStatus() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstatus%s=%s",
                             prefix,
                             suffix,
@@ -225,12 +223,14 @@ public class CreateMultipleDepositAddressesJobStatus {
                                     .get(i)
                                     .toUrlQueryString(
                                             String.format(
+                                                    java.util.Locale.ROOT,
                                                     "%saddresses%s%s",
                                                     prefix,
                                                     suffix,
                                                     "".equals(suffix)
                                                             ? ""
                                                             : String.format(
+                                                                    java.util.Locale.ROOT,
                                                                     "%s%d%s",
                                                                     containerPrefix,
                                                                     i,
@@ -243,6 +243,7 @@ public class CreateMultipleDepositAddressesJobStatus {
         if (getErrorMessage() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%serrorMessage%s=%s",
                             prefix,
                             suffix,

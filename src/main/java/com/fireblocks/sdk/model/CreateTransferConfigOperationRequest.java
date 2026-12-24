@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class CreateTransferConfigOperationRequest {
     public static final String JSON_PROPERTY_TYPE = "type";
     @jakarta.annotation.Nonnull private TransferOperationType type;
@@ -40,9 +40,8 @@ public class CreateTransferConfigOperationRequest {
 
     @JsonCreator
     public CreateTransferConfigOperationRequest(
-            @JsonProperty(value = JSON_PROPERTY_TYPE, required = true) TransferOperationType type,
-            @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
-                    TransferOperationConfigParams params) {
+            @JsonProperty(JSON_PROPERTY_TYPE) TransferOperationType type,
+            @JsonProperty(JSON_PROPERTY_PARAMS) TransferOperationConfigParams params) {
         this.type = type;
         this.params = params;
     }
@@ -59,13 +58,13 @@ public class CreateTransferConfigOperationRequest {
      * @return type
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferOperationType getType() {
         return type;
     }
 
-    @JsonProperty(JSON_PROPERTY_TYPE)
+    @JsonProperty(value = JSON_PROPERTY_TYPE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setType(@jakarta.annotation.Nonnull TransferOperationType type) {
         this.type = type;
@@ -83,13 +82,13 @@ public class CreateTransferConfigOperationRequest {
      * @return params
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public TransferOperationConfigParams getParams() {
         return params;
     }
 
-    @JsonProperty(JSON_PROPERTY_PARAMS)
+    @JsonProperty(value = JSON_PROPERTY_PARAMS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setParams(@jakarta.annotation.Nonnull TransferOperationConfigParams params) {
         this.params = params;
@@ -130,10 +129,7 @@ public class CreateTransferConfigOperationRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -172,6 +168,7 @@ public class CreateTransferConfigOperationRequest {
         if (getType() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stype%s=%s",
                             prefix,
                             suffix,

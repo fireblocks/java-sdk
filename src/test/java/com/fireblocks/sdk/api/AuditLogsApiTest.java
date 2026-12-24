@@ -13,15 +13,16 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetAuditLogsResponse;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for AuditLogsApi */
-@Ignore
+@Disabled
 public class AuditLogsApiTest {
 
     private final AuditLogsApi api = new AuditLogsApi();
@@ -37,9 +38,11 @@ public class AuditLogsApiTest {
      * but new integrations should use &#x60;startTime&#x60;/&#x60;endTime&#x60; and
      * &#x60;pageCursor&#x60; instead. Endpoint Permission: Admin, Non-Signing Admin, Auditor,
      * Security Admin, Security Auditor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getAuditLogsTest() {
+    public void getAuditLogsTest() throws ApiException {
         Integer startTime = null;
         Integer endTime = null;
         String timePeriod = null;
@@ -66,5 +69,7 @@ public class AuditLogsApiTest {
                         pageSize,
                         pageCursor,
                         cursor);
+
+        // TODO: test validations
     }
 }

@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.AbiFunction;
 import com.fireblocks.sdk.model.ContractDeployRequest;
@@ -23,11 +24,11 @@ import com.fireblocks.sdk.model.SupportedBlockChainsResponse;
 import com.fireblocks.sdk.model.TemplatesPaginatedResponse;
 import java.math.BigDecimal;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for ContractTemplatesApi */
-@Ignore
+@Disabled
 public class ContractTemplatesApiTest {
 
     private final ContractTemplatesApi api = new ContractTemplatesApi();
@@ -37,13 +38,17 @@ public class ContractTemplatesApiTest {
      *
      * <p>Delete a contract by id. allowed only for private contract templates. Notice: it is
      * irreversible!
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deleteContractTemplateByIdTest() {
+    public void deleteContractTemplateByIdTest() throws ApiException {
         String contractTemplateId = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.deleteContractTemplateById(contractTemplateId);
+
+        // TODO: test validations
     }
 
     /**
@@ -51,39 +56,51 @@ public class ContractTemplatesApiTest {
      *
      * <p>Deploy a new contract by contract template id. If you wish to deploy a token (ERC20,
      * ERC721 etc), and create asset please use POST /tokenization
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void deployContractTest() {
+    public void deployContractTest() throws ApiException {
         ContractDeployRequest contractDeployRequest = null;
         String contractTemplateId = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ContractDeployResponse>> response =
                 api.deployContract(contractDeployRequest, contractTemplateId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Return contract template&#39;s constructor
      *
      * <p>Return contract template&#39;s constructor ABI
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getConstructorByContractTemplateIdTest() {
+    public void getConstructorByContractTemplateIdTest() throws ApiException {
         String contractTemplateId = null;
         Boolean withDocs = null;
         CompletableFuture<ApiResponse<AbiFunction>> response =
                 api.getConstructorByContractTemplateId(contractTemplateId, withDocs);
+
+        // TODO: test validations
     }
 
     /**
      * Return contract template by id
      *
      * <p>Return detailed information about the contract template
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractTemplateByIdTest() {
+    public void getContractTemplateByIdTest() throws ApiException {
         String contractTemplateId = null;
         CompletableFuture<ApiResponse<ContractTemplateDto>> response =
                 api.getContractTemplateById(contractTemplateId);
+
+        // TODO: test validations
     }
 
     /**
@@ -91,9 +108,11 @@ public class ContractTemplatesApiTest {
      *
      * <p>Return minimal representation of all the contract templates available for the workspace.
      * Endpoint Permission: Admin, Non-Signing Admin, Signer, Approver, Editor, Viewer.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getContractTemplatesTest() {
+    public void getContractTemplatesTest() throws ApiException {
         BigDecimal limit = null;
         BigDecimal offset = null;
         String pageCursor = null;
@@ -103,43 +122,57 @@ public class ContractTemplatesApiTest {
         CompletableFuture<ApiResponse<TemplatesPaginatedResponse>> response =
                 api.getContractTemplates(
                         limit, offset, pageCursor, pageSize, type, initializationPhase);
+
+        // TODO: test validations
     }
 
     /**
      * Return contract template&#39;s function
      *
      * <p>Return contract template&#x60;s function ABI by signature
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getFunctionAbiByContractTemplateIdTest() {
+    public void getFunctionAbiByContractTemplateIdTest() throws ApiException {
         String contractTemplateId = null;
         String functionSignature = null;
         CompletableFuture<ApiResponse<AbiFunction>> response =
                 api.getFunctionAbiByContractTemplateId(contractTemplateId, functionSignature);
+
+        // TODO: test validations
     }
 
     /**
      * Get supported blockchains for the template
      *
      * <p>Get supported blockchains for the template
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getSupportedBlockchainsByTemplateIdTest() {
+    public void getSupportedBlockchainsByTemplateIdTest() throws ApiException {
         String contractTemplateId = null;
         CompletableFuture<ApiResponse<SupportedBlockChainsResponse>> response =
                 api.getSupportedBlockchainsByTemplateId(contractTemplateId);
+
+        // TODO: test validations
     }
 
     /**
      * Upload contract template
      *
      * <p>Upload a new contract template. This contract template will be available for the workspace
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void uploadContractTemplateTest() {
+    public void uploadContractTemplateTest() throws ApiException {
         ContractUploadRequest contractUploadRequest = null;
         String idempotencyKey = null;
         CompletableFuture<ApiResponse<ContractTemplateDto>> response =
                 api.uploadContractTemplate(contractUploadRequest, idempotencyKey);
+
+        // TODO: test validations
     }
 }

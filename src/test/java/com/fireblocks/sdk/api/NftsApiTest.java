@@ -13,6 +13,7 @@
 package com.fireblocks.sdk.api;
 
 
+import com.fireblocks.sdk.ApiException;
 import com.fireblocks.sdk.ApiResponse;
 import com.fireblocks.sdk.model.GetNFTsResponse;
 import com.fireblocks.sdk.model.GetOwnershipTokensResponse;
@@ -26,11 +27,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 /** API tests for NftsApi */
-@Ignore
+@Disabled
 public class NftsApiTest {
 
     private final NftsApi api = new NftsApi();
@@ -39,20 +40,26 @@ public class NftsApiTest {
      * List token data by ID
      *
      * <p>Returns the requested token data.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNFTTest() {
+    public void getNFTTest() throws ApiException {
         String id = null;
         CompletableFuture<ApiResponse<TokenResponse>> response = api.getNFT(id);
+
+        // TODO: test validations
     }
 
     /**
      * List tokens by IDs
      *
      * <p>Returns the requested tokens data.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getNFTsTest() {
+    public void getNFTsTest() throws ApiException {
         String ids = null;
         String pageCursor = null;
         BigDecimal pageSize = null;
@@ -60,15 +67,19 @@ public class NftsApiTest {
         String order = null;
         CompletableFuture<ApiResponse<GetNFTsResponse>> response =
                 api.getNFTs(ids, pageCursor, pageSize, sort, order);
+
+        // TODO: test validations
     }
 
     /**
      * List all owned tokens (paginated)
      *
      * <p>Returns all tokens and their data in your workspace.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void getOwnershipTokensTest() {
+    public void getOwnershipTokensTest() throws ApiException {
         String blockchainDescriptor = null;
         String vaultAccountIds = null;
         String ncwId = null;
@@ -99,15 +110,19 @@ public class NftsApiTest {
                         status,
                         search,
                         spam);
+
+        // TODO: test validations
     }
 
     /**
      * List owned collections (paginated)
      *
      * <p>Returns all collections in your workspace
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listOwnedCollectionsTest() {
+    public void listOwnedCollectionsTest() throws ApiException {
         String ncwId = null;
         String walletType = null;
         String search = null;
@@ -119,15 +134,19 @@ public class NftsApiTest {
         CompletableFuture<ApiResponse<ListOwnedCollectionsResponse>> response =
                 api.listOwnedCollections(
                         ncwId, walletType, search, pageCursor, pageSize, sort, order, status);
+
+        // TODO: test validations
     }
 
     /**
      * List all distinct owned tokens (paginated)
      *
      * <p>Returns all owned distinct tokens (for your tenant) and their data in your workspace.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void listOwnedTokensTest() {
+    public void listOwnedTokensTest() throws ApiException {
         String ncwId = null;
         String walletType = null;
         String pageCursor = null;
@@ -140,21 +159,27 @@ public class NftsApiTest {
         CompletableFuture<ApiResponse<ListOwnedTokensResponse>> response =
                 api.listOwnedTokens(
                         ncwId, walletType, pageCursor, pageSize, sort, order, status, search, spam);
+
+        // TODO: test validations
     }
 
     /**
      * Refresh token metadata
      *
      * <p>Updates the latest token metadata.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void refreshNFTMetadataTest() {
+    public void refreshNFTMetadataTest() throws ApiException {
         String id = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.refreshNFTMetadata(id, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
@@ -164,24 +189,30 @@ public class NftsApiTest {
      * Fireblocks NFT management in the following
      * [guide](https://developers.fireblocks.com/reference/deploy-an-nft-collection). Endpoint
      * Permission: Admin, Non-Signing Admin, Signer, Approver, Editor.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateOwnershipTokensTest() {
+    public void updateOwnershipTokensTest() throws ApiException {
         String blockchainDescriptor = null;
         String vaultAccountId = null;
         String idempotencyKey = null;
 
         CompletableFuture<ApiResponse<Void>> response =
                 api.updateOwnershipTokens(blockchainDescriptor, vaultAccountId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update token ownership status
      *
      * <p>Updates token status for a tenant, in all tenant vaults.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateTokenOwnershipStatusTest() {
+    public void updateTokenOwnershipStatusTest() throws ApiException {
         UpdateTokenOwnershipStatusDto updateTokenOwnershipStatusDto = null;
         String id = null;
         UUID xEndUserWalletId = null;
@@ -190,15 +221,19 @@ public class NftsApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.updateTokenOwnershipStatus(
                         updateTokenOwnershipStatusDto, id, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update tokens ownership spam property
      *
      * <p>Updates tokens spam property for a tenant&#39;s token ownerships, in all tenant vaults.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateTokensOwnershipSpamTest() {
+    public void updateTokensOwnershipSpamTest() throws ApiException {
         List<TokenOwnershipSpamUpdatePayload> tokenOwnershipSpamUpdatePayload = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
@@ -206,15 +241,19 @@ public class NftsApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.updateTokensOwnershipSpam(
                         tokenOwnershipSpamUpdatePayload, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 
     /**
      * Update tokens ownership status
      *
      * <p>Updates tokens status for a tenant, in all tenant vaults.
+     *
+     * @throws ApiException if the Api call fails
      */
     @Test
-    public void updateTokensOwnershipStatusTest() {
+    public void updateTokensOwnershipStatusTest() throws ApiException {
         List<TokenOwnershipStatusUpdatePayload> tokenOwnershipStatusUpdatePayload = null;
         UUID xEndUserWalletId = null;
         String idempotencyKey = null;
@@ -222,5 +261,7 @@ public class NftsApiTest {
         CompletableFuture<ApiResponse<Void>> response =
                 api.updateTokensOwnershipStatus(
                         tokenOwnershipStatusUpdatePayload, xEndUserWalletId, idempotencyKey);
+
+        // TODO: test validations
     }
 }

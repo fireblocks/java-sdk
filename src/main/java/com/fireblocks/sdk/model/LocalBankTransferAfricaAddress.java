@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class LocalBankTransferAfricaAddress {
     public static final String JSON_PROPERTY_ACCOUNT_HOLDER = "accountHolder";
     @jakarta.annotation.Nonnull private AccountHolderDetails accountHolder;
@@ -57,12 +57,10 @@ public class LocalBankTransferAfricaAddress {
 
     @JsonCreator
     public LocalBankTransferAfricaAddress(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
-                    AccountHolderDetails accountHolder,
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
-                    String accountNumber,
-            @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true) String bankName,
-            @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = true) String bankCode) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER) AccountHolderDetails accountHolder,
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER) String accountNumber,
+            @JsonProperty(JSON_PROPERTY_BANK_NAME) String bankName,
+            @JsonProperty(JSON_PROPERTY_BANK_CODE) String bankCode) {
         this.accountHolder = accountHolder;
         this.accountNumber = accountNumber;
         this.bankName = bankName;
@@ -81,13 +79,13 @@ public class LocalBankTransferAfricaAddress {
      * @return accountHolder
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public AccountHolderDetails getAccountHolder() {
         return accountHolder;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_HOLDER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_HOLDER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountHolder(@jakarta.annotation.Nonnull AccountHolderDetails accountHolder) {
         this.accountHolder = accountHolder;
@@ -105,13 +103,13 @@ public class LocalBankTransferAfricaAddress {
      * @return accountNumber
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountNumber() {
         return accountNumber;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NUMBER)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NUMBER, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountNumber(@jakarta.annotation.Nonnull String accountNumber) {
         this.accountNumber = accountNumber;
@@ -128,13 +126,13 @@ public class LocalBankTransferAfricaAddress {
      * @return bankName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankName() {
         return bankName;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_NAME)
+    @JsonProperty(value = JSON_PROPERTY_BANK_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankName(@jakarta.annotation.Nonnull String bankName) {
         this.bankName = bankName;
@@ -151,13 +149,13 @@ public class LocalBankTransferAfricaAddress {
      * @return bankCode
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getBankCode() {
         return bankCode;
     }
 
-    @JsonProperty(JSON_PROPERTY_BANK_CODE)
+    @JsonProperty(value = JSON_PROPERTY_BANK_CODE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setBankCode(@jakarta.annotation.Nonnull String bankCode) {
         this.bankCode = bankCode;
@@ -175,13 +173,13 @@ public class LocalBankTransferAfricaAddress {
      * @return successPaymentInstructionRedirectUrl
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getSuccessPaymentInstructionRedirectUrl() {
         return successPaymentInstructionRedirectUrl;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS_PAYMENT_INSTRUCTION_REDIRECT_URL, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setSuccessPaymentInstructionRedirectUrl(
             @jakarta.annotation.Nullable String successPaymentInstructionRedirectUrl) {
@@ -200,13 +198,13 @@ public class LocalBankTransferAfricaAddress {
      * @return paymentRedirect
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_PAYMENT_REDIRECT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_REDIRECT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public PaymentRedirect getPaymentRedirect() {
         return paymentRedirect;
     }
 
-    @JsonProperty(JSON_PROPERTY_PAYMENT_REDIRECT)
+    @JsonProperty(value = JSON_PROPERTY_PAYMENT_REDIRECT, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setPaymentRedirect(@jakarta.annotation.Nullable PaymentRedirect paymentRedirect) {
         this.paymentRedirect = paymentRedirect;
@@ -266,10 +264,7 @@ public class LocalBankTransferAfricaAddress {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -313,6 +308,7 @@ public class LocalBankTransferAfricaAddress {
         if (getAccountNumber() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountNumber%s=%s",
                             prefix,
                             suffix,
@@ -323,6 +319,7 @@ public class LocalBankTransferAfricaAddress {
         if (getBankName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankName%s=%s",
                             prefix,
                             suffix,
@@ -333,6 +330,7 @@ public class LocalBankTransferAfricaAddress {
         if (getBankCode() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sbankCode%s=%s",
                             prefix,
                             suffix,
@@ -343,6 +341,7 @@ public class LocalBankTransferAfricaAddress {
         if (getSuccessPaymentInstructionRedirectUrl() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccessPaymentInstructionRedirectUrl%s=%s",
                             prefix,
                             suffix,

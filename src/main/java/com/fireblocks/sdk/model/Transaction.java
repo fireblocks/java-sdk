@@ -32,7 +32,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class Transaction {
     public static final String JSON_PROPERTY_ID = "id";
     @jakarta.annotation.Nonnull private String id;
@@ -117,8 +117,8 @@ public class Transaction {
 
     @JsonCreator
     public Transaction(
-            @JsonProperty(value = JSON_PROPERTY_ID, required = true) String id,
-            @JsonProperty(value = JSON_PROPERTY_STATE, required = true) StateEnum state) {
+            @JsonProperty(JSON_PROPERTY_ID) String id,
+            @JsonProperty(JSON_PROPERTY_STATE) StateEnum state) {
         this.id = id;
         this.state = state;
     }
@@ -134,13 +134,13 @@ public class Transaction {
      * @return id
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getId() {
         return id;
     }
 
-    @JsonProperty(JSON_PROPERTY_ID)
+    @JsonProperty(value = JSON_PROPERTY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setId(@jakarta.annotation.Nonnull String id) {
         this.id = id;
@@ -157,13 +157,13 @@ public class Transaction {
      * @return state
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public StateEnum getState() {
         return state;
     }
 
-    @JsonProperty(JSON_PROPERTY_STATE)
+    @JsonProperty(value = JSON_PROPERTY_STATE, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setState(@jakarta.annotation.Nonnull StateEnum state) {
         this.state = state;
@@ -180,13 +180,13 @@ public class Transaction {
      * @return timestamp
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public BigDecimal getTimestamp() {
         return timestamp;
     }
 
-    @JsonProperty(JSON_PROPERTY_TIMESTAMP)
+    @JsonProperty(value = JSON_PROPERTY_TIMESTAMP, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setTimestamp(@jakarta.annotation.Nullable BigDecimal timestamp) {
         this.timestamp = timestamp;
@@ -203,13 +203,13 @@ public class Transaction {
      * @return instructionId
      */
     @jakarta.annotation.Nullable
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public String getInstructionId() {
         return instructionId;
     }
 
-    @JsonProperty(JSON_PROPERTY_INSTRUCTION_ID)
+    @JsonProperty(value = JSON_PROPERTY_INSTRUCTION_ID, required = false)
     @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
     public void setInstructionId(@jakarta.annotation.Nullable String instructionId) {
         this.instructionId = instructionId;
@@ -253,10 +253,7 @@ public class Transaction {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -295,14 +292,18 @@ public class Transaction {
         if (getId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sid%s=%s",
-                            prefix, suffix, ApiClient.urlEncode(ApiClient.valueToString(getId()))));
+                            prefix,
+                            suffix,
+                            ApiClient.urlEncode(ApiClient.valueToString(getId()))));
         }
 
         // add `state` to the URL query string
         if (getState() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sstate%s=%s",
                             prefix,
                             suffix,
@@ -313,6 +314,7 @@ public class Transaction {
         if (getTimestamp() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%stimestamp%s=%s",
                             prefix,
                             suffix,
@@ -323,6 +325,7 @@ public class Transaction {
         if (getInstructionId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sinstructionId%s=%s",
                             prefix,
                             suffix,

@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({SetNetworkIdResponse.JSON_PROPERTY_SUCCESS})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class SetNetworkIdResponse {
     public static final String JSON_PROPERTY_SUCCESS = "success";
     @jakarta.annotation.Nonnull private Boolean success;
@@ -33,8 +33,7 @@ public class SetNetworkIdResponse {
     public SetNetworkIdResponse() {}
 
     @JsonCreator
-    public SetNetworkIdResponse(
-            @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true) Boolean success) {
+    public SetNetworkIdResponse(@JsonProperty(JSON_PROPERTY_SUCCESS) Boolean success) {
         this.success = success;
     }
 
@@ -49,13 +48,13 @@ public class SetNetworkIdResponse {
      * @return success
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Boolean getSuccess() {
         return success;
     }
 
-    @JsonProperty(JSON_PROPERTY_SUCCESS)
+    @JsonProperty(value = JSON_PROPERTY_SUCCESS, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setSuccess(@jakarta.annotation.Nonnull Boolean success) {
         this.success = success;
@@ -93,10 +92,7 @@ public class SetNetworkIdResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -135,6 +131,7 @@ public class SetNetworkIdResponse {
         if (getSuccess() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%ssuccess%s=%s",
                             prefix,
                             suffix,

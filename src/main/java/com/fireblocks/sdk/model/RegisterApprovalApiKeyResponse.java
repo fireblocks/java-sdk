@@ -28,7 +28,7 @@ import java.util.StringJoiner;
 })
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RegisterApprovalApiKeyResponse {
     public static final String JSON_PROPERTY_KEY_ID = "keyId";
     @jakarta.annotation.Nonnull private String keyId;
@@ -41,8 +41,8 @@ public class RegisterApprovalApiKeyResponse {
 
     @JsonCreator
     public RegisterApprovalApiKeyResponse(
-            @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true) String keyId,
-            @JsonProperty(value = JSON_PROPERTY_CCR_ID_PENDING_REGISTRATION, required = true)
+            @JsonProperty(JSON_PROPERTY_KEY_ID) String keyId,
+            @JsonProperty(JSON_PROPERTY_CCR_ID_PENDING_REGISTRATION)
                     String ccrIdPendingRegistration) {
         this.keyId = keyId;
         this.ccrIdPendingRegistration = ccrIdPendingRegistration;
@@ -59,13 +59,13 @@ public class RegisterApprovalApiKeyResponse {
      * @return keyId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getKeyId() {
         return keyId;
     }
 
-    @JsonProperty(JSON_PROPERTY_KEY_ID)
+    @JsonProperty(value = JSON_PROPERTY_KEY_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setKeyId(@jakarta.annotation.Nonnull String keyId) {
         this.keyId = keyId;
@@ -85,13 +85,13 @@ public class RegisterApprovalApiKeyResponse {
      * @return ccrIdPendingRegistration
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_CCR_ID_PENDING_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_CCR_ID_PENDING_REGISTRATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getCcrIdPendingRegistration() {
         return ccrIdPendingRegistration;
     }
 
-    @JsonProperty(JSON_PROPERTY_CCR_ID_PENDING_REGISTRATION)
+    @JsonProperty(value = JSON_PROPERTY_CCR_ID_PENDING_REGISTRATION, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setCcrIdPendingRegistration(
             @jakarta.annotation.Nonnull String ccrIdPendingRegistration) {
@@ -137,10 +137,7 @@ public class RegisterApprovalApiKeyResponse {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -179,6 +176,7 @@ public class RegisterApprovalApiKeyResponse {
         if (getKeyId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%skeyId%s=%s",
                             prefix,
                             suffix,
@@ -189,6 +187,7 @@ public class RegisterApprovalApiKeyResponse {
         if (getCcrIdPendingRegistration() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%sccrIdPendingRegistration%s=%s",
                             prefix,
                             suffix,

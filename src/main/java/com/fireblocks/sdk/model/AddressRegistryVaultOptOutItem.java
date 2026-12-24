@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({AddressRegistryVaultOptOutItem.JSON_PROPERTY_VAULT_ACCOUNT_ID})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class AddressRegistryVaultOptOutItem {
     public static final String JSON_PROPERTY_VAULT_ACCOUNT_ID = "vaultAccountId";
     @jakarta.annotation.Nonnull private Integer vaultAccountId;
@@ -34,8 +34,7 @@ public class AddressRegistryVaultOptOutItem {
 
     @JsonCreator
     public AddressRegistryVaultOptOutItem(
-            @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
-                    Integer vaultAccountId) {
+            @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID) Integer vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
     }
 
@@ -51,13 +50,13 @@ public class AddressRegistryVaultOptOutItem {
      * @return vaultAccountId
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public Integer getVaultAccountId() {
         return vaultAccountId;
     }
 
-    @JsonProperty(JSON_PROPERTY_VAULT_ACCOUNT_ID)
+    @JsonProperty(value = JSON_PROPERTY_VAULT_ACCOUNT_ID, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setVaultAccountId(@jakarta.annotation.Nonnull Integer vaultAccountId) {
         this.vaultAccountId = vaultAccountId;
@@ -96,10 +95,7 @@ public class AddressRegistryVaultOptOutItem {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -138,6 +134,7 @@ public class AddressRegistryVaultOptOutItem {
         if (getVaultAccountId() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%svaultAccountId%s=%s",
                             prefix,
                             suffix,

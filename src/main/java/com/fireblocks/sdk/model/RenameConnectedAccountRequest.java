@@ -25,7 +25,7 @@ import java.util.StringJoiner;
 @JsonPropertyOrder({RenameConnectedAccountRequest.JSON_PROPERTY_ACCOUNT_NAME})
 @jakarta.annotation.Generated(
         value = "org.openapitools.codegen.languages.JavaClientCodegen",
-        comments = "Generator version: 7.14.0")
+        comments = "Generator version: 7.28.0")
 public class RenameConnectedAccountRequest {
     public static final String JSON_PROPERTY_ACCOUNT_NAME = "accountName";
     @jakarta.annotation.Nonnull private String accountName;
@@ -34,7 +34,7 @@ public class RenameConnectedAccountRequest {
 
     @JsonCreator
     public RenameConnectedAccountRequest(
-            @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME, required = true) String accountName) {
+            @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME) String accountName) {
         this.accountName = accountName;
     }
 
@@ -50,13 +50,13 @@ public class RenameConnectedAccountRequest {
      * @return accountName
      */
     @jakarta.annotation.Nonnull
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public String getAccountName() {
         return accountName;
     }
 
-    @JsonProperty(JSON_PROPERTY_ACCOUNT_NAME)
+    @JsonProperty(value = JSON_PROPERTY_ACCOUNT_NAME, required = true)
     @JsonInclude(value = JsonInclude.Include.ALWAYS)
     public void setAccountName(@jakarta.annotation.Nonnull String accountName) {
         this.accountName = accountName;
@@ -95,10 +95,7 @@ public class RenameConnectedAccountRequest {
      * line).
      */
     private String toIndentedString(Object o) {
-        if (o == null) {
-            return "null";
-        }
-        return o.toString().replace("\n", "\n    ");
+        return o == null ? "null" : o.toString().replace("\n", "\n    ");
     }
 
     /**
@@ -137,6 +134,7 @@ public class RenameConnectedAccountRequest {
         if (getAccountName() != null) {
             joiner.add(
                     String.format(
+                            java.util.Locale.ROOT,
                             "%saccountName%s=%s",
                             prefix,
                             suffix,

@@ -12,7 +12,7 @@ All URIs are relative to https://developers.fireblocks.com/reference/
 
 ## createApiUser
 
-> CompletableFuture<ApiResponse<Void>> createApiUser createApiUser(createAPIUser, idempotencyKey)
+> CompletableFuture<ApiResponse<Void>> createApiUser(createAPIUser, idempotencyKey)
 
 Create API Key
 
@@ -94,7 +94,7 @@ No authorization required
 
 ## getApiUsers
 
-> CompletableFuture<ApiResponse<GetAPIUsersResponse>> getApiUsers getApiUsers()
+> CompletableFuture<ApiResponse<GetAPIUsersResponse>> getApiUsers()
 
 Get API Keys
 
@@ -170,7 +170,7 @@ No authorization required
 
 ## issueApiUserPairingToken
 
-> CompletableFuture<ApiResponse<IssueApiUserPairingTokenResponse>> issueApiUserPairingToken issueApiUserPairingToken(userId, idempotencyKey)
+> CompletableFuture<ApiResponse<IssueApiUserPairingTokenResponse>> issueApiUserPairingToken(userId, idempotencyKey)
 
 Issue API user pairing token
 
